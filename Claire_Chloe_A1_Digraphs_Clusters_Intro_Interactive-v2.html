@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Greek A1 — Claire &amp; Chloe | Diphthongs, Clusters, Stress &amp; Introductions (Bilingual)</title>
+<style>
+  :root {
+    --navy: #1b365d;
+    --aegean: #0077b6;
+    --sky: #e0f2fe;
+    --sand: #fff8eb;
+    --green: #16a34a;
+    --green-bg: #dcfce7;
+    --red: #dc2626;
+    --red-bg: #fee2e2;
+    --gold: #f59e0b;
+    --text: #1e293b;
+    --muted: #64748b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    color: var(--text);
+    margin: 0;
+    padding: 0 0 60px 0;
+  }
+  header {
+    background: linear-gradient(120deg, var(--navy), var(--aegean));
+    color: white;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(27,54,93,0.18);
+  }
+  header h1 { margin: 0 0 6px; font-size: 1.75rem; }
+  header p { margin: 0; opacity: 0.92; font-size: 0.98rem; }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: white;
+    border-bottom: 2px solid #cbd5e1;
+    padding: 10px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .tabs { display: flex; flex-wrap: wrap; gap: 7px; }
+  .tab-btn {
+    border: 2px solid var(--aegean);
+    background: white;
+    color: var(--navy);
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+  .tab-btn.active, .tab-btn:hover { background: var(--aegean); color: white; }
+  .score-panel { display: flex; align-items: center; gap: 12px; font-weight: 700; color: var(--navy); }
+  .progress-wrap { width: 130px; height: 12px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #16a34a, #22c55e); transition: width 0.35s ease; }
+
+  .container { max-width: 1020px; margin: 22px auto; padding: 0 16px; }
+  .section { display: none; }
+  .section.active { display: block; animation: fadeIn 0.25s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 12px rgba(15,23,42,0.07);
+    border: 1px solid #e2e8f0;
+  }
+  .card h2 {
+    margin-top: 0;
+    color: var(--navy);
+    border-bottom: 2px solid var(--sky);
+    padding-bottom: 8px;
+    font-size: 1.28rem;
+  }
+  .badge {
+    display: inline-block;
+    background: var(--navy);
+    color: white;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 8px;
+    margin-right: 8px;
+    font-size: 0.88rem;
+  }
+
+  /* Bilingual Theory Grid */
+  .bilingual-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 720px) { .bilingual-box { grid-template-columns: 1fr; } }
+  .lang-panel {
+    border-radius: 12px;
+    padding: 13px 15px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+  .lang-el {
+    background: #eff6ff;
+    border-left: 4px solid var(--aegean);
+  }
+  .lang-en {
+    background: #f8fafc;
+    border-left: 4px solid var(--navy);
+  }
+  .lang-tag {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+  }
+  .lang-el .lang-tag { background: var(--aegean); color: white; }
+  .lang-en .lang-tag { background: var(--navy); color: white; }
+  .lang-panel ul { margin: 4px 0 0; padding-left: 18px; }
+  .lang-panel li { margin-bottom: 4px; }
+
+  .warn-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  @media (max-width: 720px) { .warn-box { grid-template-columns: 1fr; } }
+  .warn-panel {
+    background: #fff7ed;
+    border-left: 4px solid var(--gold);
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+
+  .grid-boxes { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 12px; }
+  .box-card {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 14px 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.15s, border-color 0.15s, background 0.15s;
+    position: relative;
+  }
+  .box-card:hover { transform: translateY(-2px); border-color: var(--aegean); background: var(--sky); }
+  .box-num {
+    position: absolute; top: 8px; left: 9px;
+    background: var(--navy); color: white; font-size: 0.78rem; font-weight: 800;
+    width: 24px; height: 24px; line-height: 24px; border-radius: 50%;
+  }
+  .big-gr { font-size: 1.75rem; font-weight: 800; color: var(--aegean); margin: 8px 0 4px; }
+  .sound-lbl { font-weight: 700; color: var(--navy); font-size: 0.92rem; }
+  .ex-lbl { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+  .speak-btn {
+    background: var(--aegean); color: white; border: none; border-radius: 8px;
+    padding: 5px 10px; font-size: 0.8rem; font-weight: 700; cursor: pointer; margin-top: 8px;
+  }
+  .speak-btn:hover { background: var(--navy); }
+
+  .theory-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.94rem; }
+  .theory-table th, .theory-table td { padding: 9px 11px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+  .theory-table th { background: var(--navy); color: white; }
+  .theory-table tr:nth-child(even) { background: #f8fafc; }
+
+  .tip-box {
+    background: var(--sand); border-left: 5px solid var(--gold);
+    padding: 11px 15px; border-radius: 8px; margin-bottom: 14px; font-size: 0.95rem;
+  }
+  .q-card {
+    background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 14px;
+    padding: 15px 17px; margin-bottom: 14px;
+  }
+  .q-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 11px; color: var(--navy); }
+  .opts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 9px; }
+  .opt-btn {
+    display: flex; align-items: center; gap: 10px; padding: 10px 13px;
+    background: white; border: 2px solid #cbd5e1; border-radius: 10px;
+    font-size: 0.98rem; font-weight: 600; color: var(--text); cursor: pointer; text-align: left;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--aegean); background: var(--sky); }
+  .opt-letter {
+    background: var(--navy); color: white; font-weight: 800;
+    min-width: 28px; height: 28px; line-height: 28px; text-align: center; border-radius: 6px; font-size: 0.88rem;
+  }
+  .opt-btn.correct { background: var(--green-bg); border-color: var(--green); color: #14532d; }
+  .opt-btn.correct .opt-letter { background: var(--green); }
+  .opt-btn.wrong { background: var(--red-bg); border-color: var(--red); color: #7f1d1d; }
+  .opt-btn.wrong .opt-letter { background: var(--red); }
+  .feedback { margin-top: 8px; font-weight: 700; font-size: 0.94rem; min-height: 20px; }
+  .feedback.ok { color: var(--green); }
+  .feedback.no { color: var(--red); }
+
+  .match-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 650px) { .match-wrap { grid-template-columns: 1fr; } }
+  .match-item {
+    display: flex; align-items: center; gap: 10px; width: 100%;
+    padding: 11px 13px; margin-bottom: 9px; background: white;
+    border: 2px solid #cbd5e1; border-radius: 10px; font-size: 0.98rem; font-weight: 600; cursor: pointer; text-align: left;
+  }
+  .match-item.selected { border-color: var(--gold); background: #fef3c7; }
+  .match-item.matched { border-color: var(--green); background: var(--green-bg); color: #14532d; cursor: default; }
+  .match-item.wrong-flash { border-color: var(--red); background: var(--red-bg); }
+
+  .fill-row {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 9px;
+    padding: 11px 13px; background: #f8fafc; border: 1px solid #cbd5e1;
+    border-radius: 10px; margin-bottom: 11px; font-size: 1.02rem;
+  }
+  .fill-select {
+    padding: 6px 11px; border: 2px solid var(--aegean); border-radius: 8px;
+    font-size: 0.98rem; font-weight: 700; color: var(--navy); background: white;
+  }
+  .check-btn { background: var(--navy); color: white; border: none; padding: 7px 14px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+  .check-btn:hover { background: var(--aegean); }
+  .reset-btn { background: #e2e8f0; color: var(--navy); border: none; padding: 7px 12px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.86rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🇬🇷 Greek A1 — Claire &amp; Chloe</h1>
+  <p>Δίφθογγοι (αι, ει, οι, ου, αυ, ευ) • Συμπλέγματα (μπ, ντ, γκ, τσ, τζ) • Τονισμός &amp; Συστάσεις</p>
+</header>
+
+<div class="topbar">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('theory', this)">1. Θεωρία / Theory (GR + EN)</button>
+    <button class="tab-btn" onclick="showTab('quiz', this)">2. Pronunciation Quiz</button>
+    <button class="tab-btn" onclick="showTab('match', this)">3. Introductions Match</button>
+    <button class="tab-btn" onclick="showTab('fill', this)">4. Fill the Blanks</button>
+    <button class="tab-btn" onclick="showTab('stress', this)">5. Stress &amp; Audio Lab</button>
+  </div>
+  <div class="score-panel">
+    <span>🏆 Score: <span id="scoreVal">0</span> / 24</span>
+    <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    <button class="reset-btn" onclick="location.reload()">↻ Reset</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- TAB 1: FULL BILINGUAL THEORY (GR + EN) -->
+  <div id="theory" class="section active">
+
+    <!-- 1. DIPHTHONGS -->
+    <div class="card">
+      <h2><span class="badge">1</span> Δίψηφα Φωνήεντα / Vowel Diphthongs (αι, ει, οι, ου, αυ, ευ)</h2>
+      <div class="bilingual-box">
+        <div class="lang-panel lang-el">
+          <span class="lang-tag">🇬🇷 Ελληνικά</span>
+          <div>Δύο φωνήεντα ενώνονται και προφέρονται σαν <strong>ένας ήχος</strong>:</div>
+          <ul>
+            <li><strong>αι</strong> = «ε» (όπως <em>παιδί, ναι</em>)</li>
+            <li><strong>ει, οι</strong> = «ι» (όπως <em>είναι, οικογένεια</em>)</li>
+            <li><strong>ου</strong> = «ου» (όπως <em>ουρανός, λουλούδι</em>)</li>
+            <li><strong>αυ / ευ</strong> = <strong>αφ / εφ</strong> πριν από άηχα (<em>κ, π, τ, φ, θ, χ, σ, ξ, ψ</em>) και <strong>αβ / εβ</strong> σε όλες τις άλλες περιπτώσεις!</li>
+            <li>Ο <strong>τόνος</strong> μπαίνει πάντα στο <strong>δεύτερο φωνήεν</strong> (αί, εί, οί, ού, αύ, εύ).</li>
+          </ul>
+        </div>
+        <div class="lang-panel lang-en">
+          <span class="lang-tag">🇬🇧 English</span>
+          <div>Two vowels team up to make <strong>one single sound</strong>:</div>
+          <ul>
+            <li><strong>αι</strong> = "e" as in <em>pet</em> (<em>παιδί, ναι</em>)</li>
+            <li><strong>ει, οι</strong> = "ee" as in <em>see</em> (<em>είναι, οικογένεια</em>)</li>
+            <li><strong>ου</strong> = "oo" as in <em>moon</em> (<em>ουρανός, λουλούδι</em>)</li>
+            <li><strong>αυ / ευ</strong> = <strong>af / ef</strong> before voiceless letters (<em>κ, π, τ, φ, θ, χ, σ, ξ, ψ</em>) and <strong>av / ev</strong> everywhere else!</li>
+            <li>The <strong>stress mark (τόνος)</strong> always goes on the <strong>second vowel</strong> (αί, εί, οί, ού, αύ, εύ).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="grid-boxes" id="diphthongsGrid"></div>
+    </div>
+
+    <!-- 2. CONSONANT CLUSTERS -->
+    <div class="card">
+      <h2><span class="badge">2</span> Συμφωνικά Συμπλέγματα / Consonant Clusters (μπ, ντ, γκ, τσ, τζ)</h2>
+      <div class="bilingual-box">
+        <div class="lang-panel lang-el">
+          <span class="lang-tag">🇬🇷 Ελληνικά</span>
+          <div>Δύο σύμφωνα μαζί φτιάχνουν ήχους που δεν έχει ένα μόνο γράμμα:</div>
+          <ul>
+            <li><strong>μπ</strong> = «b» στην αρχή (<em>μπάλα</em>), «mb/b» στη μέση (<em>ομπρέλα</em>)</li>
+            <li><strong>ντ</strong> = «d» στην αρχή (<em>ντουλάπα</em>), «nd/d» στη μέση (<em>πέντε</em>)</li>
+            <li><strong>γκ</strong> = σκληρό «g» στην αρχή (<em>γκαράζ</em>), «ng/g» στη μέση (<em>αγκαλιά</em>)</li>
+            <li><strong>τσ</strong> = «ts» (όπως <em>τσάι, τσάντα</em>)</li>
+            <li><strong>τζ</strong> = «dz» (όπως <em>τζατζίκι, τζάκι</em>)</li>
+          </ul>
+        </div>
+        <div class="lang-panel lang-en">
+          <span class="lang-tag">🇬🇧 English</span>
+          <div>Two consonants combine to create sounds that no single Greek letter makes:</div>
+          <ul>
+            <li><strong>μπ</strong> = "b" (<em>boy</em>) at the start (<em>μπάλα</em>), "mb/b" in the middle (<em>ομπρέλα</em>)</li>
+            <li><strong>ντ</strong> = "d" (<em>dog</em>) at the start (<em>ντουλάπα</em>), "nd/d" in the middle (<em>πέντε</em>)</li>
+            <li><strong>γκ</strong> = hard "g" (<em>go</em>) at the start (<em>γκαράζ</em>), "ng/g" in the middle (<em>αγκαλιά</em>)</li>
+            <li><strong>τσ</strong> = "ts" as in <em>cats</em> (<em>τσάι, τσάντα</em>)</li>
+            <li><strong>τζ</strong> = "dz" as in <em>kids</em> — NOT English "j"! (<em>τζατζίκι, τζάκι</em>)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="grid-boxes" id="clustersGrid"></div>
+    </div>
+
+    <!-- 3. STRESS RULES & COMMON MISTAKES -->
+    <div class="card">
+      <h2><span class="badge">3</span> Τονισμός &amp; Συχνά Λάθη / Stress Rules &amp; Common Mistakes</h2>
+      <div class="bilingual-box">
+        <div class="lang-panel lang-el">
+          <span class="lang-tag">🇬🇷 Ελληνικά</span>
+          <ul>
+            <li><strong>Κανόνας της τρισυλλαβίας:</strong> Κάθε λέξη με 2+ συλλαβές έχει <strong>έναν τόνο</strong> σε μία από τις <strong>3 τελευταίες συλλαβές</strong>.</li>
+            <li><strong>Μονοσύλλαβες λέξεις:</strong> Δεν παίρνουν τόνο (εξαίρεση: <strong>πού;</strong> = where? και <strong>πώς;</strong> = how?).</li>
+            <li><strong>Ο τόνος αλλάζει το νόημα!</strong> <em>πότε</em> (when?) ≠ <em>ποτέ</em> (never) | <em>γέρος</em> (old man) ≠ <em>γερός</em> (strong).</li>
+          </ul>
+        </div>
+        <div class="lang-panel lang-en">
+          <span class="lang-tag">🇬🇧 English</span>
+          <ul>
+            <li><strong>3-Syllable Rule:</strong> Every Greek word with 2+ syllables has <strong>one stress mark</strong> on one of the <strong>last 3 syllables</strong>.</li>
+            <li><strong>One-syllable words:</strong> Do NOT take a stress mark (exceptions: <strong>πού;</strong> = where? and <strong>πώς;</strong> = how?).</li>
+            <li><strong>Stress changes meaning!</strong> <em>πότε</em> (PO-te = when?) ≠ <em>ποτέ</em> (po-TE = never) | <em>γέρος</em> (old man) ≠ <em>γερός</em> (strong).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="warn-box">
+        <div class="warn-panel">
+          <strong>⚠️ Συχνά λάθη (GR):</strong> Μην προφέρεις το <em>αυ/ευ</em> σαν αγγλικό «άου/γιου», μην προφέρεις το <em>τζ</em> σαν «τζ» του <em>jam</em> (είναι <em>dz</em>) και μην βάζεις τόνο στο πρώτο φωνήεν διφθόγγου (σωστό: <em>είναι</em>, λάθος: <em>έιναι</em>).
+        </div>
+        <div class="warn-panel">
+          <strong>⚠️ Common Mistakes (EN):</strong> Don't pronounce <em>αυ/ευ</em> like English "ow/yoo" (use <em>af/av, ef/ev</em>), don't pronounce <em>τζ</em> like "j" in <em>jam</em> (use <em>dz</em> in <em>kids</em>), and never stress the 1st vowel of a diphthong (write <em>είναι</em>, not <em>έιναι</em>).
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. GREETINGS & INTRODUCTIONS TABLE -->
+    <div class="card">
+      <h2><span class="badge">4</span> Χαιρετισμοί &amp; Συστάσεις / Greetings &amp; A1 Introductions</h2>
+      <div class="bilingual-box">
+        <div class="lang-panel lang-el">
+          <span class="lang-tag">🇬🇷 Ελληνικά</span>
+          Χρησιμοποιούμε <strong>ενικό (εσύ)</strong> με φίλους και παιδιά, και <strong>πληθυντικό ευγενείας (εσείς)</strong> με αγνώστους, μεγαλύτερους ή πολλές/πολλούς μαζί.
+        </div>
+        <div class="lang-panel lang-en">
+          <span class="lang-tag">🇬🇧 English</span>
+          Use the <strong>informal singular (εσύ)</strong> with friends and kids, and the <strong>polite/plural (εσείς)</strong> with strangers, older people, or groups of 2+.
+        </div>
+      </div>
+      <table class="theory-table">
+        <thead>
+          <tr><th>#</th><th>Ελληνικά (Ενικός / Πληθυντικός)</th><th>Pronunciation</th><th>English</th><th>Audio</th></tr>
+        </thead>
+        <tbody id="introTableBody"></tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <!-- TAB 2: PRONUNCIATION QUIZ (10 Questions, Α Β Γ Δ) -->
+  <div id="quiz" class="section">
+    <div class="card">
+      <h2><span class="badge">Game 1</span> Diphthongs, Clusters &amp; Stress Quiz (10 Questions)</h2>
+      <div class="tip-box">📢 Call out the question number (<strong>1–10</strong>) and the option letter (<strong>Α, Β, Γ, Δ</strong>)!</div>
+      <div id="quizContainer"></div>
+    </div>
+  </div>
+
+  <!-- TAB 3: MATCHING GAME (6 Pairs: 1-6 & Α-Ζ) -->
+  <div id="match" class="section">
+    <div class="card">
+      <h2><span class="badge">Game 2</span> Match the A1 Introductions (6 Pairs)</h2>
+      <div class="tip-box">📢 Say a number on the left (<strong>1–6</strong>) and its matching letter on the right (<strong>Α–Ζ</strong>)!</div>
+      <div class="match-wrap">
+        <div>
+          <h3 style="color:var(--aegean);margin-top:0;">Greek (1 – 6)</h3>
+          <div id="matchLeft"></div>
+        </div>
+        <div>
+          <h3 style="color:var(--aegean);margin-top:0;">English (Α – Ζ)</h3>
+          <div id="matchRight"></div>
+        </div>
+      </div>
+      <div id="matchMsg" class="feedback"></div>
+    </div>
+  </div>
+
+  <!-- TAB 4: FILL IN THE BLANKS (8 Sentences: 1-8, Α/Β/Γ) -->
+  <div id="fill" class="section">
+    <div class="card">
+      <h2><span class="badge">Game 3</span> Complete the Introductions &amp; Everyday Phrases (8 Sentences)</h2>
+      <div class="tip-box">📢 Choose <strong>Α, Β, or Γ</strong> for each numbered sentence (<strong>1–8</strong>)!</div>
+      <div id="fillContainer"></div>
+    </div>
+  </div>
+
+  <!-- TAB 5: STRESS & AUDIO LAB -->
+  <div id="stress" class="section">
+    <div class="card">
+      <h2><span class="badge">Bonus</span> Stress Twins &amp; Tricky Words Lab (1–6)</h2>
+      <div class="tip-box">🎧 Listen closely to where the stress falls! Click each numbered box (<strong>1–6</strong>) to hear and repeat!</div>
+      <div class="grid-boxes" id="stressGrid"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function speakGreek(text) {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'el-GR';
+    u.rate = 0.85;
+    window.speechSynthesis.speak(u);
+  }
+
+  let score = 0;
+  const totalPoints = 24; // 10 quiz + 6 match + 8 fill
+  function addPoint() {
+    score++;
+    document.getElementById('scoreVal').textContent = score;
+    document.getElementById('progressBar').style.width = Math.min(100, Math.round((score / totalPoints) * 100)) + '%';
+  }
+
+  function showTab(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // 1. THEORY BOXES
+  const diphthongs = [
+    { num: 1, gr: 'ΑΙ / αι', sound: 'e (pet)', ex: 'παιδί (child)', speak: 'παιδί' },
+    { num: 2, gr: 'ΕΙ / ει', sound: 'ee (see)', ex: 'είναι (is/are)', speak: 'είναι' },
+    { num: 3, gr: 'ΟΙ / οι', sound: 'ee (see)', ex: 'οικογένεια (family)', speak: 'οικογένεια' },
+    { num: 4, gr: 'ΟΥ / ου', sound: 'oo (moon)', ex: 'ουρανός (sky)', speak: 'ουρανός' },
+    { num: 5, gr: 'ΑΥ / αυ', sound: 'af / av', ex: 'αυτοκίνητο / αύριο', speak: 'αυτοκίνητο, αύριο' },
+    { num: 6, gr: 'ΕΥ / ευ', sound: 'ef / ev', ex: 'ευχαριστώ / Ευρώπη', speak: 'ευχαριστώ, Ευρώπη' }
+  ];
+  const clusters = [
+    { num: 1, gr: 'ΜΠ / μπ', sound: 'b / mb', ex: 'μπάλα / ομπρέλα', speak: 'μπάλα, ομπρέλα' },
+    { num: 2, gr: 'ΝΤ / ντ', sound: 'd / nd', ex: 'ντουλάπα / πέντε', speak: 'ντουλάπα, πέντε' },
+    { num: 3, gr: 'ΓΚ / γκ', sound: 'g / ng', ex: 'γκαράζ (garage)', speak: 'γκαράζ' },
+    { num: 4, gr: 'ΤΣ / τσ', sound: 'ts (cats)', ex: 'τσάι / τσάντα', speak: 'τσάι, τσάντα' },
+    { num: 5, gr: 'ΤΖ / τζ', sound: 'dz (kids)', ex: 'τζατζίκι / τζάκι', speak: 'τζατζίκι, τζάκι' }
+  ];
+  function renderBoxes(id, arr) {
+    const el = document.getElementById(id);
+    arr.forEach(item => {
+      const d = document.createElement('div');
+      d.className = 'box-card';
+      d.onclick = () => speakGreek(item.speak);
+      d.innerHTML = `<span class="box-num">${item.num}</span><div class="big-gr">${item.gr}</div><div class="sound-lbl">${item.sound}</div><div class="ex-lbl">${item.ex}</div><button class="speak-btn" type="button">🔊 Listen</button>`;
+      el.appendChild(d);
+    });
+  }
+  renderBoxes('diphthongsGrid', diphthongs);
+  renderBoxes('clustersGrid', clusters);
+
+  // Introductions Table
+  const introRows = [
+    ['Πώς σε λένε; / Πώς σας λένε;', 'pos se LE-ne / pos sas LE-ne', 'What is your name? (informal / polite)', 'Πώς σας λένε;'],
+    ['Αυτή είναι η κόρη μου / η μαμά μου', 'af-TEE EE-ne ee KO-ree moo / ma-MA moo', 'This is my daughter / my mom', 'Αυτή είναι η κόρη μου'],
+    ['Από πού είσαι; / Από πού είστε;', 'a-PO poo EE-se / EE-ste', 'Where are you from? (informal / polite)', 'Από πού είστε;'],
+    ['Είμαστε από την Αγγλία', 'EE-ma-ste a-PO teen an-GLEE-a', 'We are from England', 'Είμαστε από την Αγγλία'],
+    ['Πού μένεις; — Μένω στο Λονδίνο', 'poo ME-nees — ME-no sto lon-THEE-no', 'Where do you live? — I live in London', 'Πού μένεις; Μένω στο Λονδίνο'],
+    ['Πόσο χρονών είσαι; — Είμαι 12 χρονών', 'PO-so hro-NON EE-se', 'How old are you? — I am 12 years old', 'Πόσο χρονών είσαι;'],
+    ['Χάρηκα πολύ! — Κι εγώ χάρηκα!', 'HA-ree-ka po-LEE — kee e-GHO HA-ree-ka', 'Pleased to meet you! — Me too!', 'Χάρηκα πολύ! Κι εγώ χάρηκα!'],
+    ['Τι κάνετε; — Μια χαρά!', 'tee KA-ne-te — mya ha-RA', 'How are you? (polite) — Great!', 'Τι κάνετε; Μια χαρά!'],
+    ['Καλό μεσημέρι! / Καλό Σαββατοκύριακο!', 'ka-LO me-see-ME-ree / sa-va-to-KEE-rya-ko', 'Good afternoon! / Have a good weekend!', 'Καλό Σαββατοκύριακο!'],
+    ['Επίσης! / Τα λέμε αύριο!', 'e-PEE-sees / ta LE-me AV-ree-o', 'You too! / See you tomorrow!', 'Επίσης! Τα λέμε αύριο!']
+  ];
+  const introBody = document.getElementById('introTableBody');
+  introRows.forEach((r, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td><strong>${i + 1}</strong></td><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td><td><button class="speak-btn" style="margin-top:0;" onclick="speakGreek('${r[3]}')">🔊</button></td>`;
+    introBody.appendChild(tr);
+  });
+
+  // 2. QUIZ (10 Questions, Options Α Β Γ Δ)
+  const optLetters = ['Α', 'Β', 'Γ', 'Δ'];
+  const quizQs = [
+    { q: 'How is "αυ" pronounced in "αυτοκίνητο" (car)?', opts: ['af', 'av', 'ow', 'ef'], ans: 0, note: 'Before τ, αυ sounds like AF!' },
+    { q: 'How is "αυ" pronounced in "αύριο" (tomorrow)?', opts: ['af', 'av', 'ef', 'ev'], ans: 1, note: 'Before ρ, αυ sounds like AV!' },
+    { q: 'How is "ευ" pronounced in "Ευρώπη" (Europe)?', opts: ['ef', 'af', 'ev', 'av'], ans: 2, note: 'Before ρ, ευ sounds like EV!' },
+    { q: 'How is "τσ" pronounced in "τσάι" (tea)?', opts: ['ch', 'sh', 'dz', 'ts'], ans: 3, note: 'ΤΣ always sounds like TS in cats!' },
+    { q: 'How is "τζ" pronounced in "τζατζίκι"?', opts: ['dz (kids)', 'ts (cats)', 'z (zoo)', 'ch (chair)'], ans: 0, note: 'ΤΖ always sounds like DZ in kids!' },
+    { q: 'How is "ντ" pronounced at the start of "ντουλάπα"?', opts: ['nt', 'd (dog)', 't (top)', 'n (no)'], ans: 1, note: 'At the start of a word, ΝΤ = D!' },
+    { q: 'How is "γκ" pronounced at the start of "γκαράζ"?', opts: ['k', 'y', 'hard g (go)', 'ng'], ans: 2, note: 'At the start of a word, ΓΚ = hard G!' },
+    { q: 'Where does the stress mark go in a diphthong like "είναι"?', opts: ['On the 1st vowel', 'On both vowels', 'Nowhere', 'Always on the 2nd vowel'], ans: 3, note: 'Always on the 2nd vowel (αί, εί, οί, ού, αύ, εύ)!' },
+    { q: 'What is the difference between "πότε" and "ποτέ"?', opts: ['πότε = when? / ποτέ = never', 'πότε = never / ποτέ = when?', 'They mean the same', 'πότε = where? / ποτέ = here'], ans: 0, note: 'Stress changes the meaning completely!' },
+    { q: 'How do you reply to "Καλό Σαββατοκύριακο!"?', opts: ['Συγγνώμη!', 'Επίσης!', 'Καληνύχτα!', 'Πού μένεις;'], ans: 1, note: 'Επίσης = You too / Likewise!' }
+  ];
+  const quizEl = document.getElementById('quizContainer');
+  quizQs.forEach((item, qIdx) => {
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.innerHTML = `<div class="q-title"><span class="badge">${qIdx + 1}</span> ${item.q}</div>`;
+    const grid = document.createElement('div');
+    grid.className = 'opts-grid';
+    const fb = document.createElement('div');
+    fb.className = 'feedback';
+    item.opts.forEach((opt, oIdx) => {
+      const btn = document.createElement('button');
+      btn.className = 'opt-btn';
+      btn.innerHTML = `<span class="opt-letter">${optLetters[oIdx]}</span> <span>${opt}</span>`;
+      btn.onclick = () => {
+        if (card.dataset.done) return;
+        card.dataset.done = '1';
+        const all = grid.querySelectorAll('button');
+        all.forEach(b => b.disabled = true);
+        if (oIdx === item.ans) {
+          btn.classList.add('correct');
+          fb.className = 'feedback ok';
+          fb.textContent = '✅ Μπράβο! ' + item.note;
+          addPoint();
+        } else {
+          btn.classList.add('wrong');
+          all[item.ans].classList.add('correct');
+          fb.className = 'feedback no';
+          fb.textContent = '❌ Correct: ' + optLetters[item.ans] + ' — ' + item.note;
+        }
+      };
+      grid.appendChild(btn);
+    });
+    card.appendChild(grid);
+    card.appendChild(fb);
+    quizEl.appendChild(card);
+  });
+
+  // 3. MATCHING GAME (6 Pairs: 1-6 & Α-Ζ)
+  const mLeft = [
+    { id: 1, el: 'Αυτή είναι η κόρη μου' },
+    { id: 2, el: 'Πού μένεις;' },
+    { id: 3, el: 'Χάρηκα πολύ!' },
+    { id: 4, el: 'Μια χαρά!' },
+    { id: 5, el: 'Καλό μεσημέρι!' },
+    { id: 6, el: 'Πόσο χρονών είσαι;' }
+  ];
+  const mRight = [
+    { label: 'Α', id: 3, en: 'Pleased to meet you!' },
+    { label: 'Β', id: 1, en: 'This is my daughter' },
+    { label: 'Γ', id: 5, en: 'Good afternoon!' },
+    { label: 'Δ', id: 2, en: 'Where do you live?' },
+    { label: 'Ε', id: 6, en: 'How old are you?' },
+    { label: 'Ζ', id: 4, en: 'Great! / Awesome!' }
+  ];
+  let selLeft = null;
+  const mlEl = document.getElementById('matchLeft');
+  const mrEl = document.getElementById('matchRight');
+  const mMsg = document.getElementById('matchMsg');
+
+  mLeft.forEach(p => {
+    const b = document.createElement('button');
+    b.className = 'match-item';
+    b.dataset.id = p.id;
+    b.innerHTML = `<span class="opt-letter">${p.id}</span> <span>${p.el}</span>`;
+    b.onclick = () => {
+      if (b.classList.contains('matched')) return;
+      speakGreek(p.el);
+      document.querySelectorAll('#matchLeft .match-item').forEach(x => x.classList.remove('selected'));
+      b.classList.add('selected');
+      selLeft = b;
+      mMsg.textContent = `Selected #${p.id} — now pick its English match (Α–Ζ)!`;
+      mMsg.className = 'feedback';
+    };
+    mlEl.appendChild(b);
+  });
+
+  mRight.forEach(r => {
+    const b = document.createElement('button');
+    b.className = 'match-item';
+    b.dataset.id = r.id;
+    b.innerHTML = `<span class="opt-letter">${r.label}</span> <span>${r.en}</span>`;
+    b.onclick = () => {
+      if (b.classList.contains('matched') || !selLeft) return;
+      if (selLeft.dataset.id === b.dataset.id) {
+        selLeft.classList.remove('selected');
+        selLeft.classList.add('matched');
+        b.classList.add('matched');
+        selLeft = null;
+        mMsg.textContent = '✅ Τέλεια! Perfect match!';
+        mMsg.className = 'feedback ok';
+        addPoint();
+      } else {
+        b.classList.add('wrong-flash');
+        mMsg.textContent = '❌ Try again!';
+        mMsg.className = 'feedback no';
+        setTimeout(() => b.classList.remove('wrong-flash'), 600);
+      }
+    };
+    mrEl.appendChild(b);
+  });
+
+  // 4. FILL IN THE BLANKS (8 Sentences: 1-8, Α/Β/Γ)
+  const fills = [
+    { pre: '', post: 'είναι η μαμά μου, η Claire. (This is my mom)', opts: ['Α. Αυτή', 'Β. Αυτός', 'Γ. Εγώ'], ans: 'Α. Αυτή' },
+    { pre: 'Πώς', post: 'λένε; (What is your name? - polite)', opts: ['Α. σε', 'Β. σας', 'Γ. με'], ans: 'Β. σας' },
+    { pre: 'Είμαστε', post: 'την Αγγλία. (We are from England.)', opts: ['Α. στο', 'Β. για', 'Γ. από'], ans: 'Γ. από' },
+    { pre: 'Μένω', post: 'Λονδίνο. (I live in London.)', opts: ['Α. στο', 'Β. από', 'Γ. με'], ans: 'Α. στο' },
+    { pre: 'Είμαι δώδεκα', post: '. (I am twelve years old.)', opts: ['Α. μέρες', 'Β. χρονών', 'Γ. χαρά'], ans: 'Β. χρονών' },
+    { pre: 'Κι εγώ', post: 'πολύ! (Nice to meet you too!)', opts: ['Α. μένω', 'Β. μιλάω', 'Γ. χάρηκα'], ans: 'Γ. χάρηκα' },
+    { pre: 'Θέλω ένα', post: ', παρακαλώ. (I want a tea, please.)', opts: ['Α. τσάι', 'Β. τζάκι', 'Γ. γκαράζ'], ans: 'Α. τσάι' },
+    { pre: 'Τα λέμε', post: '! (See you tomorrow!)', opts: ['Α. χθες', 'Β. αύριο', 'Γ. ποτέ'], ans: 'Β. αύριο' }
+  ];
+  const fillEl = document.getElementById('fillContainer');
+  fills.forEach((f, idx) => {
+    const row = document.createElement('div');
+    row.className = 'fill-row';
+    const sel = document.createElement('select');
+    sel.className = 'fill-select';
+    sel.innerHTML = `<option value="">-- Choose (Α/Β/Γ) --</option>` + f.opts.map(o => `<option value="${o}">${o}</option>`).join('');
+    const btn = document.createElement('button');
+    btn.className = 'check-btn';
+    btn.textContent = 'Check';
+    const res = document.createElement('span');
+    res.style.fontWeight = '700';
+    btn.onclick = () => {
+      if (!sel.value) return;
+      if (sel.value === f.ans) {
+        if (!row.dataset.done) { row.dataset.done = '1'; addPoint(); }
+        sel.disabled = true; btn.disabled = true;
+        res.textContent = '✅ Σωστό!'; res.style.color = '#16a34a';
+      } else {
+        res.textContent = '❌ Try again!'; res.style.color = '#dc2626';
+      }
+    };
+    row.innerHTML = `<span class="badge">${idx + 1}</span> <span>${f.pre}</span>`;
+    row.appendChild(sel);
+    const sp = document.createElement('span'); sp.textContent = f.post;
+    row.appendChild(sp); row.appendChild(btn); row.appendChild(res);
+    fillEl.appendChild(row);
+  });
+
+  // 5. STRESS & AUDIO LAB (6 Boxes)
+  const stressPairs = [
+    { num: 1, gr: 'πότε / ποτέ', sound: 'PO-te / po-TE', ex: 'when? / never', speak: 'πότε, ποτέ' },
+    { num: 2, gr: 'γέρος / γερός', sound: 'YE-ros / ye-ROS', ex: 'old man / strong', speak: 'γέρος, γερός' },
+    { num: 3, gr: 'μόνος / μονός', sound: 'MO-nos / mo-NOS', ex: 'alone / single', speak: 'μόνος, μονός' },
+    { num: 4, gr: 'αυτοκίνητο', sound: 'af-to-KEE-nee-to', ex: 'car (αυ = af)', speak: 'αυτοκίνητο' },
+    { num: 5, gr: 'τζατζίκι', sound: 'dza-DZEE-kee', ex: 'tzatziki (2 × τζ)', speak: 'τζατζίκι' },
+    { num: 6, gr: 'οικογένεια', sound: 'ee-ko-YE-nee-a', ex: 'family (οι = ee)', speak: 'οικογένεια' }
+  ];
+  renderBoxes('stressGrid', stressPairs);
+</script>
+</body>
+</html>
