@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ελληνικό Αλφάβητο, Φωνήεντα, Σύμφωνα &amp; Δίφθογγοι | Greek Alphabet Guide (GR + EN)</title>
+<style>
+  :root {
+    --navy: #1b365d;
+    --aegean: #0077b6;
+    --sky: #e0f2fe;
+    --vowel-bg: #fef3c7;
+    --vowel-border: #f59e0b;
+    --vowel-txt: #92400e;
+    --cons-bg: #eff6ff;
+    --cons-border: #3b82f6;
+    --cons-txt: #1e3a8a;
+    --sand: #fff8eb;
+    --green: #16a34a;
+    --green-bg: #dcfce7;
+    --red: #dc2626;
+    --red-bg: #fee2e2;
+    --gold: #f59e0b;
+    --text: #1e293b;
+    --muted: #64748b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    color: var(--text);
+    margin: 0;
+    padding: 0 0 60px 0;
+  }
+  header {
+    background: linear-gradient(120deg, var(--navy), var(--aegean));
+    color: white;
+    padding: 22px 20px;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(27,54,93,0.18);
+  }
+  header h1 { margin: 0 0 6px; font-size: 1.75rem; }
+  header p { margin: 0; opacity: 0.93; font-size: 0.98rem; }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: white;
+    border-bottom: 2px solid #cbd5e1;
+    padding: 10px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .tabs { display: flex; flex-wrap: wrap; gap: 7px; }
+  .tab-btn {
+    border: 2px solid var(--aegean);
+    background: white;
+    color: var(--navy);
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.88rem;
+    transition: all 0.2s;
+  }
+  .tab-btn.active, .tab-btn:hover { background: var(--aegean); color: white; }
+  .score-panel { display: flex; align-items: center; gap: 12px; font-weight: 700; color: var(--navy); }
+  .progress-wrap { width: 130px; height: 12px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #16a34a, #22c55e); transition: width 0.35s ease; }
+
+  .container { max-width: 1060px; margin: 22px auto; padding: 0 16px; }
+  .section { display: none; }
+  .section.active { display: block; animation: fadeIn 0.25s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 12px rgba(15,23,42,0.07);
+    border: 1px solid #e2e8f0;
+  }
+  .card h2 {
+    margin-top: 0;
+    color: var(--navy);
+    border-bottom: 2px solid var(--sky);
+    padding-bottom: 8px;
+    font-size: 1.28rem;
+  }
+  .badge {
+    display: inline-block;
+    background: var(--navy);
+    color: white;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 8px;
+    margin-right: 8px;
+    font-size: 0.88rem;
+  }
+
+  /* Bilingual Theory Grid */
+  .bilingual-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 720px) { .bilingual-box { grid-template-columns: 1fr; } }
+  .lang-panel {
+    border-radius: 12px;
+    padding: 13px 15px;
+    font-size: 0.94rem;
+    line-height: 1.5;
+  }
+  .lang-el { background: #eff6ff; border-left: 4px solid var(--aegean); }
+  .lang-en { background: #f8fafc; border-left: 4px solid var(--navy); }
+  .lang-tag {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+  }
+  .lang-el .lang-tag { background: var(--aegean); color: white; }
+  .lang-en .lang-tag { background: var(--navy); color: white; }
+  .lang-panel ul { margin: 4px 0 0; padding-left: 18px; }
+  .lang-panel li { margin-bottom: 4px; }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  .legend-dot {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    vertical-align: middle;
+    margin-right: 6px;
+  }
+
+  .alpha-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 10px; }
+  .grid-boxes { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+  .box-card {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 12px 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.15s, border-color 0.15s, background 0.15s;
+    position: relative;
+  }
+  .box-card:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
+  .box-card.vowel { background: var(--vowel-bg); border-color: var(--vowel-border); }
+  .box-card.cons { background: var(--cons-bg); border-color: var(--cons-border); }
+  .box-num {
+    position: absolute; top: 7px; left: 8px;
+    background: var(--navy); color: white; font-size: 0.75rem; font-weight: 800;
+    width: 22px; height: 22px; line-height: 22px; border-radius: 50%;
+  }
+  .type-pill {
+    position: absolute; top: 7px; right: 8px;
+    font-size: 0.68rem; font-weight: 800; padding: 2px 6px; border-radius: 6px;
+  }
+  .vowel .type-pill { background: var(--vowel-border); color: white; }
+  .cons .type-pill { background: var(--cons-border); color: white; }
+  .big-gr { font-size: 1.75rem; font-weight: 800; color: var(--navy); margin: 14px 0 3px; }
+  .name-lbl { font-size: 0.82rem; font-weight: 700; color: var(--aegean); }
+  .sound-lbl { font-weight: 700; color: var(--text); font-size: 0.88rem; margin-top: 2px; }
+  .ex-lbl { font-size: 0.82rem; color: var(--muted); margin-top: 3px; }
+  .speak-btn {
+    background: var(--aegean); color: white; border: none; border-radius: 8px;
+    padding: 4px 9px; font-size: 0.78rem; font-weight: 700; cursor: pointer; margin-top: 7px;
+  }
+  .speak-btn:hover { background: var(--navy); }
+
+  .tip-box {
+    background: var(--sand); border-left: 5px solid var(--gold);
+    padding: 11px 15px; border-radius: 8px; margin-bottom: 14px; font-size: 0.94rem;
+  }
+  .q-card {
+    background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 14px;
+    padding: 15px 17px; margin-bottom: 14px;
+  }
+  .q-title { font-size: 1.04rem; font-weight: 700; margin-bottom: 11px; color: var(--navy); }
+  .opts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 9px; }
+  .opt-btn {
+    display: flex; align-items: center; gap: 10px; padding: 10px 13px;
+    background: white; border: 2px solid #cbd5e1; border-radius: 10px;
+    font-size: 0.96rem; font-weight: 600; color: var(--text); cursor: pointer; text-align: left;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--aegean); background: var(--sky); }
+  .opt-letter {
+    background: var(--navy); color: white; font-weight: 800;
+    min-width: 28px; height: 28px; line-height: 28px; text-align: center; border-radius: 6px; font-size: 0.88rem;
+  }
+  .opt-btn.correct { background: var(--green-bg); border-color: var(--green); color: #14532d; }
+  .opt-btn.correct .opt-letter { background: var(--green); }
+  .opt-btn.wrong { background: var(--red-bg); border-color: var(--red); color: #7f1d1d; }
+  .opt-btn.wrong .opt-letter { background: var(--red); }
+  .feedback { margin-top: 8px; font-weight: 700; font-size: 0.92rem; min-height: 20px; }
+  .feedback.ok { color: var(--green); }
+  .feedback.no { color: var(--red); }
+
+  .match-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 650px) { .match-wrap { grid-template-columns: 1fr; } }
+  .match-item {
+    display: flex; align-items: center; gap: 10px; width: 100%;
+    padding: 11px 13px; margin-bottom: 9px; background: white;
+    border: 2px solid #cbd5e1; border-radius: 10px; font-size: 0.96rem; font-weight: 600; cursor: pointer; text-align: left;
+  }
+  .match-item.selected { border-color: var(--gold); background: #fef3c7; }
+  .match-item.matched { border-color: var(--green); background: var(--green-bg); color: #14532d; cursor: default; }
+  .match-item.wrong-flash { border-color: var(--red); background: var(--red-bg); }
+
+  .fill-row {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 9px;
+    padding: 11px 13px; background: #f8fafc; border: 1px solid #cbd5e1;
+    border-radius: 10px; margin-bottom: 11px; font-size: 1.02rem;
+  }
+  .fill-select {
+    padding: 6px 11px; border: 2px solid var(--aegean); border-radius: 8px;
+    font-size: 0.96rem; font-weight: 700; color: var(--navy); background: white;
+  }
+  .check-btn { background: var(--navy); color: white; border: none; padding: 7px 14px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+  .check-btn:hover { background: var(--aegean); }
+  .reset-btn { background: #e2e8f0; color: var(--navy); border: none; padding: 7px 12px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.86rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🇬🇷 Το Ελληνικό Αλφάβητο — The Greek Alphabet</h1>
+  <p>Φωνήεντα (Vowels) • Σύμφωνα (Consonants) • Δίφθογγοι &amp; Συμπλέγματα (Diphthongs &amp; Clusters) • GR + EN</p>
+</header>
+
+<div class="topbar">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('theory', this)">1. Θεωρία / Theory (GR + EN)</button>
+    <button class="tab-btn" onclick="showTab('vc', this)">2. Φωνήεν ή Σύμφωνο;</button>
+    <button class="tab-btn" onclick="showTab('quiz', this)">3. Alphabet &amp; Diphthongs Quiz</button>
+    <button class="tab-btn" onclick="showTab('match', this)">4. Match the Sound</button>
+    <button class="tab-btn" onclick="showTab('fill', this)">5. Συμπλήρωσε τη Λέξη</button>
+  </div>
+  <div class="score-panel">
+    <span>🏆 Score: <span id="scoreVal">0</span> / 40</span>
+    <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    <button class="reset-btn" onclick="location.reload()">↻ Reset</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- TAB 1: FULL BILINGUAL THEORY -->
+  <div id="theory" class="section active">
+
+    <!-- 1. THE 24 LETTERS -->
+    <div class="card">
+      <h2><span class="badge">1</span> Το Ελληνικό Αλφάβητο / The Greek Alphabet (24 Letters)</h2>
+      <div class="bilingual-box">
+        <div class="lang-panel lang-el">
+          <span class="lang-tag">🇬🇷 Ελληνικά</span>
+          Το ελληνικό αλφάβητο έχει <strong>24 γράμματα</strong>: <strong>7 φωνήεντα</strong> και <strong>17 σύμφωνα</strong>. Κάθε γράμμα έχει κεφαλαίο και πεζό. Το γράμμα <strong>Σ</strong> έχει δύο πεζά: <strong>σ</strong> (μέσα στη λέξη) και <strong>ς</strong> (μόνο στο τέλος, π.χ. <em>φίλος</em>).
+        </div>
+        <div class="lang-panel lang-en">
+          <span class="lang-tag">🇬🇧 English</span>
+          The Greek alphabet has <strong>24 letters</strong>: <strong>7 vowels</strong> and <strong>17 consonants</strong>. Each letter has an uppercase and lowercase form. Sigma (<strong>Σ</strong>) has two lowercase forms: <strong>σ</strong> (inside a word) and <strong>ς</strong> (ONLY at the end, e.g., <em>φίλος</em>).
+        </div>
+      </div>
+      <div class="legend">
+        <span><span class="legend-dot" style="background:#f59e0b;"></span>Φωνήεν / Vowel (7)</span>
+        <span><span class="legend-dot" style="background:#3b82f6;"></span>Σύμφωνο / Consonant (17)</span>
+        <span style="color:var(--muted);">🔊 Κάνε κλικ σε κάθε κουτί (1–24) για προφορά! / Click any box (1–24) to hear!</span>
+      </div>
+      <div class="alpha-grid" id="alphabetGrid"></div>
+    </div>
+
+    <!-- 2. VOWELS -->
+    <div class="card">
+      <h2><span class="badge">2</span> Τα 7 Φωνήεντα / The 7 Vowels (Α, Ε, Η, Ι, Ο, Υ, Ω)</h2>
+      <div class="bilingual-box">
+        <div class="lang-panel lang-el">
+          <span class="lang-tag">🇬🇷 Ελληνικά</span>
+          Τα ελληνικά έχουν <strong>7 φωνήεντα</strong>, αλλά μόνο <strong>5 βασικούς ήχους</strong>:
+          <ul>
+            <li><strong>α</strong> = «α» (<em>αγάπη</em>)</li>
+            <li><strong>ε</strong> = «ε» (<em>Ελλάδα</em>)</li>
+            <li><strong>ι, η, υ</strong> = όλα προφέρονται <strong>«ι»</strong>! (<em>ήλιος, σκύλος</em>)</li>
+            <li><strong>ο, ω</strong> = και τα δύο προφέρονται <strong>«ο»</strong>! (<em>όνομα, ώρα</em>)</li>
+          </ul>
+        </div>
+        <div class="lang-panel lang-en">
+          <span class="lang-tag">🇬🇧 English</span>
+          Greek has <strong>7 vowels</strong>, but only <strong>5 simple sounds</strong>:
+          <ul>
+            <li><strong>α</strong> = "a" as in <em>car</em> (<em>αγάπη</em>)</li>
+            <li><strong>ε</strong> = "e" as in <em>pet</em> (<em>Ελλάδα</em>)</li>
+            <li><strong>ι, η, υ</strong> = ALL sound like <strong>"ee"</strong> in <em>see</em>! (<em>ήλιος, σκύλος</em>)</li>
+            <li><strong>ο, ω</strong> = BOTH sound like <strong>"o"</strong> in <em>more</em>! (<em>όνομα, ώρα</em>)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. CONSONANTS -->
+    <div class="card">
+      <h2><span class="badge">3</span> Τα 17 Σύμφωνα / The 17 Consonants</h2>
+      <div class="bilingual-box">
+        <div class="lang-panel lang-el">
+          <span class="lang-tag">🇬🇷 Ελληνικά</span>
+          Τα 17 σύμφωνα είναι: <strong>β, γ, δ, ζ, θ, κ, λ, μ, ν, ξ, π, ρ, σ/ς, τ, φ, χ, ψ</strong>.
+          <ul>
+            <li><strong>«Ύπουλα» γράμματα (False Friends):</strong> <strong>Β</strong> = v (όχι b), <strong>Ρ</strong> = r (όχι p), <strong>Χ</strong> = χ (όχι x), <strong>ν</strong> = n (όχι v).</li>
+            <li><strong>Ξεχωριστοί ήχοι:</strong> <strong>Δ</strong> (όπως <em>this</em>), <strong>Θ</strong> (όπως <em>think</em>), <strong>Γ</strong> (<em>gh</em> πριν από α/ο/ω, <em>y</em> πριν από ε/ι/η), <strong>Ξ</strong> = ks, <strong>Ψ</strong> = ps.</li>
+          </ul>
+        </div>
+        <div class="lang-panel lang-en">
+          <span class="lang-tag">🇬🇧 English</span>
+          The 17 consonants are: <strong>β, γ, δ, ζ, θ, κ, λ, μ, ν, ξ, π, ρ, σ/ς, τ, φ, χ, ψ</strong>.
+          <ul>
+            <li><strong>False Friends:</strong> <strong>Β</strong> = v (not b), <strong>Ρ</strong> = rolled r (not p), <strong>Χ</strong> = breathy h as in <em>Bach</em> (not x), <strong>ν</strong> = n (not v).</li>
+            <li><strong>Unique Sounds:</strong> <strong>Δ</strong> = voiced "th" (<em>this</em>), <strong>Θ</strong> = unvoiced "th" (<em>think</em>), <strong>Γ</strong> = soft "gh" before α/ο/ω or "y" (<em>yes</em>) before ε/ι/η, <strong>Ξ</strong> = ks (<em>box</em>), <strong>Ψ</strong> = ps (<em>lips</em>).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. DIPHTHONGS & CLUSTERS -->
+    <div class="card">
+      <h2><span class="badge">4</span> Δίφθογγοι &amp; Συμπλέγματα / Diphthongs &amp; Consonant Clusters</h2>
+      <div class="bilingual-box">
+        <div class="lang-panel lang-el">
+          <span class="lang-tag">🇬🇷 Ελληνικά</span>
+          <ul>
+            <li><strong>Δίψηφα φωνήεντα:</strong> <strong>αι</strong> = ε, <strong>ει / οι</strong> = ι, <strong>ου</strong> = ου.</li>
+            <li><strong>αυ / ευ:</strong> Προφέρονται <strong>αφ / εφ</strong> πριν από <em>κ, π, τ, φ, θ, χ, σ, ξ, ψ</em> (π.χ. <em>αυτοκίνητο, ευχαριστώ</em>) και <strong>αβ / εβ</strong> σε όλες τις άλλες περιπτώσεις (π.χ. <em>αύριο, Ευρώπη</em>).</li>
+            <li><strong>Συμπλέγματα:</strong> <strong>μπ</strong> = b/mb, <strong>ντ</strong> = d/nd, <strong>γκ</strong> = g/ng, <strong>τσ</strong> = ts, <strong>τζ</strong> = dz.</li>
+          </ul>
+        </div>
+        <div class="lang-panel lang-en">
+          <span class="lang-tag">🇬🇧 English</span>
+          <ul>
+            <li><strong>Vowel teams:</strong> <strong>αι</strong> = "e" (<em>pet</em>), <strong>ει / οι</strong> = "ee" (<em>see</em>), <strong>ου</strong> = "oo" (<em>moon</em>).</li>
+            <li><strong>αυ / ευ:</strong> Sound like <strong>af / ef</strong> before <em>κ, π, τ, φ, θ, χ, σ, ξ, ψ</em> (<em>αυτοκίνητο, ευχαριστώ</em>) and <strong>av / ev</strong> everywhere else (<em>αύριο, Ευρώπη</em>).</li>
+            <li><strong>Consonant teams:</strong> <strong>μπ</strong> = b/mb, <strong>ντ</strong> = d/nd, <strong>γκ</strong> = hard g/ng, <strong>τσ</strong> = ts (<em>cats</em>), <strong>τζ</strong> = dz (<em>kids</em>).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="grid-boxes" id="diphthongsGrid"></div>
+    </div>
+
+  </div>
+
+  <!-- TAB 2: VOWEL OR CONSONANT? (10 Questions, Α / Β) -->
+  <div id="vc" class="section">
+    <div class="card">
+      <h2><span class="badge">Άσκηση 1</span> Φωνήεν ή Σύμφωνο; / Vowel or Consonant? (10 Questions)</h2>
+      <div class="tip-box">📢 Πες τον αριθμό (<strong>1–10</strong>) και διάλεξε <strong>Α (Φωνήεν / Vowel)</strong> ή <strong>Β (Σύμφωνο / Consonant)</strong>!</div>
+      <div id="vcContainer"></div>
+    </div>
+  </div>
+
+  <!-- TAB 3: QUIZ (12 Questions, Α Β Γ Δ) -->
+  <div id="quiz" class="section">
+    <div class="card">
+      <h2><span class="badge">Άσκηση 2</span> Alphabet, Vowels, Consonants &amp; Diphthongs Quiz (12 Questions)</h2>
+      <div class="tip-box">📢 Πες τον αριθμό της ερώτησης (<strong>1–12</strong>) και το γράμμα της επιλογής (<strong>Α, Β, Γ, Δ</strong>)!</div>
+      <div id="quizContainer"></div>
+    </div>
+  </div>
+
+  <!-- TAB 4: MATCHING GAME (8 Pairs: 1-8 & Α-Θ) -->
+  <div id="match" class="section">
+    <div class="card">
+      <h2><span class="badge">Άσκηση 3</span> Αντιστοίχιση Ήχων / Match the Greek Letter or Diphthong to its Sound (8 Pairs)</h2>
+      <div class="tip-box">📢 Διάλεξε έναν αριθμό αριστερά (<strong>1–8</strong>) και το σωστό γράμμα δεξιά (<strong>Α–Θ</strong>)!</div>
+      <div class="match-wrap">
+        <div>
+          <h3 style="color:var(--aegean);margin-top:0;">Greek (1 – 8)</h3>
+          <div id="matchLeft"></div>
+        </div>
+        <div>
+          <h3 style="color:var(--aegean);margin-top:0;">Sound &amp; Example (Α – Θ)</h3>
+          <div id="matchRight"></div>
+        </div>
+      </div>
+      <div id="matchMsg" class="feedback"></div>
+    </div>
+  </div>
+
+  <!-- TAB 5: COMPLETE THE WORD (10 Items: 1-10, Α/Β/Γ) -->
+  <div id="fill" class="section">
+    <div class="card">
+      <h2><span class="badge">Άσκηση 4</span> Συμπλήρωσε τη Λέξη / Complete the Greek Word (10 Items)</h2>
+      <div class="tip-box">📢 Διάλεξε το σωστό γράμμα ή δίφθογγο (<strong>Α, Β, Γ</strong>) για κάθε λέξη (<strong>1–10</strong>)!</div>
+      <div id="fillContainer"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function speakGreek(text) {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'el-GR';
+    u.rate = 0.85;
+    window.speechSynthesis.speak(u);
+  }
+
+  let score = 0;
+  const totalPoints = 40; // 10 vc + 12 quiz + 8 match + 10 fill
+  function addPoint() {
+    score++;
+    document.getElementById('scoreVal').textContent = score;
+    document.getElementById('progressBar').style.width = Math.min(100, Math.round((score / totalPoints) * 100)) + '%';
+  }
+
+  function showTab(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // 1. ALL 24 LETTERS
+  const alphabet = [
+    { num: 1, gr: 'Α α', name: 'Άλφα (Alpha)', sound: 'a (car)', ex: 'αγάπη', type: 'vowel' },
+    { num: 2, gr: 'Β β', name: 'Βήτα (Vita)', sound: 'v (vase)', ex: 'βιβλίο', type: 'cons' },
+    { num: 3, gr: 'Γ γ', name: 'Γάμμα (Gamma)', sound: 'gh / y', ex: 'γάτα', type: 'cons' },
+    { num: 4, gr: 'Δ δ', name: 'Δέλτα (Delta)', sound: 'th (this)', ex: 'δρόμος', type: 'cons' },
+    { num: 5, gr: 'Ε ε', name: 'Έψιλον (Epsilon)', sound: 'e (pet)', ex: 'Ελλάδα', type: 'vowel' },
+    { num: 6, gr: 'Ζ ζ', name: 'Ζήτα (Zita)', sound: 'z (zoo)', ex: 'ζωή', type: 'cons' },
+    { num: 7, gr: 'Η η', name: 'Ήτα (Ita)', sound: 'ee (see)', ex: 'ήλιος', type: 'vowel' },
+    { num: 8, gr: 'Θ θ', name: 'Θήτα (Theta)', sound: 'th (think)', ex: 'θάλασσα', type: 'cons' },
+    { num: 9, gr: 'Ι ι', name: 'Ιώτα (Iota)', sound: 'ee (see)', ex: 'ιστορία', type: 'vowel' },
+    { num: 10, gr: 'Κ κ', name: 'Κάππα (Kappa)', sound: 'k (kite)', ex: 'καφές', type: 'cons' },
+    { num: 11, gr: 'Λ λ', name: 'Λάμδα (Lambda)', sound: 'l (lemon)', ex: 'λεμόνι', type: 'cons' },
+    { num: 12, gr: 'Μ μ', name: 'Μυ (Mi)', sound: 'm (mom)', ex: 'μαμά', type: 'cons' },
+    { num: 13, gr: 'Ν ν', name: 'Νυ (Ni)', sound: 'n (nice)', ex: 'νερό', type: 'cons' },
+    { num: 14, gr: 'Ξ ξ', name: 'Ξι (Xi)', sound: 'ks (box)', ex: 'έξοδος', type: 'cons' },
+    { num: 15, gr: 'Ο ο', name: 'Όμικρον (Omicron)', sound: 'o (more)', ex: 'όνομα', type: 'vowel' },
+    { num: 16, gr: 'Π π', name: 'Πι (Pi)', sound: 'p (pen)', ex: 'πόλη', type: 'cons' },
+    { num: 17, gr: 'Ρ ρ', name: 'Ρω (Rho)', sound: 'r (rolled)', ex: 'ρόδι', type: 'cons' },
+    { num: 18, gr: 'Σ σ ς', name: 'Σίγμα (Sigma)', sound: 's (sun)', ex: 'σπίτι / φίλος', type: 'cons' },
+    { num: 19, gr: 'Τ τ', name: 'Ταυ (Taf)', sound: 't (top)', ex: 'ταξί', type: 'cons' },
+    { num: 20, gr: 'Υ υ', name: 'Ύψιλον (Ypsilon)', sound: 'ee (see)', ex: 'σκύλος', type: 'vowel' },
+    { num: 21, gr: 'Φ φ', name: 'Φι (Fi)', sound: 'f (fun)', ex: 'φίλος', type: 'cons' },
+    { num: 22, gr: 'Χ χ', name: 'Χι (Chi)', sound: 'h (Bach)', ex: 'χαρά', type: 'cons' },
+    { num: 23, gr: 'Ψ ψ', name: 'Ψι (Psi)', sound: 'ps (lips)', ex: 'ψωμί', type: 'cons' },
+    { num: 24, gr: 'Ω ω', name: 'Ωμέγα (Omega)', sound: 'o (more)', ex: 'ώρα', type: 'vowel' }
+  ];
+  const alphaGrid = document.getElementById('alphabetGrid');
+  alphabet.forEach(item => {
+    const d = document.createElement('div');
+    d.className = 'box-card ' + item.type;
+    d.onclick = () => speakGreek(item.ex.split('/')[0].trim());
+    const pillText = item.type === 'vowel' ? 'VOWEL' : 'CONS';
+    d.innerHTML = `
+      <span class="box-num">${item.num}</span>
+      <span class="type-pill">${pillText}</span>
+      <div class="big-gr">${item.gr}</div>
+      <div class="name-lbl">${item.name}</div>
+      <div class="sound-lbl">${item.sound}</div>
+      <div class="ex-lbl">${item.ex}</div>
+      <button class="speak-btn" type="button">🔊</button>
+    `;
+    alphaGrid.appendChild(d);
+  });
+
+  // Diphthongs & Clusters Cards
+  const diphthongs = [
+    { num: 1, gr: 'ΑΙ / αι', sound: 'e (pet)', ex: 'παιδί (child)', speak: 'παιδί' },
+    { num: 2, gr: 'ΕΙ / ει', sound: 'ee (see)', ex: 'είναι (is/are)', speak: 'είναι' },
+    { num: 3, gr: 'ΟΙ / οι', sound: 'ee (see)', ex: 'οικογένεια (family)', speak: 'οικογένεια' },
+    { num: 4, gr: 'ΟΥ / ου', sound: 'oo (moon)', ex: 'ουρανός (sky)', speak: 'ουρανός' },
+    { num: 5, gr: 'ΑΥ / αυ', sound: 'af / av', ex: 'αυτοκίνητο / αύριο', speak: 'αυτοκίνητο, αύριο' },
+    { num: 6, gr: 'ΕΥ / ευ', sound: 'ef / ev', ex: 'ευχαριστώ / Ευρώπη', speak: 'ευχαριστώ, Ευρώπη' },
+    { num: 7, gr: 'ΜΠ / μπ', sound: 'b / mb', ex: 'μπάλα / ομπρέλα', speak: 'μπάλα, ομπρέλα' },
+    { num: 8, gr: 'ΝΤ / ντ', sound: 'd / nd', ex: 'ντουλάπα / πέντε', speak: 'ντουλάπα, πέντε' },
+    { num: 9, gr: 'ΓΚ / γκ', sound: 'g / ng', ex: 'γκαράζ (garage)', speak: 'γκαράζ' },
+    { num: 10, gr: 'ΤΣ / τσ', sound: 'ts (cats)', ex: 'τσάι / τσάντα', speak: 'τσάι, τσάντα' },
+    { num: 11, gr: 'ΤΖ / τζ', sound: 'dz (kids)', ex: 'τζατζίκι / τζάκι', speak: 'τζατζίκι, τζάκι' }
+  ];
+  const diphGrid = document.getElementById('diphthongsGrid');
+  diphthongs.forEach(item => {
+    const d = document.createElement('div');
+    d.className = 'box-card';
+    d.onclick = () => speakGreek(item.speak);
+    d.innerHTML = `<span class="box-num">${item.num}</span><div class="big-gr">${item.gr}</div><div class="sound-lbl">${item.sound}</div><div class="ex-lbl">${item.ex}</div><button class="speak-btn" type="button">🔊 Listen</button>`;
+    diphGrid.appendChild(d);
+  });
+
+  // 2. VOWEL OR CONSONANT? (10 Items, Α / Β)
+  const vcItems = [
+    { letter: 'Η η (Ita)', ans: 0, note: 'Η η is a VOWEL (sounds like "ee")!' },
+    { letter: 'Ρ ρ (Rho)', ans: 1, note: 'Ρ ρ is a CONSONANT (rolled "r")!' },
+    { letter: 'Υ υ (Ypsilon)', ans: 0, note: 'Υ υ is a VOWEL (sounds like "ee")!' },
+    { letter: 'Θ θ (Theta)', ans: 1, note: 'Θ θ is a CONSONANT ("th" in think)!' },
+    { letter: 'Ω ω (Omega)', ans: 0, note: 'Ω ω is a VOWEL (sounds like "o")!' },
+    { letter: 'Β β (Vita)', ans: 1, note: 'Β β is a CONSONANT (sounds like "v")!' },
+    { letter: 'Ε ε (Epsilon)', ans: 0, note: 'Ε ε is a VOWEL (sounds like "e")!' },
+    { letter: 'Ξ ξ (Xi)', ans: 1, note: 'Ξ ξ is a CONSONANT (sounds like "ks")!' },
+    { letter: 'Ι ι (Iota)', ans: 0, note: 'Ι ι is a VOWEL (sounds like "ee")!' },
+    { letter: 'Ψ ψ (Psi)', ans: 1, note: 'Ψ ψ is a CONSONANT (sounds like "ps")!' }
+  ];
+  const vcEl = document.getElementById('vcContainer');
+  vcItems.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.innerHTML = `<div class="q-title"><span class="badge">${idx + 1}</span> Το γράμμα «${item.letter}» είναι... / The letter "${item.letter}" is a...</div>`;
+    const grid = document.createElement('div');
+    grid.className = 'opts-grid';
+    const fb = document.createElement('div');
+    fb.className = 'feedback';
+    ['Φωνήεν (Vowel)', 'Σύμφωνο (Consonant)'].forEach((lbl, oIdx) => {
+      const btn = document.createElement('button');
+      btn.className = 'opt-btn';
+      btn.innerHTML = `<span class="opt-letter">${oIdx === 0 ? 'Α' : 'Β'}</span> <span>${lbl}</span>`;
+      btn.onclick = () => {
+        if (card.dataset.done) return;
+        card.dataset.done = '1';
+        const all = grid.querySelectorAll('button');
+        all.forEach(b => b.disabled = true);
+        if (oIdx === item.ans) {
+          btn.classList.add('correct');
+          fb.className = 'feedback ok';
+          fb.textContent = '✅ Μπράβο! ' + item.note;
+          addPoint();
+        } else {
+          btn.classList.add('wrong');
+          all[item.ans].classList.add('correct');
+          fb.className = 'feedback no';
+          fb.textContent = '❌ ' + item.note;
+        }
+      };
+      grid.appendChild(btn);
+    });
+    card.appendChild(grid);
+    card.appendChild(fb);
+    vcEl.appendChild(card);
+  });
+
+  // 3. QUIZ (12 Questions, Options Α Β Γ Δ)
+  const optLetters = ['Α', 'Β', 'Γ', 'Δ'];
+  const quizQs = [
+    { q: 'Πόσα γράμματα έχει το ελληνικό αλφάβητο; (How many letters in the Greek alphabet?)', opts: ['24', '26', '22', '28'], ans: 0, note: '24 letters (7 vowels + 17 consonants)!' },
+    { q: 'Ποια τρία φωνήεντα προφέρονται «ι» (ee); (Which 3 vowels sound like "ee"?)', opts: ['α, ε, ο', 'ι, η, υ', 'ο, ω, υ', 'α, η, ω'], ans: 1, note: 'ι, η, υ all sound like "ee" in see!' },
+    { q: 'Πώς προφέρεται το γράμμα «Β β»; (How is "Β β" pronounced?)', opts: ['b (boy)', 'p (pen)', 'v (vase)', 'f (fun)'], ans: 2, note: 'Β β always sounds like V!' },
+    { q: 'Πώς προφέρεται το γράμμα «Ρ ρ»; (How is "Ρ ρ" pronounced?)', opts: ['p (pen)', 'b (boy)', 'l (lemon)', 'r (rolled)'], ans: 3, note: 'Ρ ρ (Rho) is a rolled R!' },
+    { q: 'Ποιο γράμμα χρησιμοποιούμε ΜΟΝΟ στο τέλος της λέξης; (Used ONLY at the end of a word?)', opts: ['ς (final sigma)', 'σ (medial sigma)', 'ζ (zita)', 'ξ (xi)'], ans: 0, note: 'Final sigma (ς) is used only at the end (e.g., φίλος)!' },
+    { q: 'Πώς προφέρεται το «Δ δ»; (How is "Δ δ" pronounced?)', opts: ['d (dog)', 'th (this)', 'th (think)', 't (top)'], ans: 1, note: 'Δ δ = voiced "th" as in "this"!' },
+    { q: 'Πώς προφέρεται ο δίφθογγος «ΟΥ / ου»; (How is "ου" pronounced?)', opts: ['ow (cow)', 'oy (boy)', 'oo (moon)', 'o (go)'], ans: 2, note: 'ΟΥ = "oo" as in moon (ουρανός)!' },
+    { q: 'Πώς προφέρεται ο δίφθογγος «ΑΙ / αι»; (How is "αι" pronounced?)', opts: ['ai (eye)', 'ee (see)', 'a (car)', 'e (pet)'], ans: 3, note: 'ΑΙ = "e" as in pet (παιδί, ναι)!' },
+    { q: 'Πώς προφέρεται το «αυ» στη λέξη «αυτοκίνητο» (before τ);', opts: ['af', 'av', 'ow', 'ef'], ans: 0, note: 'Before τ, αυ sounds like AF!' },
+    { q: 'Πώς προφέρεται το «ευ» στη λέξη «Ευρώπη» (before ρ);', opts: ['ef', 'ev', 'af', 'av'], ans: 1, note: 'Before ρ, ευ sounds like EV!' },
+    { q: 'Πώς προφέρεται το σύμπλεγμα «ΜΠ» στην αρχή της λέξης (μπάλα);', opts: ['m', 'p', 'b (boy)', 'v (vase)'], ans: 2, note: 'ΜΠ at the start of a word = B!' },
+    { q: 'Πώς προφέρεται το σύμπλεγμα «ΤΖ» στη λέξη «τζατζίκι»;', opts: ['j (jam)', 'ts (cats)', 'z (zoo)', 'dz (kids)'], ans: 3, note: 'ΤΖ always sounds like DZ in kids!' }
+  ];
+  const quizEl = document.getElementById('quizContainer');
+  quizQs.forEach((item, qIdx) => {
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.innerHTML = `<div class="q-title"><span class="badge">${qIdx + 1}</span> ${item.q}</div>`;
+    const grid = document.createElement('div');
+    grid.className = 'opts-grid';
+    const fb = document.createElement('div');
+    fb.className = 'feedback';
+    item.opts.forEach((opt, oIdx) => {
+      const btn = document.createElement('button');
+      btn.className = 'opt-btn';
+      btn.innerHTML = `<span class="opt-letter">${optLetters[oIdx]}</span> <span>${opt}</span>`;
+      btn.onclick = () => {
+        if (card.dataset.done) return;
+        card.dataset.done = '1';
+        const all = grid.querySelectorAll('button');
+        all.forEach(b => b.disabled = true);
+        if (oIdx === item.ans) {
+          btn.classList.add('correct');
+          fb.className = 'feedback ok';
+          fb.textContent = '✅ Μπράβο! ' + item.note;
+          addPoint();
+        } else {
+          btn.classList.add('wrong');
+          all[item.ans].classList.add('correct');
+          fb.className = 'feedback no';
+          fb.textContent = '❌ Correct: ' + optLetters[item.ans] + ' — ' + item.note;
+        }
+      };
+      grid.appendChild(btn);
+    });
+    card.appendChild(grid);
+    card.appendChild(fb);
+    quizEl.appendChild(card);
+  });
+
+  // 4. MATCHING GAME (8 Pairs: 1-8 & Α-Θ)
+  const mLeft = [
+    { id: 1, el: 'Θ θ', speak: 'θάλασσα' },
+    { id: 2, el: 'Ξ ξ', speak: 'έξοδος' },
+    { id: 3, el: 'Ψ ψ', speak: 'ψωμί' },
+    { id: 4, el: 'Χ χ', speak: 'χαρά' },
+    { id: 5, el: 'ΟΙ / οι', speak: 'οικογένεια' },
+    { id: 6, el: 'ΝΤ / ντ', speak: 'ντουλάπα' },
+    { id: 7, el: 'ΓΚ / γκ', speak: 'γκαράζ' },
+    { id: 8, el: 'ΤΣ / τσ', speak: 'τσάι' }
+  ];
+  const mRight = [
+    { label: 'Α', id: 3, en: 'ps (as in lips — ψωμί)' },
+    { label: 'Β', id: 1, en: 'th (as in think — θάλασσα)' },
+    { label: 'Γ', id: 6, en: 'd (as in dog — ντουλάπα)' },
+    { label: 'Δ', id: 4, en: 'breathy h (as in Bach — χαρά)' },
+    { label: 'Ε', id: 8, en: 'ts (as in cats — τσάι)' },
+    { label: 'Ζ', id: 2, en: 'ks (as in box — έξοδος)' },
+    { label: 'Η', id: 7, en: 'hard g (as in go — γκαράζ)' },
+    { label: 'Θ', id: 5, en: 'ee (as in see — οικογένεια)' }
+  ];
+  let selLeft = null;
+  const mlEl = document.getElementById('matchLeft');
+  const mrEl = document.getElementById('matchRight');
+  const mMsg = document.getElementById('matchMsg');
+
+  mLeft.forEach(p => {
+    const b = document.createElement('button');
+    b.className = 'match-item';
+    b.dataset.id = p.id;
+    b.innerHTML = `<span class="opt-letter">${p.id}</span> <span>${p.el}</span>`;
+    b.onclick = () => {
+      if (b.classList.contains('matched')) return;
+      speakGreek(p.speak);
+      document.querySelectorAll('#matchLeft .match-item').forEach(x => x.classList.remove('selected'));
+      b.classList.add('selected');
+      selLeft = b;
+      mMsg.textContent = `Selected #${p.id} (${p.el}) — now choose its matching sound (Α–Θ)!`;
+      mMsg.className = 'feedback';
+    };
+    mlEl.appendChild(b);
+  });
+
+  mRight.forEach(r => {
+    const b = document.createElement('button');
+    b.className = 'match-item';
+    b.dataset.id = r.id;
+    b.innerHTML = `<span class="opt-letter">${r.label}</span> <span>${r.en}</span>`;
+    b.onclick = () => {
+      if (b.classList.contains('matched') || !selLeft) return;
+      if (selLeft.dataset.id === b.dataset.id) {
+        selLeft.classList.remove('selected');
+        selLeft.classList.add('matched');
+        b.classList.add('matched');
+        selLeft = null;
+        mMsg.textContent = '✅ Τέλεια! Perfect match!';
+        mMsg.className = 'feedback ok';
+        addPoint();
+      } else {
+        b.classList.add('wrong-flash');
+        mMsg.textContent = '❌ Try again!';
+        mMsg.className = 'feedback no';
+        setTimeout(() => b.classList.remove('wrong-flash'), 600);
+      }
+    };
+    mrEl.appendChild(b);
+  });
+
+  // 5. COMPLETE THE WORD (10 Items: 1-10, Α/Β/Γ)
+  const fills = [
+    { pre: 'π', post: 'δί (pe-THEE — child)', opts: ['Α. αι', 'Β. ου', 'Γ. αυ'], ans: 'Α. αι' },
+    { pre: '', post: 'ρανός (oo-ra-NOS — sky)', opts: ['Α. αι', 'Β. ου', 'Γ. ει'], ans: 'Β. ου' },
+    { pre: '', post: 'άλα (BA-la — ball)', opts: ['Α. ντ', 'Β. γκ', 'Γ. μπ'], ans: 'Γ. μπ' },
+    { pre: '', post: 'ομάτα (do-MA-ta — tomato)', opts: ['Α. ντ', 'Β. μπ', 'Γ. τσ'], ans: 'Α. ντ' },
+    { pre: '', post: 'άι (TSA-ee — tea)', opts: ['Α. τζ', 'Β. τσ', 'Γ. ξ'], ans: 'Β. τσ' },
+    { pre: '', post: 'άκι (DZA-kee — fireplace)', opts: ['Α. τσ', 'Β. ψ', 'Γ. τζ'], ans: 'Γ. τζ' },
+    { pre: 'φίλο', post: ' (FEE-los — friend, end of word)', opts: ['Α. ς', 'Β. σ', 'Γ. ζ'], ans: 'Α. ς' },
+    { pre: '', post: 'άλασσα (THA-la-sa — sea)', opts: ['Α. Δ', 'Β. Θ', 'Γ. Φ'], ans: 'Β. Θ' },
+    { pre: '', post: 'ωμί (pso-MEE — bread)', opts: ['Α. Ξ', 'Β. Φ', 'Γ. Ψ'], ans: 'Γ. Ψ' },
+    { pre: '', post: 'τοκίνητο (af-to-KEE-nee-to — car)', opts: ['Α. Αυ', 'Β. Ευ', 'Γ. Οι'], ans: 'Α. Αυ' }
+  ];
+  const fillEl = document.getElementById('fillContainer');
+  fills.forEach((f, idx) => {
+    const row = document.createElement('div');
+    row.className = 'fill-row';
+    const sel = document.createElement('select');
+    sel.className = 'fill-select';
+    sel.innerHTML = `<option value="">-- Choose (Α/Β/Γ) --</option>` + f.opts.map(o => `<option value="${o}">${o}</option>`).join('');
+    const btn = document.createElement('button');
+    btn.className = 'check-btn';
+    btn.textContent = 'Check';
+    const res = document.createElement('span');
+    res.style.fontWeight = '700';
+    btn.onclick = () => {
+      if (!sel.value) return;
+      if (sel.value === f.ans) {
+        if (!row.dataset.done) { row.dataset.done = '1'; addPoint(); }
+        sel.disabled = true; btn.disabled = true;
+        res.textContent = '✅ Σωστό!'; res.style.color = '#16a34a';
+      } else {
+        res.textContent = '❌ Try again!'; res.style.color = '#dc2626';
+      }
+    };
+    row.innerHTML = `<span class="badge">${idx + 1}</span> <span>${f.pre}</span>`;
+    row.appendChild(sel);
+    const sp = document.createElement('span'); sp.textContent = f.post;
+    row.appendChild(sp); row.appendChild(btn); row.appendChild(res);
+    fillEl.appendChild(row);
+  });
+</script>
+</body>
+</html>
