@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Μάθημα Ελληνικών: Θεολογία & YouTube (Κάμερον)</title>
+    <style>
+        :root {
+            --primary: #3730A3;
+            --primary-light: #EEF2FF;
+            --accent: #0F766E;
+            --past: #B91C1C;
+            --present: #15803D;
+            --future: #C2410C;
+            --bg: #F8FAFC;
+            --card: #FFFFFF;
+            --text: #1E293B;
+            --muted: #64748B;
+            --border: #E2E8F0;
+            --success-bg: #DCFCE7;
+            --success-bd: #16A34A;
+            --error-bg: #FEE2E2;
+            --error-bd: #DC2626;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            max-width: 1100px;
+            width: 100%;
+        }
+        h1 {
+            color: var(--primary);
+            margin: 0 0 6px 0;
+            font-size: 2.1em;
+        }
+        .subtitle {
+            color: var(--muted);
+            font-size: 1.15em;
+            font-weight: 600;
+        }
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 24px;
+            max-width: 1100px;
+            width: 100%;
+        }
+        .tab-btn {
+            background: var(--card);
+            border: 2px solid var(--border);
+            color: var(--text);
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-size: 1.05em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .tab-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        .panel {
+            display: none;
+            width: 100%;
+            max-width: 1100px;
+            background: var(--card);
+            border-radius: 14px;
+            padding: 30px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+        }
+        .panel.active { display: block; }
+
+        /* Theory Layout */
+        .section-title {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary-light);
+            padding-bottom: 8px;
+            margin-top: 24px;
+            margin-bottom: 16px;
+            font-size: 1.45em;
+        }
+        .section-title:first-child { margin-top: 0; }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+        }
+        .bridge-card {
+            background: var(--primary-light);
+            border-left: 5px solid var(--primary);
+            padding: 16px;
+            border-radius: 8px;
+        }
+        .bridge-card h3 { margin: 0 0 8px 0; color: var(--primary); font-size: 1.3em; }
+        .bridge-card p { margin: 6px 0; line-height: 1.45; }
+        .en-sub { color: var(--muted); font-style: italic; font-size: 0.95em; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 1.08em;
+        }
+        th, td {
+            border: 1px solid var(--border);
+            padding: 12px 14px;
+            text-align: left;
+        }
+        th { background: var(--primary); color: white; }
+        tr:nth-child(even) { background: #F8FAFC; }
+        .col-past { color: var(--past); font-weight: 700; }
+        .col-pres { color: var(--present); font-weight: 700; }
+        .col-fut { color: var(--future); font-weight: 700; }
+
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 12px;
+        }
+        .vocab-item {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px;
+            background: #FAFAFA;
+        }
+        .vocab-gr { font-weight: 700; font-size: 1.15em; color: var(--primary); }
+        .vocab-en { color: var(--muted); font-size: 0.98em; margin-top: 3px; }
+
+        /* Quiz Layout */
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .score-badge {
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 1.1em;
+        }
+        .q-card {
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            background: #FFFFFF;
+        }
+        .q-text {
+            font-size: 1.3em;
+            font-weight: 700;
+            margin-bottom: 16px;
+            line-height: 1.4;
+        }
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        @media (max-width: 700px) {
+            .options-grid { grid-template-columns: 1fr; }
+        }
+        .opt-btn {
+            display: flex;
+            align-items: center;
+            background: #F1F5F9;
+            border: 2px solid #CBD5E1;
+            border-radius: 10px;
+            padding: 12px 14px;
+            font-size: 1.15em;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.15s;
+        }
+        .opt-btn:hover:not(:disabled) {
+            background: #E2E8F0;
+            border-color: var(--primary);
+        }
+        .badge {
+            background: var(--primary);
+            color: white;
+            font-weight: 800;
+            padding: 6px 12px;
+            border-radius: 6px;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+        .opt-btn.correct {
+            background: var(--success-bg);
+            border-color: var(--success-bd);
+        }
+        .opt-btn.correct .badge { background: var(--success-bd); }
+        .opt-btn.wrong {
+            background: var(--error-bg);
+            border-color: var(--error-bd);
+        }
+        .opt-btn.wrong .badge { background: var(--error-bd); }
+        .q-feedback {
+            margin-top: 12px;
+            font-weight: 700;
+            font-size: 1.05em;
+            min-height: 24px;
+        }
+        .reset-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .reset-btn:hover { opacity: 0.9; }
+
+        /* Speaking Cards */
+        .speaking-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 16px;
+        }
+        .speak-card {
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            background: #FFFFFF;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .speak-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+        .speak-card.done {
+            background: #F0FDF4;
+            border-color: #16A34A;
+        }
+        .card-num {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            font-size: 1em;
+        }
+        .speak-gr { font-size: 1.2em; font-weight: 700; margin-bottom: 6px; }
+        .speak-en { color: var(--muted); font-style: italic; margin-bottom: 10px; }
+        .speak-hint {
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 8px 10px;
+            border-radius: 6px;
+            font-size: 0.95em;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🇬🇷 Θεολογία & YouTube — Μάθημα με τον Κάμερον</h1>
+    <div class="subtitle">Theology & YouTube Channel | Speaking, Grammar & Interactive Practice (Screen-Share Ready)</div>
+</header>
+
+<div class="nav-tabs">
+    <button class="tab-btn active" onclick="openTab('theory', this)">1. Θεωρία & Λεξιλόγιο (Theory)</button>
+    <button class="tab-btn" onclick="openTab('ex1', this)">2. Γέφυρες: ότι / επειδή / να (15)</button>
+    <button class="tab-btn" onclick="openTab('ex2', this)">3. Οι 3 Χρόνοι (15)</button>
+    <button class="tab-btn" onclick="openTab('ex3', this)">4. Λεξιλόγιο & YouTube (15)</button>
+    <button class="tab-btn" onclick="openTab('speaking', this)">5. Speaking & Role-Play (1–10)</button>
+</div>
+
+<!-- TAB 1: THEORY -->
+<div id="theory" class="panel active">
+    <h2 class="section-title">Α. Οι 3 «Γέφυρες» της Ομιλίας (The 3 Speaking Bridges)</h2>
+    <div class="grid-3">
+        <div class="bridge-card">
+            <h3>1. ότι (that)</h3>
+            <p>Μετά από ρήματα γνώμης: <b>πιστεύω, νομίζω, ξέρω, βλέπω, λέω</b>.</p>
+            <p><b>Πιστεύω ότι</b> η θεολογία είναι ενδιαφέρουσα.<br><span class="en-sub">(I believe that theology is interesting.)</span></p>
+        </div>
+        <div class="bridge-card">
+            <h3>2. επειδή / γιατί (because)</h3>
+            <p>Δίνει την αιτία (reason) για μια πράξη ή άποψη.</p>
+            <p>Κάνω βίντεο <b>επειδή</b> ο κόσμος έχει απορίες.<br><span class="en-sub">(I make videos because people have questions.)</span></p>
+        </div>
+        <div class="bridge-card">
+            <h3>3. να (to)</h3>
+            <p>Συνδέει δύο ρήματα: <b>θέλω να, μπορώ να, πρέπει να, μου αρέσει να</b>.</p>
+            <p>Θέλω <b>να εξηγήσω</b> την ιστορία.<br><span class="en-sub">(I want to explain the history.)</span></p>
+        </div>
+    </div>
+
+    <h2 class="section-title">Β. Τα 5 Βασικά Ρήματα του Μαθήματος (3 Tenses)</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Ενεστώτας (Present)</th>
+                <th>Αόριστος (Past)</th>
+                <th>Μέλλοντας (Future)</th>
+                <th>English Meaning</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td class="col-pres">ανεβάζω</td><td class="col-past">ανέβασα</td><td class="col-fut">θα ανεβάσω</td><td>to upload</td></tr>
+            <tr><td class="col-pres">εξηγώ</td><td class="col-past">εξήγησα</td><td class="col-fut">θα εξηγήσω</td><td>to explain</td></tr>
+            <tr><td class="col-pres">συζητάω</td><td class="col-past">συζήτησα</td><td class="col-fut">θα συζητήσω</td><td>to discuss</td></tr>
+            <tr><td class="col-pres">ψάχνω</td><td class="col-past">έψαξα</td><td class="col-fut">θα ψάξω</td><td>to search / research</td></tr>
+            <tr><td class="col-pres">πιστεύω</td><td class="col-past">πίστεψα</td><td class="col-fut">θα πιστέψω</td><td>to believe</td></tr>
+        </tbody>
+    </table>
+
+    <h2 class="section-title">Γ. Βασικό Λεξιλόγιο (Theology & YouTube Vocabulary)</h2>
+    <div class="vocab-grid">
+        <div class="vocab-item"><div class="vocab-gr">1. η θεολογία</div><div class="vocab-en">theology</div></div>
+        <div class="vocab-item"><div class="vocab-gr">2. η θρησκεία</div><div class="vocab-en">religion</div></div>
+        <div class="vocab-item"><div class="vocab-gr">3. το δόγμα</div><div class="vocab-en">denomination / dogma</div></div>
+        <div class="vocab-item"><div class="vocab-gr">4. η πίστη</div><div class="vocab-en">faith</div></div>
+        <div class="vocab-item"><div class="vocab-gr">5. οι πεποιθήσεις</div><div class="vocab-en">beliefs</div></div>
+        <div class="vocab-item"><div class="vocab-gr">6. η Αγία Γραφή / Βίβλος</div><div class="vocab-en">the Bible</div></div>
+        <div class="vocab-item"><div class="vocab-gr">7. η άποψη / η γνώμη</div><div class="vocab-en">view / opinion</div></div>
+        <div class="vocab-item"><div class="vocab-gr">8. η έρευνα</div><div class="vocab-en">research</div></div>
+        <div class="vocab-item"><div class="vocab-gr">9. το κοινό</div><div class="vocab-en">the audience</div></div>
+        <div class="vocab-item"><div class="vocab-gr">10. η απήχηση</div><div class="vocab-en">reach / engagement</div></div>
+        <div class="vocab-item"><div class="vocab-gr">11. οι προβολές</div><div class="vocab-en">views</div></div>
+        <div class="vocab-item"><div class="vocab-gr">12. οι συνδρομητές</div><div class="vocab-en">subscribers</div></div>
+        <div class="vocab-item"><div class="vocab-gr">13. τα σχόλια</div><div class="vocab-en">comments</div></div>
+        <div class="vocab-item"><div class="vocab-gr">14. η απορία</div><div class="vocab-en">question / doubt</div></div>
+        <div class="vocab-item"><div class="vocab-gr">15. συμφωνώ / διαφωνώ</div><div class="vocab-en">I agree / I disagree</div></div>
+        <div class="vocab-item"><div class="vocab-gr">16. η παράδοση</div><div class="vocab-en">tradition</div></div>
+    </div>
+</div>
+
+<!-- TAB 2: EX 1 -->
+<div id="ex1" class="panel">
+    <div class="quiz-header">
+        <h2 style="margin:0; color:var(--primary);">Άσκηση 1: ότι / επειδή / να (15 Ερωτήσεις)</h2>
+        <div style="display:flex; gap:12px; align-items:center;">
+            <span class="score-badge" id="score-ex1">Σκορ: 0 / 15</span>
+            <button class="reset-btn" onclick="renderQuiz('ex1', dataEx1)">Επανάληψη (Reset)</button>
+        </div>
+    </div>
+    <div id="container-ex1"></div>
+</div>
+
+<!-- TAB 3: EX 2 -->
+<div id="ex2" class="panel">
+    <div class="quiz-header">
+        <h2 style="margin:0; color:var(--primary);">Άσκηση 2: Παρόν, Παρελθόν & Μέλλον (15 Ερωτήσεις)</h2>
+        <div style="display:flex; gap:12px; align-items:center;">
+            <span class="score-badge" id="score-ex2">Σκορ: 0 / 15</span>
+            <button class="reset-btn" onclick="renderQuiz('ex2', dataEx2)">Επανάληψη (Reset)</button>
+        </div>
+    </div>
+    <div id="container-ex2"></div>
+</div>
+
+<!-- TAB 4: EX 3 -->
+<div id="ex3" class="panel">
+    <div class="quiz-header">
+        <h2 style="margin:0; color:var(--primary);">Άσκηση 3: Λεξιλόγιο Θεολογίας & YouTube (15 Ερωτήσεις)</h2>
+        <div style="display:flex; gap:12px; align-items:center;">
+            <span class="score-badge" id="score-ex3">Σκορ: 0 / 15</span>
+            <button class="reset-btn" onclick="renderQuiz('ex3', dataEx3)">Επανάληψη (Reset)</button>
+        </div>
+    </div>
+    <div id="container-ex3"></div>
+</div>
+
+<!-- TAB 5: SPEAKING CARDS -->
+<div id="speaking" class="panel">
+    <h2 class="section-title" style="margin-top:0;">🗣️ Κάρτες Συζήτησης & Role-Play (Διάλεξε έναν αριθμό 1–10!)</h2>
+    <p style="color:var(--muted); margin-bottom:20px;">Κάνε κλικ σε μια κάρτα μόλις την απαντήσει ο Κάμερον για να σημειωθεί ως ολοκληρωμένη (πράσινη).</p>
+    <div class="speaking-grid" id="speaking-container"></div>
+</div>
+
+<script>
+const dataEx1 = [{"q": "1. Θέλω ______ ανεβάσω ένα νέο βίντεο την Παρασκευή. (I want ______ upload a new video on Friday.)", "A": "να (to)", "B": "ότι (that)", "C": "επειδή (because)", "D": "αλλά (but)", "ans": "A", "tip": "Θέλω + να + ρήμα (I want to + verb)."}, {"q": "2. Νομίζω ______ η θεολογία είναι πολύ ενδιαφέρουσα. (I think ______ theology is very interesting.)", "A": "να (to)", "B": "ότι (that)", "C": "επειδή (because)", "D": "αν (if)", "ans": "B", "tip": "Ρήματα γνώμης (νομίζω, πιστεύω) + ότι (that)."}, {"q": "3. Αυτό το βίντεο έχει πολλές προβολές ______ το θέμα είναι επίκαιρο. (This video has many views ______ the topic is timely.)", "A": "να (to)", "B": "ότι (that)", "C": "επειδή (because)", "D": "και (and)", "ans": "C", "tip": "Επειδή / Γιατί = because (δίνει την αιτία)."}, {"q": "4. Μου αρέσει ______ διαβάζω τα σχόλια των συνδρομητών μου. (I like ______ read my subscribers' comments.)", "A": "ότι (that)", "B": "επειδή (because)", "C": "να (to)", "D": "όταν (when)", "ans": "C", "tip": "Μου αρέσει + να + ρήμα (I like to + verb)."}, {"q": "5. Πιστεύω ______ ο διάλογος βοηθάει τους ανθρώπους. (I believe ______ dialogue helps people.)", "A": "ότι (that)", "B": "να (to)", "C": "επειδή (because)", "D": "πού (where)", "ans": "A", "tip": "Πιστεύω ότι = I believe that."}, {"q": "6. Κάνω έρευνα πριν το βίντεο ______ θέλω να είμαι ακριβής. (I do research before the video ______ I want to be accurate.)", "A": "να (to)", "B": "ότι (that)", "C": "επειδή (because)", "D": "πότε (when)", "ans": "C", "tip": "Επειδή = because."}, {"q": "7. Πρέπει ______ εξηγήσω την ιστορία με απλά λόγια. (I must ______ explain the history in simple words.)", "A": "ότι (that)", "B": "να (to)", "C": "επειδή (because)", "D": "γιατί (because)", "ans": "B", "tip": "Πρέπει + να + ρήμα (must / have to)."}, {"q": "8. Βλέπω ______ οι συνδρομητές μου αγαπούν αυτά τα θέματα. (I see ______ my subscribers love these topics.)", "A": "να (to)", "B": "επειδή (because)", "C": "ότι (that)", "D": "τι (what)", "ans": "C", "tip": "Βλέπω ότι = I see that."}, {"q": "9. Άνοιξα κανάλι στο YouTube ______ μου αρέσει η θεολογία. (I started a YouTube channel ______ I like theology.)", "A": "γιατί (because)", "B": "να (to)", "C": "ότι (that)", "D": "ποιος (who)", "ans": "A", "tip": "Γιατί = because (ίδιο με το 'επειδή' στην απάντηση)."}, {"q": "10. Μπορώ ______ συζητήσω με ανθρώπους από όλο τον κόσμο. (I can ______ discuss with people from all over the world.)", "A": "ότι (that)", "B": "επειδή (because)", "C": "να (to)", "D": "αφού (since)", "ans": "C", "tip": "Μπορώ + να + ρήμα (I can + verb)."}, {"q": "11. Οι θεατές λένε ______ τα βίντεό μου είναι χρήσιμα. (Viewers say ______ my videos are useful.)", "A": "να (to)", "B": "ότι (that)", "C": "επειδή (because)", "D": "πώς (how)", "ans": "B", "tip": "Λέω ότι = I say that."}, {"q": "12. Θέλω ______ μάθω περισσότερα για την Ορθόδοξη Εκκλησία. (I want ______ learn more about the Orthodox Church.)", "A": "να (to)", "B": "ότι (that)", "C": "επειδή (because)", "D": "γιατί (because)", "ans": "A", "tip": "Θέλω να μάθω = I want to learn."}, {"q": "13. Τα βίντεο έχουν απήχηση ______ ο κόσμος έχει πολλές απορίες. (The videos have reach ______ people have many questions.)", "A": "να (to)", "B": "ότι (that)", "C": "επειδή (because)", "D": "αν (if)", "ans": "C", "tip": "Επειδή = because."}, {"q": "14. Ξέρω ______ δεν συμφωνούν όλοι με την άποψή μου. (I know ______ not everyone agrees with my opinion.)", "A": "να (to)", "B": "ότι (that)", "C": "επειδή (because)", "D": "γιατί (because)", "ans": "B", "tip": "Ξέρω ότι = I know that."}, {"q": "15. Θα ήθελα ______ κάνω ένα live Q&A στα Ελληνικά! (I would like ______ do a live Q&A in Greek!)", "A": "ότι (that)", "B": "επειδή (because)", "C": "να (to)", "D": "γιατί (because)", "ans": "C", "tip": "Θα ήθελα + να + ρήμα (I would like to...)."}];
+const dataEx2 = [{"q": "1. Κάθε εβδομάδα ______ (upload) ένα νέο βίντεο. (Every week I ______ a new video.)", "A": "ανέβασα (uploaded)", "B": "ανεβάζω (upload)", "C": "θα ανεβάσω (will upload)", "D": "ανέβαζα (was uploading)", "ans": "B", "tip": "Κάθε εβδομάδα (ρουτίνα) = Ενεστώτας: ανεβάζω."}, {"q": "2. Χθες το βράδυ ______ (uploaded) ένα βίντεο για τη Βίβλο. (Last night I ______ a video about the Bible.)", "A": "ανεβάζω (upload)", "B": "θα ανεβάσω (will upload)", "C": "ανέβασα (uploaded)", "D": "ανεβάζουμε (we upload)", "ans": "C", "tip": "Χθες (παρελθόν) = Αόριστος: ανέβασα."}, {"q": "3. Αύριο ______ (will upload) το δεύτερο μέρος της συζήτησης. (Tomorrow I ______ the second part of the discussion.)", "A": "ανέβασα (uploaded)", "B": "ανεβάζω (upload)", "C": "θα ανεβάσω (will upload)", "D": "ανέβασες (you uploaded)", "ans": "C", "tip": "Αύριο (μέλλον) = Μέλλοντας: θα ανεβάσω."}, {"q": "4. Πέρυσι ______ (researched) την ιστορία πολλών δογμάτων. (Last year I ______ the history of many denominations.)", "A": "ψάχνω (search)", "B": "έψαξα (searched)", "C": "θα ψάξω (will search)", "D": "ψάχνεις (you search)", "ans": "B", "tip": "Πέρυσι (παρελθόν) = Αόριστος: έψαξα."}, {"q": "5. Τώρα ______ (am searching) πληροφορίες για την Ορθοδοξία. (Now I ______ information about Orthodoxy.)", "A": "ψάχνω (search)", "B": "έψαξα (searched)", "C": "θα ψάξω (will search)", "D": "έψαξες (you searched)", "ans": "A", "tip": "Τώρα (παρόν) = Ενεστώτας: ψάχνω."}, {"q": "6. Την επόμενη εβδομάδα ______ (will search) νέες πηγές. (Next week I ______ for new sources.)", "A": "έψαξα (searched)", "B": "ψάχνω (search)", "C": "θα ψάξω (will search)", "D": "ψάξαμε (we searched)", "ans": "C", "tip": "Την επόμενη εβδομάδα (μέλλον) = θα ψάξω."}, {"q": "7. Στο τελευταίο βίντεο ______ (I explained) την άποψή μου. (In the last video I ______ my view.)", "A": "εξηγώ (explain)", "B": "εξήγησα (explained)", "C": "θα εξηγήσω (will explain)", "D": "εξηγείς (you explain)", "ans": "B", "tip": "Στο τελευταίο βίντεο (παρελθόν) = εξήγησα."}, {"q": "8. Πάντα ______ (I explain) τα δύσκολα θέματα με ηρεμία. (I always ______ difficult topics calmly.)", "A": "εξήγησα (explained)", "B": "θα εξηγήσω (will explain)", "C": "εξηγώ (explain)", "D": "εξηγήσαμε (we explained)", "ans": "C", "tip": "Πάντα (ρουτίνα) = Ενεστώτας: εξηγώ."}, {"q": "9. Στο επόμενο live ______ (I will explain) τις διαφορές. (In the next live I ______ the differences.)", "A": "θα εξηγήσω (will explain)", "B": "εξήγησα (explained)", "C": "εξηγώ (explain)", "D": "εξήγησες (you explained)", "ans": "A", "tip": "Στο επόμενο live (μέλλον) = θα εξηγήσω."}, {"q": "10. Συχνά ______ (I discuss) με τους συνδρομητές στα σχόλια. (I often ______ with subscribers in the comments.)", "A": "συζήτησα (discussed)", "B": "θα συζητήσω (will discuss)", "C": "συζητάω (discuss)", "D": "συζητήσαμε (we discussed)", "ans": "C", "tip": "Συχνά (ρουτίνα) = Ενεστώτας: συζητάω."}, {"q": "11. Προχθές ______ (we discussed) για τους Μάρτυρες του Ιεχωβά. (The day before yesterday we ______ about Jehovah's Witnesses.)", "A": "συζητάμε (we discuss)", "B": "συζητήσαμε (we discussed)", "C": "θα συζητήσουμε (we will discuss)", "D": "συζητάω (I discuss)", "ans": "B", "tip": "Προχθές (παρελθόν, εμείς) = συζητήσαμε."}, {"q": "12. Το Σάββατο ______ (we will discuss) για το ελληνικό Πάσχα. (On Saturday we ______ about Greek Easter.)", "A": "συζητήσαμε (we discussed)", "B": "συζητάμε (we discuss)", "C": "θα συζητήσουμε (we will discuss)", "D": "συζήτησα (I discussed)", "ans": "C", "tip": "Το Σάββατο (μέλλον, εμείς) = θα συζητήσουμε."}, {"q": "13. Πολλοί άνθρωποι ______ (believe) στον Θεό. (Many people ______ in God.)", "A": "πιστεύουν (believe)", "B": "πίστεψαν (believed)", "C": "θα πιστέψουν (will believe)", "D": "πιστεύω (I believe)", "ans": "A", "tip": "Γενική αλήθεια / παρόν (αυτοί) = πιστεύουν."}, {"q": "14. Πριν δύο χρόνια ______ (I visited) μια εκκλησία στην Αθήνα. (Two years ago I ______ a church in Athens.)", "A": "επισκέπτομαι (visit)", "B": "θα επισκεφτώ (will visit)", "C": "επισκέφτηκα (visited)", "D": "επισκεφτήκαμε (we visited)", "ans": "C", "tip": "Πριν δύο χρόνια (παρελθόν) = επισκέφτηκα."}, {"q": "15. Όταν ξανάρθω στην Ελλάδα, ______ (I will make) ένα vlog. (When I come back to Greece, I ______ a vlog.)", "A": "έκανα (made)", "B": "κάνω (make)", "C": "θα κάνω (will make)", "D": "κάναμε (we made)", "ans": "C", "tip": "Μέλλον = θα κάνω."}];
+const dataEx3 = [{"q": "1. Τι σημαίνει 'η απήχηση'; (What does 'η απήχηση' mean?)", "A": "The comment", "B": "Reach / Engagement", "C": "The church", "D": "The research", "ans": "B", "tip": "Η απήχηση = Reach / Engagement / Impact."}, {"q": "2. Πώς λέμε 'The audience' στα Ελληνικά; (How do we say 'The audience' in Greek?)", "A": "Το κοινό", "B": "Το κανάλι", "C": "Το θέμα", "D": "Το δόγμα", "ans": "A", "tip": "Το κοινό = The audience."}, {"q": "3. Τι σημαίνει 'κάνω έρευνα'; (What does 'κάνω έρευνα' mean?)", "A": "I upload a video", "B": "I disagree", "C": "I do research", "D": "I subscribe", "ans": "C", "tip": "Η έρευνα = Research -> κάνω έρευνα."}, {"q": "4. Πώς λέμε 'Denomination' στα Ελληνικά; (How do we say 'Denomination' in Greek?)", "A": "Η άποψη", "B": "Το δόγμα", "C": "Η πίστη", "D": "Η προβολή", "ans": "B", "tip": "Το δόγμα = Denomination / Dogma."}, {"q": "5. Το αντίθετο του 'συμφωνώ' (I agree) είναι: (The opposite of 'συμφωνώ' is:)", "A": "εξηγώ (I explain)", "B": "διαφωνώ (I disagree)", "C": "συζητάω (I discuss)", "D": "πιστεύω (I believe)", "ans": "B", "tip": "Συμφωνώ (agree) ≠ Διαφωνώ (disagree)."}, {"q": "6. Πώς λέμε 'Opinion / View' στα Ελληνικά; (How do we say 'Opinion / View' in Greek?)", "A": "Η άποψη / Η γνώμη", "B": "Η απήχηση", "C": "Η Αγία Γραφή", "D": "Η εγγραφή", "ans": "A", "tip": "Η άποψη / Η γνώμη = View / Opinion."}, {"q": "7. Τι σημαίνει 'οι πεποιθήσεις'; (What does 'οι πεποιθήσεις' mean?)", "A": "The views (YouTube)", "B": "The beliefs", "C": "The subscribers", "D": "The churches", "ans": "B", "tip": "Η πεποίθηση -> οι πεποιθήσεις (beliefs)."}, {"q": "8. Πώς λέμε 'The Bible' στα Ελληνικά; (How do we say 'The Bible' in Greek?)", "A": "Η Θεολογία", "B": "Η Θρησκεία", "C": "Η Αγία Γραφή / Η Βίβλος", "D": "Η Παράδοση", "ans": "C", "tip": "Η Αγία Γραφή ή Η Βίβλος = The Bible."}, {"q": "9. Όταν ένα βίντεο το βλέπουν πολλοί, έχει πολλές ______: (When many watch a video, it has many ______:)", "A": "προβολές (views)", "B": "απορίες (questions)", "C": "εκκλησίες (churches)", "D": "έρευνες (researches)", "ans": "A", "tip": "Οι προβολές = Views."}, {"q": "10. Τι σημαίνει 'έχω μια απορία'; (What does 'έχω μια απορία' mean?)", "A": "I have a channel", "B": "I have a question / doubt", "C": "I have a belief", "D": "I have a video", "ans": "B", "tip": "Η απορία = Question / Doubt / Wonder."}, {"q": "11. Πώς λέμε 'Subscribers' στα Ελληνικά; (How do we say 'Subscribers' in Greek?)", "A": "Οι συνδρομητές", "B": "Οι θεατές", "C": "Οι συγγραφείς", "D": "Οι μαθητές", "ans": "A", "tip": "Οι συνδρομητές = Subscribers (Οι θεατές = Viewers)."}, {"q": "12. Πώς λέμε 'The topic' στα Ελληνικά; (How do we say 'The topic' in Greek?)", "A": "Το σχόλιο", "B": "Το βίντεο", "C": "Το θέμα", "D": "Το κοινό", "ans": "C", "tip": "Το θέμα = The topic / subject."}, {"q": "13. Πώς λέμε 'Tradition' στα Ελληνικά; (How do we say 'Tradition' in Greek?)", "A": "Η ιστορία", "B": "Η παράδοση", "C": "Η προσευχή", "D": "Η φιλοσοφία", "ans": "B", "tip": "Η παράδοση = Tradition."}, {"q": "14. Τι σημαίνει 'η προσευχή'; (What does 'η προσευχή' mean?)", "A": "Prayer", "B": "Faith", "C": "Church", "D": "God", "ans": "A", "tip": "Η προσευχή = Prayer (ρήμα: προσεύχομαι = I pray)."}, {"q": "15. Πώς λέμε 'Leave a comment!' στα Ελληνικά; (How do we say 'Leave a comment!' in Greek?)", "A": "Κάντε εγγραφή!", "B": "Αφήστε ένα σχόλιο!", "C": "Δείτε το βίντεο!", "D": "Κάντε έρευνα!", "ans": "B", "tip": "Αφήστε ένα σχόλιο = Leave a comment!"}];
+const speakingData = [{"num": 1, "gr": "Γιατί αποφάσισες να ξεκινήσεις ένα κανάλι για τη θεολογία;", "en": "Why did you decide to start a channel about theology?", "hint": "Ξεκίνησα το κανάλι επειδή..."}, {"num": 2, "gr": "Πώς κάνεις έρευνα πριν γυρίσεις ένα νέο βίντεο;", "en": "How do you do research before filming a new video?", "hint": "Πρώτα ψάχνω... μετά διαβάζω..."}, {"num": 3, "gr": "Γιατί νομίζεις ότι τα βίντεο για τους Μάρτυρες του Ιεχωβά έχουν τόση απήχηση;", "en": "Why do you think videos about Jehovah's Witnesses get so much engagement?", "hint": "Νομίζω ότι ο κόσμος... επειδή..."}, {"num": 4, "gr": "Τι κάνεις όταν κάποιος διαφωνεί έντονα μαζί σου στα σχόλια;", "en": "What do you do when someone strongly disagrees with you in the comments?", "hint": "Όταν κάποιος διαφωνεί, εγώ προσπαθώ να..."}, {"num": 5, "gr": "Ποια θρησκεία ή δόγμα βρίσκεις πιο ενδιαφέρον ιστορικά;", "en": "Which religion or denomination do you find most interesting historically?", "hint": "Πιστεύω ότι... γιατί..."}, {"num": 6, "gr": "Τι σου έκανε εντύπωση στις ελληνικές εκκλησίες όταν ήρθες πριν 2 χρόνια;", "en": "What impressed you about Greek churches when you visited 2 years ago?", "hint": "Όταν πήγα στην Ελλάδα, είδα..."}, {"num": 7, "gr": "Ποιο θέμα θα αναλύσεις στο επόμενο βίντεό σου;", "en": "What topic will you analyze in your next video?", "hint": "Στο επόμενο βίντεο θα μιλήσω για... / θα εξηγήσω..."}, {"num": 8, "gr": "Πόσες ώρες την εβδομάδα δουλεύεις για το κανάλι σου;", "en": "How many hours a week do you work on your channel?", "hint": "Συνήθως δουλεύω... ώρες."}, {"num": 9, "gr": "Role-Play: Ένας Έλληνας συνδρομητής σε ρωτάει: «Πώς έμαθες τόσα για τη θεολογία;»", "en": "Role-Play: A Greek subscriber asks you: 'How did you learn so much about theology?'", "hint": "Διάβασα πολλά βιβλία και..."}, {"num": 10, "gr": "Role-Play: Κλείσε το βίντεό σου στα Ελληνικά! (Outro Challenge)", "en": "Role-Play: Do your YouTube outro in Greek!", "hint": "Ευχαριστώ που είδατε το βίντεο! Κάντε εγγραφή και αφήστε ένα σχόλιο!"}];
+
+const scores = { ex1: 0, ex2: 0, ex3: 0 };
+
+function openTab(tabId, btn) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+}
+
+function renderQuiz(quizId, data) {
+    scores[quizId] = 0;
+    document.getElementById('score-' + quizId).innerText = `Σκορ: 0 / ${data.length}`;
+    const container = document.getElementById('container-' + quizId);
+    container.innerHTML = '';
+
+    data.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'q-card';
+        card.id = `${quizId}-q-${idx}`;
+
+        card.innerHTML = `
+            <div class="q-text">${item.q}</div>
+            <div class="options-grid">
+                ${['A', 'B', 'C', 'D'].map(letter => `
+                    <button class="opt-btn" onclick="checkAns('${quizId}', ${idx}, '${letter}', '${item.ans}', this)">
+                        <span class="badge">${letter}</span>
+                        <span>${item[letter]}</span>
+                    </button>
+                `).join('')}
+            </div>
+            <div class="q-feedback" id="${quizId}-fb-${idx}"></div>
+        `;
+        container.appendChild(card);
+    });
+}
+
+function checkAns(quizId, idx, selected, correct, btnEl) {
+    const card = document.getElementById(`${quizId}-q-${idx}`);
+    const buttons = card.querySelectorAll('.opt-btn');
+    const dataMap = { ex1: dataEx1, ex2: dataEx2, ex3: dataEx3 };
+    const item = dataMap[quizId][idx];
+
+    buttons.forEach(b => {
+        b.disabled = true;
+        const letter = b.querySelector('.badge').innerText;
+        if (letter === correct) b.classList.add('correct');
+        else if (letter === selected && selected !== correct) b.classList.add('wrong');
+    });
+
+    const fb = document.getElementById(`${quizId}-fb-${idx}`);
+    if (selected === correct) {
+        scores[quizId]++;
+        fb.style.color = '#15803D';
+        fb.innerHTML = `✅ Μπράβο! (Correct!) — 💡 ${item.tip}`;
+    } else {
+        fb.style.color = '#DC2626';
+        fb.innerHTML = `❌ Σωστή απάντηση: <b>${correct}</b> — 💡 ${item.tip}`;
+    }
+
+    document.getElementById('score-' + quizId).innerText = `Σκορ: ${scores[quizId]} / ${dataMap[quizId].length}`;
+}
+
+function renderSpeaking() {
+    const container = document.getElementById('speaking-container');
+    speakingData.forEach(card => {
+        const div = document.createElement('div');
+        div.className = 'speak-card';
+        div.onclick = () => div.classList.toggle('done');
+        div.innerHTML = `
+            <div class="card-num">Κάρτα #${card.num}</div>
+            <div class="speak-gr">${card.gr}</div>
+            <div class="speak-en">${card.en}</div>
+            <div class="speak-hint">💡 ${card.hint}</div>
+        `;
+        container.appendChild(div);
+    });
+}
+
+renderQuiz('ex1', dataEx1);
+renderQuiz('ex2', dataEx2);
+renderQuiz('ex3', dataEx3);
+renderSpeaking();
+</script>
+</body>
+</html>
