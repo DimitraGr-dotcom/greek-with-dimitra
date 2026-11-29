@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vanesa – Ολοκληρωμένο Πακέτο A1 (Ενότητες 1–5) v2</title>
+<style>
+  :root {
+    --navy: #1B365D;
+    --teal: #2A6F97;
+    --bg: #F4F7FA;
+    --card: #FFFFFF;
+    --border: #D0D7DE;
+    --ok: #1E7E34;
+    --ok-bg: #E6F4EA;
+    --err: #C62828;
+    --err-bg: #FDECEA;
+    --accent: #E8F4F8;
+    --warn-bg: #FFF8E1;
+    --warn-border: #D97706;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg); color: #222; margin: 0; line-height: 1.58; }
+  header { background: linear-gradient(135deg, var(--navy), var(--teal)); color: #fff; padding: 24px 18px; text-align: center; }
+  header h1 { margin: 0 0 6px; font-size: 1.65rem; }
+  header p { margin: 0; opacity: 0.92; font-size: 0.98rem; }
+
+  .top-bar {
+    position: sticky; top: 0; z-index: 100; background: #fff;
+    border-bottom: 1px solid var(--border); padding: 10px 16px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tab-btn {
+    background: var(--bg); color: var(--navy); border: 1px solid var(--border);
+    padding: 7px 12px; border-radius: 18px; cursor: pointer; font-weight: 600; font-size: 0.87rem; transition: 0.2s;
+  }
+  .tab-btn.active, .tab-btn:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  .score-panel {
+    display: flex; align-items: center; gap: 10px; background: var(--accent);
+    border: 1px solid var(--teal); padding: 6px 12px; border-radius: 18px; font-weight: 700; color: var(--navy); font-size: 0.9rem;
+  }
+  .prog-wrap { width: 110px; height: 10px; background: #D0D7DE; border-radius: 8px; overflow: hidden; }
+  .prog-fill { height: 100%; width: 0%; background: var(--ok); transition: width 0.3s; }
+  .reset-btn { background: #6c757d; color: #fff; border: none; padding: 5px 10px; border-radius: 14px; cursor: pointer; font-size: 0.82rem; }
+
+  .container { max-width: 1060px; margin: 22px auto; padding: 0 14px 48px; }
+  .unit-sec { display: none; }
+  .unit-sec.active { display: block; }
+
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; margin-bottom: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.04); }
+  h2 { color: var(--navy); margin: 0 0 14px; border-bottom: 2px solid var(--accent); padding-bottom: 8px; font-size: 1.32rem; }
+  h3 { color: var(--teal); margin: 20px 0 10px; font-size: 1.1rem; }
+
+  /* Bilingual side-by-side theory grid */
+  .bilingual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 10px 0 14px;
+  }
+  .col-gr, .col-en {
+    padding: 13px 15px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-size: 0.94rem;
+  }
+  .col-gr { background: #F8FBFF; border-left: 4px solid var(--navy); }
+  .col-en { background: #FAFAFA; border-left: 4px solid var(--teal); color: #333; }
+  .lang-tag {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 10px;
+    margin-bottom: 6px;
+  }
+  .tag-gr { background: var(--navy); color: #fff; }
+  .tag-en { background: var(--teal); color: #fff; }
+
+  .bilingual ul { margin: 6px 0 0 18px; padding: 0; }
+  .bilingual li { margin-bottom: 5px; }
+
+  .warn-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    background: var(--warn-bg);
+    border: 1px solid #F3D18A;
+    border-left: 5px solid var(--warn-border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin: 14px 0;
+    font-size: 0.92rem;
+  }
+  .warn-title { font-weight: 700; color: #92400E; margin-bottom: 4px; }
+
+  @media (max-width: 760px) {
+    .bilingual, .warn-box { grid-template-columns: 1fr; }
+  }
+
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 0.92rem; }
+  th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--navy); color: #fff; }
+  tr:nth-child(even) { background: #F8FAFC; }
+
+  .speak-btn { background: var(--teal); color: #fff; border: none; border-radius: 6px; padding: 3px 8px; font-size: 0.8rem; cursor: pointer; margin-left: 4px; }
+  .speak-btn:hover { background: var(--navy); }
+
+  .q-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+  .q-title { font-weight: 700; color: var(--navy); margin-bottom: 9px; font-size: 1.02rem; }
+  .q-en { font-weight: 400; color: #555; font-size: 0.9rem; margin-left: 6px; }
+  .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 9px; }
+  .opt-btn {
+    text-align: left; background: #F8FAFC; border: 2px solid var(--border); border-radius: 8px;
+    padding: 9px 11px; font-size: 0.96rem; cursor: pointer; color: #222; font-weight: 500; transition: 0.15s;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--teal); background: var(--accent); }
+  .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 700; }
+  .opt-btn.wrong { background: var(--err-bg); border-color: var(--err); color: var(--err); }
+  .badge {
+    display: inline-block; width: 24px; height: 24px; line-height: 22px; text-align: center;
+    background: var(--navy); color: #fff; border-radius: 50%; font-size: 0.84rem; font-weight: 700; margin-right: 8px;
+  }
+  .fb { margin-top: 7px; font-weight: 600; font-size: 0.92rem; }
+  .fb-ok { color: var(--ok); }
+  .fb-err { color: var(--err); }
+
+  .sp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; }
+  .sp-card { background: #F8FAFC; border: 2px solid var(--teal); border-radius: 10px; padding: 14px; }
+  .sp-num { display: inline-block; background: var(--navy); color: #fff; font-weight: 700; padding: 2px 9px; border-radius: 12px; font-size: 0.84rem; margin-bottom: 6px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Ελληνικά A1 για τη Vanesa – Αναλυτική Δίγλωσση Θεωρία & Ασκήσεις (Ενότητες 1–5)</h1>
+  <p>Αναλυτική Θεωρία (Ελληνικά | English δίπλα-δίπλα) • 75 Διαδραστικές Ερωτήσεις (5 × 15) • Αριθμημένα 1–15 & Α, Β, Γ, Δ</p>
+</header>
+
+<div class="top-bar">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="openUnit('u1', this)">Ενότητα 1: Αλφάβητο & Συστάσεις</button>
+    <button class="tab-btn" onclick="openUnit('u2', this)">Ενότητα 2: Είμαι/Έχω & Άρθρα</button>
+    <button class="tab-btn" onclick="openUnit('u3', this)">Ενότητα 3: Αριθμοί, Χώρες & Δεν</button>
+    <button class="tab-btn" onclick="openUnit('u4', this)">Ενότητα 4: Ρήματα Α'/Β' & Ρουτίνα</button>
+    <button class="tab-btn" onclick="openUnit('u5', this)">Ενότητα 5: Πληθυντικός & Κτητικά</button>
+    <button class="tab-btn" onclick="openUnit('sp', this)">Speaking (1–10)</button>
+  </div>
+  <div class="score-panel">
+    <span id="score-lbl">Βαθμολογία: 0 / 75</span>
+    <div class="prog-wrap"><div class="prog-fill" id="prog-fill"></div></div>
+    <button class="reset-btn" onclick="location.reload()">Επαναφορά</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ==================== UNIT 1 ==================== -->
+  <div id="u1" class="unit-sec active">
+    <div class="card">
+      <h2>Ενότητα 1 – Αναλυτική Θεωρία: Αλφάβητο, Δίφθογγοι, Συμπλέγματα, Τονισμός & Συστάσεις</h2>
+
+      <h3>1.1 Το Ελληνικό Αλφάβητο (The Greek Alphabet – 24 Letters)</h3>
+      <div class="bilingual">
+        <div class="col-gr">
+          <span class="lang-tag tag-gr">Ελληνικά</span><br>
+          Το ελληνικό αλφάβητο έχει <b>24 γράμματα</b>: <b>7 φωνήεντα</b> (α, ε, η, ι, ο, υ, ω) και <b>17 σύμφωνα</b>.
+          Το γράμμα <b>Σ</b> έχει δύο μικρούς τύπους: <b>σ</b> (στην αρχή/μέση της λέξης) και <b>ς</b> (τελικό σίγμα, μόνο στο τέλος της λέξης, π.χ. <i>φίλος</i>).
+          <br><b>5 φωνήεντα/δίφθογγοι ακούγονται «ι» (ee):</b> η, ι, υ, ει, οι.
+        </div>
+        <div class="col-en">
+          <span class="lang-tag tag-en">English</span><br>
+          The Greek alphabet has <b>24 letters</b>: <b>7 vowels</b> (α, ε, η, ι, ο, υ, ω) and <b>17 consonants</b>.
+          The letter <b>Σ (sigma)</b> has two lowercase forms: <b>σ</b> (at the start or middle of a word) and <b>ς</b> (final sigma, only at the end of a word, e.g. <i>φίλος</i>).
+          <br><b>5 letters/combinations sound like "ee" (see):</b> η, ι, υ, ει, οι.
+        </div>
+      </div>
+
+      <table>
+        <tr><th>Γράμμα</th><th>Όνομα</th><th>Προφορά (EN)</th><th>Παράδειγμα</th><th>Γράμμα</th><th>Όνομα</th><th>Προφορά (EN)</th><th>Παράδειγμα</th></tr>
+        <tr><td><b>Α α</b></td><td>άλφα</td><td>a (father)</td><td>αγάπη (love) <button class="speak-btn" onclick="speak('αγάπη')">🔊</button></td><td><b>Ν ν</b></td><td>νι</td><td>n (no)</td><td>νερό (water) <button class="speak-btn" onclick="speak('νερό')">🔊</button></td></tr>
+        <tr><td><b>Β β</b></td><td>βήτα</td><td>v (van)</td><td>βιβλίο (book) <button class="speak-btn" onclick="speak('βιβλίο')">🔊</button></td><td><b>Ξ ξ</b></td><td>ξι</td><td>ks (box)</td><td>ξέρω (I know) <button class="speak-btn" onclick="speak('ξέρω')">🔊</button></td></tr>
+        <tr><td><b>Γ γ</b></td><td>γάμα</td><td>gh / y (yes)</td><td>γάλα / γεια <button class="speak-btn" onclick="speak('γάλα, γεια')">🔊</button></td><td><b>Ο ο</b></td><td>όμικρον</td><td>o (hot)</td><td>όνομα (name) <button class="speak-btn" onclick="speak('όνομα')">🔊</button></td></tr>
+        <tr><td><b>Δ δ</b></td><td>δέλτα</td><td>th (this)</td><td>διαβάζω (read) <button class="speak-btn" onclick="speak('διαβάζω')">🔊</button></td><td><b>Π π</b></td><td>πι</td><td>p (pen)</td><td>πόλη (city) <button class="speak-btn" onclick="speak('πόλη')">🔊</button></td></tr>
+        <tr><td><b>Ε ε</b></td><td>έψιλον</td><td>e (pet)</td><td>Ελλάδα (Greece) <button class="speak-btn" onclick="speak('Ελλάδα')">🔊</button></td><td><b>Ρ ρ</b></td><td>ρο</td><td>r (rolled)</td><td>ρωτάω (ask) <button class="speak-btn" onclick="speak('ρωτάω')">🔊</button></td></tr>
+        <tr><td><b>Ζ ζ</b></td><td>ζήτα</td><td>z (zoo)</td><td>ζωή (life) <button class="speak-btn" onclick="speak('ζωή')">🔊</button></td><td><b>Σ σ/ς</b></td><td>σίγμα</td><td>s (sun)</td><td>σπίτι / φίλος <button class="speak-btn" onclick="speak('σπίτι, φίλος')">🔊</button></td></tr>
+        <tr><td><b>Η η</b></td><td>ήτα</td><td>ee (see)</td><td>ήλιος (sun) <button class="speak-btn" onclick="speak('ήλιος')">🔊</button></td><td><b>Τ τ</b></td><td>ταυ</td><td>t (top)</td><td>ταξίδι (trip) <button class="speak-btn" onclick="speak('ταξίδι')">🔊</button></td></tr>
+        <tr><td><b>Θ θ</b></td><td>θήτα</td><td>th (think)</td><td>θέλω (want) <button class="speak-btn" onclick="speak('θέλω')">🔊</button></td><td><b>Υ υ</b></td><td>ύψιλον</td><td>ee (see)</td><td>υγεία (health) <button class="speak-btn" onclick="speak('υγεία')">🔊</button></td></tr>
+        <tr><td><b>Ι ι</b></td><td>γιώτα</td><td>ee (see)</td><td>ισπανικά <button class="speak-btn" onclick="speak('ισπανικά')">🔊</button></td><td><b>Φ φ</b></td><td>φι</td><td>f (fun)</td><td>φίλος (friend) <button class="speak-btn" onclick="speak('φίλος')">🔊</button></td></tr>
+        <tr><td><b>Κ κ</b></td><td>κάπα</td><td>k (key)</td><td>καλημέρα <button class="speak-btn" onclick="speak('καλημέρα')">🔊</button></td><td><b>Χ χ</b></td><td>χι</td><td>h/ch (Bach)</td><td>χώρα (country) <button class="speak-btn" onclick="speak('χώρα')">🔊</button></td></tr>
+        <tr><td><b>Λ λ</b></td><td>λάμδα</td><td>l (love)</td><td>λέξη (word) <button class="speak-btn" onclick="speak('λέξη')">🔊</button></td><td><b>Ψ ψ</b></td><td>ψι</td><td>ps (lips)</td><td>ψωμί (bread) <button class="speak-btn" onclick="speak('ψωμί')">🔊</button></td></tr>
+        <tr><td><b>Μ μ</b></td><td>μι</td><td>m (mom)</td><td>μένω (live) <button class="speak-btn" onclick="speak('μένω')">🔊</button></td><td><b>Ω ω</b></td><td>ωμέγα</td><td>o (hot)</td><td>ώρα (hour/time) <button class="speak-btn" onclick="speak('ώρα')">🔊</button></td></tr>
+      </table>
+
+      <h3>1.2 Δίφθογγοι & Συμφωνικά Συμπλέγματα (Diphthongs & Consonant Clusters)</h3>
+      <div class="bilingual">
+        <div class="col-gr">
+          <span class="lang-tag tag-gr">Ελληνικά</span><br>
+          Όταν δύο γράμματα βρίσκονται μαζί, φτιάχνουν έναν <b>ενιαίο ήχο</b>:
+          <ul>
+            <li><b>αι</b> = ε (π.χ. <i>ναι, καλοκαίρι</i>)</li>
+            <li><b>ει, οι</b> = ι (π.χ. <i>είμαι, οικογένεια</i>)</li>
+            <li><b>ου</b> = ου (π.χ. <i>πού, μου</i>)</li>
+            <li><b>αυ / ευ</b> = <b>αφ / εφ</b> πριν από <i>κ, π, τ, φ, θ, χ, σ, ξ, ψ</i> (π.χ. <i>αυτός, ευχαριστώ</i>) και <b>αβ / εβ</b> σε όλες τις άλλες περιπτώσεις (π.χ. <i>αύριο, Ευρώπη</i>).</li>
+            <li><b>μπ, ντ, γκ</b> = <b>b, d, g</b> στην αρχή της λέξης (<i>μπαμπάς, ντομάτα, γκρι</i>) και συχνά <b>mb, nd, ng</b> στη μέση (<i>πέντε, αγγλικά</i>).</li>
+            <li><b>τσ / τζ</b> = <i>τσάι, τζατζίκι</i>.</li>
+          </ul>
+        </div>
+        <div class="col-en">
+          <span class="lang-tag tag-en">English</span><br>
+          When two letters appear together, they form a <b>single combined sound</b>:
+          <ul>
+            <li><b>αι</b> = "e" as in <i>pet</i> (e.g., <i>ναι</i> = yes, <i>καλοκαίρι</i> = summer)</li>
+            <li><b>ει, οι</b> = "ee" as in <i>see</i> (e.g., <i>είμαι</i> = I am, <i>οικογένεια</i> = family)</li>
+            <li><b>ου</b> = "oo" as in <i>food</i> (e.g., <i>πού</i> = where, <i>μου</i> = my)</li>
+            <li><b>αυ / ευ</b> = <b>af / ef</b> before voiceless consonants (<i>κ, π, τ, φ, θ, χ, σ, ξ, ψ</i> — e.g., <i>αυτός, ευχαριστώ</i>), and <b>av / ev</b> everywhere else (e.g., <i>αύριο, Ευρώπη</i>).</li>
+            <li><b>μπ, ντ, γκ</b> = <b>b, d, g</b> at the start of a word (<i>μπαμπάς, ντομάτα, γκρι</i>) and often <b>mb, nd, ng</b> in the middle (<i>πέντε, αγγλικά</i>).</li>
+            <li><b>τσ / τζ</b> = crisp "ts" / "dz" (<i>τσάι</i> = tea, <i>τζατζίκι</i> = tzatziki).</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>1.3 Τονισμός & Χαιρετισμοί (Stress Mark & Greetings)</h3>
+      <div class="bilingual">
+        <div class="col-gr">
+          <span class="lang-tag tag-gr">Ελληνικά</span><br>
+          <ul>
+            <li><b>Τονισμός:</b> Κάθε λέξη με 2+ συλλαβές έχει <b>έναν τόνο</b> πάνω στο φωνήεν που προφέρεται πιο δυνατά (π.χ. <i>Ελλ<b>ά</b>δα, καλημ<b>έ</b>ρα</i>). Στους διφθόγγους ο τόνος μπαίνει πάντα στο <b>2ο γράμμα</b>: <i>ε<b>ί</b>μαι, α<b>ύ</b>ριο</i>.</li>
+            <li><b>Χαιρετισμοί:</b> <i>Καλημέρα</i> (ως τις ~12:00), <i>Καλησπέρα</i> (απόγευμα/βράδυ όταν φτάνουμε), <i>Καληνύχτα</i> (μόνο όταν φεύγουμε ή πάμε για ύπνο).</li>
+            <li><b>Ευγενικός πληθυντικός:</b> Με μεγαλύτερους ή με τους γονείς του αρραβωνιαστικού λέμε <i>Γεια σας, Τι κάνετε;, Πώς σας λένε;</i></li>
+          </ul>
+        </div>
+        <div class="col-en">
+          <span class="lang-tag tag-en">English</span><br>
+          <ul>
+            <li><b>Stress (Τόνος):</b> Every word with 2+ syllables has <b>one accent mark</b> over the stressed vowel (e.g., <i>Ελλ<b>ά</b>δα, καλημ<b>έ</b>ρα</i>). In diphthongs, the stress always goes on the <b>2nd letter</b>: <i>ε<b>ί</b>μαι, α<b>ύ</b>ριο</i>.</li>
+            <li><b>Greetings:</b> <i>Καλημέρα</i> (Good morning, until ~12pm), <i>Καλησπέρα</i> (Good afternoon/evening when arriving), <i>Καληνύχτα</i> (Good night — only when leaving or going to sleep).</li>
+            <li><b>Polite form:</b> With elders or your fiancé's parents, use plural polite forms: <i>Γεια σας</i> (Hello), <i>Τι κάνετε;</i> (How are you?), <i>Πώς σας λένε;</i> (What is your name?).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="warn-box">
+        <div><div class="warn-title">⚠ Συχνά Λάθη (Ενότητα 1)</div>✘ <i>Καληνύχτα</i> όταν μπαίνουμε σε ένα εστιατόριο το βράδυ.<br>✔ Λέμε <b>Καλησπέρα</b> όταν φτάνουμε και <b>Καληνύχτα</b> όταν φεύγουμε!</div>
+        <div><div class="warn-title">⚠ Common Mistakes (Unit 1)</div>✘ Saying <i>Καληνύχτα</i> when arriving at a restaurant at night.<br>✔ Use <b>Καλησπέρα</b> when arriving and <b>Καληνύχτα</b> only when leaving/sleeping!</div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Άσκηση Ενότητας 1 (15 Ερωτήσεις • 1–15 & Α, Β, Γ, Δ)</h2>
+      <div id="u1-qs"></div>
+    </div>
+  </div>
+
+  <!-- ==================== UNIT 2 ==================== -->
+  <div id="u2" class="unit-sec">
+    <div class="card">
+      <h2>Ενότητα 2 – Αναλυτική Θεωρία: Προσωπικές Αντωνυμίες, Είμαι & Έχω, Άρθρα & Γένη</h2>
+
+      <h3>2.1 Προσωπικές Αντωνυμίες & Ρήματα «είμαι» και «έχω»</h3>
+      <div class="bilingual">
+        <div class="col-gr">
+          <span class="lang-tag tag-gr">Ελληνικά</span><br>
+          Στα ελληνικά, όπως και στα ισπανικά, το ρήμα δείχνει το πρόσωπο από την κατάληξή του. Άρα συχνά <b>παραλείπουμε</b> την αντωνυμία (<i>Είμαι η Βανέσα</i> αντί <i>Εγώ είμαι η Βανέσα</i>). Τη βάζουμε μόνο για έμφαση ή αντίθεση.
+          <br>Τα δύο πιο βασικά ρήματα είναι το <b>είμαι</b> (ταυτότητα, καταγωγή, επάγγελμα, κατάσταση) και το <b>έχω</b> (κατοχή, οικογένεια, ηλικία).
+        </div>
+        <div class="col-en">
+          <span class="lang-tag tag-en">English</span><br>
+          In Greek (just like in Spanish), the verb ending tells you who the subject is. So we often <b>drop the pronoun</b> (<i>Είμαι η Βανέσα</i> instead of <i>Εγώ είμαι η Βανέσα</i>). Use the pronoun only for emphasis or contrast.
+          <br>The two core verbs are <b>είμαι</b> (to be — identity, origin, profession, state) and <b>έχω</b> (to have — possession, family, things you own).
+        </div>
+      </div>
+
+      <table>
+        <tr><th>Πρόσωπο (Pronoun)</th><th>είμαι (to be)</th><th>έχω (to have)</th><th>Παράδειγμα (Greek)</th><th>Translation (English)</th></tr>
+        <tr><td><b>εγώ</b> (I)</td><td><b>είμαι</b></td><td><b>έχω</b></td><td>Είμαι η Βανέσα. Έχω ένα βιβλίο. <button class="speak-btn" onclick="speak('Είμαι η Βανέσα. Έχω ένα βιβλίο.')">🔊</button></td><td>I am Vanesa. I have a book.</td></tr>
+        <tr><td><b>εσύ</b> (you sg.)</td><td><b>είσαι</b></td><td><b>έχεις</b></td><td>Είσαι Έλληνας; Έχεις χρόνο; <button class="speak-btn" onclick="speak('Είσαι Έλληνας; Έχεις χρόνο;')">🔊</button></td><td>Are you Greek? Do you have time?</td></tr>
+        <tr><td><b>αυτός / αυτή / αυτό</b> (he/she/it)</td><td><b>είναι</b></td><td><b>έχει</b></td><td>Αυτός είναι ο αρραβωνιαστικός μου. Έχει δύο αδέρφια.</td><td>He is my fiancé. He has two siblings.</td></tr>
+        <tr><td><b>εμείς</b> (we)</td><td><b>είμαστε</b></td><td><b>έχουμε</b></td><td>Είμαστε φίλοι. Έχουμε μάθημα σήμερα.</td><td>We are friends. We have a lesson today.</td></tr>
+        <tr><td><b>εσείς</b> (you pl./formal)</td><td><b>είστε</b></td><td><b>έχετε</b></td><td>Είστε από την Αθήνα; Έχετε παιδιά;</td><td>Are you from Athens? Do you have children?</td></tr>
+        <tr><td><b>αυτοί / αυτές / αυτά</b> (they)</td><td><b>είναι</b></td><td><b>έχουν</b></td><td>Είναι στην Ελλάδα. Έχουν μεγάλο σπίτι.</td><td>They are in Greece. They have a big house.</td></tr>
+      </table>
+
+      <h3>2.2 Οριστικό & Αόριστο Άρθρο + Τρία Γένη (Articles & 3 Noun Genders)</h3>
+      <div class="bilingual">
+        <div class="col-gr">
+          <span class="lang-tag tag-gr">Ελληνικά</span><br>
+          Κάθε ουσιαστικό στα ελληνικά έχει <b>ένα από τα 3 γένη</b> (αρσενικό, θηλυκό, ουδέτερο). Το άρθρο πρέπει να συμφωνεί πάντα με το γένος του ουσιαστικού:
+          <ul>
+            <li><b>Αρσενικό (ο / ένας):</b> συνήθως λήγει σε <b>-ος, -ας, -ης</b> (<i>ο φίλος, ο πατέρας, ο φοιτητής</i>).</li>
+            <li><b>Θηλυκό (η / μία):</b> συνήθως λήγει σε <b>-α, -η</b> (<i>η χώρα, η ταινία, η πόλη</i>).</li>
+            <li><b>Ουδέτερο (το / ένα):</b> συνήθως λήγει σε <b>-ο, -ι, -μα</b> (<i>το βιβλίο, το σπίτι, το όνομα</i>).</li>
+          </ul>
+          <b>Σημαντικό:</b> Στα ελληνικά βάζουμε οριστικό άρθρο και μπροστά από <b>ονόματα ανθρώπων</b> (<i>η Βανέσα, ο Νίκος</i>) και <b>χώρες/πόλεις</b> (<i>η Ελλάδα, η Αθήνα, το Ελ Σαλβαδόρ</i>).
+        </div>
+        <div class="col-en">
+          <span class="lang-tag tag-en">English</span><br>
+          Every Greek noun belongs to <b>one of 3 grammatical genders</b> (masculine, feminine, neuter). The article must always match the noun's gender:
+          <ul>
+            <li><b>Masculine (ο = the / ένας = a):</b> usually ends in <b>-ος, -ας, -ης</b> (<i>ο φίλος</i> = friend, <i>ο πατέρας</i> = father, <i>ο φοιτητής</i> = student).</li>
+            <li><b>Feminine (η = the / μία = a):</b> usually ends in <b>-α, -η</b> (<i>η χώρα</i> = country, <i>η ταινία</i> = movie, <i>η πόλη</i> = city).</li>
+            <li><b>Neuter (το = the / ένα = a):</b> usually ends in <b>-ο, -ι, -μα</b> (<i>το βιβλίο</i> = book, <i>το σπίτι</i> = house, <i>το όνομα</i> = name).</li>
+          </ul>
+          <b>Important:</b> Greek uses the definite article before <b>people's names</b> (<i>η Βανέσα, ο Νίκος</i>) and <b>countries/cities</b> (<i>η Ελλάδα, η Αθήνα, το Ελ Σαλβαδόρ</i>).
+        </div>
+      </div>
+      <div class="warn-box">
+        <div><div class="warn-title">⚠ Συχνά Λάθη (Ενότητα 2)</div>✘ <i>Είμαι ένας γιατρός.</i> → ✔ <b>Είμαι γιατρός.</b> (Δεν βάζουμε αόριστο άρθρο με επαγγέλματα).<br>✘ <i>Ο σπίτι</i> → ✔ <b>Το σπίτι</b> (τα ουσιαστικά σε -ι είναι σχεδόν πάντα ουδέτερα).</div>
+        <div><div class="warn-title">⚠ Common Mistakes (Unit 2)</div>✘ <i>Είμαι ένας γιατρός.</i> → ✔ <b>Είμαι γιατρός.</b> (Do NOT use 'a/an' before professions in Greek).<br>✘ <i>Ο σπίτι</i> → ✔ <b>Το σπίτι</b> (nouns ending in -ι are almost always neuter).</div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Άσκηση Ενότητας 2 (15 Ερωτήσεις • 1–15 & Α, Β, Γ, Δ)</h2>
+      <div id="u2-qs"></div>
+    </div>
+  </div>
+
+  <!-- ==================== UNIT 3 ==================== -->
+  <div id="u3" class="unit-sec">
+    <div class="card">
+      <h2>Ενότητα 3 – Αναλυτική Θεωρία: Αριθμοί (0–1000), Χώρες, Επαγγέλματα, Ερωτηματικά & Άρνηση</h2>
+
+      <h3>3.1 Αριθμοί 0–1000 (Numbers 0–1000)</h3>
+      <div class="bilingual">
+        <div class="col-gr">
+          <span class="lang-tag tag-gr">Ελληνικά</span><br>
+          Για να φτιάξουμε μεγάλους αριθμούς, απλώς βάζουμε στη σειρά <b>εκατοντάδες + δεκάδες + μονάδες</b> (χωρίς «και»):
+          <ul>
+            <li>25 = <b>είκοσι πέντε</b></li>
+            <li>150 = <b>εκατόν πενήντα</b> (προσοχή: το 100 σκέτο είναι <i>εκατό</i>, αλλά 101–199 παίρνει -ν: <i>εκατόν</i>!)</li>
+            <li>384 = <b>τριακόσια ογδόντα τέσσερα</b></li>
+          </ul>
+        </div>
+        <div class="col-en">
+          <span class="lang-tag tag-en">English</span><br>
+          To build bigger numbers, simply place <b>hundreds + tens + ones</b> in order (no word for "and"):
+          <ul>
+            <li>25 = <b>είκοσι πέντε</b> (twenty five)</li>
+            <li>150 = <b>εκατόν πενήντα</b> (note: 100 alone is <i>εκατό</i>, but 101–199 adds -ν: <i>εκατόν</i>!)</li>
+            <li>384 = <b>τριακόσια ογδόντα τέσσερα</b> (three hundred eighty four)</li>
+          </ul>
+        </div>
+      </div>
+      <table>
+        <tr><th>0–10</th><th>11–20</th><th>Δεκάδες (20–90)</th><th>Εκατοντάδες (100–1000)</th></tr>
+        <tr><td>0 μηδέν • 1 ένα</td><td>11 έντεκα • 12 δώδεκα</td><td>20 είκοσι • 30 τριάντα</td><td>100 εκατό • 200 διακόσια</td></tr>
+        <tr><td>2 δύο • 3 τρία</td><td>13 δεκατρία • 14 δεκατέσσερα</td><td>40 σαράντα • 50 πενήντα</td><td>300 τριακόσια • 400 τετρακόσια</td></tr>
+        <tr><td>4 τέσσερα • 5 πέντε</td><td>15 δεκαπέντε • 16 δεκαέξι</td><td>60 εξήντα • 70 εβδομήντα</td><td>500 πεντακόσια • 600 εξακόσια</td></tr>
+        <tr><td>6 έξι • 7 επτά</td><td>17 δεκαεπτά • 18 δεκαοκτώ</td><td>80 ογδόντα • 90 ενενήντα</td><td>700 επτακόσια • 800 οκτακόσια</td></tr>
+        <tr><td>8 οκτώ • 9 εννέα • 10 δέκα</td><td>19 δεκαεννέα • 20 είκοσι</td><td><button class="speak-btn" onclick="speak('είκοσι, τριάντα, σαράντα, πενήντα, εβδομήντα, ογδόντα')">🔊 Άκουσε</button></td><td>900 εννιακόσια • 1000 χίλια</td></tr>
+      </table>
+
+      <h3>3.2 Χώρες, Εθνικότητες & Επαγγέλματα (Countries, Nationalities & Professions)</h3>
+      <div class="bilingual">
+        <div class="col-gr">
+          <span class="lang-tag tag-gr">Ελληνικά</span><br>
+          <ul>
+            <li><b>Χώρες & Εθνικότητες</b> γράφονται με <b>ΚΕΦΑΛΑΙΟ</b> αρχικό: <i>η Ελλάδα, ο Έλληνας, η Ελληνίδα, η Γαλλία, ο Γάλλος, η Γαλλίδα</i>.</li>
+            <li><b>Γλώσσες</b> γράφονται με <b>πεζό</b> αρχικό: <i>ελληνικά, ισπανικά, αγγλικά, γαλλικά</i>.</li>
+            <li><b>Επαγγέλματα:</b> Πολλά επαγγέλματα σε <b>-ος</b> έχουν ίδιο τύπο για άντρες και γυναίκες — αλλάζει μόνο το άρθρο: <i>ο γιατρός / η γιατρός, ο δικηγόρος / η δικηγόρος, ο δημοσιογράφος / η δημοσιογράφος</i>.</li>
+          </ul>
+        </div>
+        <div class="col-en">
+          <span class="lang-tag tag-en">English</span><br>
+          <ul>
+            <li><b>Countries & Nationalities</b> are <b>CAPITALIZED</b>: <i>η Ελλάδα</i> (Greece), <i>ο Έλληνας / η Ελληνίδα</i> (Greek man/woman), <i>η Γαλλία</i> (France), <i>ο Γάλλος / η Γαλλίδα</i>.</li>
+            <li><b>Languages</b> are written in <b>lowercase</b>: <i>ελληνικά, ισπανικά, αγγλικά, γαλλικά</i>.</li>
+            <li><b>Professions:</b> Many professions ending in <b>-ος</b> stay the same for men & women — only the article changes: <i>ο/η γιατρός</i> (doctor), <i>ο/η δικηγόρος</i> (lawyer), <i>ο/η δημοσιογράφος</i> (journalist).</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>3.3 Ερωτηματικές Λέξεις & Άρνηση «δεν» vs «όχι»</h3>
+      <div class="bilingual">
+        <div class="col-gr">
+          <span class="lang-tag tag-gr">Ελληνικά</span><br>
+          <b>Ερωτηματικές λέξεις:</b> <i>Τι;</i> (What?), <i>Πού;</i> (Where?), <i>Πώς;</i> (How?), <i>Ποιος/Ποια/Ποιο;</i> (Who/Which?), <i>Πόσο/Πόσα;</i> (How much/many?), <i>Πότε;</i> (When?).<br>
+          <b>Προσοχή στο ερωτηματικό:</b> Στα ελληνικά το ερωτηματικό είναι το <b>;</b> (όχι ?).<br>
+          <b>Άρνηση:</b> Βάζουμε <b>δεν</b> πάντα ακριβώς <b>πριν από το ρήμα</b> (<i>Δεν καταλαβαίνω. Δεν μένει στο Παρίσι.</i>). Το <b>όχι</b> χρησιμοποιείται μόνο ως σκέτη απάντηση (<i>Όχι, ευχαριστώ.</i>).
+        </div>
+        <div class="col-en">
+          <span class="lang-tag tag-en">English</span><br>
+          <b>Question words:</b> <i>Τι;</i> (What?), <i>Πού;</i> (Where?), <i>Πώς;</i> (How?), <i>Ποιος/Ποια/Ποιο;</i> (Who/Which?), <i>Πόσο/Πόσα;</i> (How much/many?), <i>Πότε;</i> (When?).<br>
+          <b>Question mark tip:</b> The Greek question mark is the semicolon <b>;</b> (not ?).<br>
+          <b>Negation:</b> Always place <b>δεν</b> right <b>before the verb</b> (<i>Δεν καταλαβαίνω</i> = I don't understand. <i>Δεν μένει στο Παρίσι</i> = She doesn't live in Paris). Use <b>όχι</b> only for standalone "No" (<i>Όχι, ευχαριστώ</i> = No, thank you).
+        </div>
+      </div>
+      <div class="warn-box">
+        <div><div class="warn-title">⚠ Συχνά Λάθη (Ενότητα 3)</div>✘ <i>Όχι καταλαβαίνω.</i> → ✔ <b>Δεν καταλαβαίνω.</b><br>✘ <i>Που</i> (χωρίς τόνο) vs ✔ <b>Πού;</b> (με τόνο = Where?).</div>
+        <div><div class="warn-title">⚠ Common Mistakes (Unit 3)</div>✘ <i>Όχι καταλαβαίνω.</i> → ✔ <b>Δεν καταλαβαίνω.</b> (Never put 'όχι' before a verb!)<br>✘ <i>Που</i> (no stress = that/who) vs ✔ <b>Πού;</b> (with stress = Where?).</div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Άσκηση Ενότητας 3 (15 Ερωτήσεις • 1–15 & Α, Β, Γ, Δ)</h2>
+      <div id="u3-qs"></div>
+    </div>
+  </div>
+
+  <!-- ==================== UNIT 4 ==================== -->
+  <div id="u4" class="unit-sec">
+    <div class="card">
+      <h2>Ενότητα 4 – Αναλυτική Θεωρία: Ρήματα Α' (-ω) & Β' (-άω/-ώ), Μέρες, Μήνες, Εποχές, Ώρα & Ρουτίνα</h2>
+
+      <h3>4.1 Ενεστώτας: Α' Συζυγία (-ω) vs Β' Συζυγία (-άω / -ώ)</h3>
+      <div class="bilingual">
+        <div class="col-gr">
+          <span class="lang-tag tag-gr">Ελληνικά</span><br>
+          Στα ελληνικά υπάρχουν δύο μεγάλες ομάδες ρημάτων στον Ενεστώτα:
+          <ul>
+            <li><b>Α' Συζυγία (-ω):</b> Ο τόνος <b>δεν</b> πέφτει στην κατάληξη -ω (<i>μ<b>έ</b>νω, δουλ<b>ε</b>ύω, διαβ<b>ά</b>ζω, βλ<b>έ</b>πω, γρ<b>ά</b>φω, θ<b>έ</b>λω, ξ<b>έ</b>ρω, κ<b>ά</b>νω</i>). Καταλήξεις: <b>-ω, -εις, -ει, -ουμε, -ετε, -ουν</b>.</li>
+            <li><b>Β' Συζυγία (-άω / -ώ):</b> Ο τόνος πέφτει στη <b>λήγουσα (-άω/-ώ)</b> (<i>μιλ<b>ά</b>ω, αγαπ<b>ά</b>ω, ρωτ<b>ά</b>ω, ξυπν<b>ά</b>ω, περν<b>ά</b>ω</i>). Καταλήξεις: <b>-άω, -άς, -άει, -άμε, -άτε, -άνε</b>.</li>
+          </ul>
+        </div>
+        <div class="col-en">
+          <span class="lang-tag tag-en">English</span><br>
+          Modern Greek has two main verb groups in the Present Tense:
+          <ul>
+            <li><b>Group A (-ω):</b> The stress is <b>NOT</b> on the final -ω (<i>μ<b>έ</b>νω</i> live, <i>δουλ<b>ε</b>ύω</i> work, <i>διαβ<b>ά</b>ζω</i> read, <i>βλ<b>έ</b>πω</i> watch, <i>γρ<b>ά</b>φω</i> write). Endings: <b>-ω, -εις, -ει, -ουμε, -ετε, -ουν</b>.</li>
+            <li><b>Group B (-άω / -ώ):</b> The stress falls on the <b>ending (-άω/-ώ)</b> (<i>μιλ<b>ά</b>ω</i> speak, <i>αγαπ<b>ά</b>ω</i> love, <i>ρωτ<b>ά</b>ω</i> ask, <i>ξυπν<b>ά</b>ω</i> wake up, <i>περν<b>ά</b>ω</i> spend time). Endings: <b>-άω, -άς, -άει, -άμε, -άτε, -άνε</b>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <table>
+        <tr><th>Πρόσωπο</th><th>Α' (-ω): δουλεύω (work)</th><th>Β' (-άω): μιλάω (speak)</th><th>Β' (-άω): αγαπάω (love)</th><th>Translation (EN)</th></tr>
+        <tr><td><b>εγώ</b></td><td>δουλεύ<b>ω</b></td><td>μιλ<b>άω</b></td><td>αγαπ<b>άω</b></td><td>I work / speak / love</td></tr>
+        <tr><td><b>εσύ</b></td><td>δουλεύ<b>εις</b></td><td>μιλ<b>άς</b></td><td>αγαπ<b>άς</b></td><td>you (sg.) work / speak / love</td></tr>
+        <tr><td><b>αυτός/ή/ό</b></td><td>δουλεύ<b>ει</b></td><td>μιλ<b>άει</b></td><td>αγαπ<b>άει</b></td><td>he/she/it works / speaks / loves</td></tr>
+        <tr><td><b>εμείς</b></td><td>δουλεύ<b>ουμε</b></td><td>μιλ<b>άμε</b></td><td>αγαπ<b>άμε</b></td><td>we work / speak / love</td></tr>
+        <tr><td><b>εσείς</b></td><td>δουλεύ<b>ετε</b></td><td>μιλ<b>άτε</b></td><td>αγαπ<b>άτε</b></td><td>you (pl./formal) work / speak / love</td></tr>
+        <tr><td><b>αυτοί/ές/ά</b></td><td>δουλεύ<b>ουν</b></td><td>μιλ<b>άνε</b></td><td>αγαπ<b>άνε</b></td><td>they work / speak / love</td></tr>
+      </table>
+
+      <h3>4.2 Μέρες, Μήνες, Εποχές, Ώρα & Καθημερινή Ρουτίνα</h3>
+      <div class="bilingual">
+        <div class="col-gr">
+          <span class="lang-tag tag-gr">Ελληνικά</span><br>
+          <ul>
+            <li><b>Μέρες:</b> Δευτέρα, Τρίτη, Τετάρτη, Πέμπτη, Παρασκευή (θηλυκά → <i>την Τρίτη</i>), Σάββατο (ουδέτερο → <i>το Σάββατο</i>), Κυριακή (<i>την Κυριακή</i>).</li>
+            <li><b>Εποχές:</b> η άνοιξη, το καλοκαίρι, το φθινόπωρο, ο χειμώνας.</li>
+            <li><b>Ώρα (Τι ώρα είναι;):</b> 8:00 = <i>οκτώ ακριβώς</i> • 8:15 = <i>οκτώ και τέταρτο</i> • 8:30 = <i>οκτώ και μισή</i> • 8:45 = <i>εννέα παρά τέταρτο</i>.</li>
+            <li><b>«Στις» + ώρα:</b> Για να πούμε <i>πότε</i> κάνουμε κάτι, χρησιμοποιούμε <b>στις</b> (πληθυντικός): <i>Ξυπνάω <b>στις</b> επτά και μισή. Δουλεύω <b>στις</b> εννέα.</i> (Μόνο για τη 1:00 λέμε <b>στη μία</b>!).</li>
+          </ul>
+        </div>
+        <div class="col-en">
+          <span class="lang-tag tag-en">English</span><br>
+          <ul>
+            <li><b>Days:</b> Δευτέρα (Mon), Τρίτη (Tue), Τετάρτη (Wed), Πέμπτη (Thu), Παρασκευή (Fri) — feminine (<i>την Τρίτη</i> = on Tuesday); Σάββατο (Sat) — neuter (<i>το Σάββατο</i>); Κυριακή (Sun) — feminine (<i>την Κυριακή</i>).</li>
+            <li><b>Seasons:</b> η άνοιξη (spring), το καλοκαίρι (summer), το φθινόπωρο (autumn), ο χειμώνας (winter).</li>
+            <li><b>Telling Time (What time is it?):</b> 8:00 = <i>οκτώ ακριβώς</i> (sharp) • 8:15 = <i>οκτώ και τέταρτο</i> (quarter past) • 8:30 = <i>οκτώ και μισή</i> (half past) • 8:45 = <i>εννέα παρά τέταρτο</i> (quarter to 9).</li>
+            <li><b>"At" + time:</b> Use <b>στις</b> for 2:00–12:00 (<i>Ξυπνάω <b>στις</b> επτά και μισή</i> = I wake up at 7:30). Only for 1:00 use singular <b>στη μία</b>!</li>
+          </ul>
+        </div>
+      </div>
+      <div class="warn-box">
+        <div><div class="warn-title">⚠ Συχνά Λάθη (Ενότητα 4)</div>✘ <i>Στην Τρίτη έχω μάθημα.</i> → ✔ <b>Την Τρίτη έχω μάθημα.</b> (Χωρίς «σε» στις μέρες!).<br>✘ <i>Στο δέκα ξυπνάω.</i> → ✔ <b>Στις δέκα ξυπνάω.</b></div>
+        <div><div class="warn-title">⚠ Common Mistakes (Unit 4)</div>✘ <i>Στην Τρίτη έχω μάθημα.</i> → ✔ <b>Την Τρίτη έχω μάθημα.</b> (No preposition 'σε' with days of the week!).<br>✘ <i>Στο δέκα</i> → ✔ <b>Στις δέκα</b> (always plural 'στις' for hours 2–12).</div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Άσκηση Ενότητας 4 (15 Ερωτήσεις • 1–15 & Α, Β, Γ, Δ)</h2>
+      <div id="u4-qs"></div>
+    </div>
+  </div>
+
+  <!-- ==================== UNIT 5 ==================== -->
+  <div id="u5" class="unit-sec">
+    <div class="card">
+      <h2>Ενότητα 5 – Αναλυτική Θεωρία: Κανόνες Πληθυντικού, Χρώματα & Κτητικές Αντωνυμίες</h2>
+
+      <h3>5.1 Βασικοί Κανόνες Πληθυντικού (Basic Plural Rules – Nominative)</h3>
+      <div class="bilingual">
+        <div class="col-gr">
+          <span class="lang-tag tag-gr">Ελληνικά</span><br>
+          Στον πληθυντικό αλλάζουν <b>ταυτόχρονα</b> το άρθρο, το επίθετο και το ουσιαστικό:
+          <ul>
+            <li><b>Αρσενικά σε -ος:</b> <i>ο → <b>οι</b></i> και <i>-ος → <b>-οι</b></i> (<i>ο καλός φίλος → <b>οι καλοί φίλοι</b></i>).</li>
+            <li><b>Θηλυκά σε -α / -η:</b> <i>η → <b>οι</b></i> και <i>-α/-η → <b>-ες</b></i> (<i>η ωραία ταινία → <b>οι ωραίες ταινίες</b></i>, <i>η χώρα → <b>οι χώρες</b></i>).</li>
+            <li><b>Ουδέτερα σε -ο:</b> <i>το → <b>τα</b></i> και <i>-ο → <b>-α</b></i> (<i>το μεγάλο βιβλίο → <b>τα μεγάλα βιβλία</b></i>).</li>
+            <li><b>Ουδέτερα σε -ι:</b> <i>το → <b>τα</b></i> και <i>-ι → <b>-ια</b></i> (<i>το σπίτι → <b>τα σπίτια</b></i>, <i>το ταξίδι → <b>τα ταξίδια</b></i>).</li>
+          </ul>
+        </div>
+        <div class="col-en">
+          <span class="lang-tag tag-en">English</span><br>
+          In the plural, the <b>article, adjective, and noun ALL change together</b>:
+          <ul>
+            <li><b>Masculine in -ος:</b> <i>ο → <b>οι</b></i> and <i>-ος → <b>-οι</b></i> (<i>ο καλός φίλος → <b>οι καλοί φίλοι</b></i> = the good friends).</li>
+            <li><b>Feminine in -α / -η:</b> <i>η → <b>οι</b></i> and <i>-α/-η → <b>-ες</b></i> (<i>η ωραία ταινία → <b>οι ωραίες ταινίες</b></i> = the nice movies).</li>
+            <li><b>Neuter in -ο:</b> <i>το → <b>τα</b></i> and <i>-ο → <b>-α</b></i> (<i>το μεγάλο βιβλίο → <b>τα μεγάλα βιβλία</b></i> = the big books).</li>
+            <li><b>Neuter in -ι:</b> <i>το → <b>τα</b></i> and <i>-ι → <b>-ια</b></i> (<i>το σπίτι → <b>τα σπίτια</b></i> = the houses, <i>το ταξίδι → <b>τα ταξίδια</b></i> = the trips).</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>5.2 Χρώματα & Κτητικές Αντωνυμίες (Colors & Possessive Pronouns)</h3>
+      <div class="bilingual">
+        <div class="col-gr">
+          <span class="lang-tag tag-gr">Ελληνικά</span><br>
+          <b>Χρώματα (2 κατηγορίες):</b>
+          <ul>
+            <li><b>Κλιτά (αλλάζουν γένος/αριθμό):</b> <i>κόκκινος/-η/-ο</i> (red), <i>πράσινος/-η/-ο</i> (green), <i>κίτρινος/-η/-ο</i> (yellow), <i>άσπρος/-η/-ο</i> (white), <i>μαύρος/-η/-ο</i> (black).</li>
+            <li><b>Άκλιτα (ΔΕΝ αλλάζουν ποτέ!):</b> <b>μπλε</b> (blue), <b>γκρι</b> (grey), <b>καφέ</b> (brown), <b>ροζ</b> (pink), <b>μωβ</b> (purple), <b>πορτοκαλί</b> (orange). Π.χ. <i>ο μπλε καναπές, η μπλε τσάντα, τα μπλε βιβλία</i>!</li>
+          </ul>
+          <b>Κτητικές Αντωνυμίες (μου, σου, του, της, μας, σας, τους):</b><br>
+          Μπαίνουν <b>ΠΑΝΤΑ ΜΕΤΑ</b> το ουσιαστικό, και το ουσιαστικό <b>κρατάει το άρθρο του</b>: <i><b>το</b> βιβλίο <b>μου</b>, <b>η</b> μητέρα <b>του</b>, <b>το</b> ταξίδι <b>μας</b></i>.
+        </div>
+        <div class="col-en">
+          <span class="lang-tag tag-en">English</span><br>
+          <b>Colors (2 groups):</b>
+          <ul>
+            <li><b>Declinable (agree with gender/number):</b> <i>κόκκινος/-η/-ο</i> (red), <i>πράσινος/-η/-ο</i> (green), <i>κίτρινος/-η/-ο</i> (yellow), <i>άσπρος/-η/-ο</i> (white), <i>μαύρος/-η/-ο</i> (black).</li>
+            <li><b>Indeclinable (NEVER change!):</b> <b>μπλε</b> (blue), <b>γκρι</b> (grey), <b>καφέ</b> (brown), <b>ροζ</b> (pink), <b>μωβ</b> (purple), <b>πορτοκαλί</b> (orange). E.g., <i>ο μπλε καναπές, η μπλε τσάντα, τα μπλε βιβλία</i>!</li>
+          </ul>
+          <b>Possessive Pronouns (my, your, his, her, our, your, their):</b><br>
+          They ALWAYS come <b>AFTER</b> the noun, and the noun <b>keeps its definite article</b>: <i><b>το</b> βιβλίο <b>μου</b></i> (my book), <i><b>η</b> μητέρα <b>του</b></i> (his mother), <i><b>το</b> ταξίδι <b>μας</b></i> (our trip).
+        </div>
+      </div>
+
+      <table>
+        <tr><th>Κτητική Αντωνυμία</th><th>English</th><th>Παράδειγμα (Greek)</th><th>Translation (English)</th></tr>
+        <tr><td><b>μου</b></td><td>my</td><td>ο αρραβωνιαστικός μου <button class="speak-btn" onclick="speak('ο αρραβωνιαστικός μου')">🔊</button></td><td>my fiancé</td></tr>
+        <tr><td><b>σου</b></td><td>your (sg.)</td><td>το βιβλίο σου</td><td>your book</td></tr>
+        <tr><td><b>του</b></td><td>his / its</td><td>η μητέρα του</td><td>his mother</td></tr>
+        <tr><td><b>της</b></td><td>her</td><td>η φίλη της</td><td>her female friend</td></tr>
+        <tr><td><b>μας</b></td><td>our</td><td>το ταξίδι μας</td><td>our trip</td></tr>
+        <tr><td><b>σας</b></td><td>your (pl./formal)</td><td>το σπίτι σας</td><td>your house</td></tr>
+        <tr><td><b>τους</b></td><td>their</td><td>τα παιδιά τους</td><td>their children</td></tr>
+      </table>
+
+      <div class="warn-box">
+        <div><div class="warn-title">⚠ Συχνά Λάθη (Ενότητα 5)</div>✘ <i>μου βιβλίο</i> ή <i>βιβλίο μου</i> → ✔ <b>το βιβλίο μου</b> (πάντα με άρθρο + κτητικό στο τέλος).<br>✘ <i>τα μπλέα βιβλία</i> → ✔ <b>τα μπλε βιβλία</b> (το «μπλε» είναι άκλιτο!).</div>
+        <div><div class="warn-title">⚠ Common Mistakes (Unit 5)</div>✘ <i>μου βιβλίο</i> or <i>βιβλίο μου</i> → ✔ <b>το βιβλίο μου</b> (always definite article + possessive at the end).<br>✘ Changing <i>μπλε / γκρι / καφέ</i> → ✔ They NEVER change!</div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Άσκηση Ενότητας 5 (15 Ερωτήσεις • 1–15 & Α, Β, Γ, Δ)</h2>
+      <div id="u5-qs"></div>
+    </div>
+  </div>
+
+  <!-- ==================== SPEAKING TAB ==================== -->
+  <div id="sp" class="unit-sec">
+    <div class="card">
+      <h2>Προφορική Εξάσκηση A1 (Αριθμημένα Κουτιά 1–10)</h2>
+      <p>Διάλεξε έναν αριθμό (1–10) για προφορική απάντηση κατά τη διάρκεια του μαθήματος!</p>
+      <div class="sp-grid" id="sp-grid"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const L = ["Α", "Β", "Γ", "Δ"];
+let score = 0;
+const totalQs = 75;
+const solved = new Set();
+
+function speak(txt) {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(txt);
+    u.lang = 'el-GR';
+    u.rate = 0.9;
+    window.speechSynthesis.speak(u);
+  }
+}
+
+function openUnit(id, btn) {
+  document.querySelectorAll('.unit-sec').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateScore() {
+  document.getElementById('score-lbl').innerText = `Βαθμολογία: ${score} / ${totalQs}`;
+  document.getElementById('prog-fill').style.width = Math.round((score / totalQs) * 100) + '%';
+}
+
+const data = {
+  u1: [
+    { q: "Πώς προφέρεται το 'αι' στη λέξη 'ναι';", en: "(pronunciation of αι)", opts: ["e (pet)", "i (see)", "a (car)", "o (hot)"], ans: 0 },
+    { q: "Πώς προφέρεται το 'ει' στη λέξη 'είμαι';", en: "(pronunciation of ει)", opts: ["e", "ee (see)", "ei", "o"], ans: 1 },
+    { q: "Πώς προφέρεται το 'ου' στη λέξη 'πού';", en: "(pronunciation of ου)", opts: ["o", "a", "oo (food)", "u (cup)"], ans: 2 },
+    { q: "Πώς προφέρεται το 'μπ' στη λέξη 'μπαμπάς';", en: "(start of word)", opts: ["m", "p", "v", "b"], ans: 3 },
+    { q: "Πώς προφέρεται το 'ντ' στη λέξη 'ντομάτα';", en: "(start of word)", opts: ["d", "n", "t", "th"], ans: 0 },
+    { q: "Πώς προφέρεται το 'ευ' στη λέξη 'ευχαριστώ';", en: "(before χ)", opts: ["ev", "ef", "eu", "af"], ans: 1 },
+    { q: "Πώς προφέρεται το 'αυ' στη λέξη 'αύριο';", en: "(before ρ)", opts: ["af", "ef", "av", "au"], ans: 2 },
+    { q: "Πώς προφέρεται το γράμμα 'Β β';", en: "(beta)", opts: ["b", "p", "f", "v"], ans: 3 },
+    { q: "Πώς προφέρεται το γράμμα 'Δ δ';", en: "(delta)", opts: ["th (this)", "d (dog)", "t (top)", "z (zoo)"], ans: 0 },
+    { q: "Πώς προφέρεται το 'γκ' στη λέξη 'γκρι';", en: "(grey)", opts: ["k", "g (go)", "gh", "n"], ans: 1 },
+    { q: "Πού μπαίνει σωστά ο τόνος στη λέξη 'είμαι';", en: "(stress on diphthong)", opts: ["έιμαι", "ειμαί", "είμαι", "ειμάι"], ans: 2 },
+    { q: "Πώς χαιρετάμε το απόγευμα/βράδυ όταν φτάνουμε;", en: "(Good evening)", opts: ["Καλημέρα", "Καληνύχτα", "Αντίο", "Καλησπέρα"], ans: 3 },
+    { q: "Πώς χαιρετάμε τους γονείς του αρραβωνιαστικού (ευγενικά);", en: "(Formal hello)", opts: ["Γεια σας", "Γεια σου", "Τι κάνεις;", "Τα λέμε"], ans: 0 },
+    { q: "Πώς λέμε 'Nice to meet you';", en: "(Introduction)", opts: ["Πώς σε λένε;", "Χάρηκα πολύ", "Συγγνώμη", "Παρακαλώ"], ans: 1 },
+    { q: "Πώς λέμε 'My name is Vanesa';", en: "(Self-intro)", opts: ["Είμαι Βανέσα σου.", "Σου λένε Βανέσα.", "Με λένε Βανέσα.", "Σε λένε Βανέσα."], ans: 2 }
+  ],
+  u2: [
+    { q: "Εγώ ___ από το Ελ Σαλβαδόρ.", en: "(am)", opts: ["είμαι", "είσαι", "είναι", "είμαστε"], ans: 0 },
+    { q: "Εσύ ___ πολύ καλός φίλος.", en: "(are)", opts: ["είμαι", "είσαι", "είναι", "είστε"], ans: 1 },
+    { q: "Εμείς ___ στην Αθήνα.", en: "(are)", opts: ["είναι", "είστε", "είμαστε", "είμαι"], ans: 2 },
+    { q: "Εσείς ___ από την Ελλάδα;", en: "(are - formal/pl.)", opts: ["είμαστε", "είσαι", "είμαι", "είστε"], ans: 3 },
+    { q: "Εγώ ___ ένα ωραίο βιβλίο.", en: "(have)", opts: ["έχω", "έχεις", "έχει", "έχουμε"], ans: 0 },
+    { q: "Ο αρραβωνιαστικός μου ___ δύο αδέρφια.", en: "(has)", opts: ["έχω", "έχει", "έχουν", "έχετε"], ans: 1 },
+    { q: "Αυτοί ___ ένα μεγάλο σπίτι.", en: "(have)", opts: ["έχει", "έχουμε", "έχουν", "έχετε"], ans: 2 },
+    { q: "Εμείς ___ μάθημα ελληνικών σήμερα.", en: "(have)", opts: ["έχετε", "έχουν", "έχει", "έχουμε"], ans: 3 },
+    { q: "Διάλεξε το σωστό οριστικό άρθρο: ___ φίλος", en: "(the friend - masc.)", opts: ["ο", "η", "το", "ένας"], ans: 0 },
+    { q: "Διάλεξε το σωστό οριστικό άρθρο: ___ χώρα", en: "(the country - fem.)", opts: ["ο", "η", "το", "μία"], ans: 1 },
+    { q: "Διάλεξε το σωστό οριστικό άρθρο: ___ βιβλίο", en: "(the book - neut.)", opts: ["ο", "η", "το", "ένα"], ans: 2 },
+    { q: "Διάλεξε το σωστό οριστικό άρθρο: ___ σπίτι", en: "(the house - neut.)", opts: ["ο", "η", "οι", "το"], ans: 3 },
+    { q: "Διάλεξε το αόριστο άρθρο: ___ καφές", en: "(a coffee - masc.)", opts: ["ένας", "μία", "ένα", "ο"], ans: 0 },
+    { q: "Διάλεξε το αόριστο άρθρο: ___ ταινία", en: "(a movie - fem.)", opts: ["ένας", "μία", "ένα", "η"], ans: 1 },
+    { q: "Διάλεξε τη σωστή πρόταση για επάγγελμα:", en: "(I am a doctor)", opts: ["Είμαι ένας γιατρός.", "Έχω γιατρός.", "Είμαι γιατρός.", "Είσαι γιατρός (εγώ)."], ans: 2 }
+  ],
+  u3: [
+    { q: "Ποιος αριθμός είναι το 'εβδομήντα';", en: "(70)", opts: ["70", "17", "700", "60"], ans: 0 },
+    { q: "Ποιος αριθμός είναι το 'τριακόσια πενήντα';", en: "(350)", opts: ["315", "350", "530", "305"], ans: 1 },
+    { q: "Πώς λέμε το 1000 στα ελληνικά;", en: "(1000)", opts: ["εκατό", "εκατόν δέκα", "χίλια", "πεντακόσια"], ans: 2 },
+    { q: "Η μητέρα του είναι από την Ελλάδα. Είναι ___.", en: "(Greek woman)", opts: ["Έλληνας", "ελληνικά", "Ελλάδα", "Ελληνίδα"], ans: 3 },
+    { q: "Ο φίλος μου είναι από τη Γαλλία. Είναι ___.", en: "(French man)", opts: ["Γάλλος", "Γαλλίδα", "γαλλικά", "Γαλλία"], ans: 0 },
+    { q: "Τι σημαίνει 'ο δικηγόρος';", en: "(profession)", opts: ["doctor", "lawyer", "teacher", "engineer"], ans: 1 },
+    { q: "Τι σημαίνει 'η δημοσιογράφος';", en: "(profession)", opts: ["doctor", "lawyer", "journalist", "student"], ans: 2 },
+    { q: "___ μένεις; (Where do you live?)", en: "(Where)", opts: ["Πότε", "Πώς", "Τι", "Πού"], ans: 3 },
+    { q: "___ πας στην Ελλάδα; (When are you going?)", en: "(When)", opts: ["Πότε", "Πού", "Ποιος", "Πόσο"], ans: 0 },
+    { q: "___ κάνει αυτό το βιβλίο; (How much?)", en: "(How much)", opts: ["Πώς", "Πόσο", "Πότε", "Πού"], ans: 1 },
+    { q: "___ είναι αυτός ο κύριος; (Who is...?)", en: "(Who)", opts: ["Τι", "Πώς", "Ποιος", "Πού"], ans: 2 },
+    { q: "___ σε λένε; (What is your name? / How...)", en: "(How)", opts: ["Πού", "Πότε", "Πόσο", "Πώς"], ans: 3 },
+    { q: "Πώς λέμε 'I don't understand';", en: "(Negation with δεν)", opts: ["Δεν καταλαβαίνω.", "Όχι καταλαβαίνω.", "Μη καταλαβαίνω.", "Εγώ όχι καταλαβαίνω."], ans: 0 },
+    { q: "Πώς λέμε 'She does not live in Paris';", en: "(Negation)", opts: ["Όχι μένει στο Παρίσι.", "Δεν μένει στο Παρίσι.", "Μη μένει στο Παρίσι.", "Δεν είμαι στο Παρίσι."], ans: 1 },
+    { q: "Πώς απαντάμε 'No, thank you';", en: "(No)", opts: ["Δεν, ευχαριστώ.", "Μη, ευχαριστώ.", "Όχι, ευχαριστώ.", "Ναι, ευχαριστώ."], ans: 2 }
+  ],
+  u4: [
+    { q: "Εγώ ___ από το σπίτι. (work - Group A)", en: "(δουλεύω)", opts: ["δουλεύω", "δουλεύεις", "δουλεύει", "δουλεύουμε"], ans: 0 },
+    { q: "Εσύ ___ ελληνικά πολύ καλά! (speak - Group B)", en: "(μιλάω)", opts: ["μιλάω", "μιλάς", "μιλάει", "μιλάμε"], ans: 1 },
+    { q: "Η Βανέσα ___ τα ταξίδια. (loves - Group B)", en: "(αγαπάω)", opts: ["αγαπάω", "αγαπάς", "αγαπάει", "αγαπάμε"], ans: 2 },
+    { q: "Εμείς ___ πολλές ερωτήσεις. (ask - Group B)", en: "(ρωτάω)", opts: ["ρωτάτε", "ρωτάω", "ρωτάει", "ρωτάμε"], ans: 3 },
+    { q: "Εσείς ___ ωραία στην Ελλάδα; (spend time - Group B)", en: "(περνάω)", opts: ["περνάτε", "περνάμε", "περνάς", "περνάει"], ans: 0 },
+    { q: "Αυτοί ___ ταινίες το βράδυ. (watch - Group A)", en: "(βλέπω)", opts: ["βλέπω", "βλέπουν", "βλέπει", "βλέπουμε"], ans: 1 },
+    { q: "Εγώ ___ στις επτά και μισή. (wake up - Group B)", en: "(ξυπνάω)", opts: ["ξυπνάς", "ξυπνάει", "ξυπνάω", "ξυπνάμε"], ans: 2 },
+    { q: "Ποια μέρα είναι πριν από την Παρασκευή;", en: "(Thursday)", opts: ["Δευτέρα", "Τρίτη", "Τετάρτη", "Πέμπτη"], ans: 3 },
+    { q: "Ποια μέρα είναι 'Wednesday';", en: "(Wednesday)", opts: ["Τετάρτη", "Τρίτη", "Πέμπτη", "Κυριακή"], ans: 0 },
+    { q: "Ποια εποχή είναι 'Spring';", en: "(Spring)", opts: ["ο χειμώνας", "η άνοιξη", "το καλοκαίρι", "το φθινόπωρο"], ans: 1 },
+    { q: "Ποια εποχή είναι 'Autumn / Fall';", en: "(Autumn)", opts: ["η άνοιξη", "ο χειμώνας", "το φθινόπωρο", "το καλοκαίρι"], ans: 2 },
+    { q: "Ποιος μήνας είναι 'August';", en: "(August)", opts: ["Ιούνιος", "Ιούλιος", "Απρίλιος", "Αύγουστος"], ans: 3 },
+    { q: "Πώς λέμε 8:30 στα ελληνικά;", en: "(8:30)", opts: ["οκτώ και μισή", "οκτώ και τέταρτο", "οκτώ παρά τέταρτο", "οκτώ ακριβώς"], ans: 0 },
+    { q: "Πώς λέμε 9:15 στα ελληνικά;", en: "(9:15)", opts: ["εννέα και μισή", "εννέα και τέταρτο", "εννέα παρά τέταρτο", "δέκα παρά τέταρτο"], ans: 1 },
+    { q: "Πώς λέμε 'at 10 o'clock';", en: "(at 10:00)", opts: ["στο δέκα", "την δέκα", "στις δέκα", "στον δέκα"], ans: 2 }
+  ],
+  u5: [
+    { q: "Πληθυντικός: ο φίλος → ___", en: "(the friends - masc.)", opts: ["οι φίλοι", "οι φίλες", "τα φίλα", "ο φίλοι"], ans: 0 },
+    { q: "Πληθυντικός: η χώρα → ___", en: "(the countries - fem.)", opts: ["οι χώροι", "οι χώρες", "τα χώρα", "η χώρες"], ans: 1 },
+    { q: "Πληθυντικός: το βιβλίο → ___", en: "(the books - neut.)", opts: ["οι βιβλίοι", "οι βιβλίες", "τα βιβλία", "το βιβλία"], ans: 2 },
+    { q: "Πληθυντικός: το σπίτι → ___", en: "(the houses - neut.)", opts: ["οι σπίτες", "τα σπίτι", "οι σπίτοι", "τα σπίτια"], ans: 3 },
+    { q: "Πληθυντικός: ο καλός άνθρωπος → ___", en: "(the good people)", opts: ["οι καλοί άνθρωποι", "οι καλές άνθρωποι", "τα καλά άνθρωπα", "οι καλός άνθρωποι"], ans: 0 },
+    { q: "Πληθυντικός: η ωραία ταινία → ___", en: "(the nice movies)", opts: ["οι ωραίοι ταινίες", "οι ωραίες ταινίες", "τα ωραία ταινίες", "η ωραίες ταινίες"], ans: 1 },
+    { q: "Πληθυντικός: το μεγάλο ταξίδι → ___", en: "(the big trips)", opts: ["οι μεγάλοι ταξίδια", "τα μεγάλοι ταξίδια", "τα μεγάλα ταξίδια", "οι μεγάλες ταξίδια"], ans: 2 },
+    { q: "Τι χρώμα είναι 'κόκκινος';", en: "(color)", opts: ["blue", "green", "yellow", "red"], ans: 3 },
+    { q: "Τι χρώμα είναι 'κίτρινος';", en: "(color)", opts: ["yellow", "white", "black", "green"], ans: 0 },
+    { q: "Ποιο χρώμα ΔΕΝ αλλάζει κατάληξη (άκλιτο);", en: "(indeclinable)", opts: ["άσπρος", "μπλε", "μαύρος", "πράσινος"], ans: 1 },
+    { q: "Πώς λέμε 'my book';", en: "(possessive)", opts: ["μου βιβλίο", "βιβλίο μου", "το βιβλίο μου", "το μου βιβλίο"], ans: 2 },
+    { q: "Πώς λέμε 'his mother';", en: "(possessive)", opts: ["η μητέρα μου", "η μητέρα της", "η μητέρα μας", "η μητέρα του"], ans: 3 },
+    { q: "Πώς λέμε 'her friend (female)';", en: "(possessive)", opts: ["η φίλη της", "η φίλη του", "η φίλη σου", "η φίλη τους"], ans: 0 },
+    { q: "Πώς λέμε 'our trip';", en: "(possessive)", opts: ["το ταξίδι σας", "το ταξίδι μας", "το ταξίδι τους", "το ταξίδι μου"], ans: 1 },
+    { q: "Πώς λέμε 'their house';", en: "(possessive)", opts: ["το σπίτι μας", "το σπίτι σας", "το σπίτι τους", "το σπίτι του"], ans: 2 }
+  ]
+};
+
+function renderUnit(unitKey, containerId) {
+  const el = document.getElementById(containerId);
+  data[unitKey].forEach((item, idx) => {
+    const qId = `${unitKey}-${idx}`;
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    let html = `<div class="q-title">${idx + 1}. ${item.q} <span class="q-en">${item.en}</span></div><div class="opts">`;
+    item.opts.forEach((opt, oIdx) => {
+      const safeOpt = opt.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+      html += `<button class="opt-btn" id="${qId}-o-${oIdx}" onclick="check('${qId}', ${oIdx}, ${item.ans}, '${safeOpt}')">
+        <span class="badge">${L[oIdx]}</span>${opt}
+      </button>`;
+    });
+    html += `</div><div class="fb" id="${qId}-fb"></div>`;
+    card.innerHTML = html;
+    el.appendChild(card);
+  });
+}
+
+function check(qId, chosen, ans, txt) {
+  if (solved.has(qId)) return;
+  const btn = document.getElementById(`${qId}-o-${chosen}`);
+  const fb = document.getElementById(`${qId}-fb`);
+  if (chosen === ans) {
+    btn.classList.add('correct');
+    const safeTxt = txt.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    fb.innerHTML = `<span class="fb-ok">✔ Σωστά! Μπράβο!</span> <button class="speak-btn" onclick="speak('${safeTxt}')">🔊</button>`;
+    solved.add(qId);
+    score++;
+    updateScore();
+    for (let i = 0; i < 4; i++) document.getElementById(`${qId}-o-${i}`).disabled = true;
+  } else {
+    btn.classList.add('wrong');
+    btn.disabled = true;
+    fb.innerHTML = `<span class="fb-err">✘ Δοκίμασε ξανά! (Try again!)</span>`;
+  }
+}
+
+const spItems = [
+  { gr: "Συστήσου στα ελληνικά (όνομα, καταγωγή, γλώσσες).", en: "Unit 1–2: Introduce yourself." },
+  { gr: "Πες 3 πράγματα που έχεις στο σπίτι σου (με ο/η/το).", en: "Unit 2: Use έχω + articles." },
+  { gr: "Ποιο είναι το επάγγελμά σου και του αρραβωνιαστικού σου;", en: "Unit 3: Professions." },
+  { gr: "Κάνε 3 ερωτήσεις στον δάσκαλο με: Πού, Πότε, Τι.", en: "Unit 3: Question words." },
+  { gr: "Πες 2 πράγματα που ΔΕΝ κάνεις το Σαββατοκύριακο.", en: "Unit 3: Negation with δεν." },
+  { gr: "Περιέγραψε τη ρουτίνα σου τη Δευτέρα (με ώρες).", en: "Unit 4: Daily routine & time." },
+  { gr: "Ποια εποχή και ποιος μήνας σου αρέσει περισσότερο;", en: "Unit 4: Seasons & months." },
+  { gr: "Πες 3 προτάσεις με ρήματα Β' συζυγίας (μιλάω, αγαπάω, ξυπνάω).", en: "Unit 4: Group B verbs." },
+  { gr: "Περιέγραψε 3 αντικείμενα γύρω σου στον πληθυντικό με χρώματα.", en: "Unit 5: Plurals & colors." },
+  { gr: "Μίλησε για την οικογένειά σου με κτητικά (μου, του, μας).", en: "Unit 5: Possessive pronouns." }
+];
+const spGrid = document.getElementById('sp-grid');
+spItems.forEach((p, i) => {
+  const d = document.createElement('div');
+  d.className = 'sp-card';
+  const safeGr = p.gr.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+  d.innerHTML = `<span class="sp-num">Κάρτα ${i + 1}</span>
+    <div style="font-weight:700; color:#1B365D; margin-bottom:5px;">${p.gr} <button class="speak-btn" onclick="speak('${safeGr}')">🔊</button></div>
+    <div style="font-size:0.88rem; color:#555;">${p.en}</div>`;
+  spGrid.appendChild(d);
+});
+
+['u1','u2','u3','u4','u5'].forEach(k => renderUnit(k, `${k}-qs`));
+</script>
+</body>
+</html>
