@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Greek Alphabet – Interactive Beginner Lesson</title>
+<style>
+:root{--navy:#1c344b;--teal:#247f83;--gold:#e2ad48;--paper:#f3f7f8;--ink:#24313c}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.55 Arial,sans-serif}
+header{background:var(--navy);color:white;padding:28px 5vw}header h1{font-size:clamp(2rem,5vw,3.2rem);margin:0}header p{color:#d8e6eb;margin:.4rem 0}
+main{max-width:1180px;margin:24px auto;padding:0 18px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}nav a{background:white;border:1px solid #d5e0e4;border-radius:9px;padding:8px 12px;color:var(--navy);text-decoration:none;font-weight:bold}
+section{background:white;border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 3px 14px #1c344b12}
+h2{color:var(--navy);margin-top:0}h3{color:var(--teal)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.tile{border:1px solid #dbe5e8;border-radius:12px;padding:14px;background:#fbfdfd}
+.glyph{font-size:2.1rem;font-weight:bold;color:var(--teal)}.small{font-size:.92rem;color:#52616b}
+button{border:0;border-radius:9px;background:var(--teal);color:white;padding:10px 15px;font-size:1rem;cursor:pointer;margin:4px}
+button.secondary{background:var(--navy)}button:focus,input:focus{outline:3px solid var(--gold);outline-offset:2px}
+.q{border:1px solid #dce5e8;border-radius:12px;padding:16px;margin:14px 0}
+.qtitle{font-weight:bold;font-size:1.12rem}.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-top:12px}
+.opt{background:#f0f5f6;color:var(--ink);border:1px solid #cfdbdf;text-align:left;min-height:48px}
+.opt.correct{background:#dff3e7;border:2px solid #25844b}.opt.wrong{background:#fde8e5;border:2px solid #b83b32}
+.feedback{font-weight:bold;min-height:1.5em;margin-top:8px}.score{position:sticky;top:0;background:#fff;border:2px solid var(--gold);border-radius:12px;padding:10px 14px;z-index:5;font-weight:bold}
+input[type=text]{font-size:1.15rem;padding:10px;border:1px solid #aebdc3;border-radius:8px;width:min(100%,360px)}
+.letter-table{width:100%;border-collapse:collapse}.letter-table td,.letter-table th{padding:9px;border-bottom:1px solid #e1e8ea;text-align:left}.letter-table th{background:#edf4f5}
+.listen{background:#e8f2f3;color:var(--navy);border:1px solid #b9d1d5}
+.kicker{color:var(--teal);font-weight:bold;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem}
+@media(max-width:600px){body{font-size:16px}section{padding:16px}.letter-table td,.letter-table th{padding:6px}}
+</style></head>
+<body>
+<header><div class="kicker" style="color:#f0c56f">Greek for complete beginners</div><h1>The Greek Alphabet</h1><p>Writing • Reading • Pronunciation | Interactive lesson with English support</p></header>
+<main>
+<nav><a href="#theory">Theory</a><a href="#letters">24 letters</a><a href="#practice">Practice</a><a href="#phrases">Read & speak</a></nav>
+<div class="score" id="score">Score: 0 / 0 answered</div>
+<section id="theory"><h2>1. The essentials</h2>
+<div class="grid">
+<div class="tile"><h3>7 vowel letters</h3><div class="glyph">Α Ε Η Ι Ο Υ Ω</div><p>Modern Greek has five main vowel sounds: /a/, /e/, /i/, /o/, /u/.</p></div>
+<div class="tile"><h3>Reading direction</h3><div class="glyph">← left to right →</div><p>Read each letter in order, then blend the sounds into syllables.</p></div>
+<div class="tile"><h3>Stress (tonos)</h3><div class="glyph">ά έ ή ί ό ύ ώ</div><p>The tonos marks the stressed vowel. Make that syllable clearer and stronger.</p></div>
+<div class="tile"><h3>Final sigma</h3><div class="glyph">σ → ς</div><p>Use σ at the beginning or middle of a word; use ς at the end.</p></div>
+</div>
+<h3>Vowel combinations</h3>
+<table class="letter-table"><tr><th>Spelling</th><th>Sound</th><th>English guide</th></tr>
+<tr><td>αι</td><td>/e/</td><td>e in bed</td></tr><tr><td>ει, οι, υι</td><td>/i/</td><td>ee in see</td></tr><tr><td>ου</td><td>/u/</td><td>oo in food</td></tr><tr><td>αυ</td><td>/av/ or /af/</td><td>depends on the next sound</td></tr><tr><td>ευ</td><td>/ev/ or /ef/</td><td>depends on the next sound</td></tr></table>
+<h3>Consonant combinations</h3>
+<table class="letter-table"><tr><th>Spelling</th><th>Typical sound</th><th>Note</th></tr>
+<tr><td>μπ</td><td>/b/ initially; often /mb/ medially</td><td>like b in book</td></tr><tr><td>ντ</td><td>/d/ initially; often /nd/ medially</td><td>like d in dog</td></tr><tr><td>γκ</td><td>/g/ initially; often /ŋg/ medially</td><td>like g in go</td></tr><tr><td>γγ</td><td>usually /ŋg/</td><td>nasal + g</td></tr><tr><td>τσ</td><td>/ts/</td><td>two-part affricate</td></tr><tr><td>τζ</td><td>/dz/</td><td>dz-like sound</td></tr></table>
+<h3>Homophones: different spelling, same sound</h3>
+<p><b>η, ι, υ, ει, οι, υι</b> are all pronounced /i/. <b>ο</b> and <b>ω</b> are both /o/. You cannot always guess Greek spelling from sound alone: learn a new word together with its written form.</p>
+<h3>False friends: do not read them as English letters</h3>
+<p><b>Η</b> sounds /i/, <b>Ρ</b> sounds /r/, <b>Β</b> sounds /v/, <b>Χ</b> is a rough /x/ sound, and <b>Υ</b> sounds /i/. Greek <b>Ν</b> is /n/ (its lowercase ν looks different from Latin n).</p>
+<p><b>Frequent mistakes:</b> Β as /b/ instead of /v/; Ρ as /p/; forgetting tonos; using σ at the end of a word; pronouncing αυ and ευ identically in every context.</p>
+</section>
+<section id="letters"><h2>2. All 24 letters</h2><p>Press <b>Listen</b> to hear the example word with your browser's Greek voice (el-GR). English sound comparisons are approximate.</p>
+<div class="grid" id="alphabet"></div>
+<h3>Writing practice: stroke direction</h3>
+<p>Write from left to right. Keep letters a consistent height. Practise one stroke at a time; exact handwriting stroke order can vary by style, so prioritise a clear, recognisable form. Pay special attention to <b>Α, Ε, Ζ, Κ, Μ, Ν, Ρ, Σ, Χ</b> and distinguish look-alikes such as <b>Ρ/Β</b> and <b>Η/Ν</b>.</p>
+</section>
+<section id="practice"><h2>3. Interactive practice</h2><p>Choose an answer. You will receive immediate feedback. Every question and option is numbered for easy screen-sharing.</p>
+<div id="exercises"></div>
+<div><button class="secondary" onclick="resetPractice()">Reset all scores</button></div>
+</section>
+<section id="phrases"><h2>4. Read aloud: syllables, words and mini-dialogues</h2>
+<h3>Blend the syllables</h3><div class="grid" id="syllables"></div>
+<h3>Mini-dialogue A</h3><p><b>A:</b> Γεια σου! <button class="listen" onclick="speak('Γεια σου')">Listen 1</button><br><b>B:</b> Γεια σου! <button class="listen" onclick="speak('Γεια σου')">Listen 2</button><br><b>A:</b> Πώς σε λένε; <button class="listen" onclick="speak('Πώς σε λένε;')">Listen 3</button><br><b>B:</b> Με λένε Άννα. <button class="listen" onclick="speak('Με λένε Άννα')">Listen 4</button></p><p class="small">English: Hello! / Hello! / What is your name? / My name is Anna.</p>
+<h3>Mini-dialogue B</h3><p><b>A:</b> Καλημέρα! <button class="listen" onclick="speak('Καλημέρα')">Listen 5</button><br><b>B:</b> Έναν καφέ, παρακαλώ. <button class="listen" onclick="speak('Έναν καφέ, παρακαλώ')">Listen 6</button><br><b>A:</b> Με ζάχαρη; <button class="listen" onclick="speak('Με ζάχαρη;')">Listen 7</button><br><b>B:</b> Όχι, ευχαριστώ. <button class="listen" onclick="speak('Όχι, ευχαριστώ')">Listen 8</button></p><p class="small">English: Good morning! / A coffee, please. / With sugar? / No, thank you.</p>
+</section>
+<footer class="small" style="text-align:center;padding:20px">Modern Standard Greek • Browser speech requires a Greek (el-GR) voice installed or available.</footer>
+</main>
+<script>
+const letters=[
+["Α α","άλφα","a as in father","άλογο","horse"],["Β β","βήτα / βίτα","v as in van","βιβλίο","book"],["Γ γ","γάμμα","voiced gh; y-like before front vowels","γάλα","milk"],["Δ δ","δέλτα","th as in this","δέντρο","tree"],
+["Ε ε","έψιλον","e as in bed","ελιά","olive"],["Ζ ζ","ζήτα","z as in zoo","ζάρι","die"],["Η η","ήτα","ee as in see","ήλιος","sun"],["Θ θ","θήτα","th as in think","θέατρο","theatre"],
+["Ι ι","ιώτα","ee as in see","ιστορία","story"],["Κ κ","κάππα","k as in kite","καφές","coffee"],["Λ λ","λάμδα","l as in lamp","λεμόνι","lemon"],["Μ μ","μι","m as in moon","μήλο","apple"],
+["Ν ν","νι","n as in no","νερό","water"],["Ξ ξ","ξι","ks as in box","ξένος","stranger"],["Ο ο","όμικρον","o as in more","όνομα","name"],["Π π","πι","p as in pen","πόρτα","door"],
+["Ρ ρ","ρο","tapped or lightly rolled r","ρολόι","clock"],["Σ σ / ς","σίγμα","s as in sun","σπίτι","house"],["Τ τ","ταυ","t as in top","ταξί","taxi"],["Υ υ","ύψιλον","ee as in see","ύπνος","sleep"],
+["Φ φ","φι","f as in fish","φίλος","friend"],["Χ χ","χι","rough kh, like Scottish loch","χαρά","joy"],["Ψ ψ","ψι","ps as in lips","ψάρι","fish"],["Ω ω","ωμέγα","o as in more","ώρα","hour"]];
+document.getElementById('alphabet').innerHTML=letters.map((l,i)=>`<div class="tile"><div class="glyph">${i+1}. ${l[0]}</div><b>${l[1]}</b><p>${l[2]}</p><p><b>${l[3]}</b> — ${l[4]}</p><button class="listen" onclick="speak('${l[3]}')">Listen ${i+1}</button></div>`).join('');
+function speak(t){if(!('speechSynthesis'in window)){alert('Speech synthesis is not available in this browser.');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='el-GR';u.rate=.82;let vs=speechSynthesis.getVoices();let v=vs.find(x=>x.lang.toLowerCase()==='el-gr')||vs.find(x=>x.lang.toLowerCase().startsWith('el'));if(v)u.voice=v;speechSynthesis.speak(u)}
+const qs=[
+{q:"1. Match the uppercase Α with its lowercase form.",opts:["Α. α","Β. ο","Γ. υ","Δ. ν"],a:0,why:"Α α are the same letter."},
+{q:"2. Which lowercase letter belongs to Β?",opts:["Α. δ","Β. β","Γ. ρ","Δ. θ"],a:1,why:"Β β is vita."},
+{q:"3. Which letter is the Greek /r/ sound?",opts:["Α. Ρ ρ","Β. Β β","Γ. Η η","Δ. Χ χ"],a:0,why:"Ρ ρ is rho, pronounced with a tapped or rolled r."},
+{q:"4. Which letter is /th/ as in think?",opts:["Α. Δ δ","Β. Θ θ","Γ. Τ τ","Δ. Φ φ"],a:1,why:"Θ θ is voiceless th."},
+{q:"5. Which letter sounds like /v/?",opts:["Α. Π π","Β. Β β","Γ. Μ μ","Δ. Κ κ"],a:1,why:"Modern Greek Β is /v/."},
+{q:"6. Listen and choose the letter name you hear.",audio:"γάμμα",opts:["Α. Γ γ","Β. Λ λ","Γ. Ξ ξ","Δ. Ζ ζ"],a:0,why:"The spoken name is gamma."},
+{q:"7. Listen and choose the letter name you hear.",audio:"θήτα",opts:["Α. Τ τ","Β. Θ θ","Γ. Δ δ","Δ. Η η"],a:1,why:"The spoken name is theta."},
+{q:"8. Listen and choose the letter name you hear.",audio:"ψι",opts:["Α. Φ φ","Β. Χ χ","Γ. Ψ ψ","Δ. Ξ ξ"],a:2,why:"The spoken name is psi."},
+{q:"9. Listen and choose the letter name you hear.",audio:"ωμέγα",opts:["Α. Ο ο","Β. Ω ω","Γ. Υ υ","Δ. Ε ε"],a:1,why:"The spoken name is omega."},
+{q:"10. Which letter completes the syllable: _α (ma)?",opts:["Α. μ","Β. τ","Γ. ξ","Δ. ψ"],a:0,why:"μ + α = μα."},
+{q:"11. Which letter completes the syllable: _ο (to)?",opts:["Α. λ","Β. τ","Γ. φ","Δ. χ"],a:1,why:"τ + ο = το."},
+{q:"12. Which letter completes the syllable: _ι (fi)?",opts:["Α. φ","Β. ρ","Γ. ν","Δ. δ"],a:0,why:"φ + ι = φι."},
+{q:"13. Read the word and choose its meaning: ταξί",opts:["Α. taxi","Β. water","Γ. friend","Δ. apple"],a:0,why:"ταξί means taxi."},
+{q:"14. Read the word and choose its meaning: λεμόνι",opts:["Α. book","Β. lemon","Γ. clock","Δ. milk"],a:1,why:"λεμόνι means lemon."},
+{q:"15. Read the word and choose its meaning: ψάρι",opts:["Α. fish","Β. house","Γ. sun","Δ. door"],a:0,why:"ψάρι means fish."},
+{q:"16. Which spelling has the /i/ sound?",opts:["Α. ει","Β. αι","Γ. ου","Δ. αυ"],a:0,why:"ει is pronounced /i/."},
+{q:"17. Which spelling has the /u/ sound?",opts:["Α. οι","Β. ου","Γ. αι","Δ. ευ"],a:1,why:"ου is pronounced /u/."},
+{q:"18. Choose the correct final form of sigma for the end of a word.",opts:["Α. σ","Β. ς","Γ. Σ","Δ. ζ"],a:1,why:"Use ς at the end of a word."},
+{q:"19. Where does the tonos go in a Greek word?",opts:["Α. Above the stressed vowel","Β. Under the first consonant","Γ. After the final letter","Δ. Above every vowel"],a:0,why:"The tonos marks the stressed vowel."},
+{q:"20. Which sequence is pronounced /ts/?",opts:["Α. τζ","Β. γγ","Γ. τσ","Δ. μπ"],a:2,why:"τσ represents /ts/."},
+{q:"21. Which sequence commonly represents /b/ at the beginning of a word?",opts:["Α. ντ","Β. μπ","Γ. γκ","Δ. τσ"],a:1,why:"μπ can represent /b/ initially."},
+{q:"22. Which pair is pronounced /e/?",opts:["Α. ει","Β. αι","Γ. ου","Δ. οι"],a:1,why:"αι is pronounced /e/."},
+{q:"23. Which spelling is pronounced /o/ like omicron?",opts:["Α. ω","Β. η","Γ. υ","Δ. ι"],a:0,why:"ο and ω both represent /o/."},
+{q:"24. Which spelling can represent /ef/ before a voiceless consonant?",opts:["Α. ευ","Β. ει","Γ. ου","Δ. αι"],a:0,why:"ευ is /ef/ before a voiceless consonant."}
+];
+let answered=0,correct=0;
+function render(){const root=document.getElementById('exercises');root.innerHTML=qs.map((q,i)=>`<div class="q" id="q${i}"><div class="qtitle">${q.q}</div>${q.audio?`<button class="listen" onclick="speak('${q.audio}')">Listen to prompt ${i+1}</button>`:''}<div class="options">${q.opts.map((o,j)=>`<button class="opt" id="q${i}o${j}" onclick="answer(${i},${j})">${o}</button>`).join('')}</div><div class="feedback" id="f${i}"></div></div>`).join('');updateScore()}
+function answer(i,j){let q=qs[i],box=document.getElementById('q'+i);if(box.dataset.done)return;box.dataset.done='1';answered++;let ok=j===q.a;if(ok)correct++;q.opts.forEach((_,k)=>{let b=document.getElementById(`q${i}o${k}`);b.disabled=true;if(k===q.a)b.classList.add('correct');else if(k===j)b.classList.add('wrong')});document.getElementById('f'+i).textContent=(ok?'Correct! ':'Not quite. ')+q.why;updateScore()}
+function updateScore(){document.getElementById('score').textContent=`Score: ${correct} / ${answered} answered • ${qs.length-answered} remaining`}
+function resetPractice(){answered=0;correct=0;render()}
+render();
+const syl=["μα","με","μη","μο","μου","λα","λε","λι","λο","λου","πα","πε"];
+document.getElementById('syllables').innerHTML=syl.map((s,i)=>`<div class="tile"><div class="glyph">${i+1}. ${s}</div><button class="listen" onclick="speak('${s}')">Listen ${i+1}</button></div>`).join('');
+</script></body></html>
