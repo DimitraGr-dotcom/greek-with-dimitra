@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ελληνικά A0/A1 — Αιτιατική, Τελικό -ν, Καφέ/Ταβέρνα, Ψώνια &amp; Τιμές</title>
+<style>
+  :root {
+    --espresso: #3B231A;
+    --clay: #B84A2E;
+    --olive: #3D6B4F;
+    --aegean: #1E5C7A;
+    --gold: #D48F2A;
+    --cream: #FAF6F0;
+    --soft-clay: #FBEFEB;
+    --soft-olive: #EBF3EE;
+    --soft-blue: #EAF3F7;
+    --white: #FFFFFF;
+    --green-bg: #E6F7F0;
+    --red-bg: #FDECEC;
+    --text: #1F2933;
+    --muted: #52606D;
+    --border: #D2D6DC;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    font-size: 19px;
+    line-height: 1.5;
+  }
+  header {
+    background: linear-gradient(135deg, var(--espresso), var(--clay));
+    color: var(--white);
+    padding: 18px 26px;
+    border-bottom: 5px solid var(--gold);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  }
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+  }
+  h1 { margin: 0; font-size: 1.5rem; }
+  .subtitle { font-size: 0.94rem; color: #F0DFD8; margin-top: 2px; }
+  .controls-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .score-pill {
+    background: rgba(255,255,255,0.16);
+    border: 2px solid var(--gold);
+    border-radius: 999px;
+    padding: 6px 18px;
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+  .btn-small {
+    background: var(--gold);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-small:hover { opacity: 0.92; }
+  .btn-speed { background: var(--olive); }
+
+  nav.tabs {
+    max-width: 1200px;
+    margin: 20px auto 0;
+    padding: 0 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .tab-btn {
+    background: var(--white);
+    color: var(--espresso);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 16px;
+    font-size: 0.98rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.16s;
+  }
+  .tab-btn:hover { border-color: var(--clay); background: var(--soft-clay); }
+  .tab-btn.active { background: var(--espresso); color: var(--white); border-color: var(--espresso); }
+
+  main { max-width: 1200px; margin: 20px auto 60px; padding: 0 18px; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .voice-banner {
+    background: #FFF8EB;
+    border: 2px solid var(--gold);
+    border-radius: 10px;
+    padding: 10px 16px;
+    margin-bottom: 18px;
+    font-size: 0.95rem;
+    color: var(--espresso);
+    display: none;
+  }
+
+  .section-intro {
+    background: var(--white);
+    border-left: 6px solid var(--clay);
+    border-radius: 12px;
+    padding: 16px 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+  .section-intro h2 { margin: 0 0 6px; color: var(--espresso); font-size: 1.4rem; }
+  .section-intro p { margin: 0; color: var(--muted); font-size: 1rem; }
+
+  /* Theory Soundboards */
+  .theory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 14px;
+    margin-bottom: 26px;
+  }
+  .t-card {
+    background: var(--white);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 14px;
+    text-align: center;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.15s;
+  }
+  .t-card:hover { border-color: var(--clay); background: var(--soft-clay); transform: translateY(-2px); }
+  .t-card.keep { border-top: 6px solid var(--olive); }
+  .t-card.drop { border-top: 6px solid var(--clay); }
+  .t-card.acc { border-top: 6px solid var(--aegean); }
+  .num-badge {
+    position: absolute;
+    top: 8px;
+    left: 10px;
+    background: var(--espresso);
+    color: var(--white);
+    font-size: 0.82rem;
+    font-weight: 700;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .speak-icon { position: absolute; top: 8px; right: 10px; font-size: 1.15rem; }
+  .big-greek { font-size: 1.38rem; font-weight: 800; color: var(--espresso); margin: 14px 0 4px; }
+  .phon { font-weight: 700; color: var(--clay); font-size: 0.94rem; }
+  .en-sub { font-size: 0.9rem; color: var(--muted); margin-top: 4px; }
+
+  /* Question Cards */
+  .q-card {
+    background: var(--white);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  .q-header { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+  .q-num {
+    background: var(--espresso);
+    color: var(--white);
+    font-weight: 800;
+    font-size: 1.1rem;
+    min-width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .q-text { font-size: 1.24rem; font-weight: 800; color: var(--espresso); }
+  .q-sub { font-size: 0.98rem; color: var(--muted); }
+
+  .opts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+    gap: 12px;
+  }
+  .opt-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--soft-blue);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 16px;
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--espresso);
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--clay); background: var(--soft-clay); }
+  .opt-btn:disabled { cursor: default; opacity: 0.92; }
+  .opt-letter {
+    background: var(--aegean);
+    color: var(--white);
+    min-width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    font-weight: 800;
+  }
+  .opt-btn.correct { background: var(--green-bg); border-color: var(--olive); color: #115E59; }
+  .opt-btn.correct .opt-letter { background: var(--olive); }
+  .opt-btn.wrong { background: var(--red-bg); border-color: var(--clay); color: #9B1C1C; }
+  .opt-btn.wrong .opt-letter { background: var(--clay); }
+
+  .feedback { margin-top: 12px; font-weight: 700; font-size: 1rem; min-height: 24px; }
+  .feedback.ok { color: var(--olive); }
+  .feedback.err { color: var(--clay); }
+
+  .audio-btn {
+    background: var(--aegean);
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-size: 1.02rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .audio-btn:hover { background: var(--espresso); }
+
+  /* Matching Game */
+  .match-round {
+    background: var(--white);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+  }
+  .match-round h3 { margin: 0 0 14px; color: var(--espresso); }
+  .match-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .match-col { display: flex; flex-direction: column; gap: 12px; }
+  .match-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    background: var(--soft-blue);
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--espresso);
+    cursor: pointer;
+  }
+  .match-item:hover:not(.matched) { border-color: var(--clay); }
+  .match-item.selected { border-color: var(--gold); background: #FFF4E5; box-shadow: 0 0 0 3px rgba(212,143,42,0.25); }
+  .match-item.matched { background: var(--green-bg); border-color: var(--olive); color: #115E59; cursor: default; }
+  .match-item.wrong-flash { background: var(--red-bg); border-color: var(--clay); }
+
+  /* Read Phrases */
+  .read-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+  .read-big { font-size: 1.44rem; font-weight: 800; color: var(--espresso); margin: 8px 0; }
+  .reveal-box {
+    display: none;
+    background: var(--soft-olive);
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin: 10px 0;
+    font-weight: 700;
+    color: var(--olive);
+  }
+  .read-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .read-actions .opt-btn { padding: 9px 12px; font-size: 0.95rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <h1>🇬🇷 Ελληνικά A0/A1 — Αιτιατική, Τελικό -ν, Καφέ/Ταβέρνα &amp; Ψώνια</h1>
+      <div class="subtitle">Screen-Share Ready • Numbered Boxes (1, 2, 3… &amp; Α, Β, Γ, Δ) • Greek Audio (el-GR)</div>
+    </div>
+    <div class="controls-bar">
+      <div class="score-pill">Score: <span id="scoreVal">0</span> / <span id="totalVal">0</span></div>
+      <button class="btn-small btn-speed" id="speedBtn" onclick="toggleSpeed()">🐢 Speed: Normal</button>
+      <button class="btn-small" onclick="resetAll()">↺ Reset All</button>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" onclick="showTab('tab-theory', this)">1. Θεωρία &amp; Ήχοι</button>
+  <button class="tab-btn" onclick="showTab('tab-match', this)">2. Αντιστοίχιση</button>
+  <button class="tab-btn" onclick="showTab('tab-listen', this)">3. Ακουστικό «Τι ακούς;»</button>
+  <button class="tab-btn" onclick="showTab('tab-acc', this)">4. Αιτιατική &amp; Τελικό -ν</button>
+  <button class="tab-btn" onclick="showTab('tab-shop', this)">5. Καφέ, Ταβέρνα &amp; Ψώνια</button>
+  <button class="tab-btn" onclick="showTab('tab-read', this)">6. Διάβασε &amp; Παράγγειλε</button>
+</nav>
+
+<main>
+  <div id="voiceBanner" class="voice-banner">
+    ℹ️ Tip: Your browser did not report an installed <strong>el-GR (Greek)</strong> voice yet. Audio will still attempt to play, or your teacher can model the pronunciation live.
+  </div>
+
+  <!-- TAB 1: THEORY -->
+  <section id="tab-theory" class="section active">
+    <div class="section-intro">
+      <h2>1. Accusative Articles (Singular &amp; Plural) — Boxes 1–6</h2>
+      <p>Click any numbered box to hear the Accusative example with <strong>Θέλω…</strong> (I want…).</p>
+    </div>
+    <div id="accTheoryGrid" class="theory-grid"></div>
+
+    <div class="section-intro">
+      <h2>2. The Final -ν Rule &amp; Ordering Essentials — Boxes 1–6</h2>
+      <p>Green top = <strong>KEEP -ν</strong> (vowels + κ, π, τ, ξ, ψ, γκ, μπ, ντ, τσ, τζ). Clay top = <strong>DROP -ν</strong> (all other consonants).</p>
+    </div>
+    <div id="ruleTheoryGrid" class="theory-grid"></div>
+  </section>
+
+  <!-- TAB 2: MATCHING -->
+  <section id="tab-match" class="section">
+    <div class="section-intro">
+      <h2>Match Left (1–4) with Right (Α–Δ)</h2>
+      <p>Student calls out a pair like <strong>"1 – Γ"</strong>. Click the number on the left, then the matching letter on the right!</p>
+    </div>
+    <div id="matchContainer"></div>
+  </section>
+
+  <!-- TAB 3: LISTENING -->
+  <section id="tab-listen" class="section">
+    <div class="section-intro">
+      <h2>Listening Challenge: «Τι ακούς;» (What do you hear?) — 1 to 10</h2>
+      <p>Press <strong>🔊 Άκουσε</strong> for each numbered item. Student chooses <strong>Α, Β, Γ, or Δ</strong>.</p>
+    </div>
+    <div id="listenContainer"></div>
+  </section>
+
+  <!-- TAB 4: ACCUSATIVE & FINAL -ν -->
+  <section id="tab-acc" class="section">
+    <div class="section-intro">
+      <h2>Accusative Singular/Plural &amp; Final -ν — 1 to 10</h2>
+      <p>Choose the grammatically correct Accusative phrase (<strong>Α, Β, Γ, or Δ</strong>).</p>
+    </div>
+    <div id="accContainer"></div>
+  </section>
+
+  <!-- TAB 5: CAFE, TAVERNA & SHOPPING -->
+  <section id="tab-shop" class="section">
+    <div class="section-intro">
+      <h2>Real-Life Situations: Café, Taverna, Shopping &amp; Prices — 1 to 10</h2>
+      <p>Pick the most natural Greek answer (<strong>Α, Β, Γ, or Δ</strong>).</p>
+    </div>
+    <div id="shopContainer"></div>
+  </section>
+
+  <!-- TAB 6: READ & ORDER -->
+  <section id="tab-read" class="section">
+    <div class="section-intro">
+      <h2>Read &amp; Order Aloud (1–10)</h2>
+      <p>Student reads first. Use <strong>Α (Listen)</strong>, <strong>Β (Translation)</strong>, <strong>Γ (Correct!)</strong>, or <strong>Δ (Try again)</strong>.</p>
+    </div>
+    <div id="readContainer" class="read-grid"></div>
+  </section>
+</main>
+
+<script>
+const OPT_LABELS = ['Α', 'Β', 'Γ', 'Δ'];
+let speechRate = 0.88;
+let score = 0;
+let totalPossible = 0;
+let greekVoice = null;
+
+function initVoices() {
+  if (!('speechSynthesis' in window)) {
+    document.getElementById('voiceBanner').style.display = 'block';
+    return;
+  }
+  const voices = window.speechSynthesis.getVoices();
+  greekVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('el')) || null;
+  if (voices.length > 0 && !greekVoice) {
+    document.getElementById('voiceBanner').style.display = 'block';
+  } else if (greekVoice) {
+    document.getElementById('voiceBanner').style.display = 'none';
+  }
+}
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.onvoiceschanged = initVoices;
+  setTimeout(initVoices, 300);
+}
+
+function speakGreek(text) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'el-GR';
+  u.rate = speechRate;
+  if (greekVoice) u.voice = greekVoice;
+  window.speechSynthesis.speak(u);
+}
+
+function toggleSpeed() {
+  const btn = document.getElementById('speedBtn');
+  if (speechRate > 0.75) {
+    speechRate = 0.62;
+    btn.textContent = '🐢 Speed: Slow';
+  } else {
+    speechRate = 0.88;
+    btn.textContent = '🐢 Speed: Normal';
+  }
+}
+
+function showTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function updateScoreDisplay() {
+  document.getElementById('scoreVal').textContent = score;
+  document.getElementById('totalVal').textContent = totalPossible;
+}
+
+const ACC_THEORY = [
+  {n:1, title:'Masc. Singular', body:'το(ν) / ένα(ν)', phon:'Drops final -ς!', en:'Θέλω τον καφέ / έναν χυμό.', say:'Θέλω τον καφέ, έναν χυμό.'},
+  {n:2, title:'Fem. Singular', body:'τη(ν) / μια', phon:'Noun stays same', en:'Θέλω την πίτα / τη σαλάτα.', say:'Θέλω την πίτα, τη σαλάτα.'},
+  {n:3, title:'Neuter Singular', body:'το / ένα', phon:'Noun stays same', en:'Θέλω το νερό / ένα μήλο.', say:'Θέλω το νερό, ένα μήλο.'},
+  {n:4, title:'Masc. Plural', body:'τους', phon:'-οι → -ους', en:'Βλέπω τους φίλους μου.', say:'Βλέπω τους φίλους μου.'},
+  {n:5, title:'Fem. Plural', body:'τις', phon:'Noun stays -ες', en:'Θέλω τις πατάτες.', say:'Θέλω τις πατάτες.'},
+  {n:6, title:'Neuter Plural', body:'τα', phon:'Noun stays -α/-ια', en:'Αγοράζω τα φρούτα.', say:'Αγοράζω τα φρούτα.'},
+];
+
+const RULE_THEORY = [
+  {n:1, cls:'keep', title:'✅ KEEP -ν (Vowels)', body:'την ελιά / την Ελλάδα', phon:'α, ε, η, ι, ο, υ, ω', en:'Before any vowel', say:'την ελιά, την Ελλάδα'},
+  {n:2, cls:'keep', title:'✅ KEEP -ν (κ, π, τ, ξ, ψ)', body:'την πίτα / την τυρόπιτα', phon:'Ka-Pi-Ta rule!', en:'Also before κ, π, τ, ξ, ψ', say:'την πίτα, την τυρόπιτα'},
+  {n:3, cls:'keep', title:'✅ KEEP -ν (Digraphs)', body:'την μπύρα / την ντομάτα', phon:'μπ, ντ, γκ, τσ, τζ', en:'Before consonant digraphs', say:'την μπύρα, την ντομάτα'},
+  {n:4, cls:'drop', title:'❌ DROP -ν (Others)', body:'τη σαλάτα / τη φέτα', phon:'β, γ, δ, ζ, θ, λ, μ, ν, ρ, σ, φ, χ', en:'All other consonants', say:'τη σαλάτα, τη φέτα'},
+  {n:5, cls:'acc', title:'☕ Polite Ordering', body:'Θα ήθελα...', phon:'Tha íthela...', en:'I would like... (café/taverna)', say:'Θα ήθελα έναν καφέ, παρακαλώ.'},
+  {n:6, cls:'acc', title:'💶 Asking Prices', body:'Πόσο κάνει / κάνουν;', phon:'Póso káni / kánun?', en:'How much is it / are they?', say:'Πόσο κάνει αυτό; Πόσο κάνουν αυτά;'},
+];
+
+const MATCH_ROUNDS = [
+  {
+    title: 'Round 1: Nominative → Accusative (Direct Object)',
+    left: [{u:'ο καφές', id:'1', say:'ο καφές'}, {u:'η τυρόπιτα', id:'2', say:'η τυρόπιτα'}, {u:'οι φίλοι', id:'3', say:'οι φίλοι'}, {u:'οι ελιές', id:'4', say:'οι ελιές'}],
+    right: [{l:'τους φίλους', id:'3'}, {l:'τις ελιές', id:'4'}, {l:'τον καφέ', id:'1'}, {l:'την τυρόπιτα', id:'2'}]
+  },
+  {
+    title: 'Round 2: Final -ν Check (την vs. τη)',
+    left: [{u:'___ σαλάτα (σ)', id:'1', say:'τη σαλάτα'}, {u:'___ πίτα (π)', id:'2', say:'την πίτα'}, {u:'___ φέτα (φ)', id:'3', say:'τη φέτα'}, {u:'___ ελιά (vowel)', id:'4', say:'την ελιά'}],
+    right: [{l:'την πίτα', id:'2'}, {l:'τη φέτα', id:'3'}, {l:'την ελιά', id:'4'}, {l:'τη σαλάτα', id:'1'}]
+  },
+  {
+    title: 'Round 3: English → Greek Café & Shopping Phrases',
+    left: [{u:'The bill, please', id:'1', say:'Τον λογαριασμό, παρακαλώ'}, {u:'By card', id:'2', say:'Με κάρτα'}, {u:'Half a kilo', id:'3', say:'Μισό κιλό'}, {u:'To go / Takeaway', id:'4', say:'Σε πακέτο'}],
+    right: [{l:'Μισό κιλό', id:'3'}, {l:'Σε πακέτο', id:'4'}, {l:'Τον λογαριασμό, παρακαλώ', id:'1'}, {l:'Με κάρτα', id:'2'}]
+  }
+];
+
+const LISTEN_QS = [{"id": 1, "say": "Θα ήθελα έναν καπουτσίνο μέτριο με κανέλα.", "hint": "Listen to the coffee order", "opts": ["I'd like a medium cappuccino with cinnamon.", "I'd like a plain espresso without sugar.", "I'd like a sweet Greek coffee.", "I'd like an orange juice with ice."], "ans": 0}, {"id": 2, "say": "Πόσο κάνουν τα φρέσκα κεράσια;", "hint": "Listen to the plural question + fruit", "opts": ["How much are the apples?", "How much are the fresh cherries?", "How much is one kilo of grapes?", "Are the cherries sweet?"], "ans": 1}, {"id": 3, "say": "Αγοράζουμε τις ντομάτες από τη λαϊκή.", "hint": "Feminine plural accusative + place", "opts": ["We buy the bread at the bakery.", "We eat the tomatoes at home.", "We buy the tomatoes at the farmer's market.", "We want two kilos of potatoes."], "ans": 2}, {"id": 4, "say": "Κάνει δεκαπέντε ευρώ και ογδόντα λεπτά.", "hint": "Listen carefully to the price!", "opts": ["15.20 €", "50.80 €", "14.80 €", "15.80 €"], "ans": 3}, {"id": 5, "say": "Δεν τρώω κρέας, προτιμάω τα λαχανικά.", "hint": "Food preference + accusative plural", "opts": ["I don't eat meat, I prefer vegetables.", "I don't eat fish, I prefer salad.", "I eat meat and vegetables every day.", "I want grilled meat and fries."], "ans": 0}, {"id": 6, "say": "Μπορώ να δοκιμάσω αυτό το παλτό σε μεσαίο μέγεθος;", "hint": "At a clothing shop", "opts": ["Can I return this coat?", "Can I try on this coat in medium size?", "How much does this coat cost?", "Do you have this coat in black?"], "ans": 1}, {"id": 7, "say": "Παίρνουμε την πίτα και τους χυμούς σε πακέτο.", "hint": "Final -ν + masc. plural + takeaway", "opts": ["We eat the pie and juices here.", "We want the salad and water.", "We're taking the pie and juices to go.", "We pay for the pie by card."], "ans": 2}, {"id": 8, "say": "Η απόδειξη είναι μέσα στη σακούλα σας.", "hint": "At the checkout", "opts": ["Your change is on the counter.", "Your card is in your bag.", "The menu is on the table.", "The receipt is inside your bag."], "ans": 3}, {"id": 9, "say": "Σήμερα έχουμε είκοσι τοις εκατό έκπτωση στα παπούτσια!", "hint": "Shopping offer", "opts": ["Today we have a 20% discount on shoes!", "Today the shoes cost 20 euros!", "Today we have new shoes in stock!", "Today the shop closes at 8!"], "ans": 0}, {"id": 10, "say": "Θέλουμε δύο ποτήρια κόκκινο κρασί και μια μερίδα καλαμαράκια.", "hint": "Taverna dinner order", "opts": ["We want two beers and fried potatoes.", "We want two glasses of red wine and a portion of calamari.", "We want a bottle of white wine and grilled fish.", "We want two waters and Greek salad."], "ans": 1}];
+const ACC_QS = [{"id": 1, "prompt": "Αγοράζω ___ (η καινούρια μπλούζα).", "en": "Keep -ν before κ (Ka-Pi-Ta rule)!", "opts": ["την καινούρια μπλούζα", "τη καινούρια μπλούζα", "τον καινούρια μπλούζα", "το καινούρια μπλούζα"], "ans": 0, "say": "Αγοράζω την καινούρια μπλούζα."}, {"id": 2, "prompt": "Πίνουμε ___ (η δροσερή λεμονάδα).", "en": "Drop -ν before δ!", "opts": ["την δροσερή λεμονάδα", "τη δροσερή λεμονάδα", "τον δροσερή λεμονάδα", "τις δροσερή λεμονάδα"], "ans": 1, "say": "Πίνουμε τη δροσερή λεμονάδα."}, {"id": 3, "prompt": "Θέλω ___ (ο ελληνικός καφές) σκέτο.", "en": "Masculine singular drops final -ς!", "opts": ["ο ελληνικός καφές", "τον ελληνικός καφές", "τον ελληνικό καφέ", "το ελληνικό καφέ"], "ans": 2, "say": "Θέλω τον ελληνικό καφέ σκέτο."}, {"id": 4, "prompt": "Τρώμε ___ (οι τηγανητές πατάτες) ζεστές.", "en": "Feminine plural accusative!", "opts": ["τους τηγανητές πατάτες", "τα τηγανητές πατάτες", "οι τηγανητές πατάτες", "τις τηγανητές πατάτες"], "ans": 3, "say": "Τρώμε τις τηγανητές πατάτες ζεστές."}, {"id": 5, "prompt": "Καλώ ___ (οι καλοί φίλοι) μου για φαγητό.", "en": "Masculine plural: οι -οι → τους -ους!", "opts": ["τους καλούς φίλους", "τους καλοί φίλοι", "τις καλές φίλους", "οι καλοί φίλοι"], "ans": 0, "say": "Καλώ τους καλούς φίλους μου για φαγητό."}, {"id": 6, "prompt": "Παίρνω ___ (η αγαπημένη μου εφημερίδα).", "en": "Keep -ν before vowel α!", "opts": ["τη αγαπημένη μου εφημερίδα", "την αγαπημένη μου εφημερίδα", "τον αγαπημένη μου εφημερίδα", "το αγαπημένη μου εφημερίδα"], "ans": 1, "say": "Παίρνω την αγαπημένη μου εφημερίδα."}, {"id": 7, "prompt": "Πληρώνω ___ (ο μεγάλος λογαριασμός).", "en": "Masculine singular drops final -ς!", "opts": ["τον μεγάλος λογαριασμός", "το μεγάλο λογαριασμό", "τον μεγάλο λογαριασμό", "τους μεγάλους λογαριασμούς"], "ans": 2, "say": "Πληρώνω τον μεγάλο λογαριασμό."}, {"id": 8, "prompt": "Δοκιμάζω ___ (η φρέσκια μυζήθρα).", "en": "Drop -ν before φ!", "opts": ["την φρέσκια μυζήθρα", "τον φρέσκια μυζήθρα", "το φρέσκια μυζήθρα", "τη φρέσκια μυζήθρα"], "ans": 3, "say": "Δοκιμάζω τη φρέσκια μυζήθρα."}, {"id": 9, "prompt": "Αγοράζετε ___ (τα γλυκά πορτοκάλια);", "en": "Neuter plural stays τα!", "opts": ["τα γλυκά πορτοκάλια", "τις γλυκές πορτοκάλια", "τους γλυκούς πορτοκάλια", "το γλυκό πορτοκάλια"], "ans": 0, "say": "Αγοράζετε τα γλυκά πορτοκάλια;"}, {"id": 10, "prompt": "Θέλω ___ (η τσάντα) στη βιτρίνα.", "en": "Keep -ν before digraph τσ!", "opts": ["τη τσάντα", "την τσάντα", "τον τσάντα", "τις τσάντα"], "ans": 1, "say": "Θέλω την τσάντα στη βιτρίνα."}];
+const SHOP_QS = [{"id": 1, "prompt": "You want your freddo espresso with NO sugar and NO milk. What do you say?", "en": "At a Greek café", "opts": ["Σκέτο, χωρίς γάλα.", "Γλυκό, με γάλα.", "Μέτριο, με ζάχαρη.", "Ζεστό, με λεμόνι."], "ans": 0, "say": "Σκέτο, χωρίς γάλα."}, {"id": 2, "prompt": "A vendor says: «Κάνει οκτώ ευρώ και εξήντα λεπτά.» How much is that?", "en": "Understanding prices", "opts": ["8.16 €", "8.60 €", "8.70 €", "18.60 €"], "ans": 1, "say": "Κάνει οκτώ ευρώ και εξήντα λεπτά."}, {"id": 3, "prompt": "You want to take your coffee to go (takeaway). What do you say?", "en": "Essential everyday café phrase!", "opts": ["Για εδώ, παρακαλώ.", "Τον κατάλογο, παρακαλώ.", "Σε πακέτο, παρακαλώ.", "Χωρίς απόδειξη, παρακαλώ."], "ans": 2, "say": "Σε πακέτο, παρακαλώ."}, {"id": 4, "prompt": "You want to buy 500 grams of strawberries (φράουλες). What do you ask for?", "en": "At the greengrocer", "opts": ["Ένα κιλό φράουλες.", "Δύο κιλά φράουλες.", "Ένα ποτήρι φράουλες.", "Μισό κιλό φράουλες."], "ans": 3, "say": "Μισό κιλό φράουλες."}, {"id": 5, "prompt": "The cashier asks: «Με κάρτα ή μετρητά;» You want to pay by card. You say:", "en": "Paying at the register", "opts": ["Με κάρτα, παρακαλώ.", "Με ρέστα, παρακαλώ.", "Με σακούλα, παρακαλώ.", "Με έκπτωση, παρακαλώ."], "ans": 0, "say": "Με κάρτα, παρακαλώ."}, {"id": 6, "prompt": "A sweater costs 120 € and is way too expensive for you. What do you say?", "en": "Reacting to a price", "opts": ["Είναι πολύ φθηνό!", "Είναι πολύ ακριβό για μένα.", "Είναι πολύ νόστιμο!", "Είναι πολύ φρέσκο!"], "ans": 1, "say": "Είναι πολύ ακριβό για μένα."}, {"id": 7, "prompt": "You want to try on a jacket at a clothing shop. What do you ask?", "en": "Shopping verb: δοκιμάζω", "opts": ["Μπορώ να το φάω;", "Μπορώ να το πιω;", "Μπορώ να το δοκιμάσω;", "Μπορώ να το μαγειρέψω;"], "ans": 2, "say": "Μπορώ να το δοκιμάσω;"}, {"id": 8, "prompt": "Where do you go in Greece to buy medicine or vitamins?", "en": "Shops vocabulary", "opts": ["Στον φούρνο", "Στο μανάβικο", "Στην ταβέρνα", "Στο φαρμακείο"], "ans": 3, "say": "Στο φαρμακείο"}, {"id": 9, "prompt": "You want to ask the price of TWO items (e.g., sunglasses). Which verb do you use?", "en": "Singular vs. Plural price question", "opts": ["Πόσο κάνουν;", "Πόσο κάνει;", "Πόσο είστε;", "Πόσο έχετε;"], "ans": 0, "say": "Πόσο κάνουν;"}, {"id": 10, "prompt": "The waiter asks: «Τι θα πάρετε για επιδόρπιο;» What is he asking about?", "en": "At the end of a taverna meal", "opts": ["Starters", "Dessert", "Water", "The bill"], "ans": 1, "say": "Τι θα πάρετε για επιδόρπιο;"}];
+const READ_PHRASES = [{"id": 1, "el": "Θα ήθελα έναν φρέντο καπουτσίνο μέτριο σε πακέτο.", "phon": "Tha íthela énan fréndo kaputsíno métrio se pakéto.", "en": "I'd like a medium freddo cappuccino to go.", "tag": "Café takeaway"}, {"id": 2, "el": "Μπορούμε να έχουμε ένα μπουκάλι ανθρακούχο νερό;", "phon": "Borúme na échume éna bukáli anthrakúcho neró?", "en": "Can we have a bottle of sparkling water?", "tag": "Taverna drink"}, {"id": 3, "el": "Θέλω την τυρόπιτα ζεστή και έναν χυμό μήλο.", "phon": "Thélo tin tirópita zestí ke énan chimó mílo.", "en": "I want the warm cheese pie and an apple juice.", "tag": "Bakery + final -ν"}, {"id": 4, "el": "Τη σαλάτα την τρώμε πάντα με φρέσκο ελαιόλαδο.", "phon": "Ti saláta tin tróme pánda me frésko eleólado.", "en": "We always eat the salad with fresh olive oil.", "tag": "Drop -ν before σ"}, {"id": 5, "el": "Αγοράζω τα φρούτα και τα λαχανικά από το μανάβικο.", "phon": "Agorázo ta frúta ke ta lachaniká apó to manáviko.", "en": "I buy fruits and vegetables from the greengrocer.", "tag": "Neuter plural"}, {"id": 6, "el": "Έχετε αυτό το φόρεμα σε μικρότερο μέγεθος;", "phon": "Échete aftó to fórema se mikrótero mégethos?", "en": "Do you have this dress in a smaller size?", "tag": "Clothing shop"}, {"id": 7, "el": "Τα δύο βιβλία κάνουν τριάντα δύο ευρώ.", "phon": "Ta dío vivlía kánun triánda dío evró.", "en": "The two books cost thirty-two euros.", "tag": "Prices (pl.)"}, {"id": 8, "el": "Ορίστε η κάρτα μου, θα ήθελα και την απόδειξη.", "phon": "Oríste i kárta mu, tha íthela ke tin apódiksi.", "en": "Here is my card, I'd also like the receipt.", "tag": "Paying + vowel -ν"}, {"id": 9, "el": "Ευχαριστούμε πολύ, το φαγητό ήταν εξαιρετικό!", "phon": "Efcharistúme polí, to fagitó ítan ekseretikó!", "en": "Thank you very much, the food was excellent!", "tag": "Compliment"}, {"id": 10, "el": "Πόσο κάνουν οι φρέσκες ελιές το κιλό;", "phon": "Póso kánun i fréskes eliés to kiló?", "en": "How much are the fresh olives per kilo?", "tag": "Market price"}];
+
+function buildAll() {
+  score = 0;
+  totalPossible = 12 + LISTEN_QS.length + ACC_QS.length + SHOP_QS.length + READ_PHRASES.length;
+  updateScoreDisplay();
+
+  // 1. Theory Grids
+  const ag = document.getElementById('accTheoryGrid');
+  ag.innerHTML = '';
+  ACC_THEORY.forEach(it => {
+    const d = document.createElement('div');
+    d.className = 't-card acc';
+    d.onclick = () => speakGreek(it.say);
+    d.innerHTML = `
+      <span class="num-badge">${it.n}</span>
+      <span class="speak-icon">🔊</span>
+      <div style="font-weight:800;color:var(--aegean);margin-top:10px;">${it.title}</div>
+      <div class="big-greek">${it.body}</div>
+      <div class="phon">${it.phon}</div>
+      <div class="en-sub">${it.en}</div>
+    `;
+    ag.appendChild(d);
+  });
+
+  const rg = document.getElementById('ruleTheoryGrid');
+  rg.innerHTML = '';
+  RULE_THEORY.forEach(it => {
+    const d = document.createElement('div');
+    d.className = 't-card ' + it.cls;
+    d.onclick = () => speakGreek(it.say);
+    d.innerHTML = `
+      <span class="num-badge">${it.n}</span>
+      <span class="speak-icon">🔊</span>
+      <div style="font-weight:800;color:var(--espresso);margin-top:10px;">${it.title}</div>
+      <div class="big-greek" style="font-size:1.25rem;">${it.body}</div>
+      <div class="phon">${it.phon}</div>
+      <div class="en-sub">${it.en}</div>
+    `;
+    rg.appendChild(d);
+  });
+
+  // 2. Matching
+  const mc = document.getElementById('matchContainer');
+  mc.innerHTML = '';
+  MATCH_ROUNDS.forEach((round, rIdx) => {
+    const card = document.createElement('div');
+    card.className = 'match-round';
+    card.innerHTML = `<h3>${round.title}</h3><div class="match-columns"><div class="match-col" id="ml-${rIdx}"></div><div class="match-col" id="mr-${rIdx}"></div></div><div class="feedback" id="mf-${rIdx}"></div>`;
+    mc.appendChild(card);
+
+    let selLeft = null;
+    const ml = document.getElementById(`ml-${rIdx}`);
+    const mr = document.getElementById(`mr-${rIdx}`);
+    const mf = document.getElementById(`mf-${rIdx}`);
+
+    round.left.forEach((it, idx) => {
+      const b = document.createElement('button');
+      b.className = 'match-item';
+      b.innerHTML = `<span class="q-num">${idx + 1}</span> <span>${it.u}</span>`;
+      b.onclick = () => {
+        if (b.classList.contains('matched')) return;
+        ml.querySelectorAll('.match-item').forEach(x => x.classList.remove('selected'));
+        b.classList.add('selected');
+        selLeft = {el: b, id: it.id};
+        speakGreek(it.say);
+      };
+      ml.appendChild(b);
+    });
+
+    round.right.forEach((it, idx) => {
+      const b = document.createElement('button');
+      b.className = 'match-item';
+      b.innerHTML = `<span class="opt-letter">${OPT_LABELS[idx]}</span> <span>${it.l}</span>`;
+      b.onclick = () => {
+        if (b.classList.contains('matched') || !selLeft) return;
+        if (selLeft.id === it.id) {
+          selLeft.el.classList.remove('selected');
+          selLeft.el.classList.add('matched');
+          b.classList.add('matched');
+          speakGreek(it.l);
+          score++;
+          updateScoreDisplay();
+          mf.className = 'feedback ok';
+          mf.textContent = '✅ Μπράβο! Perfect match!';
+          selLeft = null;
+        } else {
+          b.classList.add('wrong-flash');
+          mf.className = 'feedback err';
+          mf.textContent = '❌ Not quite — try another pair!';
+          setTimeout(() => b.classList.remove('wrong-flash'), 450);
+        }
+      };
+      mr.appendChild(b);
+    });
+  });
+
+  // 3. Listening
+  const lc = document.getElementById('listenContainer');
+  lc.innerHTML = '';
+  LISTEN_QS.forEach(q => {
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.innerHTML = `
+      <div class="q-header">
+        <span class="q-num">${q.id}</span>
+        <button class="audio-btn" onclick="speakGreek('${q.say}')">🔊 Άκουσε (Listen)</button>
+        <span class="q-sub">Hint: ${q.hint}</span>
+      </div>
+      <div class="opts-grid" id="lo-${q.id}"></div>
+      <div class="feedback" id="lf-${q.id}"></div>
+    `;
+    lc.appendChild(card);
+    const og = document.getElementById(`lo-${q.id}`);
+    const fb = document.getElementById(`lf-${q.id}`);
+    q.opts.forEach((opt, oi) => {
+      const b = document.createElement('button');
+      b.className = 'opt-btn';
+      b.innerHTML = `<span class="opt-letter">${OPT_LABELS[oi]}</span><span>${opt}</span>`;
+      b.onclick = () => {
+        og.querySelectorAll('button').forEach(x => x.disabled = true);
+        if (oi === q.ans) {
+          b.classList.add('correct');
+          fb.className = 'feedback ok';
+          fb.textContent = `✅ Σωστό! → «${q.say}»`;
+          score++;
+          updateScoreDisplay();
+        } else {
+          b.classList.add('wrong');
+          og.children[q.ans].classList.add('correct');
+          fb.className = 'feedback err';
+          fb.textContent = `❌ Correct: ${OPT_LABELS[q.ans]} — «${q.say}»`;
+        }
+      };
+      og.appendChild(b);
+    });
+  });
+
+  // 4. Accusative & Final -ν
+  const ac = document.getElementById('accContainer');
+  ac.innerHTML = '';
+  ACC_QS.forEach(q => {
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.innerHTML = `
+      <div class="q-header">
+        <span class="q-num">${q.id}</span>
+        <div>
+          <div class="q-text">${q.prompt}</div>
+          <div class="q-sub">${q.en}</div>
+        </div>
+        <button class="audio-btn" style="margin-left:auto" onclick="speakGreek('${q.say}')">🔊 Άκουσε</button>
+      </div>
+      <div class="opts-grid" id="ao-${q.id}"></div>
+      <div class="feedback" id="af-${q.id}"></div>
+    `;
+    ac.appendChild(card);
+    const og = document.getElementById(`ao-${q.id}`);
+    const fb = document.getElementById(`af-${q.id}`);
+    q.opts.forEach((opt, oi) => {
+      const b = document.createElement('button');
+      b.className = 'opt-btn';
+      b.innerHTML = `<span class="opt-letter">${OPT_LABELS[oi]}</span><span>${opt}</span>`;
+      b.onclick = () => {
+        og.querySelectorAll('button').forEach(x => x.disabled = true);
+        speakGreek(q.say);
+        if (oi === q.ans) {
+          b.classList.add('correct');
+          fb.className = 'feedback ok';
+          fb.textContent = `✅ Σωστό! → ${q.say}`;
+          score++;
+          updateScoreDisplay();
+        } else {
+          b.classList.add('wrong');
+          og.children[q.ans].classList.add('correct');
+          fb.className = 'feedback err';
+          fb.textContent = `❌ Correct: ${OPT_LABELS[q.ans]} (${q.opts[q.ans]})`;
+        }
+      };
+      og.appendChild(b);
+    });
+  });
+
+  // 5. Café, Taverna & Shopping
+  const sc = document.getElementById('shopContainer');
+  sc.innerHTML = '';
+  SHOP_QS.forEach(q => {
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.innerHTML = `
+      <div class="q-header">
+        <span class="q-num">${q.id}</span>
+        <div>
+          <div class="q-text">${q.prompt}</div>
+          <div class="q-sub">${q.en}</div>
+        </div>
+        <button class="audio-btn" style="margin-left:auto" onclick="speakGreek('${q.say}')">🔊 Άκουσε</button>
+      </div>
+      <div class="opts-grid" id="so-${q.id}"></div>
+      <div class="feedback" id="sf-${q.id}"></div>
+    `;
+    sc.appendChild(card);
+    const og = document.getElementById(`so-${q.id}`);
+    const fb = document.getElementById(`sf-${q.id}`);
+    q.opts.forEach((opt, oi) => {
+      const b = document.createElement('button');
+      b.className = 'opt-btn';
+      b.innerHTML = `<span class="opt-letter">${OPT_LABELS[oi]}</span><span>${opt}</span>`;
+      b.onclick = () => {
+        og.querySelectorAll('button').forEach(x => x.disabled = true);
+        speakGreek(q.say);
+        if (oi === q.ans) {
+          b.classList.add('correct');
+          fb.className = 'feedback ok';
+          fb.textContent = `✅ Σωστό! (${q.opts[q.ans]})`;
+          score++;
+          updateScoreDisplay();
+        } else {
+          b.classList.add('wrong');
+          og.children[q.ans].classList.add('correct');
+          fb.className = 'feedback err';
+          fb.textContent = `❌ Correct: ${OPT_LABELS[q.ans]} (${q.opts[q.ans]})`;
+        }
+      };
+      og.appendChild(b);
+    });
+  });
+
+  // 6. Read & Order
+  const rc = document.getElementById('readContainer');
+  rc.innerHTML = '';
+  READ_PHRASES.forEach(it => {
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.innerHTML = `
+      <div class="q-header">
+        <span class="q-num">${it.id}</span>
+        <span class="q-sub">${it.tag}</span>
+      </div>
+      <div class="read-big">${it.el}</div>
+      <div class="reveal-box" id="rev-${it.id}">/${it.phon}/ — ${it.en}</div>
+      <div class="read-actions">
+        <button class="opt-btn" onclick="speakGreek('${it.el}')"><span class="opt-letter">Α</span><span>🔊 Άκουσε</span></button>
+        <button class="opt-btn" onclick="document.getElementById('rev-${it.id}').style.display='block'"><span class="opt-letter">Β</span><span>👁️ Μετάφραση</span></button>
+        <button class="opt-btn" id="rok-${it.id}"><span class="opt-letter">Γ</span><span>✅ Το διάβασα!</span></button>
+        <button class="opt-btn" id="rno-${it.id}"><span class="opt-letter">Δ</span><span>🔁 Ξανά</span></button>
+      </div>
+      <div class="feedback" id="rf-${it.id}"></div>
+    `;
+    rc.appendChild(card);
+    const okBtn = document.getElementById(`rok-${it.id}`);
+    const noBtn = document.getElementById(`rno-${it.id}`);
+    const rf = document.getElementById(`rf-${it.id}`);
+    okBtn.onclick = () => {
+      if (okBtn.disabled) return;
+      okBtn.classList.add('correct');
+      okBtn.disabled = true;
+      noBtn.disabled = true;
+      score++;
+      updateScoreDisplay();
+      rf.className = 'feedback ok';
+      rf.textContent = '✅ Great reading!';
+    };
+    noBtn.onclick = () => {
+      speakGreek(it.el);
+      rf.className = 'feedback err';
+      rf.textContent = '🔁 Listen once more and try again!';
+    };
+  });
+}
+
+function resetAll() { buildAll(); }
+buildAll();
+</script>
+</body>
+</html>
