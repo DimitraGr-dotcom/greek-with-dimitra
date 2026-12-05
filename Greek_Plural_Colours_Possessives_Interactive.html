@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ο πληθυντικός, τα χρώματα και οι κτητικές λέξεις</title>
+<style>
+:root{--navy:#173b5e;--blue:#286a91;--pale:#edf5fa;--gold:#e7b95e;--ink:#172635;--green:#24734a;--red:#a63838}
+*{box-sizing:border-box}body{margin:0;background:#f3f6f9;color:var(--ink);font:20px/1.58 Arial,sans-serif}
+header{background:linear-gradient(120deg,var(--navy),var(--blue));color:#fff;padding:27px 5%}
+h1{font-size:clamp(29px,4vw,43px);margin:0 0 7px}header p{margin:0;font-size:19px}
+main{max-width:1080px;margin:22px auto;padding:0 16px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tabs button,.btn{background:var(--navy);color:#fff;border:0;border-radius:9px;padding:12px 15px;font-size:17px;font-weight:bold;cursor:pointer}
+.tabs button.active{background:var(--gold);color:#182a38}
+.panel{display:none;background:#fff;border-radius:15px;padding:23px;margin-bottom:18px;box-shadow:0 3px 14px #18344b12}
+.panel.active{display:block}h2{font-size:28px;color:var(--navy);margin-top:0}h3{font-size:22px;color:var(--blue)}
+.note{background:var(--pale);padding:13px 17px;border-left:5px solid var(--gold);border-radius:8px;margin:15px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0 20px}th,td{border:1px solid #cbd7e0;padding:10px;text-align:left;vertical-align:top}th{background:#e8f0f6}
+.score{position:sticky;top:0;background:#fff;border:1px solid #d5e0e8;padding:9px 13px;border-radius:9px;z-index:4;font-weight:bold;margin-bottom:14px}
+.task{border:1px solid #d5e0e8;border-radius:11px;padding:16px;margin:14px 0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.opt{padding:12px;border:2px solid #c7d5df;border-radius:8px;background:#fff;text-align:left;font-size:19px;cursor:pointer}
+.opt:disabled{cursor:default}.opt.correct{background:#e9f6ee;border-color:var(--green)}.opt.wrong{background:#fff0f0;border-color:var(--red)}
+.feedback{min-height:28px;font-weight:bold;margin-top:8px}
+.listen{border:1px solid #7d9bb2;border-radius:8px;background:white;padding:6px 11px;font-size:16px;cursor:pointer;margin:4px}
+small,.small{font-size:16px;color:#526575}
+@media(max-width:650px){body{font-size:18px}.panel{padding:15px}.opts{grid-template-columns:1fr}table{font-size:16px}}
+</style></head>
+<body>
+<header><h1>Ο πληθυντικός, τα χρώματα και οι κτητικές λέξεις</h1>
+<p>Greek plural forms · noun and adjective agreement · colours · possessives</p></header>
+<main>
+<nav class="tabs">
+<button class="active" data-tab="intro">1. Εισαγωγή</button>
+<button data-tab="articles">2. Άρθρα & ουσιαστικά</button>
+<button data-tab="adjectives">3. Επίθετα</button>
+<button data-tab="colours">4. Χρώματα</button>
+<button data-tab="possessives">5. Κτητικές λέξεις</button>
+<button data-tab="practice">6. Ασκήσεις</button>
+</nav>
+<div class="score">Βαθμολογία: <span id="score">0</span> / 16</div>
+
+<section id="intro" class="panel active">
+<h2>Τι θα μάθουμε</h2>
+<p>Σε αυτή την ενότητα μαθαίνουμε πώς μιλάμε για περισσότερα από ένα πρόσωπα ή πράγματα, πώς συμφωνούν τα επίθετα με τα ουσιαστικά και πώς δείχνουμε σε ποιον ανήκει κάτι.</p>
+<div class="note"><b>Singular = ενικός</b> (one) · <b>Plural = πληθυντικός</b> (more than one).<br>
+Στα ελληνικά, το άρθρο, το ουσιαστικό και το επίθετο συνήθως συμφωνούν σε γένος, αριθμό και πτώση.</div>
+<h3>Άκουσε παραδείγματα</h3>
+<p>1. <b>Οι φίλοι είναι εδώ.</b> — The friends are here.
+<button class="listen" onclick="speak('Οι φίλοι είναι εδώ.')">▶ Ακρόαση</button></p>
+<p>2. <b>Τα καινούργια βιβλία είναι πάνω στο τραπέζι.</b> — The new books are on the table.
+<button class="listen" onclick="speak('Τα καινούργια βιβλία είναι πάνω στο τραπέζι.')">▶ Ακρόαση</button></p>
+<p>3. <b>Αυτές είναι οι τσάντες μας.</b> — These are our bags.
+<button class="listen" onclick="speak('Αυτές είναι οι τσάντες μας.')">▶ Ακρόαση</button></p>
+</section>
+
+<section id="articles" class="panel">
+<h2>Άρθρα και ουσιαστικά στον πληθυντικό</h2>
+<h3>Οριστικό άρθρο — definite article</h3>
+<table><tr><th>Γένος</th><th>Ενικός</th><th>Πληθυντικός</th><th>Παράδειγμα</th></tr>
+<tr><td>Αρσενικό</td><td>ο</td><td>οι</td><td>ο μαθητής → οι μαθητές</td></tr>
+<tr><td>Θηλυκό</td><td>η</td><td>οι</td><td>η αδελφή → οι αδελφές</td></tr>
+<tr><td>Ουδέτερο</td><td>το</td><td>τα</td><td>το μάθημα → τα μαθήματα</td></tr></table>
+<h3>Συνηθισμένες καταλήξεις ουσιαστικών</h3>
+<table><tr><th>Ενικός</th><th>Πληθυντικός</th><th>Μοτίβο</th></tr>
+<tr><td>-ος</td><td>-οι</td><td>ο δρόμος → οι δρόμοι</td></tr>
+<tr><td>-ας</td><td>-ες</td><td>ο μήνας → οι μήνες</td></tr>
+<tr><td>-ης</td><td>-ες</td><td>ο μαθητής → οι μαθητές</td></tr>
+<tr><td>-α</td><td>-ες</td><td>η εβδομάδα → οι εβδομάδες</td></tr>
+<tr><td>-η</td><td>-ες</td><td>η άσκηση → οι ασκήσεις</td></tr>
+<tr><td>-ο</td><td>-α</td><td>το δέντρο → τα δέντρα</td></tr>
+<tr><td>-ι</td><td>-ια</td><td>το παιχνίδι → τα παιχνίδια</td></tr></table>
+<div class="note"><b>Προσοχή:</b> Αυτά είναι βασικά και συχνά μοτίβα, όχι κανόνες χωρίς εξαιρέσεις. Ορισμένα ουσιαστικά σχηματίζουν πληθυντικό με διαφορετικό τρόπο. Το αόριστο άρθρο (ένας, μία, ένα) δεν έχει άμεσο πληθυντικό. Για αόριστη ποσότητα μπορούμε να χρησιμοποιήσουμε «μερικοί / μερικές / μερικά».</div>
+</section>
+
+<section id="adjectives" class="panel">
+<h2>Επίθετα στον πληθυντικό</h2>
+<p>Το επίθετο συμφωνεί με το ουσιαστικό. Αλλάζει ανάλογα με το γένος και τον αριθμό.</p>
+<table><tr><th>Γένος</th><th>Ενικός</th><th>Πληθυντικός</th></tr>
+<tr><td>Αρσενικό</td><td>ο ψηλός άντρας</td><td>οι ψηλοί άντρες</td></tr>
+<tr><td>Θηλυκό</td><td>η ψηλή γυναίκα</td><td>οι ψηλές γυναίκες</td></tr>
+<tr><td>Ουδέτερο</td><td>το ψηλό κτίριο</td><td>τα ψηλά κτίρια</td></tr></table>
+<h3>Το μοτίβο -ος, -η, -ο</h3>
+<table><tr><th>Αρσενικό πληθυντικού</th><th>Θηλυκό πληθυντικού</th><th>Ουδέτερο πληθυντικού</th></tr>
+<tr><td>-οι</td><td>-ες</td><td>-α</td></tr>
+<tr><td>ψηλοί</td><td>ψηλές</td><td>ψηλά</td></tr>
+<tr><td>όμορφοι</td><td>όμορφες</td><td>όμορφα</td></tr>
+<tr><td>καινούργιοι</td><td>καινούργιες</td><td>καινούργια</td></tr></table>
+<div class="note">Θυμήσου: <b>οι</b> + αρσενικό/θηλυκό ουσιαστικό και επίθετο στον αντίστοιχο τύπο · <b>τα</b> + ουδέτερο ουσιαστικό και επίθετο σε ουδέτερο πληθυντικό.</div>
+</section>
+
+<section id="colours" class="panel">
+<h2>Χρώματα και συμφωνία</h2>
+<p>Τα περισσότερα χρώματα λειτουργούν ως επίθετα και αλλάζουν ανάλογα με το ουσιαστικό.</p>
+<table><tr><th>Αρσενικό</th><th>Θηλυκό</th><th>Ουδέτερο</th><th>Αρσενικό πληθυντικό</th><th>Θηλυκό πληθυντικό</th><th>Ουδέτερο πληθυντικό</th><th>English</th></tr>
+<tr><td>κόκκινος</td><td>κόκκινη</td><td>κόκκινο</td><td>κόκκινοι</td><td>κόκκινες</td><td>κόκκινα</td><td>red</td></tr>
+<tr><td>μαύρος</td><td>μαύρη</td><td>μαύρο</td><td>μαύροι</td><td>μαύρες</td><td>μαύρα</td><td>black</td></tr>
+<tr><td>άσπρος</td><td>άσπρη</td><td>άσπρο</td><td>άσπροι</td><td>άσπρες</td><td>άσπρα</td><td>white</td></tr>
+<tr><td>πράσινος</td><td>πράσινη</td><td>πράσινο</td><td>πράσινοι</td><td>πράσινες</td><td>πράσινα</td><td>green</td></tr>
+<tr><td>κίτρινος</td><td>κίτρινη</td><td>κίτρινο</td><td>κίτρινοι</td><td>κίτρινες</td><td>κίτρινα</td><td>yellow</td></tr>
+<tr><td colspan="3">μπλε — ίδιος τύπος για όλα τα γένη</td><td colspan="3">μπλε — ίδιος τύπος και στον πληθυντικό</td><td>blue</td></tr>
+</table>
+<h3>Παραδείγματα</h3>
+<p>1. <b>Οι πράσινοι τοίχοι</b> — the green walls
+<button class="listen" onclick="speak('Οι πράσινοι τοίχοι.')">▶ Ακρόαση</button></p>
+<p>2. <b>Οι κίτρινες κουρτίνες</b> — the yellow curtains
+<button class="listen" onclick="speak('Οι κίτρινες κουρτίνες.')">▶ Ακρόαση</button></p>
+<p>3. <b>Τα μαύρα παπούτσια</b> — the black shoes
+<button class="listen" onclick="speak('Τα μαύρα παπούτσια.')">▶ Ακρόαση</button></p>
+</section>
+
+<section id="possessives" class="panel">
+<h2>Κτητικές λέξεις: μου, σου, του…</h2>
+<p>Οι κτητικές λέξεις δείχνουν σε ποιον ανήκει κάτι. Συνήθως μπαίνουν <b>μετά</b> από το ουσιαστικό και δεν αλλάζουν ανάλογα με το γένος ή τον αριθμό του.</p>
+<table><tr><th>Ελληνικά</th><th>English</th><th>Παράδειγμα</th></tr>
+<tr><td>μου</td><td>my</td><td>ο υπολογιστής μου</td></tr>
+<tr><td>σου</td><td>your (singular)</td><td>οι σημειώσεις σου</td></tr>
+<tr><td>του</td><td>his / its</td><td>τα σχέδιά του</td></tr>
+<tr><td>της</td><td>her</td><td>οι φωτογραφίες της</td></tr>
+<tr><td>μας</td><td>our</td><td>το γραφείο μας</td></tr>
+<tr><td>σας</td><td>your (plural / polite)</td><td>η διεύθυνσή σας</td></tr>
+<tr><td>τους</td><td>their</td><td>τα εισιτήριά τους</td></tr></table>
+<div class="note"><b>Σημαντικό:</b> Η κτητική λέξη μένει ίδια, αλλά το ουσιαστικό και το άρθρο εξακολουθούν να συμφωνούν: «το δωμάτιό μου», «τα δωμάτιά μου».</div>
+<h3>Άκουσε τις φράσεις</h3>
+<p>1. <b>Οι συνάδελφοί μας είναι ευγενικοί.</b>
+<button class="listen" onclick="speak('Οι συνάδελφοί μας είναι ευγενικοί.')">▶ Ακρόαση</button></p>
+<p>2. <b>Αυτές είναι οι αποσκευές τους.</b>
+<button class="listen" onclick="speak('Αυτές είναι οι αποσκευές τους.')">▶ Ακρόαση</button></p>
+</section>
+
+<section id="practice" class="panel">
+<h2>Ασκήσεις εμπέδωσης</h2>
+<p>Επίλεξε μία απάντηση σε κάθε ερώτηση. Θα δεις αμέσως τη διόρθωση και τη βαθμολογία σου.</p>
+<div id="questions"></div>
+<button class="btn" onclick="resetQuiz()">Επαναφορά βαθμολογίας</button>
+</section>
+</main>
+<script>
+function speak(text){if(!('speechSynthesis' in window)){alert('Η ακρόαση δεν υποστηρίζεται από αυτό το πρόγραμμα περιήγησης.');return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='el-GR';u.rate=.86;speechSynthesis.speak(u);}
+const Q=[
+{q:'1. Διάλεξε τον σωστό πληθυντικό: «ο υπάλληλος».',a:['οι υπάλληλοι','τα υπάλληλα','οι υπάλληλες','τους υπάλληλος'],c:0,e:'Το αρσενικό ουσιαστικό σε -ος σχηματίζει συχνά πληθυντικό σε -οι.'},
+{q:'2. Ποιο άρθρο συμπληρώνει σωστά: «___ συζητήσεις»;',a:['οι','τα','ο','η'],c:0,e:'Οι είναι το άρθρο ονομαστικής πληθυντικού για τα θηλυκά.'},
+{q:'3. Ποιος είναι ο πληθυντικός του «το γράμμα»;',a:['τα γράμματα','οι γράμματοι','τα γράμμες','οι γράμματα'],c:0,e:'Το γράμμα έχει πληθυντικό τα γράμματα.'},
+{q:'4. Επίλεξε τη σωστή φράση.',a:['οι ευγενικοί γείτονες','οι ευγενικές γείτονες','τα ευγενικοί γείτονες','οι ευγενικός γείτονες'],c:0,e:'Αρσενικό πληθυντικό: οι ευγενικοί γείτονες.'},
+{q:'5. Ποια μορφή ταιριάζει: «τα ___ δωμάτια»;',a:['άνετα','άνετοι','άνετες','άνετο'],c:0,e:'Το ουδέτερο πληθυντικό του επιθέτου είναι άνετα.'},
+{q:'6. Ποιος είναι ο σωστός πληθυντικός του «η απάντηση»;',a:['οι απαντήσεις','τα απάντησα','οι απάντησες','τα απαντήσεις'],c:0,e:'η απάντηση → οι απαντήσεις.'},
+{q:'7. Συμπλήρωσε: «___ φοιτήτριες»',a:['οι','τα','τους','ο'],c:0,e:'Το θηλυκό πληθυντικού στην ονομαστική παίρνει οι.'},
+{q:'8. Ποια πρόταση είναι σωστή;',a:['Τα παράθυρα είναι ανοιχτά.','Οι παράθυρα είναι ανοιχτοί.','Τα παράθυρα είναι ανοιχτές.','Το παράθυρα είναι ανοιχτά.'],c:0,e:'Ουδέτερο πληθυντικό: τα παράθυρα, ανοιχτά.'},
+{q:'9. Ποια μορφή του χρώματος ταιριάζει: «οι ___ βαλίτσες»;',a:['κόκκινες','κόκκινα','κόκκινοι','κόκκινη'],c:0,e:'Βαλίτσες είναι θηλυκό πληθυντικού: κόκκινες.'},
+{q:'10. Ποια μορφή ταιριάζει: «τα ___ ποδήλατα»;',a:['μαύρα','μαύρες','μαύροι','μαύρη'],c:0,e:'Ποδήλατα είναι ουδέτερο πληθυντικού: μαύρα.'},
+{q:'11. Ποια φράση σημαίνει “your notes” (σε ένα άτομο);',a:['οι σημειώσεις σου','οι σημειώσεις μου','οι σημειώσεις της','οι σημειώσεις μας'],c:0,e:'σου = your, όταν μιλάμε σε ένα άτομο.'},
+{q:'12. Ποια φράση σημαίνει “her tickets” ;',a:['τα εισιτήριά της','τα εισιτήριά του','τα εισιτήριά μας','τα εισιτήριά σας'],c:0,e:'της = her.'},
+{q:'13. Συμπλήρωσε: «Αυτά είναι τα κλειδιά ___.» (our)',a:['μας','σας','τους','μου'],c:0,e:'μας = our.'},
+{q:'14. Ποια πρόταση σημαίνει “Their children are happy” ;',a:['Τα παιδιά τους είναι χαρούμενα.','Οι παιδιά τους είναι χαρούμενοι.','Τα παιδιά της είναι χαρούμενες.','Το παιδιά τους είναι χαρούμενα.'],c:0,e:'Τα παιδιά (ουδέτερο πληθυντικού) + τους (their) + χαρούμενα.'},
+{q:'15. Ποια φράση είναι σωστή;',a:['οι άσπρες πετσέτες','οι άσπρα πετσέτες','τα άσπρες πετσέτες','οι άσπρη πετσέτες'],c:0,e:'Πετσέτες είναι θηλυκό πληθυντικού: άσπρες.'},
+{q:'16. Ποια πρόταση έχει σωστή συμφωνία;',a:['Οι καινούργιες καρέκλες είναι άνετες.','Οι καινούργια καρέκλες είναι άνετοι.','Τα καινούργιες καρέκλες είναι άνετες.','Οι καινούργιο καρέκλες είναι άνετη.'],c:0,e:'Το άρθρο, το επίθετο και το ουσιαστικό είναι όλα θηλυκά στον πληθυντικό.'}
+];
+let score=0;
+const root=document.getElementById('questions');
+root.innerHTML=Q.map((q,i)=>`<div class="task" id="q${i}"><p><b>${q.q}</b></p><div class="opts">${q.a.map((v,j)=>`<button class="opt" onclick="answer(${i},${j})">${'ΑΒΓΔ'[j]}. ${v}</button>`).join('')}</div><div class="feedback" aria-live="polite"></div></div>`).join('');
+function answer(i,j){const box=document.getElementById('q'+i);if(box.dataset.done)return;box.dataset.done='1';const q=Q[i],ok=j===q.c;if(ok)score++;box.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;if(k===q.c)b.classList.add('correct');else if(k===j)b.classList.add('wrong')});box.querySelector('.feedback').textContent=(ok?'✓ Σωστό! ':'✗ Σωστή απάντηση: '+ 'ΑΒΓΔ'[q.c]+'. '+q.a[q.c]+'. ')+q.e;document.getElementById('score').textContent=score;}
+function resetQuiz(){score=0;document.getElementById('score').textContent='0';document.querySelectorAll('.task').forEach(b=>{delete b.dataset.done;b.querySelectorAll('.opt').forEach(x=>{x.disabled=false;x.classList.remove('correct','wrong')});b.querySelector('.feedback').textContent='';});}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));}));
+</script>
+</body></html>
