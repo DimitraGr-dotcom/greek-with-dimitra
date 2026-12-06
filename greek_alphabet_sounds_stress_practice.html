@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Greek Alphabet, Sounds & Stress — Practice</title>
+<style>
+:root{--ink:#17243a;--muted:#66758b;--blue:#2457a6;--pale:#eef4ff;--line:#dce4ef;--green:#16794b;--red:#b33a42;--gold:#fff5d9}
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif}
+header{background:linear-gradient(120deg,#172e52,#2864ad);color:white;padding:34px 20px}
+.wrap{max-width:1000px;margin:auto;padding:0 18px}h1{font-size:clamp(26px,4vw,38px);margin:0 0 8px}header p{margin:0;color:#e5efff}
+main{padding:24px 0 60px}.intro,.exercise{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin:0 0 20px;box-shadow:0 5px 18px #1c35500a}
+.intro h2,.exercise h2{margin:0 0 10px}.intro ul{margin:8px 0 0;padding-left:22px}.pill{display:inline-block;background:var(--pale);color:var(--blue);padding:4px 10px;border-radius:20px;font-size:13px;font-weight:bold}
+.exercise-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.exercise h2{font-size:21px}.instruction{color:var(--muted);margin:4px 0 16px}
+.question{border-top:1px solid var(--line);padding:14px 0}.qtitle{font-weight:600;margin-bottom:8px}.qnum{color:var(--blue);font-weight:bold;margin-right:7px}
+.options{display:flex;flex-wrap:wrap;gap:8px}.options label{border:1px solid var(--line);padding:7px 11px;border-radius:9px;cursor:pointer;background:#fff}.options label:has(input:checked){background:var(--pale);border-color:#7ba3e2}
+input[type=text],select{padding:9px 10px;border:1px solid #bac8d9;border-radius:8px;font:inherit;max-width:100%}input[type=text]{width:180px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.btn{border:0;border-radius:9px;padding:10px 16px;font-weight:bold;cursor:pointer;font-size:14px}.primary{background:var(--blue);color:white}.secondary{background:#eaf0f8;color:var(--ink)}.result{font-weight:bold;margin-top:12px}.good{color:var(--green)}.bad{color:var(--red)}.feedback{font-size:14px;margin-top:5px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);padding:20px}
+@media print{body{background:white}.exercise,.intro{box-shadow:none;break-inside:avoid}.actions{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>Greek Alphabet, Sounds & Stress</h1><p>Interactive practice for adult learners of Greek · 10 exercises · 20 questions each</p></div></header>
+<main class="wrap">
+<section class="intro">
+<h2>How to use this practice page</h2>
+<ul>
+<li>Complete the 20 questions in each section and press <b>Check answers</b>.</li>
+<li>Use <b>Show answers</b> if you want to study the correct forms, or <b>Reset</b> to try again.</li>
+<li>English sound guides are approximate pronunciation clues, not exact phonetic transcriptions.</li>
+</ul>
+</section>
+<div id="app"></div>
+</main>
+<footer>Greek practice · Alphabet · Vowels · Consonants · Letter combinations · Stress</footer>
+<script>
+const exercises = [
+{title:"1. The Greek alphabet & letter forms",desc:"Choose the correct answer about the alphabet, uppercase/lowercase letters and sigma.",type:"mc",qs:[
+["How many letters are there in the Greek alphabet?",["22","24","26"],1],
+["How many vowels does the Greek alphabet have?",["5","7","8"],1],
+["How many consonants does it have?",["17","18","19"],0],
+["Which is the lowercase form of Β?",["β","δ","θ"],0],
+["Which is the uppercase form of μ?",["Ν","Μ","Λ"],1],
+["Which is the lowercase form of Ξ?",["χ","ξ","ψ"],1],
+["Which is the uppercase form of ω?",["Ο","Ω","W"],1],
+["Which is the lowercase form of Γ?",["γ","λ","τ"],0],
+["Which is the uppercase form of φ?",["Φ","Ψ","Θ"],0],
+["Which is the lowercase form of Δ?",["δ","σ","ρ"],0],
+["Which lowercase sigma is used inside a word?",["ς","σ","both always"],1],
+["Which lowercase sigma is used at the end of a word?",["σ","ς","Σ"],1],
+["Choose the correct spelling of “friend”.",["φίλοσ","φίλος","φίλοΣ"],1],
+["Which pair shows uppercase and lowercase alpha?",["Α – α","Λ – λ","Δ – δ"],0],
+["Which letter is missing from this sequence: Α, Β, __, Δ?",["Γ","Ε","Ζ"],0],
+["Which is the uppercase form of κ?",["Κ","Χ","Γ"],0],
+["Which is the lowercase form of Π?",["π","ρ","τ"],0],
+["Which is the uppercase form of η?",["Η","Ι","Υ"],0],
+["Which form is correct at the end of “κόσμο_”?",["σ","ς","Σ"],1],
+["Which statement about Greek letters is correct?",["Every letter has only one form.","Each letter has uppercase and lowercase forms.","Sigma has no special final form."],1]
+]},
+{title:"2. Vowels & their sounds",desc:"Identify the sound of each vowel. Remember: seven vowel letters represent five simple vowel sounds.",type:"mc",qs:[
+["What sound does α represent?",["a as in car","e as in pet","o as in more"],0],
+["What sound does ε represent?",["ee as in see","e as in pet","oo as in moon"],1],
+["Which group has the same “ee” sound?",["α, ε, ο","ι, η, υ","ο, ω"],1],
+["Which pair has the same “o” sound?",["α, ε","ι, υ","ο, ω"],2],
+["How many simple vowel sounds are there?",["5","7","9"],0],
+["Which vowel appears in the word μήλο and sounds like “ee”?",["η","ο","α"],0],
+["Which vowel appears in νερό and sounds like “e” in pet?",["ω","ε","υ"],1],
+["Which vowel appears in φυτό and sounds like “ee”?",["υ","ο","α"],0],
+["Which vowel appears in καλός and sounds like “a”?",["ι","α","η"],1],
+["Which vowel appears in πόρτα and sounds like “o”?",["ε","υ","ο"],2],
+["Which statement about ι, η and υ is correct?",["They have three different sounds.","They all sound like “ee”.","They all sound like “a”."],1],
+["Which statement about ο and ω is correct?",["They both sound like “o”.","They both sound like “oo”.","They sound like “ee”."],0],
+["Which vowel sound do you hear at the beginning of άνεμος?",["a","e","o"],0],
+["Which vowel sound do you hear in θέλω?",["a","e","oo"],1],
+["Which letter is a vowel?",["ρ","υ","χ"],1],
+["Which letter is NOT a vowel?",["η","ω","ν"],2],
+["Which set contains only vowels?",["α, ε, ι, ο","α, β, ε, η","ι, κ, ο, υ"],0],
+["Which vowel has the “oo” sound in the English guide?",["υ","ου","ο"],1],
+["Which Greek vowel is closest to the “ee” sound in see?",["η","ε","ω"],0],
+["How many Greek vowel letters share the “ee” sound?",["2","3","4"],1]
+]},
+{title:"3. Consonants & tricky look-alikes",desc:"Focus on consonant sounds and the letters that can be confused with English letters.",type:"mc",qs:[
+["The Greek letter Β is pronounced like…",["b","v","w"],1],
+["The Greek letter Ρ represents…",["p","rolled r","f"],1],
+["The Greek letter Χ is closest to…",["English x","a breathy h, as in Bach","ch as in chair"],1],
+["The Greek letter ν sounds like…",["n","v","m"],0],
+["Δ has the voiced “th” sound as in…",["think","this","thin"],1],
+["Θ has the unvoiced “th” sound as in…",["this","those","think"],2],
+["Ξ is pronounced…",["ks","ps","z"],0],
+["Ψ is pronounced…",["ks","ps","ts"],1],
+["Before α, ο or ω, γ is commonly a soft…",["gh sound","b sound","f sound"],0],
+["Before ε, ι or η, γ is commonly like…",["y in yes","j in jam","sh in ship"],0],
+["Which Greek letter represents the sound “f”?",["φ","θ","δ"],0],
+["Which Greek letter represents the sound “l”?",["λ","ρ","ξ"],0],
+["Which Greek letter represents the sound “z”?",["ζ","ψ","χ"],0],
+["Which letter represents the sound “k”?",["κ","γ","ν"],0],
+["Which letter represents the sound “m”?",["μ","π","τ"],0],
+["Which letter represents the sound “p”?",["ρ","π","β"],1],
+["Which letter represents the sound “t”?",["τ","δ","θ"],0],
+["Which letter represents the sound “th” in think?",["δ","θ","ζ"],1],
+["Which letter represents the sound “n”?",["ν","υ","η"],0],
+["Which statement is correct?",["Ρ is English p.","Β is English b.","Χ is not pronounced like the English letter x."],2]
+]},
+{title:"4. Vowel teams: αι, ει, οι, ου",desc:"Choose the sound or spelling that completes each item.",type:"mc",qs:[
+["αι is pronounced like…",["e in pet","ee in see","oo in moon"],0],
+["ει is pronounced like…",["a in car","ee in see","o in more"],1],
+["οι is pronounced like…",["ee in see","e in pet","a in car"],0],
+["ου is pronounced like…",["oo in moon","o in more","e in pet"],0],
+["Which vowel team do you hear in καιρός?",["αι","ει","ου"],0],
+["Which vowel team do you hear in ειρήνη?",["οι","ει","αι"],1],
+["Which vowel team do you hear in κουτί?",["ου","αι","οι"],0],
+["Which vowel team do you hear in τοίχος?",["ει","οι","ου"],1],
+["Which spelling represents the “ee” sound?",["αι","ει","ου"],1],
+["Which spelling represents the “e” sound in pet?",["οι","αι","ει"],1],
+["Which spelling represents the “oo” sound?",["ου","οι","αι"],0],
+["Choose the correct spelling of “and”.",["και","κει","κου"],0],
+["Choose the correct spelling of “house”.",["σπίτι","σπείτι","σποίτι"],0],
+["Which pair has the same sound?",["αι and ε","ει and οι","ου and ο"],1],
+["Which vowel team is found in μουσική?",["ου","αι","ει"],0],
+["Which vowel team is found in παιδί?",["οι","αι","ου"],1],
+["Which vowel team is found in είσοδος?",["ει","αι","ου"],0],
+["Which vowel team is found in κοιτάζω?",["οι","αι","ου"],0],
+["How many vowel letters are written in the team αι?",["1","2","3"],1],
+["A vowel team usually creates…",["two separate consonant sounds","one combined vowel sound","a stress mark only"],1]
+]},
+{title:"5. αυ / ευ and the stress mark",desc:"Choose the correct pronunciation or rule. The following consonants make αυ/ευ sound voiceless: κ, π, τ, φ, θ, χ, σ, ξ, ψ.",type:"mc",qs:[
+["Before κ, αυ is pronounced…",["av","af"],1],
+["Before π, ευ is pronounced…",["ef","ev"],0],
+["Before λ, αυ is pronounced…",["af","av"],1],
+["Before μ, ευ is pronounced…",["ev","ef"],0],
+["In the word αυτός, αυ sounds like…",["af","av"],0],
+["In the word Ευρώπη, ευ sounds like…",["ef","ev"],1],
+["Before τ, αυ is pronounced…",["af","av"],0],
+["Before ρ, ευ is pronounced…",["ef","ev"],1],
+["Before σ, αυ is pronounced…",["af","av"],0],
+["Before ν, ευ is pronounced…",["ef","ev"],1],
+["Which letter is in the voiceless group?",["β","κ","λ"],1],
+["Which letter is NOT in the voiceless group?",["θ","ξ","δ"],2],
+["Where does the stress mark go in αι when stressed?",["on the first vowel: αί","on the second vowel: αί","between the vowels"],1],
+["Which is the correct stressed form of ει?",["εί","ίε","εΐ"],0],
+["Which is the correct stressed form of ου?",["ού","όυ","υό"],0],
+["Which is the correct stressed form of αυ?",["άυ","αύ","αϋ"],1],
+["Which is the correct stressed form of ευ?",["εύ","έυ","εϋ"],0],
+["Which is the correct stressed form of οι?",["οί","όι","ιό"],0],
+["What is the Greek word for “tomorrow”?",["αύριο","αυρίο","αυριο"],0],
+["What is the main rule for the stress mark in a stressed vowel team?",["It goes on the second vowel.","It goes on the first vowel.","It is written after the team."],0]
+]},
+{title:"6. Consonant teams",desc:"Practise μπ, ντ, γκ, τσ and τζ in different positions and words.",type:"mc",qs:[
+["At the beginning of a word, μπ usually sounds like…",["b","m","p"],0],
+["In the middle of a word, μπ may sound like…",["mb","th","ks"],0],
+["At the beginning of a word, ντ usually sounds like…",["d","n","t"],0],
+["In the middle of a word, ντ may sound like…",["nd","nt only","ps"],0],
+["At the beginning of a word, γκ usually sounds like…",["hard g","soft y","f"],0],
+["In the middle of a word, γκ may sound like…",["ng","th","ts"],0],
+["τσ sounds like…",["ts in cats","ch in chair","sh in ship"],0],
+["τζ sounds like…",["dz in kids","English j in jam","z in zoo"],0],
+["Which combination begins the word μπάσκετ?",["μπ","ντ","γκ"],0],
+["Which combination appears in the word πέντε?",["μπ","ντ","τζ"],1],
+["Which combination appears in the word αγκαλιά?",["γκ","τσ","μπ"],0],
+["Which combination begins the word τσάντα?",["τσ","τζ","ντ"],0],
+["Which combination begins the word τζάμι?",["τζ","γκ","τσ"],0],
+["Which spelling represents the sound “b” at the start of a Greek word?",["μπ","β","π"],0],
+["Which spelling represents the sound “d” at the start of a Greek word?",["δ","ντ","τ"],1],
+["Which spelling represents hard “g” at the start of a Greek word?",["γκ","γ","χ"],0],
+["Which pair is matched correctly?",["τσ – dz","τζ – dz","γκ – ps"],1],
+["Which pair is matched correctly?",["μπ – b","ντ – ts","τσ – g"],0],
+["Which combination is heard in τσάι?",["τσ","τζ","γκ"],0],
+["Which combination is heard in παγκάκι?",["γκ","μπ","ντ"],0]
+]},
+{title:"7. Find the correct spelling",desc:"Select the correctly written Greek word. Pay attention to vowel teams and consonant teams.",type:"mc",qs:[
+["Choose the correct spelling of “child”.",["πεδί","παιδί","πεειδί"],1],
+["Choose the correct spelling of “yes”.",["νε","ναι","νει"],1],
+["Choose the correct spelling of “thank you”.",["ευχαριστώ","εφχαριστώ","ευχαρηστώ"],0],
+["Choose the correct spelling of “car”.",["αυτοκίνητο","αφτοκίνητο","αυτοκήνητο"],0],
+["Choose the correct spelling of “umbrella”.",["ομπρέλα","ομπρέλλα","ομπρέλα"],0],
+["Choose the correct spelling of “five”.",["πέντε","πέμπτε","πένται"],0],
+["Choose the correct spelling of “tea”.",["τσάι","τζάι","τσέι"],0],
+["Choose the correct spelling of “fireplace”.",["τζάκι","τσάκι","γκάκι"],0],
+["Choose the correct spelling of “family”.",["οικογένεια","οικογένια","οικογένηα"],0],
+["Choose the correct spelling of “flower”.",["λουλούδι","λουλούδη","λουλούδει"],0],
+["Choose the correct spelling of “sky”.",["ουρανός","ορανός","ουρανώs"],0],
+["Choose the correct spelling of “tomorrow”.",["αύριο","άυριο","αυρίο"],0],
+["Choose the correct spelling of “name”.",["όνομα","ώνομα","όνομο"],0],
+["Choose the correct spelling of “time”.",["ώρα","όρα","όρα"],0],
+["Choose the correct spelling of “strong”.",["γερός","γαιρός","γερώς"],0],
+["Choose the correct spelling of “old man”.",["γέρος","γαιρός","γερός"],0],
+["Choose the correct spelling of “music”.",["μουσική","μουσικεί","μουσίκι"],0],
+["Choose the correct spelling of “peace”.",["ειρήνη","ιρήνη","ειρίνη"],0],
+["Choose the correct spelling of “wall”.",["τοίχος","τίχος","τώιχος"],0],
+["Choose the correct spelling of “weather”.",["καιρός","κερός","κειρός"],0]
+]},
+{title:"8. The Greek stress rule",desc:"Choose the correct statement about syllables, stress marks and one-syllable words.",type:"mc",qs:[
+["A Greek word with two or more syllables has…",["one stress mark","two stress marks","no stress mark"],0],
+["The stress mark can be placed on…",["any syllable","one of the last three syllables","only the first syllable"],1],
+["A one-syllable word normally…",["takes a stress mark","does not take a stress mark","takes two stress marks"],1],
+["Which one-syllable question word takes a stress mark?",["πού","και","με"],0],
+["Which other one-syllable question word takes a stress mark?",["πως","πώς","πωςς"],1],
+["Which word means “when”?",["πότε","ποτέ","πότη"],0],
+["Which word means “never”?",["πότε","ποτέ","πότα"],1],
+["Which word means “old man”?",["γέρος","γερός","γέροςς"],0],
+["Which word means “strong”?",["γέρος","γερός","γέρος"],1],
+["Where is the stress in άνθρωπος?",["first syllable","second syllable","third syllable"],0],
+["Where is the stress in λεμονάδα?",["first syllable","second syllable","third syllable"],2],
+["Which word has stress on the final syllable?",["καφές","άνεμος","θάλασσα"],0],
+["Which word has stress on the first syllable?",["άνθρωπος","μουσική","παιδί"],0],
+["Which word has stress on the second syllable?",["παράθυρο","καρέκλα","τηλέφωνο"],1],
+["Which is correctly written?",["σπίτι","σπιτι","σπίτί"],0],
+["Which is correctly written?",["καφές","κάφες","καφεσ"],0],
+["Which one-syllable word is normally written without a stress mark?",["φως","πώς","πού"],0],
+["What does πού mean?",["how?","where?","when?"],1],
+["What does πώς mean?",["how?","where?","why?"],0],
+["Why is the stress mark important?",["It can distinguish meaning and pronunciation.","It is only decorative.","It replaces a vowel."],0]
+]},
+{title:"9. Type the missing letter or combination",desc:"Type the missing Greek letter(s). Answers are checked without distinguishing uppercase/lowercase.",type:"text",qs:[
+["Complete the word for “child”: πα__ί","ιδί","ι"],
+["Complete the word for “yes”: να__","ι","ι"],
+["Complete the word for “umbrella”: ομ__έλα","πρ","πρ"],
+["Complete the word for “five”: πέ__ε","ντ","ντ"],
+["Complete the word for “tea”: __άι","τσ","τσ"],
+["Complete the word for “fireplace”: __άκι","τζ","τζ"],
+["Complete the word for “tomorrow”: α__ριο","ύ","ύ"],
+["Complete the word for “flower”: λουλ__δι","ού","ού"],
+["Complete the word for “family”: οικογέν__α","ει","ει"],
+["Complete the word for “sky”: __ρανός","ου","ου"],
+["Complete the word for “name”: __νομα","ό","ό"],
+["Complete the word for “time”: __ρα","ώ","ώ"],
+["Complete the word for “peace”: __ρήνη","ει","ει"],
+["Complete the word for “wall”: το__χος","ί","ί"],
+["Complete the word for “thank you”: ευχαρισ__ώ","τ","τ"],
+["Complete the word for “car”: αυτοκ__νητο","ί","ί"],
+["Complete the word for “strong”: γε__ός","ρ","ρ"],
+["Complete the word for “old man”: __έρος","γ","γ"],
+["Complete the word for “coffee”: καφ__ς","έ","έ"],
+["Complete the word for “music”: μουσικ__","ή","ή"]
+]},
+{title:"10. Mixed review: choose the correct analysis",desc:"Bring together alphabet knowledge, sounds, combinations, spelling and stress.",type:"mc",qs:[
+["In φίλος, why is the final letter written ς?",["It is final sigma.","It is uppercase sigma.","It is a vowel."],0],
+["Which statement about ήλιο is correct?",["η has the “ee” sound.","η has the “e” sound.","η is a consonant."],0],
+["Which statement about β is correct?",["It sounds like English b.","It sounds like English v.","It sounds like English w."],1],
+["Which word contains the unvoiced “th” sound?",["θέμα","δέντρο","βουνό"],0],
+["Which word contains Ξ (ks)?",["ξένος","ψάρι","ζάρι"],0],
+["Which word contains Ψ (ps)?",["ψάρι","ξένος","χέρι"],0],
+["In αύριο, αυ is pronounced…",["af","av"],1],
+["In αυτόματο, αυ is pronounced…",["af","av"],0],
+["Which word begins with the consonant team ντ?",["ντομάτα","μπάλα","γκολ"],0],
+["Which word begins with the consonant team γκ?",["γκολ","τσάι","τζάμι"],0],
+["Which word has the “oo” vowel team?",["κουζίνα","καιρός","είσοδος"],0],
+["Which word has the “ee” vowel team οι?",["οικονομία","παιδί","ουρανός"],0],
+["Which word has the “e” vowel team αι?",["αίθουσα","είμαι","ούτε"],0],
+["Which word is stressed on the last syllable?",["τηλεόραση","μαθητής","παράθυρο"],1],
+["Which word is correctly written with no stress mark?",["φως","φώς","φώσ"],0],
+["Which pair changes meaning when the stress changes?",["πότε – ποτέ","και – κου","βήτα – γάμμα"],0],
+["What does γερός mean?",["old man","strong","young"],1],
+["What does γέρος mean?",["strong","old man","tall"],1],
+["Which is the correct stress placement in a vowel team?",["αί","άι","ιá"],0],
+["Which statement summarises the 3-syllable rule?",["Stress is on one of the final three syllables.","Stress is always on the first syllable.","Stress is never written."],0]
+]}
+];
+
+function el(tag,attrs={},children=[]){const n=document.createElement(tag);Object.entries(attrs).forEach(([k,v])=>{if(k==="class")n.className=v;else n.setAttribute(k,v)});children.forEach(c=>n.append(c));return n}
+function render(){
+ const app=document.getElementById('app');
+ exercises.forEach((ex,ei)=>{
+  const section=el('section',{class:'exercise',id:'ex'+ei});
+  const head=el('div',{class:'exercise-head'});
+  const h=el('div');h.append(el('span',{class:'pill'},[document.createTextNode('EXERCISE '+(ei+1)+' / 10')]),el('h2',{},[document.createTextNode(ex.title)]));
+  head.append(h,el('span',{class:'pill'},[document.createTextNode('20 questions')]));
+  section.append(head,el('p',{class:'instruction'},[document.createTextNode(ex.desc)]));
+  ex.qs.forEach((q,qi)=>{
+   const qbox=el('div',{class:'question'});qbox.dataset.q=qi;
+   qbox.append(el('div',{class:'qtitle'},[document.createTextNode(''+(qi+1)+'. '+q[0])]));
+   if(ex.type==='text'){
+    const inp=el('input',{type:'text',autocomplete:'off',spellcheck:'false','aria-label':'Answer '+(qi+1)});
+    qbox.append(inp);
+   }else{
+    const opts=el('div',{class:'options'});
+    q[1].forEach((opt,oi)=>{
+     const lab=el('label');const radio=el('input',{type:'radio',name:'q'+ei+'_'+qi,value:oi});
+     lab.append(radio,document.createTextNode(' '+opt));opts.append(lab);
+    });qbox.append(opts);
+   }
+   qbox.append(el('div',{class:'feedback'}));section.append(qbox);
+  });
+  const actions=el('div',{class:'actions'});
+  const check=el('button',{class:'btn primary',type:'button'},[document.createTextNode('Check answers')]);
+  const show=el('button',{class:'btn secondary',type:'button'},[document.createTextNode('Show answers')]);
+  const reset=el('button',{class:'btn secondary',type:'button'},[document.createTextNode('Reset')]);
+  const result=el('div',{class:'result','aria-live':'polite'});
+  check.onclick=()=>grade(ei,false);show.onclick=()=>grade(ei,true);reset.onclick=()=>resetExercise(ei);
+  actions.append(check,show,reset);section.append(actions,result);app.append(section);
+ });
+}
+function grade(ei,reveal){
+ const ex=exercises[ei],section=document.getElementById('ex'+ei);let score=0,answered=0;
+ ex.qs.forEach((q,qi)=>{
+  const box=section.querySelector('[data-q="'+qi+'"]'),fb=box.querySelector('.feedback');let correct=false,answer='';
+  if(ex.type==='text'){
+   const val=box.querySelector('input').value.trim().toLocaleLowerCase('el');
+   answer=q[1];correct=val===answer.toLocaleLowerCase('el');if(val)answered++;
+  }else{
+   const selected=box.querySelector('input:checked');
+   if(selected){answered++;correct=Number(selected.value)===q[2]}
+   answer=q[1][q[2]];
+  }
+  if(correct)score++;
+  fb.className='feedback '+(correct?'good':'bad');
+  fb.textContent=(correct?'Correct. ':'Incorrect. ')+(reveal||!correct?'Correct answer: '+answer:'');
+ });
+ const result=section.querySelector('.result');
+ result.className='result '+(score>=16?'good':'');
+ result.textContent='Score: '+score+' / 20 · Answered: '+answered+' / 20'+(reveal?' · Answers revealed':'');
+}
+function resetExercise(ei){
+ const section=document.getElementById('ex'+ei);
+ section.querySelectorAll('input').forEach(i=>{if(i.type==='radio')i.checked=false;else i.value=''});
+ section.querySelectorAll('.feedback').forEach(f=>{f.textContent='';f.className='feedback'});
+ section.querySelector('.result').textContent='';
+}
+render();
+</script>
+</body>
+</html>
