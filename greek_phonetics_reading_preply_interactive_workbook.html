@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Greek Phonetics &amp; Reading Mastery — Preply Interactive Workbook</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans (excellent Greek monotonic/polytonic support) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            aegean: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              500: '#2563eb',
+              600: '#0d5eaf',
+              700: '#0a4a8c',
+              800: '#08396e',
+              900: '#062b54',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans', 'system-ui', 'sans-serif'],
+            greek: ['Noto Sans', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans', system-ui, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .greek-word {
+      font-family: 'Noto Sans', 'Inter', sans-serif;
+      letter-spacing: 0.01em;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    /* Print stylesheet for clean Preply worksheets */
+    @media print {
+      header, aside, .no-print, #mobile-tabs, #toast-container {
+        display: none !important;
+      }
+      main {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      .question-card {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+      body {
+        background: white !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-aegean-600 text-white flex items-center justify-center font-bold text-lg shadow-sm">
+          Ελ
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">
+            Greek Reading &amp; Phonetics Mastery
+          </h1>
+          <p class="text-xs text-slate-500 font-medium">
+            Adult Learners • Preply Interactive Workbook (200 Questions)
+          </p>
+        </div>
+      </div>
+
+      <!-- Progress & Controls -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <!-- Global Progress Pill -->
+        <div class="flex items-center gap-3 bg-slate-100 border border-slate-200 rounded-xl px-3 py-1.5 text-xs sm:text-sm">
+          <div class="flex items-center gap-1.5">
+            <span class="text-slate-500 font-medium">Completed:</span>
+            <span id="global-completed" class="font-bold text-aegean-700">0 / 200</span>
+          </div>
+          <span class="text-slate-300">|</span>
+          <div class="flex items-center gap-1.5">
+            <span class="text-slate-500 font-medium">Score:</span>
+            <span id="global-score" class="font-bold text-emerald-600">0 / 200</span>
+          </div>
+        </div>
+
+        <!-- Teacher Mode Toggle -->
+        <button
+          id="teacher-mode-btn"
+          type="button"
+          onclick="toggleTeacherMode()"
+          class="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100 transition cursor-pointer"
+          title="Reveal all correct answers and explanations for Preply teaching"
+        >
+          <span id="teacher-mode-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+          <span>Teacher Mode: <span id="teacher-mode-label">OFF</span></span>
+        </button>
+
+        <!-- Print Worksheet Button -->
+        <button
+          type="button"
+          onclick="window.print()"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-aegean-600 text-white hover:bg-aegean-700 transition shadow-sm cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+          </svg>
+          <span class="hidden sm:inline">Print Worksheet</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Thin Global Progress Bar -->
+    <div class="w-full h-1 bg-slate-100">
+      <div id="global-progress-bar" class="h-full bg-aegean-600 transition-all duration-300" style="width: 0%;"></div>
+    </div>
+  </header>
+
+  <!-- Mobile Horizontal Tabs -->
+  <div id="mobile-tabs" class="lg:hidden sticky top-[65px] z-30 bg-white border-b border-slate-200 px-3 py-2 overflow-x-auto flex gap-2">
+    <!-- Populated by JS -->
+  </div>
+
+  <!-- Main Workspace -->
+  <div class="max-w-7xl w-full mx-auto flex-1 flex flex-col lg:flex-row gap-6 px-4 sm:px-6 py-6">
+
+    <!-- Desktop Left Sidebar -->
+    <aside class="hidden lg:block w-80 shrink-0">
+      <div class="sticky top-24 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-4 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">10 Exercises (20 Qs each)</h2>
+          <span class="text-xs font-semibold text-aegean-600">Syllabus</span>
+        </div>
+        <nav id="desktop-sidebar" class="divide-y divide-slate-100 max-h-[calc(100vh-11rem)] overflow-y-auto">
+          <!-- Populated by JS -->
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Active Exercise Panel -->
+    <main class="flex-1 min-w-0">
+      <div id="exercise-container">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast Notification Container (replaces alert/confirm) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Application Script -->
+  <script>
+    // =========================================================================
+    // 1. SPEECH SYNTHESIS (el-GR) HELPER
+    // =========================================================================
+    function speakGreek(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Speech synthesis is not supported in this browser.', 'amber');
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'el-GR';
+        utter.rate = 0.85; // Slightly slower for adult learners
+        const voices = window.speechSynthesis.getVoices();
+        const greekVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('el'));
+        if (greekVoice) utter.voice = greekVoice;
+        window.speechSynthesis.speak(utter);
+      } catch (err) {
+        showToast('Could not play audio.', 'amber');
+      }
+    }
+
+    // Ensure voices load in Chrome/Edge
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    function showToast(message, type = 'blue') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = type === 'amber'
+        ? 'bg-amber-600 text-white'
+        : type === 'green'
+          ? 'bg-emerald-600 text-white'
+          : 'bg-aegean-700 text-white';
+      toast.className = `${colors} px-4 py-2.5 rounded-xl shadow-lg text-sm font-medium transition-all duration-300 opacity-0 translate-y-2`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove('opacity-0', 'translate-y-2');
+      });
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 2400);
+    }
+
+    // =========================================================================
+    // 2. COMPLETE 200-QUESTION DATASET (10 EXERCISES × 20 UNIQUE QUESTIONS)
+    //    Zero repeated target words across all 200 items!
+    // =========================================================================
+    const EXERCISES = [
+      // -----------------------------------------------------------------------
+      // EXERCISE 1: The Greek Alphabet & Sigma (σ vs ς)
+      // -----------------------------------------------------------------------
+      {
+        id: 1,
+        shortTitle: '1. Alphabet & σ / ς',
+        title: 'Exercise 1: The Greek Alphabet & Sigma (σ vs ς)',
+        subtitle: '24 letters (7 vowels, 17 consonants), uppercase/lowercase forms, and final sigma (ς).',
+        cheatSheet: [
+          'The Greek alphabet has <strong>24 letters</strong>: <strong>7 vowels</strong> (α, ε, η, ι, ο, υ, ω) and <strong>17 consonants</strong>.',
+          'Each letter has an <strong>uppercase</strong> and <strong>lowercase</strong> form (e.g., Γ/γ, Δ/δ, Λ/λ, Ξ/ξ, Π/π, Σ/σ/ς, Ψ/ψ, Ω/ω).',
+          '<strong>Sigma (Σ)</strong> has two lowercase forms: <strong>σ</strong> (at the start or inside a word) and <strong>ς</strong> (ONLY at the very end of a word).'
+        ],
+        questions: [
+          { prompt: 'Fill in the missing Sigma:', word: 'δρόμο_', speak: 'δρόμος', options: ['σ', 'ς'], answer: 1, explanation: 'At the very end of a word, Sigma is always written as final sigma (ς): δρόμος (road).' },
+          { prompt: 'Fill in the missing Sigma:', word: 'κό_μος', speak: 'κόσμος', options: ['σ', 'ς'], answer: 0, explanation: 'Inside a word, always use regular sigma (σ): κόσμος (world/people).' },
+          { prompt: 'Fill in the missing Sigma:', word: 'δά_καλος', speak: 'δάσκαλος', options: ['σ', 'ς'], answer: 0, explanation: 'Sigma is in the middle of the word, so we use σ: δάσκαλος (teacher).' },
+          { prompt: 'Fill in the missing Sigma:', word: 'νόστιμο_', speak: 'νόστιμος', options: ['σ', 'ς'], answer: 1, explanation: 'Final position always requires ς: νόστιμος (delicious).' },
+          { prompt: 'Fill in the missing Sigma:', word: '_ταθμός', speak: 'σταθμός', options: ['σ', 'ς'], answer: 0, explanation: 'At the beginning of a word, use σ: σταθμός (station).' },
+          { prompt: 'Fill in the missing Sigma:', word: 'νη_ί', speak: 'νησί', options: ['σ', 'ς'], answer: 0, explanation: 'Inside the word, use σ: νησί (island).' },
+          { prompt: 'Fill in the missing Sigma:', word: '_ούπα', speak: 'σούπα', options: ['σ', 'ς'], answer: 0, explanation: 'Initial position uses σ: σούπα (soup).' },
+          { prompt: 'Fill in the missing Sigma:', word: '_ινεμά', speak: 'σινεμά', options: ['σ', 'ς'], answer: 0, explanation: 'Initial position uses σ: σινεμά (cinema).' },
+          { prompt: 'Fill in the missing Sigma:', word: 'α_τέρι', speak: 'αστέρι', options: ['σ', 'ς'], answer: 0, explanation: 'Inside the word, use σ: αστέρι (star).' },
+          { prompt: 'Fill in the missing Sigma:', word: 'άσπρο_', speak: 'άσπρος', options: ['σ', 'ς'], answer: 1, explanation: 'Final position uses ς: άσπρος (white).' },
+          { prompt: 'Fill in the missing Sigma:', word: 'χρυ_ός', speak: 'χρυσός', options: ['σ', 'ς'], answer: 0, explanation: 'Inside the word, use σ: χρυσός (gold).' },
+          { prompt: 'Fill in the missing Sigma:', word: 'λάθο_', speak: 'λάθος', options: ['σ', 'ς'], answer: 1, explanation: 'Final position uses ς: λάθος (mistake).' },
+          { prompt: 'Fill in the missing Sigma:', word: 'μι_ός', speak: 'μισός', options: ['σ', 'ς'], answer: 0, explanation: 'Inside the word, use σ: μισός (half).' },
+          { prompt: 'Choose the correct lowercase pair for Sigma in this word:', word: '_τά_η', speak: 'στάση', options: ['σ ... σ', 'ς ... σ', 'σ ... ς', 'ς ... ς'], answer: 0, explanation: 'Neither Sigma is at the end of the word, so both are σ: στάση (bus stop).' },
+          { prompt: 'In the word "σχολείο" (school), what is the uppercase form of the first letter?', word: 'σχολείο', speak: 'σχολείο', options: ['Σ', 'Ξ', 'Ζ', 'Ε'], answer: 0, explanation: 'Lowercase σ corresponds to uppercase Σ (Sigma).' },
+          { prompt: 'In the word "σώμα" (body), is the highlighted letter (ω) a vowel or a consonant?', word: 'σ[ω]μα', speak: 'σώμα', options: ['Vowel (1 of 7)', 'Consonant (1 of 17)'], answer: 0, explanation: 'Ω/ω (Omega) is one of the 7 Greek vowels.' },
+          { prompt: 'Choose the correct lowercase pair for Sigma in this word:', word: '_ει_μός', speak: 'σεισμός', options: ['σ ... σ', 'ς ... σ', 'σ ... ς', 'ς ... ς'], answer: 0, explanation: 'Both missing sigmas are at the start/middle, so both are σ (the final one is already ς): σεισμός (earthquake).' },
+          { prompt: 'In the word "πατέρας" (father), what is the uppercase form of the first letter?', word: 'πατέρας', speak: 'πατέρας', options: ['Π', 'Ρ', 'Τ', 'Γ'], answer: 0, explanation: 'Lowercase π corresponds to uppercase Π (Pi).' },
+          { prompt: 'Fill in the missing Sigma:', word: 'καφέ_', speak: 'καφές', options: ['σ', 'ς'], answer: 1, explanation: 'At the end of the word, always use ς: καφές (coffee).' },
+          { prompt: 'In the word "φάρος" (lighthouse), is the first letter (φ) a vowel or a consonant?', word: 'φάρος', speak: 'φάρος', options: ['Vowel (1 of 7)', 'Consonant (1 of 17)'], answer: 1, explanation: 'Φ/φ (Phi) is one of the 17 Greek consonants.' }
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // EXERCISE 2: The 7 Vowels & 5 Simple Sounds
+      // -----------------------------------------------------------------------
+      {
+        id: 2,
+        shortTitle: '2. 7 Vowels, 5 Sounds',
+        title: 'Exercise 2: The 7 Vowels & 5 Simple Sounds',
+        subtitle: 'Master how α, ε, ι/η/υ, and ο/ω map to just 5 simple vowel sounds.',
+        cheatSheet: [
+          '<strong>α</strong> = "a" as in <em>car</em>',
+          '<strong>ε</strong> = "e" as in <em>pet</em>',
+          '<strong>ι, η, υ</strong> = ALL three sound identical: "ee" as in <em>see</em>!',
+          '<strong>ο, ω</strong> = BOTH sound identical: "o" as in <em>more</em>!'
+        ],
+        questions: [
+          { prompt: 'What sound does the highlighted vowel make?', word: 'μ[ά]τι', speak: 'μάτι', options: ['"a" as in car', '"e" as in pet', '"ee" as in see', '"o" as in more'], answer: 0, explanation: 'α always sounds like "a" in car: μάτι (eye).' },
+          { prompt: 'What sound does the highlighted vowel make?', word: 'π[έ]τρα', speak: 'πέτρα', options: ['"a" as in car', '"e" as in pet', '"ee" as in see', '"o" as in more'], answer: 1, explanation: 'ε always sounds like "e" in pet: πέτρα (stone).' },
+          { prompt: 'What sound does the highlighted vowel make?', word: 'φ[ή]μη', speak: 'φήμη', options: ['"a" as in car', '"e" as in pet', '"ee" as in see', '"o" as in more'], answer: 2, explanation: 'η sounds like "ee" in see: φήμη (fame/rumor).' },
+          { prompt: 'What sound does the highlighted vowel make?', word: 'λ[ύ]πη', speak: 'λύπη', options: ['"a" as in car', '"e" as in pet', '"ee" as in see', '"o" as in more'], answer: 2, explanation: 'υ sounds like "ee" in see (just like ι and η): λύπη (sadness).' },
+          { prompt: 'What sound does the highlighted vowel make?', word: 'τ[ό]πος', speak: 'τόπος', options: ['"a" as in car', '"e" as in pet', '"ee" as in see', '"o" as in more'], answer: 3, explanation: 'ο sounds like "o" in more: τόπος (place).' },
+          { prompt: 'What sound does the highlighted vowel make?', word: 'φ[ώ]το', speak: 'φώτο', options: ['"a" as in car', '"e" as in pet', '"ee" as in see', '"o" as in more'], answer: 3, explanation: 'ω sounds like "o" in more (identical to ο): φώτο (photo).' },
+          { prompt: 'What sound does the highlighted vowel make?', word: 'κ[ά]στρο', speak: 'κάστρο', options: ['"a" as in car', '"e" as in pet', '"ee" as in see', '"o" as in more'], answer: 0, explanation: 'α = "a" as in car: κάστρο (castle).' },
+          { prompt: 'What sound does the highlighted vowel make?', word: 'μ[έ]ρα', speak: 'μέρα', options: ['"a" as in car', '"e" as in pet', '"ee" as in see', '"o" as in more'], answer: 1, explanation: 'ε = "e" as in pet: μέρα (day).' },
+          { prompt: 'In "νίκη" (victory), how are the two vowels (ί and η) pronounced?', word: 'νίκη', speak: 'νίκη', options: ['Both sound like "ee" (NEE-kee)', 'First "ee", second "e"', 'First "i", second "a"', 'Both sound like "o"'], answer: 0, explanation: 'Both ι and η represent the exact same "ee" sound!' },
+          { prompt: 'In "τύχη" (luck), how are the two vowels (ύ and η) pronounced?', word: 'τύχη', speak: 'τύχη', options: ['First "oo", second "ee"', 'Both sound like "ee" (TEE-hee)', 'First "u", second "a"', 'Both sound like "e"'], answer: 1, explanation: 'Both υ and η sound like "ee" as in see.' },
+          { prompt: 'What sound does the highlighted vowel make?', word: 'π[ό]ρτα', speak: 'πόρτα', options: ['"a" as in car', '"e" as in pet', '"ee" as in see', '"o" as in more'], answer: 3, explanation: 'ο = "o" as in more: πόρτα (door).' },
+          { prompt: 'In "δώμα" (rooftop room), what sound does ω make?', word: 'δ[ώ]μα', speak: 'δώμα', options: ['"oo" as in moon', '"o" as in more', '"a" as in car', '"e" as in pet'], answer: 1, explanation: 'ω sounds like "o" in more, identical to ο.' },
+          { prompt: 'What sound does the highlighted vowel make?', word: 'λάδ[ι]', speak: 'λάδι', options: ['"a" as in car', '"e" as in pet', '"ee" as in see', '"o" as in more'], answer: 2, explanation: 'ι = "ee" as in see: λάδι (oil).' },
+          { prompt: 'What sound does the highlighted vowel make?', word: 'σ[έ]λινο', speak: 'σέλινο', options: ['"a" as in car', '"e" as in pet', '"ee" as in see', '"o" as in more'], answer: 1, explanation: 'ε = "e" as in pet: σέλινο (celery).' },
+          { prompt: 'What sound does the highlighted vowel make?', word: 'κρ[ί]μα', speak: 'κρίμα', options: ['"a" as in car', '"e" as in pet', '"ee" as in see', '"o" as in more'], answer: 2, explanation: 'ι = "ee" as in see: κρίμα (what a pity).' },
+          { prompt: 'Which vowel sound is heard in the first syllable of "ρίζα" (root)?', word: 'ρ[ί]ζα', speak: 'ρίζα', options: ['"a" as in car', '"e" as in pet', '"ee" as in see', '"o" as in more'], answer: 2, explanation: 'ι sounds like "ee" in see (REE-za).' },
+          { prompt: 'What sound does the highlighted vowel make?', word: 'μ[ή]νας', speak: 'μήνας', options: ['"a" as in car', '"e" as in pet', '"ee" as in see', '"o" as in more'], answer: 2, explanation: 'η = "ee" as in see: μήνας (month).' },
+          { prompt: 'What sound does the highlighted vowel make?', word: 'στ[ύ]λος', speak: 'στύλος', options: ['"oo" as in moon', '"ee" as in see', '"e" as in pet', '"o" as in more'], answer: 1, explanation: 'υ = "ee" as in see: στύλος (pillar/column).' },
+          { prompt: 'In "νότος" (south), both vowels (ό and ο) sound like:', word: 'νότος', speak: 'νότος', options: ['"o" as in more', '"a" as in car', '"ee" as in see', '"e" as in pet'], answer: 0, explanation: 'Both omicrons sound like "o" in more (NO-tos).' },
+          { prompt: 'In "ζώνη" (belt/zone), what are the two vowel sounds in order?', word: 'ζώνη', speak: 'ζώνη', options: ['"o" then "ee" (ZO-nee)', '"o" then "e"', '"a" then "ee"', '"oo" then "ee"'], answer: 0, explanation: 'ω = "o" and η = "ee", so ζώνη is pronounced ZO-nee.' }
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // EXERCISE 3: False Friends (Β, Ρ, Χ, ν, Η, Υ)
+      // -----------------------------------------------------------------------
+      {
+        id: 3,
+        shortTitle: '3. False Friends',
+        title: 'Exercise 3: False Friends (Β, Ρ, Χ, ν, Η, Υ)',
+        subtitle: 'Do not let English look-alikes trick your eyes! Decode Greek False Friends.',
+        cheatSheet: [
+          '<strong>Β / β</strong> = <strong>v</strong> (like <em>vase</em>) — NOT "b"!',
+          '<strong>Ρ / ρ</strong> = rolled <strong>r</strong> — NOT "p"!',
+          '<strong>Χ / χ</strong> = breathy <strong>h / kh</strong> (as in <em>Bach</em>) — NOT "x"!',
+          '<strong>ν</strong> = <strong>n</strong> — NOT "v"!',
+          '<strong>Η / η</strong> &amp; <strong>Υ / υ</strong> = <strong>ee</strong> (as in <em>see</em>) — NOT "h" or "y"!'
+        ],
+        questions: [
+          { prompt: 'How is this Greek word pronounced?', word: 'βιβλίο', speak: 'βιβλίο', options: ['vee-VLEE-o', 'bee-BLEE-o', 'nee-NLEE-o', 'pee-PLEE-o'], answer: 0, explanation: 'β = v! βιβλίο (book) is pronounced vee-VLEE-o.' },
+          { prompt: 'How is this Greek word pronounced?', word: 'βάρκα', speak: 'βάρκα', options: ['BAR-ka', 'VAR-ka', 'PAR-ka', 'HAR-ka'], answer: 1, explanation: 'β = v (not b): βάρκα (boat) = VAR-ka.' },
+          { prompt: 'How is this Greek word pronounced?', word: 'ράδιο', speak: 'ράδιο', options: ['PA-thee-o', 'RA-thee-o', 'BA-thee-o', 'HA-thee-o'], answer: 1, explanation: 'ρ = rolled r (not p): ράδιο (radio) = RA-thee-o.' },
+          { prompt: 'How is this Greek word pronounced?', word: 'ρόδα', speak: 'ρόδα', options: ['PO-tha', 'RO-tha', 'BO-tha', 'NO-tha'], answer: 1, explanation: 'ρ = rolled r: ρόδα (wheel) = RO-tha.' },
+          { prompt: 'How is this Greek word pronounced?', word: 'χάρτης', speak: 'χάρτης', options: ['KSAR-tees', 'HAR-tees (breathy kh)', 'KAR-tees', 'ZAR-tees'], answer: 1, explanation: 'χ = breathy h/kh (not x): χάρτης (map) = HAR-tees.' },
+          { prompt: 'How is this Greek word pronounced?', word: 'χορός', speak: 'χορός', options: ['kso-ROS', 'ho-ROS (breathy kh)', 'ko-POS', 'ho-POS'], answer: 1, explanation: 'χ = breathy h, ρ = r: χορός (dance) = ho-ROS.' },
+          { prompt: 'How is this Greek word pronounced?', word: 'νερό', speak: 'νερό', options: ['ve-PO', 'ne-RO', 've-RO', 'ne-PO'], answer: 1, explanation: 'ν = n (not v) and ρ = r (not p): νερό (water) = ne-RO.' },
+          { prompt: 'How is this Greek word pronounced?', word: 'νύχτα', speak: 'νύχτα', options: ['VEEKS-ta', 'NEEH-ta (breathy kh)', 'NOO-ta', 'VEEH-ta'], answer: 1, explanation: 'ν = n, υ = ee, χ = breathy h: νύχτα (night) = NEEH-ta.' },
+          { prompt: 'How is this Greek word pronounced?', word: 'βροχή', speak: 'βροχή', options: ['bpo-KSEE', 'vro-HEE', 'bro-HEE', 'vpo-KSEE'], answer: 1, explanation: 'β = v, ρ = r, χ = breathy h, η = ee: βροχή (rain) = vro-HEE.' },
+          { prompt: 'How is this Greek word pronounced?', word: 'ρέστα', speak: 'ρέστα', options: ['PES-ta', 'RES-ta', 'BES-ta', 'NES-ta'], answer: 1, explanation: 'ρ = rolled r: ρέστα (change/coins) = RES-ta.' },
+          { prompt: 'How is this Greek word pronounced?', word: 'χαρά', speak: 'χαρά', options: ['ksa-PA', 'ha-RA', 'ha-PA', 'ksa-RA'], answer: 1, explanation: 'χ = breathy h, ρ = r: χαρά (joy) = ha-RA.' },
+          { prompt: 'How is this Greek word pronounced?', word: 'βήμα', speak: 'βήμα', options: ['BEE-ma', 'VEE-ma', 'BHE-ma', 'NEE-ma'], answer: 1, explanation: 'β = v, η = ee: βήμα (step) = VEE-ma.' },
+          { prompt: 'How is this Greek word pronounced?', word: 'ρήμα', speak: 'ρήμα', options: ['PEE-ma', 'REE-ma', 'RHE-ma', 'BEE-ma'], answer: 1, explanation: 'ρ = r, η = ee: ρήμα (verb) = REE-ma.' },
+          { prompt: 'How is this Greek word pronounced?', word: 'χώρος', speak: 'χώρος', options: ['KSO-pos', 'HO-ros', 'HO-pos', 'KSO-ros'], answer: 1, explanation: 'χ = breathy h, ρ = r: χώρος (space/venue) = HO-ros.' },
+          { prompt: 'How is this Greek word pronounced?', word: 'νήσος', speak: 'νήσος', options: ['VEE-sos', 'NEE-sos', 'NHE-sos', 'VHE-sos'], answer: 1, explanation: 'ν = n (not v) and η = ee: νήσος (island) = NEE-sos.' },
+          { prompt: 'How is this Greek word pronounced?', word: 'βάζο', speak: 'βάζο', options: ['BA-zo', 'VA-zo', 'PA-zo', 'NA-zo'], answer: 1, explanation: 'β = v: βάζο (vase/jar) = VA-zo.' },
+          { prompt: 'How is this Greek word pronounced?', word: 'ρούχο', speak: 'ρούχο', options: ['POO-kso', 'ROO-ho', 'POO-ho', 'ROO-kso'], answer: 1, explanation: 'ρ = r, χ = breathy h: ρούχο (garment) = ROO-ho.' },
+          { prompt: 'How is this Greek word pronounced?', word: 'χιόνι', speak: 'χιόνι', options: ['KSO-vee', 'HYO-nee', 'KSO-nee', 'HYO-vee'], answer: 1, explanation: 'χ = breathy h (softened before ι), ν = n: χιόνι (snow).' },
+          { prompt: 'How is this Greek word pronounced?', word: 'ναός', speak: 'ναός', options: ['va-OS', 'na-OS', 'ra-OS', 'ba-OS'], answer: 1, explanation: 'ν = n (not v): ναός (temple) = na-OS.' },
+          { prompt: 'How is this Greek word pronounced?', word: 'βόλτα', speak: 'βόλτα', options: ['BOL-ta', 'VOL-ta', 'NOL-ta', 'POL-ta'], answer: 1, explanation: 'β = v: βόλτα (stroll/walk) = VOL-ta.' }
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // EXERCISE 4: Unique Consonant Sounds (Δ, Θ, Γ, Ξ, Ψ)
+      // -----------------------------------------------------------------------
+      {
+        id: 4,
+        shortTitle: '4. Unique Consonants',
+        title: 'Exercise 4: Unique Consonant Sounds (Δ, Θ, Γ, Ξ, Ψ)',
+        subtitle: 'Master the five distinctive Greek consonants: Δ, Θ, Γ (two sounds!), Ξ, and Ψ.',
+        cheatSheet: [
+          '<strong>Δ / δ</strong> = voiced <strong>"th"</strong> as in <em>this / mother</em> (vibrating throat).',
+          '<strong>Θ / θ</strong> = unvoiced <strong>"th"</strong> as in <em>think / bath</em> (pure breath).',
+          '<strong>Γ / γ</strong> = soft <strong>"gh"</strong> before α, ο, ω, ου — OR <strong>"y"</strong> (as in <em>yes</em>) before ε, ι, η, υ, αι, ει, οι.',
+          '<strong>Ξ / ξ</strong> = <strong>"ks"</strong> as in <em>box</em>.',
+          '<strong>Ψ / ψ</strong> = <strong>"ps"</strong> as in <em>lips</em>.'
+        ],
+        questions: [
+          { prompt: 'What sound does the first letter make?', word: '[δ]ώρο', speak: 'δώρο', options: ['voiced "th" (this)', 'unvoiced "th" (think)', 'hard "d" (dog)', 'soft "gh"'], answer: 0, explanation: 'Δ/δ is always voiced "th" as in "this": δώρο (gift).' },
+          { prompt: 'What sound does the first letter make?', word: '[δ]έντρο', speak: 'δέντρο', options: ['voiced "th" (this)', 'unvoiced "th" (think)', 'hard "d" (dog)', '"ks" (box)'], answer: 0, explanation: 'Δ/δ = voiced "th" as in "this": δέντρο (tree).' },
+          { prompt: 'What sound does the first letter make?', word: '[θ]άλασσα', speak: 'θάλασσα', options: ['voiced "th" (this)', 'unvoiced "th" (think)', '"t" (top)', '"ps" (lips)'], answer: 1, explanation: 'Θ/θ is unvoiced "th" as in "think": θάλασσα (sea).' },
+          { prompt: 'What sound does the first letter make?', word: '[θ]έατρο', speak: 'θέατρο', options: ['voiced "th" (this)', 'unvoiced "th" (think)', '"f" (fun)', '"s" (sun)'], answer: 1, explanation: 'Θ/θ = unvoiced "th" as in "think": θέατρο (theater).' },
+          { prompt: 'What sound does γ make before α?', word: '[γ]άλα', speak: 'γάλα', options: ['soft "gh"', '"y" as in yes', 'hard "g" as in go', '"h" as in hat'], answer: 0, explanation: 'Before α/ο/ω, γ makes a soft "gh" sound: γάλα (milk).' },
+          { prompt: 'What sound does γ make before α?', word: '[γ]άτα', speak: 'γάτα', options: ['soft "gh"', '"y" as in yes', 'hard "g" as in go', '"ks" as in box'], answer: 0, explanation: 'Before α, γ = soft "gh": γάτα (cat).' },
+          { prompt: 'What sound does γ make before ε?', word: '[γ]έφυρα', speak: 'γέφυρα', options: ['soft "gh"', '"y" as in yes', 'hard "g" as in go', '"j" as in jam'], answer: 1, explanation: 'Before ε/ι/η, γ sounds like "y" in "yes": γέφυρα (bridge).' },
+          { prompt: 'What sound does γ make before η?', word: '[γ]η', speak: 'γη', options: ['soft "gh"', '"y" as in yes', 'hard "g" as in go', '"ps" as in lips'], answer: 1, explanation: 'Before η ("ee"), γ sounds like "y" in "yes": γη (earth).' },
+          { prompt: 'What sound does the first letter make?', word: '[ξ]ένος', speak: 'ξένος', options: ['"ks" as in box', '"ps" as in lips', '"z" as in zoo', 'breathy "h"'], answer: 0, explanation: 'Ξ/ξ always sounds like "ks" in box: ξένος (foreigner/stranger).' },
+          { prompt: 'What sound does the first letter make?', word: '[ξ]ύλο', speak: 'ξύλο', options: ['"ks" as in box', '"ps" as in lips', '"z" as in zoo', '"s" as in sun'], answer: 0, explanation: 'Ξ/ξ = "ks": ξύλο (wood).' },
+          { prompt: 'What sound does the first letter make?', word: '[ψ]άρι', speak: 'ψάρι', options: ['"ks" as in box', '"ps" as in lips', '"p" as in pet', '"s" as in sun'], answer: 1, explanation: 'Ψ/ψ always sounds like "ps" in lips: ψάρι (fish).' },
+          { prompt: 'What sound does the first letter make?', word: '[ψ]ωμί', speak: 'ψωμί', options: ['"ks" as in box', '"ps" as in lips', '"p" as in pet', '"th" as in think'], answer: 1, explanation: 'Ψ/ψ = "ps": ψωμί (bread).' },
+          { prompt: 'What sound does the first letter make?', word: '[δ]άχτυλο', speak: 'δάχτυλο', options: ['voiced "th" (this)', 'unvoiced "th" (think)', 'hard "d"', '"ps"'], answer: 0, explanation: 'Δ/δ = voiced "th" as in "this": δάχτυλο (finger).' },
+          { prompt: 'What sound does the first letter make?', word: '[θ]όρυβος', speak: 'θόρυβος', options: ['voiced "th" (this)', 'unvoiced "th" (think)', '"t"', '"f"'], answer: 1, explanation: 'Θ/θ = unvoiced "th" as in "think": θόρυβος (noise).' },
+          { prompt: 'What sound does γ make before ω?', word: '[γ]ωνία', speak: 'γωνία', options: ['soft "gh"', '"y" as in yes', 'hard "g"', '"ks"'], answer: 0, explanation: 'Before ω, γ makes the soft "gh" sound: γωνία (corner).' },
+          { prompt: 'What sound does the FIRST γ make in "γίγαντας" (giant)?', word: '[γ]ίγαντας', speak: 'γίγαντας', options: ['soft "gh"', '"y" as in yes', 'hard "g"', '"ps"'], answer: 1, explanation: 'Before ι, γ sounds like "y" in "yes" (the second γ before α is soft "gh").' },
+          { prompt: 'What sound does the first letter make?', word: '[ξ]ίδι', speak: 'ξίδι', options: ['"ks" as in box', '"ps" as in lips', '"z" as in zoo', '"h" as in hat'], answer: 0, explanation: 'Ξ/ξ = "ks": ξίδι (vinegar).' },
+          { prompt: 'What sound does the first letter make?', word: '[ψ]έμα', speak: 'ψέμα', options: ['"ks" as in box', '"ps" as in lips', '"f" as in fun', '"th" as in think'], answer: 1, explanation: 'Ψ/ψ = "ps": ψέμα (lie).' },
+          { prompt: 'What sound does the first letter make?', word: '[δ]έρμα', speak: 'δέρμα', options: ['voiced "th" (this)', 'unvoiced "th" (think)', 'hard "d"', 'soft "gh"'], answer: 0, explanation: 'Δ/δ = voiced "th" as in "this": δέρμα (skin/leather).' },
+          { prompt: 'What sound does the first letter make?', word: '[θ]ύρα', speak: 'θύρα', options: ['voiced "th" (this)', 'unvoiced "th" (think)', '"t"', '"ks"'], answer: 1, explanation: 'Θ/θ = unvoiced "th" as in "think": θύρα (gate/door).' }
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // EXERCISE 5: Vowel Teams (αι, ει, οι, ου) & Digraph Stress Placement
+      // -----------------------------------------------------------------------
+      {
+        id: 5,
+        shortTitle: '5. Vowel Teams & Stress',
+        title: 'Exercise 5: Vowel Teams (αι, ει, οι, ου) & Stress Placement',
+        subtitle: 'Two vowels team up to make one single sound — and the stress mark ALWAYS goes on the second vowel!',
+        cheatSheet: [
+          '<strong>αι</strong> = "e" as in <em>pet</em>',
+          '<strong>ει, οι</strong> = "ee" as in <em>see</em>',
+          '<strong>ου</strong> = "oo" as in <em>moon</em>',
+          '<strong>Stress Rule:</strong> When a vowel team is stressed, the accent mark (τόνος) ALWAYS goes on the <strong>SECOND vowel</strong>: <strong>αί, εί, οί, ού</strong> (never άι, έι, όι, όυ for a single sound).'
+        ],
+        questions: [
+          { prompt: 'What sound does the highlighted vowel team make?', word: 'κ[αι]ρός', speak: 'καιρός', options: ['"e" as in pet', '"ee" as in see', '"oo" as in moon', '"a" as in car'], answer: 0, explanation: 'αι = "e" as in pet: καιρός (weather).' },
+          { prompt: 'Choose the correctly stressed spelling (blood):', word: 'αίμα / άιμα', speak: 'αίμα', options: ['αίμα', 'άιμα'], answer: 0, explanation: 'The stress mark ALWAYS goes on the second vowel of a vowel team: αίμα (E-ma).' },
+          { prompt: 'Choose the correctly stressed spelling (knife):', word: 'μαχαίρι / μαχάιρι', speak: 'μαχαίρι', options: ['μαχαίρι', 'μαχάιρι'], answer: 0, explanation: 'Stress goes on the second vowel (αί): μαχαίρι (ma-HE-ree).' },
+          { prompt: 'What sound does the highlighted vowel team make?', word: '[αί]θουσα', speak: 'αίθουσα', options: ['"e" as in pet', '"ee" as in see', '"oo" as in moon', '"o" as in more'], answer: 0, explanation: 'αί = "e" as in pet: αίθουσα (hall/classroom).' },
+          { prompt: 'What sound does the highlighted vowel team make?', word: 'κλ[ει]δί', speak: 'κλειδί', options: ['"e" as in pet', '"ee" as in see', '"oo" as in moon', '"a" as in car'], answer: 1, explanation: 'ει = "ee" as in see: κλειδί (key).' },
+          { prompt: 'Choose the correctly stressed spelling (I am absent):', word: 'λείπω / λέιπω', speak: 'λείπω', options: ['λείπω', 'λέιπω'], answer: 0, explanation: 'Stress goes on the second vowel (εί): λείπω (LEE-po).' },
+          { prompt: 'Choose the correctly stressed spelling (fortress wall):', word: 'τείχος / τέιχος', speak: 'τείχος', options: ['τείχος', 'τέιχος'], answer: 0, explanation: 'Stress goes on the second vowel (εί): τείχος (TEE-hos).' },
+          { prompt: 'What sound does the highlighted vowel team make?', word: 'σ[εί]ω', speak: 'σείω', options: ['"e" as in pet', '"ee" as in see', '"oo" as in moon', '"o" as in more'], answer: 1, explanation: 'εί = "ee" as in see: σείω (I shake).' },
+          { prompt: 'Choose the correctly stressed spelling (fate/destiny):', word: 'μοίρα / μόιρα', speak: 'μοίρα', options: ['μοίρα', 'μόιρα'], answer: 0, explanation: 'Stress goes on the second vowel (οί): μοίρα (MEE-ra).' },
+          { prompt: 'What sound does the highlighted vowel team make?', word: 'τ[οί]χος', speak: 'τοίχος', options: ['"e" as in pet', '"ee" as in see', '"oo" as in moon', '"o" as in more'], answer: 1, explanation: 'οί = "ee" as in see: τοίχος (wall).' },
+          { prompt: 'Choose the correctly stressed spelling (ship):', word: 'πλοίο / πλόιο', speak: 'πλοίο', options: ['πλοίο', 'πλόιο'], answer: 0, explanation: 'Stress goes on the second vowel (οί): πλοίο (PLEE-o).' },
+          { prompt: 'Choose the correctly stressed spelling (look!):', word: 'κοίτα / κόιτα', speak: 'κοίτα', options: ['κοίτα', 'κόιτα'], answer: 0, explanation: 'Stress goes on the second vowel (οί): κοίτα (KEE-ta).' },
+          { prompt: 'What sound does the highlighted vowel team make?', word: 'β[ου]νό', speak: 'βουνό', options: ['"e" as in pet', '"ee" as in see', '"oo" as in moon', '"o" as in more'], answer: 2, explanation: 'ου = "oo" as in moon: βουνό (mountain).' },
+          { prompt: 'What sound does the highlighted vowel team make?', word: 'κ[ου]τάλι', speak: 'κουτάλι', options: ['"e" as in pet', '"ee" as in see', '"oo" as in moon', '"a" as in car'], answer: 2, explanation: 'ου = "oo" as in moon: κουτάλι (spoon).' },
+          { prompt: 'Choose the correctly stressed spelling (oven/bakery):', word: 'φούρνος / φόυρνος', speak: 'φούρνος', options: ['φούρνος', 'φόυρνος'], answer: 0, explanation: 'Stress goes on the second vowel (ού): φούρνος (FOOR-nos).' },
+          { prompt: 'Choose the correctly stressed spelling (beard):', word: 'μούσι / μόυσι', speak: 'μούσι', options: ['μούσι', 'μόυσι'], answer: 0, explanation: 'Stress goes on the second vowel (ού): μούσι (MOO-see).' },
+          { prompt: 'What sound does the highlighted vowel team make?', word: 'χ[ού]φτα', speak: 'χούφτα', options: ['"e" as in pet', '"ee" as in see', '"oo" as in moon', '"o" as in more'], answer: 2, explanation: 'ού = "oo" as in moon: χούφτα (handful).' },
+          { prompt: 'Choose the correctly stressed spelling (broom):', word: 'σκούπα / σκόυπα', speak: 'σκούπα', options: ['σκούπα', 'σκόυπα'], answer: 0, explanation: 'Stress goes on the second vowel (ού): σκούπα (SKOO-pa).' },
+          { prompt: 'Choose the correctly stressed spelling (mug/cup):', word: 'κούπα / κόυπα', speak: 'κούπα', options: ['κούπα', 'κόυπα'], answer: 0, explanation: 'Stress goes on the second vowel (ού): κούπα (KOO-pa).' },
+          { prompt: 'What sound does the highlighted vowel team make?', word: 'π[ού]λι', speak: 'πούλι', options: ['"e" as in pet', '"ee" as in see', '"oo" as in moon', '"ee" as in see'], answer: 2, explanation: 'ού = "oo" as in moon: πούλι (checker/backgammon piece).' }
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // EXERCISE 6: The αυ / ευ Rule (af/ef vs av/ev)
+      // -----------------------------------------------------------------------
+      {
+        id: 6,
+        shortTitle: '6. αυ / ευ (af/av)',
+        title: 'Exercise 6: The αυ / ευ Rule (af/ef vs av/ev)',
+        subtitle: 'Look at the letter immediately AFTER αυ or ευ to know whether it sounds like F or V!',
+        cheatSheet: [
+          '<strong>af / ef</strong>: BEFORE voiceless consonants (<strong>κ, π, τ, φ, θ, χ, σ, ξ, ψ</strong>).',
+          '<strong>av / ev</strong>: EVERYWHERE ELSE (before vowels, voiced consonants like β, γ, δ, ζ, λ, μ, ν, ρ, or at the end of a word).'
+        ],
+        questions: [
+          { prompt: 'How is "αυ" pronounced in this word (egg)?', word: '[αυ]γό', speak: 'αυγό', options: ['af', 'av'], answer: 1, explanation: 'Followed by γ (voiced) → av: av-GHO.' },
+          { prompt: 'How is "αυ" pronounced in this word (courtyard)?', word: '[αυ]λή', speak: 'αυλή', options: ['af', 'av'], answer: 1, explanation: 'Followed by λ (voiced) → av: av-LEE.' },
+          { prompt: 'How is "αυ" pronounced in this word (ear)?', word: '[αυ]τί', speak: 'αυτί', options: ['af', 'av'], answer: 0, explanation: 'Followed by τ (voiceless) → af: af-TEE.' },
+          { prompt: 'How is "αύ" pronounced in this word (increase)?', word: '[αύ]ξηση', speak: 'αύξηση', options: ['af', 'av'], answer: 0, explanation: 'Followed by ξ (voiceless) → af: AF-ksee-see.' },
+          { prompt: 'How is "αύ" pronounced in this word (sailor)?', word: 'ν[αύ]της', speak: 'ναύτης', options: ['af', 'av'], answer: 0, explanation: 'Followed by τ (voiceless) → af: NAF-tees.' },
+          { prompt: 'How is "αύ" pronounced in this word (bull)?', word: 'τ[αύ]ρος', speak: 'ταύρος', options: ['af', 'av'], answer: 1, explanation: 'Followed by ρ (voiced) → av: TAV-ros.' },
+          { prompt: 'How is "αύ" pronounced in this word (pause)?', word: 'π[αύ]ση', speak: 'παύση', options: ['af', 'av'], answer: 0, explanation: 'Followed by σ (voiceless) → af: PAF-see.' },
+          { prompt: 'How is "αύ" pronounced in this word (black)?', word: 'μ[αύ]ρος', speak: 'μαύρος', options: ['af', 'av'], answer: 1, explanation: 'Followed by ρ (voiced) → av: MAV-ros.' },
+          { prompt: 'How is "αύ" pronounced in this word (heatwave)?', word: 'κ[αύ]σωνας', speak: 'καύσωνας', options: ['af', 'av'], answer: 0, explanation: 'Followed by σ (voiceless) → af: KAF-so-nas.' },
+          { prompt: 'How is "αύ" pronounced in this word (miracle)?', word: 'θ[αύ]μα', speak: 'θαύμα', options: ['af', 'av'], answer: 1, explanation: 'Followed by μ (voiced) → av: THAV-ma.' },
+          { prompt: 'How is "ευ" pronounced in this word (polite)?', word: '[ευ]γενικός', speak: 'ευγενικός', options: ['ef', 'ev'], answer: 1, explanation: 'Followed by γ (voiced) → ev: ev-ye-nee-KOS.' },
+          { prompt: 'How is "ευ" pronounced in this word (opportunity)?', word: '[ευ]καιρία', speak: 'ευκαιρία', options: ['ef', 'ev'], answer: 0, explanation: 'Followed by κ (voiceless) → ef: ef-ke-REE-a.' },
+          { prompt: 'How is "εύ" pronounced in this word (easy)?', word: '[εύ]κολος', speak: 'εύκολος', options: ['ef', 'ev'], answer: 0, explanation: 'Followed by κ (voiceless) → ef: EF-ko-los.' },
+          { prompt: 'How is "ευ" pronounced in this word (responsibility)?', word: '[ευ]θύνη', speak: 'ευθύνη', options: ['ef', 'ev'], answer: 0, explanation: 'Followed by θ (voiceless) → ef: ef-THEE-nee.' },
+          { prompt: 'How is "ευ" pronounced in this word (wish)?', word: '[ευ]χή', speak: 'ευχή', options: ['ef', 'ev'], answer: 0, explanation: 'Followed by χ (voiceless) → ef: ef-HEE.' },
+          { prompt: 'How is "εύ" pronounced in this word (liar)?', word: 'ψ[εύ]της', speak: 'ψεύτης', options: ['ef', 'ev'], answer: 0, explanation: 'Followed by τ (voiceless) → ef: PSEF-tees.' },
+          { prompt: 'How is "εύ" pronounced in this word (electricity/current)?', word: 'ρ[εύ]μα', speak: 'ρεύμα', options: ['ef', 'ev'], answer: 1, explanation: 'Followed by μ (voiced) → ev: REV-ma.' },
+          { prompt: 'How is "εύ" pronounced in this word (second)?', word: 'δ[εύ]τερος', speak: 'δεύτερος', options: ['ef', 'ev'], answer: 0, explanation: 'Followed by τ (voiceless) → ef: THEF-te-ros.' },
+          { prompt: 'How is "εύ" pronounced in this word (nerve)?', word: 'ν[εύ]ρο', speak: 'νεύρο', options: ['ef', 'ev'], answer: 1, explanation: 'Followed by ρ (voiced) → ev: NEV-ro.' },
+          { prompt: 'How is "εύ" pronounced in this word (I leave)?', word: 'φ[εύ]γω', speak: 'φεύγω', options: ['ef', 'ev'], answer: 1, explanation: 'Followed by γ (voiced) → ev: FEV-gho.' }
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // EXERCISE 7: Consonant Teams — μπ, ντ, γκ (Start vs. Middle)
+      // -----------------------------------------------------------------------
+      {
+        id: 7,
+        shortTitle: '7. μπ, ντ, γκ',
+        title: 'Exercise 7: Consonant Teams — μπ, ντ, γκ (Start vs. Middle)',
+        subtitle: 'Two consonants combine to create the sounds b, d, and hard g.',
+        cheatSheet: [
+          '<strong>μπ</strong> = <strong>"b"</strong> (boy) at the start of a word; <strong>"mb / b"</strong> in the middle.',
+          '<strong>ντ</strong> = <strong>"d"</strong> (dog) at the start of a word; <strong>"nd / d"</strong> in the middle.',
+          '<strong>γκ</strong> (and γγ) = hard <strong>"g"</strong> (go) at the start of a word; <strong>"ng / g"</strong> in the middle.'
+        ],
+        questions: [
+          { prompt: 'What sound does the highlighted consonant team make?', word: '[μπ]άνιο', speak: 'μπάνιο', options: ['"b" as in boy', '"mb" in the middle', '"m-p" separately', '"v" as in vase'], answer: 0, explanation: 'At the start of a word, μπ = "b": μπάνιο (BA-nyo, bathroom).' },
+          { prompt: 'What sound does the highlighted consonant team make?', word: '[μπ]ύρα', speak: 'μπύρα', options: ['"b" as in boy', '"mb" in the middle', '"p" as in pet', '"d" as in dog'], answer: 0, explanation: 'At the start of a word, μπ = "b": μπύρα (BEE-ra, beer).' },
+          { prompt: 'What sound does the highlighted consonant team make?', word: '[μπ]ότα', speak: 'μπότα', options: ['"b" as in boy', '"mb" in the middle', '"g" as in go', '"v" as in vase'], answer: 0, explanation: 'Initial μπ = "b": μπότα (BO-ta, boot).' },
+          { prompt: 'What sound does the highlighted consonant team make?', word: '[μπ]λούζα', speak: 'μπλούζα', options: ['"b" as in boy', '"mb" in the middle', '"d" as in dog', '"p" as in pet'], answer: 0, explanation: 'Initial μπ = "b": μπλούζα (BLOO-za, shirt/blouse).' },
+          { prompt: 'What sound does the highlighted consonant team make?', word: 'κό[μπ]ος', speak: 'κόμπος', options: ['"b" at start', '"mb / b" in the middle', '"m-p" separately', '"ng / g"'], answer: 1, explanation: 'In the middle of a word, μπ sounds like "mb/b": κόμπος (knot).' },
+          { prompt: 'What sound does the highlighted consonant team make?', word: 'λά[μπ]α', speak: 'λάμπα', options: ['"b" at start', '"mb / b" in the middle', '"nd / d" in the middle', '"ng / g" in the middle'], answer: 1, explanation: 'In the middle of a word, μπ = "mb/b": λάμπα (lamp).' },
+          { prompt: 'What sound does the highlighted consonant team make?', word: 'γα[μπ]ρός', speak: 'γαμπρός', options: ['"b" at start', '"mb / b" in the middle', '"nd / d" in the middle', '"ng / g" in the middle'], answer: 1, explanation: 'In the middle of a word, μπ = "mb/b": γαμπρός (groom).' },
+          { prompt: 'What sound does the highlighted consonant team make?', word: '[ντ]ομάτα', speak: 'ντομάτα', options: ['"d" as in dog', '"nd" in the middle', '"n-t" separately', '"th" as in this'], answer: 0, explanation: 'At the start of a word, ντ = "d": ντομάτα (do-MA-ta, tomato).' },
+          { prompt: 'What sound does the highlighted consonant team make?', word: '[ντ]ους', speak: 'ντους', options: ['"d" as in dog', '"nd" in the middle', '"b" as in boy', '"g" as in go'], answer: 0, explanation: 'Initial ντ = "d": ντους (doos, shower).' },
+          { prompt: 'What sound does the highlighted consonant team make?', word: '[ντ]ίσκο', speak: 'ντίσκο', options: ['"d" as in dog', '"nd" in the middle', '"t" as in top', '"th" as in this'], answer: 0, explanation: 'Initial ντ = "d": ντίσκο (DEE-sko, disco).' },
+          { prompt: 'What sound does the highlighted consonant team make?', word: 'ά[ντ]ρας', speak: 'άντρας', options: ['"d" at start', '"nd / d" in the middle', '"mb / b" in the middle', '"ng / g" in the middle'], answer: 1, explanation: 'In the middle of a word, ντ = "nd/d": άντρας (man).' },
+          { prompt: 'What sound does the highlighted consonant team make?', word: 'δό[ντ]ι', speak: 'δόντι', options: ['"d" at start', '"nd / d" in the middle', '"mb / b" in the middle', '"n-t" separately'], answer: 1, explanation: 'In the middle of a word, ντ = "nd/d": δόντι (tooth).' },
+          { prompt: 'What sound does the highlighted consonant team make?', word: 'κέ[ντ]ρο', speak: 'κέντρο', options: ['"d" at start', '"nd / d" in the middle', '"ng / g" in the middle', '"mb / b" in the middle'], answer: 1, explanation: 'In the middle of a word, ντ = "nd/d": κέντρο (center).' },
+          { prompt: 'What sound does the highlighted consonant team make?', word: '[γκ]άζι', speak: 'γκάζι', options: ['hard "g" as in go', '"ng" in the middle', 'soft "gh"', '"k" as in kite'], answer: 0, explanation: 'At the start of a word, γκ = hard "g": γκάζι (GA-zee, gas).' },
+          { prompt: 'What sound does the highlighted consonant team make?', word: '[γκ]ολ', speak: 'γκολ', options: ['hard "g" as in go', '"ng" in the middle', '"b" as in boy', '"d" as in dog'], answer: 0, explanation: 'Initial γκ = hard "g": γκολ (gol, goal).' },
+          { prompt: 'What sound does the highlighted consonant team make?', word: '[γκ]ρίζος', speak: 'γκρίζος', options: ['hard "g" as in go', '"ng" in the middle', 'soft "gh"', '"y" as in yes'], answer: 0, explanation: 'Initial γκ = hard "g": γκρίζος (GREE-zos, gray).' },
+          { prompt: 'What sound does the highlighted consonant team make?', word: 'α[γκ]άθι', speak: 'αγκάθι', options: ['hard "g" at start', '"ng / g" in the middle', '"nd / d" in the middle', '"mb / b" in the middle'], answer: 1, explanation: 'In the middle of a word, γκ = "ng/g": αγκάθι (thorn).' },
+          { prompt: 'What sound does the highlighted consonant team make?', word: 'φε[γγ]άρι', speak: 'φεγγάρι', options: ['hard "g" at start', '"ng / g" in the middle', '"mb / b" in the middle', 'soft "gh"'], answer: 1, explanation: 'In the middle of a word, γγ sounds like "ng/g" (just like γκ): φεγγάρι (moon).' },
+          { prompt: 'What sound does the highlighted consonant team make?', word: 'σφου[γγ]άρι', speak: 'σφουγγάρι', options: ['hard "g" at start', '"ng / g" in the middle', '"nd / d" in the middle', '"mb / b" in the middle'], answer: 1, explanation: 'In the middle of a word, γγ = "ng/g": σφουγγάρι (sponge).' },
+          { prompt: 'What sound does the highlighted consonant team make?', word: 'έ[γκ]λημα', speak: 'έγκλημα', options: ['hard "g" at start', '"ng / g" in the middle', '"nd / d" in the middle', '"mb / b" in the middle'], answer: 1, explanation: 'In the middle of a word, γκ = "ng/g": έγκλημα (crime).' }
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // EXERCISE 8: Consonant Teams — τσ vs τζ (ts vs dz)
+      // -----------------------------------------------------------------------
+      {
+        id: 8,
+        shortTitle: '8. τσ vs τζ',
+        title: 'Exercise 8: Consonant Teams — τσ vs τζ (ts vs dz)',
+        subtitle: 'Distinguish τσ ("ts" as in cats) from τζ ("dz" as in kids — NEVER English "j"!).',
+        cheatSheet: [
+          '<strong>τσ</strong> = <strong>"ts"</strong> as in <em>cats</em>.',
+          '<strong>τζ</strong> = <strong>"dz"</strong> as in <em>kids / leads</em> — NOT English "j" (jam)!'
+        ],
+        questions: [
+          { prompt: 'What sound does the highlighted team make in "τσέπη" (pocket)?', word: '[τσ]έπη', speak: 'τσέπη', options: ['"ts" as in cats', '"dz" as in kids', '"ch" as in cheese', '"j" as in jam'], answer: 0, explanation: 'τσ = "ts" as in cats: τσέπη (TSE-pee).' },
+          { prompt: 'What sound does the highlighted team make in "τσίρκο" (circus)?', word: '[τσ]ίρκο', speak: 'τσίρκο', options: ['"ts" as in cats', '"dz" as in kids', '"sh" as in shoe', '"j" as in jam'], answer: 0, explanation: 'τσ = "ts": τσίρκο (TSEER-ko).' },
+          { prompt: 'What sound does the highlighted team make in "τσιγάρο" (cigarette)?', word: '[τσ]ιγάρο', speak: 'τσιγάρο', options: ['"ts" as in cats', '"dz" as in kids', '"ch" as in cheese', '"s" as in sun'], answer: 0, explanation: 'τσ = "ts": τσιγάρο (tsee-GHA-ro).' },
+          { prompt: 'What sound does the highlighted team make in "τσόχα" (felt cloth)?', word: '[τσ]όχα', speak: 'τσόχα', options: ['"ts" as in cats', '"dz" as in kids', '"ch" as in cheese', '"z" as in zoo'], answer: 0, explanation: 'τσ = "ts": τσόχα (TSO-ha).' },
+          { prompt: 'What sound does the highlighted team make in "παπούτσι" (shoe)?', word: 'παπού[τσ]ι', speak: 'παπούτσι', options: ['"ts" as in cats', '"dz" as in kids', '"ch" as in cheese', '"j" as in jam'], answer: 0, explanation: 'τσ = "ts": παπούτσι (pa-POO-tsee).' },
+          { prompt: 'What sound does the highlighted team make in "κορίτσι" (girl)?', word: 'κορί[τσ]ι', speak: 'κορίτσι', options: ['"ts" as in cats', '"dz" as in kids', '"sh" as in shoe', '"j" as in jam'], answer: 0, explanation: 'τσ = "ts": κορίτσι (ko-REE-tsee).' },
+          { prompt: 'What sound does the highlighted team make in "κατσίκα" (goat)?', word: 'κα[τσ]ίκα', speak: 'κατσίκα', options: ['"ts" as in cats', '"dz" as in kids', '"ch" as in cheese', '"z" as in zoo'], answer: 0, explanation: 'τσ = "ts": κατσίκα (ka-TSEE-ka).' },
+          { prompt: 'What sound does the highlighted team make in "κουτσός" (limping)?', word: 'κου[τσ]ός', speak: 'κουτσός', options: ['"ts" as in cats', '"dz" as in kids', '"ch" as in cheese', '"j" as in jam'], answer: 0, explanation: 'τσ = "ts": κουτσός (koo-TSOS).' },
+          { prompt: 'What sound does the highlighted team make in "πετσέτα" (towel)?', word: 'πε[τσ]έτα', speak: 'πετσέτα', options: ['"ts" as in cats', '"dz" as in kids', '"sh" as in shoe', '"j" as in jam'], answer: 0, explanation: 'τσ = "ts": πετσέτα (pe-TSE-ta).' },
+          { prompt: 'What sound does the highlighted team make in "κάλτσα" (sock)?', word: 'κάλ[τσ]α', speak: 'κάλτσα', options: ['"ts" as in cats', '"dz" as in kids', '"ch" as in cheese', '"z" as in zoo'], answer: 0, explanation: 'τσ = "ts": κάλτσα (KAL-tsa).' },
+          { prompt: 'What sound does the highlighted team make in "τζάμι" (glass pane)?', word: '[τζ]άμι', speak: 'τζάμι', options: ['"ts" as in cats', '"dz" as in kids', '"j" as in jam', '"z" as in zoo'], answer: 1, explanation: 'τζ = "dz" as in kids (never English "j"!): τζάμι (DZA-mee).' },
+          { prompt: 'What sound does the highlighted team make in "τζιν" (jeans)?', word: '[τζ]ιν', speak: 'τζιν', options: ['"ts" as in cats', '"dz" as in kids', '"j" as in jam', '"sh" as in shoe'], answer: 1, explanation: 'Even in loanwords, Greek τζ is pronounced "dz": τζιν (dzeen).' },
+          { prompt: 'What sound does the highlighted team make in "τζίτζικας" (cicada)?', word: '[τζ]ί[τζ]ικας', speak: 'τζίτζικας', options: ['"ts" as in cats', '"dz" as in kids', '"j" as in jam', '"ch" as in cheese'], answer: 1, explanation: 'Both τζ teams sound like "dz": τζίτζικας (DZEE-dzee-kas).' },
+          { prompt: 'What sound does the highlighted team make in "τζαμί" (mosque)?', word: '[τζ]αμί', speak: 'τζαμί', options: ['"ts" as in cats', '"dz" as in kids', '"j" as in jam', '"s" as in sun'], answer: 1, explanation: 'τζ = "dz": τζαμί (dza-MEE).' },
+          { prompt: 'What sound does the highlighted team make in "μελιτζάνα" (eggplant)?', word: 'μελι[τζ]άνα', speak: 'μελιτζάνα', options: ['"ts" as in cats', '"dz" as in kids', '"j" as in jam', '"ch" as in cheese'], answer: 1, explanation: 'τζ = "dz": μελιτζάνα (me-lee-DZA-na).' },
+          { prompt: 'What sound does the highlighted team make in "ατζέντα" (agenda/planner)?', word: 'α[τζ]έντα', speak: 'ατζέντα', options: ['"ts" as in cats', '"dz" as in kids', '"j" as in jam', '"z" as in zoo'], answer: 1, explanation: 'τζ = "dz": ατζέντα (a-DZE-nda).' },
+          { prompt: 'What sound does the highlighted team make in "νεράντζι" (bitter orange)?', word: 'νεράν[τζ]ι', speak: 'νεράντζι', options: ['"ts" as in cats', '"dz" as in kids', '"j" as in jam', '"sh" as in shoe'], answer: 1, explanation: 'τζ = "dz": νεράντζι (ne-RAN-dzee).' },
+          { prompt: 'What sound does the highlighted team make in "τζόγος" (gambling)?', word: '[τζ]όγος', speak: 'τζόγος', options: ['"ts" as in cats', '"dz" as in kids', '"j" as in jam', '"ch" as in cheese'], answer: 1, explanation: 'τζ = "dz": τζόγος (DZO-ghos).' },
+          { prompt: 'What sound does the highlighted team make in "τζιπ" (jeep)?', word: '[τζ]ιπ', speak: 'τζιπ', options: ['"ts" as in cats', '"dz" as in kids', '"j" as in jam', '"s" as in sun'], answer: 1, explanation: 'τζ = "dz": τζιπ (dzeep).' },
+          { prompt: 'What sound does the highlighted team make in "γάντζος" (hook)?', word: 'γάν[τζ]ος', speak: 'γάντζος', options: ['"ts" as in cats', '"dz" as in kids', '"j" as in jam', '"z" as in zoo'], answer: 1, explanation: 'τζ = "dz": γάντζος (GHAN-dzos).' }
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // EXERCISE 9: The 3-Syllable Rule & One-Syllable Exceptions
+      // -----------------------------------------------------------------------
+      {
+        id: 9,
+        shortTitle: '9. 3-Syllable Rule',
+        title: 'Exercise 9: The 3-Syllable Rule & One-Syllable Exceptions',
+        subtitle: 'Decide if the stress mark (τόνος) in each Greek word or phrase is Correct or Incorrect.',
+        cheatSheet: [
+          '<strong>3-Syllable Rule:</strong> Every Greek word with <strong>2+ syllables</strong> MUST have <strong>one stress mark</strong> on one of the <strong>last 3 syllables</strong> (never on the 4th from the end!).',
+          '<strong>One-Syllable Words:</strong> Do <strong>NOT</strong> take a stress mark (e.g., φως, γιος, σου).',
+          '<strong>Key Exceptions:</strong> <strong>πού;</strong> (where?) and <strong>πώς;</strong> (how?) DO take a stress mark!'
+        ],
+        questions: [
+          { prompt: 'Is the stress mark usage Correct or Incorrect? (light)', word: 'φως', speak: 'φως', options: ['Correct', 'Incorrect'], answer: 0, explanation: 'Correct! φως is a 1-syllable word, so it takes NO stress mark.' },
+          { prompt: 'Is the stress mark usage Correct or Incorrect? (son)', word: 'γιός', speak: 'γιος', options: ['Correct', 'Incorrect'], answer: 1, explanation: 'Incorrect! γιος is a 1-syllable word, so it must NOT have a stress mark (γιος).' },
+          { prompt: 'Is the stress mark usage Correct or Incorrect? (Where do you live?)', word: 'Πού μένεις;', speak: 'Πού μένεις;', options: ['Correct', 'Incorrect'], answer: 0, explanation: 'Correct! "Πού;" (where?) is one of the famous 1-syllable exceptions that takes a stress mark.' },
+          { prompt: 'Is the stress mark usage Correct or Incorrect? (How are you doing?)', word: 'Πώς πας;', speak: 'Πώς πας;', options: ['Correct', 'Incorrect'], answer: 0, explanation: 'Correct! "Πώς;" (how?) is a 1-syllable exception that takes a stress mark.' },
+          { prompt: 'Is the stress mark usage Correct or Incorrect? (human/person)', word: 'άνθρωπος', speak: 'άνθρωπος', options: ['Correct', 'Incorrect'], answer: 0, explanation: 'Correct! άν-θρω-πος has its stress on the 3rd syllable from the end.' },
+          { prompt: 'Is the stress mark usage Correct or Incorrect? (telephone)', word: 'τηλέφωνο', speak: 'τηλέφωνο', options: ['Correct', 'Incorrect'], answer: 0, explanation: 'Correct! τη-λέ-φω-νο has its stress on the 3rd syllable from the end.' },
+          { prompt: 'Is the stress mark usage Correct or Incorrect? (university)', word: 'πανεπιστήμιο', speak: 'πανεπιστήμιο', options: ['Correct', 'Incorrect'], answer: 0, explanation: 'Correct! πα-νε-πι-στή-μι-ο is stressed on the 3rd syllable from the end.' },
+          { prompt: 'Is the stress mark usage Correct or Incorrect? (restaurant)', word: 'εστιατόριο', speak: 'εστιατόριο', options: ['Correct', 'Incorrect'], answer: 0, explanation: 'Correct! ε-στι-α-τό-ρι-ο is stressed on the 3rd syllable from the end.' },
+          { prompt: 'Is the stress mark usage Correct or Incorrect? (shop/store)', word: 'κάταστημα', speak: 'κατάστημα', options: ['Correct', 'Incorrect'], answer: 1, explanation: 'Incorrect! κά-τα-στη-μα breaks the 3-syllable rule (4th from end). Correct: κατάστημα.' },
+          { prompt: 'Is the stress mark usage Correct or Incorrect? (green)', word: 'πράσινος', speak: 'πράσινος', options: ['Correct', 'Incorrect'], answer: 0, explanation: 'Correct! πρά-σι-νος is stressed on the 3rd syllable from the end.' },
+          { prompt: 'Is the stress mark usage Correct or Incorrect? (bicycle)', word: 'πόδηλατο', speak: 'ποδήλατο', options: ['Correct', 'Incorrect'], answer: 1, explanation: 'Incorrect! πό-δη-λα-το is on the 4th syllable from the end. Correct: ποδήλατο.' },
+          { prompt: 'Is the stress mark usage Correct or Incorrect? (ship/boat)', word: 'καράβι', speak: 'καράβι', options: ['Correct', 'Incorrect'], answer: 0, explanation: 'Correct! κα-ρά-βι is stressed on the 2nd syllable from the end.' },
+          { prompt: 'Is the stress mark usage Correct or Incorrect? (airplane)', word: 'αεροπλάνο', speak: 'αεροπλάνο', options: ['Correct', 'Incorrect'], answer: 0, explanation: 'Correct! α-ε-ρο-πλά-νο is stressed on the 2nd syllable from the end.' },
+          { prompt: 'Is the stress mark usage Correct or Incorrect? (hospital)', word: 'νόσοκομείο', speak: 'νοσοκομείο', options: ['Correct', 'Incorrect'], answer: 1, explanation: 'Incorrect! A word can only have ONE stress mark, and only on the last 3 syllables. Correct: νοσοκομείο.' },
+          { prompt: 'Is the stress mark usage Correct or Incorrect? (post office)', word: 'ταχυδρομείο', speak: 'ταχυδρομείο', options: ['Correct', 'Incorrect'], answer: 0, explanation: 'Correct! τα-χυ-δρο-μεί-ο is stressed on the 2nd syllable from the end.' },
+          { prompt: 'Is the stress mark usage Correct or Incorrect? (park)', word: 'παρκο', speak: 'πάρκο', options: ['Correct', 'Incorrect'], answer: 1, explanation: 'Incorrect! Every 2+ syllable word MUST have a stress mark. Correct: πάρκο.' },
+          { prompt: 'Is the stress mark usage Correct or Incorrect? (train)', word: 'τρένο', speak: 'τρένο', options: ['Correct', 'Incorrect'], answer: 0, explanation: 'Correct! τρέ-νο is a 2-syllable word with a stress mark on the 2nd syllable from the end.' },
+          { prompt: 'Is the stress mark usage Correct or Incorrect? (mousse)', word: 'μους', speak: 'μους', options: ['Correct', 'Incorrect'], answer: 0, explanation: 'Correct! μους is a 1-syllable word (ου = one vowel sound), so it takes no stress mark.' },
+          { prompt: 'Is the stress mark usage Correct or Incorrect? (notebook)', word: 'τέτραδιο', speak: 'τετράδιο', options: ['Correct', 'Incorrect'], answer: 1, explanation: 'Incorrect! τέ-τρα-δι-ο is on the 4th syllable from the end. Correct: τετράδιο.' },
+          { prompt: 'Is the stress mark usage Correct or Incorrect? (your — 1-syllable pronoun)', word: 'σού', speak: 'σου', options: ['Correct', 'Incorrect'], answer: 1, explanation: 'Incorrect! 1-syllable pronouns like σου / μου do NOT take a stress mark.' }
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // EXERCISE 10: Stress Changes Meaning! (20 Minimal Pairs in Context)
+      // -----------------------------------------------------------------------
+      {
+        id: 10,
+        shortTitle: '10. Stress = Meaning',
+        title: 'Exercise 10: Stress Changes Meaning! (Minimal Pairs)',
+        subtitle: 'Moving the stress mark one syllable completely changes the meaning of the word.',
+        cheatSheet: [
+          'In Greek, <strong>stress is phonemic</strong> — moving the accent mark changes the word entirely!',
+          'Read the English meaning or context carefully and pick the Greek word with the right stress.'
+        ],
+        questions: [
+          { prompt: 'Choose the Greek word for "law" (as in legal rule):', word: 'νόμος vs νομός', speak: 'νόμος', options: ['νόμος', 'νομός'], answer: 0, explanation: 'νόμος (NO-mos) = law | νομός (no-MOS) = prefecture/region.' },
+          { prompt: 'Choose the Greek word for "alone":', word: 'μόνος vs μονός', speak: 'μόνος', options: ['μόνος', 'μονός'], answer: 0, explanation: 'μόνος (MO-nos) = alone | μονός (mo-NOS) = single / odd number.' },
+          { prompt: 'Choose the Greek word for "good":', word: 'κάλος vs καλός', speak: 'καλός', options: ['κάλος', 'καλός'], answer: 1, explanation: 'καλός (ka-LOS) = good | κάλος (KA-los) = callus.' },
+          { prompt: 'Choose the Greek word for "view" (e.g., sea view):', word: 'θέα vs θεά', speak: 'θέα', options: ['θέα', 'θεά'], answer: 0, explanation: 'θέα (THE-a) = view | θεά (the-A) = goddess.' },
+          { prompt: 'Choose the Greek word for "university faculty / school":', word: 'σχόλη vs σχολή', speak: 'σχολή', options: ['σχόλη', 'σχολή'], answer: 1, explanation: 'σχολή (sho-LEE) = faculty/school | σχόλη (SHO-lee) = leisure.' },
+          { prompt: 'Choose the Greek word for "but":', word: 'άλλα vs αλλά', speak: 'αλλά', options: ['άλλα', 'αλλά'], answer: 1, explanation: 'αλλά (a-LA) = but | άλλα (A-la) = other (things).' },
+          { prompt: 'Choose the Greek word for "country":', word: 'χώρα vs χωρά', speak: 'χώρα', options: ['χώρα', 'χωρά'], answer: 0, explanation: 'χώρα (HO-ra) = country | χωρά (ho-RA) = it fits.' },
+          { prompt: 'Choose the Greek word for "trial" (in court):', word: 'δίκη vs δική', speak: 'δίκη', options: ['δίκη', 'δική'], answer: 0, explanation: 'δίκη (THEE-kee) = trial | δική (thee-KEE) = her own.' },
+          { prompt: 'Choose the Greek word for "I wear":', word: 'φόρο vs φορώ', speak: 'φορώ', options: ['φόρο', 'φορώ'], answer: 1, explanation: 'φορώ (fo-RO) = I wear | φόρο (FO-ro) = tax (acc.).' },
+          { prompt: 'Choose the Greek word for "apple":', word: 'μήλο vs μιλώ', speak: 'μήλο', options: ['μήλο', 'μιλώ'], answer: 0, explanation: 'μήλο (MEE-lo) = apple | μιλώ (mee-LO) = I speak.' },
+          { prompt: 'Choose the Greek word for "I am hungry":', word: 'πίνω vs πεινώ', speak: 'πεινώ', options: ['πίνω', 'πεινώ'], answer: 1, explanation: 'πεινώ (pee-NO) = I am hungry | πίνω (PEE-no) = I drink.' },
+          { prompt: 'Choose the Greek word for "kiss":', word: 'φίλη vs φιλί', speak: 'φιλί', options: ['φίλη', 'φιλί'], answer: 1, explanation: 'φιλί (fee-LEE) = kiss | φίλη (FEE-lee) = female friend.' },
+          { prompt: 'Choose the Greek word for "mainly":', word: 'κύριος vs κυρίως', speak: 'κυρίως', options: ['κύριος', 'κυρίως'], answer: 1, explanation: 'κυρίως (kee-REE-os) = mainly | κύριος (KEE-ree-os) = Mr. / sir.' },
+          { prompt: 'Choose the Greek word for "where?" (question word):', word: 'που vs πού', speak: 'πού', options: ['που', 'πού'], answer: 1, explanation: 'πού (stressed) = where? | που (unstressed) = that / which.' },
+          { prompt: 'Choose the Greek word for "how?" (question word):', word: 'πως vs πώς', speak: 'πώς', options: ['πως', 'πώς'], answer: 1, explanation: 'πώς (stressed) = how? | πως (unstressed) = that (conjunction).' },
+          { prompt: 'Choose the Greek word for "he/she writes":', word: 'γράφει vs γραφή', speak: 'γράφει', options: ['γράφει', 'γραφή'], answer: 0, explanation: 'γράφει (GHRA-fee) = writes | γραφή (ghra-FEE) = script / writing.' },
+          { prompt: 'Choose the Greek word for "city":', word: 'πόλη vs πολύ', speak: 'πόλη', options: ['πόλη', 'πολύ'], answer: 0, explanation: 'πόλη (PO-lee) = city | πολύ (po-LEE) = very / much.' },
+          { prompt: 'Choose the Greek word used in "___ πολύ" (very much):', word: 'παρά vs πάρα', speak: 'πάρα πολύ', options: ['παρά', 'πάρα'], answer: 1, explanation: 'πάρα (PA-ra) = very (in πάρα πολύ) | παρά (pa-RA) = minus / despite.' },
+          { prompt: 'Choose the Greek word for "heat" (noun, e.g., summer heat):', word: 'ζέστη vs ζεστή', speak: 'ζέστη', options: ['ζέστη', 'ζεστή'], answer: 0, explanation: 'ζέστη (ZE-stee) = heat | ζεστή (ze-STEE) = warm/hot (feminine adj.).' },
+          { prompt: 'Choose the Greek word for "mountain / term":', word: 'όρος vs ορός', speak: 'όρος', options: ['όρος', 'ορός'], answer: 0, explanation: 'όρος (O-ros) = mountain / term | ορός (o-ROS) = serum / IV drip.' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 3. APPLICATION STATE
+    // =========================================================================
+    let activeExerciseIdx = 0;
+    let teacherMode = false;
+    let cheatSheetOpen = true;
+    // userAnswers[exId][qIdx] = selected option index (number)
+    const userAnswers = {};
+    EXERCISES.forEach(ex => { userAnswers[ex.id] = {}; });
+
+    // Format bracketed highlights like "μ[ά]τι" -> "μ<span ...>ά</span>τι"
+    function formatHighlightedWord(str) {
+      return str.replace(/\[([^\]]+)\]/g, '<span class="px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-900 font-extrabold border border-amber-300">$1</span>');
+    }
+
+    // =========================================================================
+    // 4. PROGRESS & SCORE CALCULATIONS
+    // =========================================================================
+    function getExerciseStats(ex) {
+      const ansMap = userAnswers[ex.id];
+      let completed = 0;
+      let score = 0;
+      ex.questions.forEach((q, idx) => {
+        if (ansMap[idx] !== undefined) {
+          completed++;
+          if (ansMap[idx] === q.answer) score++;
+        }
+      });
+      return { completed, score, total: ex.questions.length };
+    }
+
+    function updateGlobalStats() {
+      let totalCompleted = 0;
+      let totalScore = 0;
+      let totalQuestions = 0;
+      EXERCISES.forEach(ex => {
+        const s = getExerciseStats(ex);
+        totalCompleted += s.completed;
+        totalScore += s.score;
+        totalQuestions += s.total;
+      });
+      document.getElementById('global-completed').textContent = `${totalCompleted} / ${totalQuestions}`;
+      document.getElementById('global-score').textContent = `${totalScore} / ${totalQuestions}`;
+      const pct = totalQuestions > 0 ? Math.round((totalCompleted / totalQuestions) * 100) : 0;
+      document.getElementById('global-progress-bar').style.width = `${pct}%`;
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION RENDERING (SIDEBAR & MOBILE TABS)
+    // =========================================================================
+    function renderNavigation() {
+      const sidebar = document.getElementById('desktop-sidebar');
+      const mobileTabs = document.getElementById('mobile-tabs');
+
+      sidebar.innerHTML = EXERCISES.map((ex, idx) => {
+        const stats = getExerciseStats(ex);
+        const isActive = idx === activeExerciseIdx;
+        const isDone = stats.completed === stats.total;
+        const badgeClass = isDone
+          ? 'bg-emerald-100 text-emerald-700 border-emerald-200'
+          : stats.completed > 0
+            ? 'bg-amber-100 text-amber-800 border-amber-200'
+            : 'bg-slate-100 text-slate-500 border-slate-200';
+
+        return `
+          <button
+            type="button"
+            onclick="selectExercise(${idx})"
+            class="w-full text-left px-4 py-3 flex items-center justify-between gap-2 transition cursor-pointer ${isActive ? 'bg-aegean-50 border-l-4 border-aegean-600' : 'hover:bg-slate-50 border-l-4 border-transparent'}"
+          >
+            <div class="min-w-0">
+              <div class="text-sm font-semibold truncate ${isActive ? 'text-aegean-800' : 'text-slate-700'}">
+                ${ex.shortTitle}
+              </div>
+              <div class="text-xs text-slate-400 mt-0.5">
+                ${stats.completed}/20 done
+              </div>
+            </div>
+            <span class="shrink-0 text-xs font-bold px-2 py-0.5 rounded-full border ${badgeClass}">
+              ${stats.score}/20
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      mobileTabs.innerHTML = EXERCISES.map((ex, idx) => {
+        const stats = getExerciseStats(ex);
+        const isActive = idx === activeExerciseIdx;
+        return `
+          <button
+            type="button"
+            onclick="selectExercise(${idx})"
+            class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer flex items-center gap-1.5 ${
+              isActive
+                ? 'bg-aegean-600 text-white border-aegean-600 shadow-sm'
+                : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+            }"
+          >
+            <span>${ex.shortTitle}</span>
+            <span class="px-1.5 py-0.2 rounded-full text-[10px] ${isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'}">
+              ${stats.score}/20
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 6. ACTIVE EXERCISE RENDERING
+    // =========================================================================
+    function renderExercise() {
+      const ex = EXERCISES[activeExerciseIdx];
+      const stats = getExerciseStats(ex);
+      const container = document.getElementById('exercise-container');
+
+      const cheatSheetHtml = `
+        <div class="bg-aegean-50/80 border border-aegean-200 rounded-2xl mb-6 overflow-hidden">
+          <button
+            type="button"
+            onclick="toggleCheatSheet()"
+            class="w-full px-5 py-3.5 flex items-center justify-between text-left cursor-pointer hover:bg-aegean-100/50 transition"
+          >
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-aegean-600 text-white flex items-center justify-center text-sm font-bold">i</span>
+              <span class="font-bold text-aegean-900 text-sm sm:text-base">Quick Reference / Cheat Sheet</span>
+            </div>
+            <span class="text-xs font-semibold text-aegean-700">${cheatSheetOpen ? 'Hide ▲' : 'Show ▼'}</span>
+          </button>
+          ${cheatSheetOpen ? `
+            <div class="px-5 pb-4 pt-1 border-t border-aegean-200/60">
+              <ul class="space-y-1.5 text-sm text-slate-700 list-disc pl-5">
+                ${ex.cheatSheet.map(item => `<li>${item}</li>`).join('')}
+              </ul>
+            </div>
+          ` : ''}
+        </div>
+      `;
+
+      const questionsHtml = ex.questions.map((q, qIdx) => {
+        const selected = userAnswers[ex.id][qIdx];
+        const isAnswered = selected !== undefined;
+        const isCorrect = isAnswered && selected === q.answer;
+        const showFeedback = isAnswered || teacherMode;
+
+        const cardBorder = isAnswered
+          ? (isCorrect ? 'border-emerald-300 bg-emerald-50/20' : 'border-rose-300 bg-rose-50/20')
+          : 'border-slate-200 bg-white';
+
+        const optionsHtml = q.options.map((opt, optIdx) => {
+          let btnStyle = 'border-slate-200 bg-white text-slate-800 hover:border-aegean-400 hover:bg-aegean-50/50';
+          if (isAnswered) {
+            if (optIdx === q.answer) {
+              btnStyle = 'border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold ring-1 ring-emerald-500';
+            } else if (optIdx === selected && optIdx !== q.answer) {
+              btnStyle = 'border-rose-500 bg-rose-50 text-rose-900 font-semibold ring-1 ring-rose-500';
+            } else {
+              btnStyle = 'border-slate-200 bg-slate-50 text-slate-400';
+            }
+          } else if (teacherMode && optIdx === q.answer) {
+            btnStyle = 'border-amber-400 bg-amber-50 text-amber-900 font-semibold ring-1 ring-amber-400';
+          }
+
+          return `
+            <button
+              type="button"
+              onclick="selectAnswer(${ex.id}, ${qIdx}, ${optIdx})"
+              class="px-3.5 py-2.5 rounded-xl border text-sm text-left transition cursor-pointer flex items-center justify-between gap-2 ${btnStyle}"
+            >
+              <span class="greek-word">${opt}</span>
+              ${(isAnswered && optIdx === q.answer) ? '<span class="text-emerald-600 font-bold">✓</span>' : ''}
+              ${(isAnswered && optIdx === selected && optIdx !== q.answer) ? '<span class="text-rose-600 font-bold">✕</span>' : ''}
+              ${(!isAnswered && teacherMode && optIdx === q.answer) ? '<span class="text-amber-600 text-xs font-bold">ANS</span>' : ''}
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div class="question-card rounded-2xl border ${cardBorder} p-4 sm:p-5 shadow-sm transition">
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div class="flex items-start gap-3">
+                <span class="shrink-0 w-7 h-7 rounded-lg bg-slate-100 text-slate-600 text-xs font-bold flex items-center justify-center mt-0.5">
+                  ${qIdx + 1}
+                </span>
+                <div>
+                  <p class="text-xs sm:text-sm font-medium text-slate-500">${q.prompt}</p>
+                  <div class="mt-1.5 flex items-center flex-wrap gap-2.5">
+                    <span class="greek-word text-2xl sm:text-3xl font-bold text-slate-900 tracking-wide">
+                      ${formatHighlightedWord(q.word)}
+                    </span>
+                    <button
+                      type="button"
+                      onclick="speakGreek('${q.speak.replace(/'/g, "\\'")}')"
+                      class="no-print inline-flex items-center justify-center w-8 h-8 rounded-full bg-aegean-50 text-aegean-700 hover:bg-aegean-100 border border-aegean-200 transition cursor-pointer"
+                      title="Listen to Greek pronunciation"
+                      aria-label="Listen to ${q.speak}"
+                    >
+                      🔊
+                    </button>
+                  </div>
+                </div>
+              </div>
+              ${isAnswered ? `
+                <span class="shrink-0 text-xs font-bold px-2.5 py-1 rounded-full ${isCorrect ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
+                  ${isCorrect ? 'Correct' : 'Try again'}
+                </span>
+              ` : ''}
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3">
+              ${optionsHtml}
+            </div>
+
+            ${showFeedback ? `
+              <div class="mt-3.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm ${
+                isAnswered
+                  ? (isCorrect ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-rose-50 text-rose-800 border border-rose-200')
+                  : 'bg-amber-50 text-amber-900 border border-amber-200'
+              }">
+                <span class="font-bold">${isAnswered ? (isCorrect ? 'Great! ' : 'Rule: ') : 'Teacher Note: '}</span>
+                <span class="greek-word">${q.explanation}</span>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <!-- Exercise Header Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 mb-5">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <span class="inline-block text-xs font-bold uppercase tracking-wider text-aegean-600 bg-aegean-50 px-2.5 py-1 rounded-lg mb-2">
+                Exercise ${ex.id} of 10
+              </span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">${ex.title}</h2>
+              <p class="text-sm text-slate-500 mt-1">${ex.subtitle}</p>
+            </div>
+            <div class="flex items-center gap-2 no-print">
+              <div class="text-right mr-2">
+                <div class="text-xs text-slate-500 font-medium">Exercise Score</div>
+                <div class="text-lg font-extrabold text-aegean-700">${stats.score} / 20</div>
+              </div>
+              <button
+                type="button"
+                onclick="resetExercise(${ex.id})"
+                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 text-slate-600 hover:bg-slate-100 transition cursor-pointer"
+              >
+                Reset
+              </button>
+            </div>
+          </div>
+        </div>
+
+        ${cheatSheetHtml}
+
+        <!-- 20 Questions Grid -->
+        <div class="space-y-4">
+          ${questionsHtml}
+        </div>
+
+        <!-- Bottom Navigation Footer -->
+        <div class="no-print mt-8 pt-6 border-t border-slate-200 flex items-center justify-between gap-4">
+          <button
+            type="button"
+            onclick="selectExercise(${activeExerciseIdx - 1})"
+            ${activeExerciseIdx === 0 ? 'disabled' : ''}
+            class="px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
+          >
+            ← Previous Exercise
+          </button>
+          <span class="text-xs font-semibold text-slate-400">
+            Exercise ${ex.id} / 10
+          </span>
+          <button
+            type="button"
+            onclick="selectExercise(${activeExerciseIdx + 1})"
+            ${activeExerciseIdx === EXERCISES.length - 1 ? 'disabled' : ''}
+            class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-aegean-600 text-white hover:bg-aegean-700 disabled:opacity-40 disabled:cursor-not-allowed transition shadow-sm cursor-pointer"
+          >
+            Next Exercise →
+          </button>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 7. USER INTERACTIONS
+    // =========================================================================
+    function selectExercise(idx) {
+      if (idx < 0 || idx >= EXERCISES.length) return;
+      activeExerciseIdx = idx;
+      renderNavigation();
+      renderExercise();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectAnswer(exId, qIdx, optIdx) {
+      userAnswers[exId][qIdx] = optIdx;
+      updateGlobalStats();
+      renderNavigation();
+      renderExercise();
+    }
+
+    function resetExercise(exId) {
+      userAnswers[exId] = {};
+      updateGlobalStats();
+      renderNavigation();
+      renderExercise();
+      showToast(`Exercise ${exId} has been reset.`, 'blue');
+    }
+
+    function toggleCheatSheet() {
+      cheatSheetOpen = !cheatSheetOpen;
+      renderExercise();
+    }
+
+    function toggleTeacherMode() {
+      teacherMode = !teacherMode;
+      const label = document.getElementById('teacher-mode-label');
+      const dot = document.getElementById('teacher-mode-dot');
+      const btn = document.getElementById('teacher-mode-btn');
+      if (teacherMode) {
+        label.textContent = 'ON';
+        dot.classList.remove('bg-amber-400');
+        dot.classList.add('bg-emerald-500');
+        btn.classList.remove('bg-amber-50', 'text-amber-800', 'border-amber-300');
+        btn.classList.add('bg-emerald-50', 'text-emerald-800', 'border-emerald-300');
+        showToast('Teacher Mode ON: All answers & notes revealed.', 'green');
+      } else {
+        label.textContent = 'OFF';
+        dot.classList.remove('bg-emerald-500');
+        dot.classList.add('bg-amber-400');
+        btn.classList.remove('bg-emerald-50', 'text-emerald-800', 'border-emerald-300');
+        btn.classList.add('bg-amber-50', 'text-amber-800', 'border-amber-300');
+        showToast('Teacher Mode OFF.', 'blue');
+      }
+      renderExercise();
+    }
+
+    // =========================================================================
+    // 8. INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      updateGlobalStats();
+      renderNavigation();
+      renderExercise();
+    });
+  </script>
+</body>
+</html>
