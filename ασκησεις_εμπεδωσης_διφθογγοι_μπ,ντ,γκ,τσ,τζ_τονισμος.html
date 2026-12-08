@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ασκήσεις Εμπέδωσης: Δίφθογγοι, Συμπλέγματα &amp; Τονισμός (6 × 20 = 120 Ασκήσεις)</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter (clean support for Greek & Latin) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Sticky Top Header & Greek Audio Control Bar -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 sm:py-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <!-- Title & Subtitle -->
+        <div>
+          <h1 class="text-lg sm:text-2xl font-extrabold text-sky-900 tracking-tight leading-snug">
+            🇬🇷 Ασκήσεις Εμπέδωσης: Δίφθογγοι, Συμπλέγματα &amp; Τονισμός
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">
+            Consolidation Exercises • Diphthongs • Consonant Clusters • Stress &amp; Meaning (6 × 20 = 120 Ασκήσεις)
+          </p>
+        </div>
+
+        <!-- Live Score Badge & Global Reset -->
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 shrink-0">
+          <div id="total-score-badge" class="inline-flex items-center gap-2 bg-sky-50 border border-sky-200 text-sky-900 px-3.5 py-2 rounded-xl font-bold text-sm sm:text-base shadow-xs">
+            <span>🏆 Σκορ:</span>
+            <span id="total-score-value" class="text-sky-700">0 / 120</span>
+          </div>
+          <button
+            id="reset-all-btn"
+            type="button"
+            class="inline-flex items-center gap-1.5 bg-rose-50 hover:bg-rose-100 active:bg-rose-200 text-rose-700 border border-rose-200 font-semibold text-sm px-3.5 py-2 rounded-xl transition cursor-pointer"
+            title="Reset all 120 exercises"
+          >
+            <span>↻</span>
+            <span>Reset All</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Overall Progress Bar -->
+      <div class="mt-3 w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+        <div id="overall-progress-bar" class="bg-gradient-to-r from-sky-600 to-teal-500 h-2 rounded-full transition-all duration-300" style="width: 0%;"></div>
+      </div>
+
+      <!-- Greek Audio Controls Bar -->
+      <div class="mt-3 pt-3 border-t border-slate-100 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 text-xs sm:text-sm">
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="greek-voice-select" class="font-bold text-slate-700 inline-flex items-center gap-1.5">
+            <span>🎙️</span>
+            <span>Έλεγχος Ελληνικής Εκφώνησης / Greek Audio:</span>
+          </label>
+          <select
+            id="greek-voice-select"
+            class="bg-slate-50 border border-slate-300 text-slate-800 font-semibold rounded-xl px-3 py-1.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 max-w-xs"
+            aria-label="Select Greek Voice"
+          >
+            <option value="">Φόρτωση φωνών… / Loading voices…</option>
+          </select>
+          <button
+            id="test-audio-btn"
+            type="button"
+            class="inline-flex items-center gap-1.5 bg-teal-50 hover:bg-teal-100 active:bg-teal-200 text-teal-800 border border-teal-200 font-bold px-3 py-1.5 rounded-xl transition cursor-pointer"
+          >
+            <span>🔊</span>
+            <span>Δοκιμή ήχου (Καλημέρα!)</span>
+          </button>
+        </div>
+
+        <!-- Speed Toggle Buttons -->
+        <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl self-start lg:self-auto" role="group" aria-label="Speech Speed">
+          <button
+            id="speed-slow-btn"
+            type="button"
+            data-rate="0.65"
+            class="speed-btn px-2.5 py-1 rounded-lg font-bold text-xs sm:text-sm transition cursor-pointer text-slate-600 hover:text-slate-900"
+          >
+            🐢 Αργά (0.65x)
+          </button>
+          <button
+            id="speed-normal-btn"
+            type="button"
+            data-rate="0.85"
+            class="speed-btn px-2.5 py-1 rounded-lg font-bold text-xs sm:text-sm transition cursor-pointer bg-white text-sky-800 shadow-xs"
+          >
+            🔊 Κανονικά (0.85x)
+          </button>
+        </div>
+      </div>
+
+      <!-- Missing Greek Voice Warning Banner -->
+      <div
+        id="no-greek-voice-warning"
+        class="hidden mt-3 bg-amber-50 border border-amber-300 text-amber-950 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm flex items-start gap-2.5"
+      >
+        <span class="text-base shrink-0">⚠️</span>
+        <div>
+          <p class="font-bold">Δεν βρέθηκε ελληνική φωνή εκφώνησης (el-GR) στη συσκευή σας / No Greek voice found on this device.</p>
+          <p class="text-amber-900 mt-0.5">
+            Για σωστή ελληνική προφορά (ώστε να μη διαβάζονται οι λέξεις με αγγλική προφορά), ανοίξτε τη σελίδα σε <strong>Google Chrome</strong> ή <strong>Microsoft Edge</strong>. / Please use <strong>Google Chrome</strong> or <strong>Microsoft Edge</strong> with a Greek voice enabled.
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6">
+
+    <!-- 6 Navigation Tabs -->
+    <nav aria-label="Exercise Tabs" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 mb-6">
+      <button type="button" data-tab="ex1" class="tab-btn flex items-center justify-between gap-2 px-4 py-3 rounded-2xl border text-left transition cursor-pointer shadow-xs">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider opacity-80">Ενότητα 1</div>
+          <div class="text-sm font-bold leading-snug">Δίφθογγοι (αι, ει, οι, ου)</div>
+        </div>
+        <span id="badge-ex1" class="tab-score shrink-0 text-xs font-extrabold px-2.5 py-1 rounded-full">0 / 20</span>
+      </button>
+
+      <button type="button" data-tab="ex2" class="tab-btn flex items-center justify-between gap-2 px-4 py-3 rounded-2xl border text-left transition cursor-pointer shadow-xs">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider opacity-80">Ενότητα 2</div>
+          <div class="text-sm font-bold leading-snug">Προφορά αυ &amp; ευ</div>
+        </div>
+        <span id="badge-ex2" class="tab-score shrink-0 text-xs font-extrabold px-2.5 py-1 rounded-full">0 / 20</span>
+      </button>
+
+      <button type="button" data-tab="ex3" class="tab-btn flex items-center justify-between gap-2 px-4 py-3 rounded-2xl border text-left transition cursor-pointer shadow-xs">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider opacity-80">Ενότητα 3</div>
+          <div class="text-sm font-bold leading-snug">Συμπλέγματα (μπ, ντ, γκ, τσ, τζ)</div>
+        </div>
+        <span id="badge-ex3" class="tab-score shrink-0 text-xs font-extrabold px-2.5 py-1 rounded-full">0 / 20</span>
+      </button>
+
+      <button type="button" data-tab="ex4" class="tab-btn flex items-center justify-between gap-2 px-4 py-3 rounded-2xl border text-left transition cursor-pointer shadow-xs">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider opacity-80">Ενότητα 4</div>
+          <div class="text-sm font-bold leading-snug">Τονισμός &amp; Νόημα</div>
+        </div>
+        <span id="badge-ex4" class="tab-score shrink-0 text-xs font-extrabold px-2.5 py-1 rounded-full">0 / 20</span>
+      </button>
+
+      <button type="button" data-tab="ex5" class="tab-btn flex items-center justify-between gap-2 px-4 py-3 rounded-2xl border text-left transition cursor-pointer shadow-xs">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider opacity-80">Ενότητα 5</div>
+          <div class="text-sm font-bold leading-snug">Συμπλήρωσε τη Λέξη</div>
+        </div>
+        <span id="badge-ex5" class="tab-score shrink-0 text-xs font-extrabold px-2.5 py-1 rounded-full">0 / 20</span>
+      </button>
+
+      <button type="button" data-tab="ex6" class="tab-btn flex items-center justify-between gap-2 px-4 py-3 rounded-2xl border text-left transition cursor-pointer shadow-xs">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider opacity-80">Ενότητα 6</div>
+          <div class="text-sm font-bold leading-snug">Τελικό Κουίζ</div>
+        </div>
+        <span id="badge-ex6" class="tab-score shrink-0 text-xs font-extrabold px-2.5 py-1 rounded-full">0 / 20</span>
+      </button>
+    </nav>
+
+    <!-- Active Tab Header & Reset Tab -->
+    <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 mb-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <h2 id="active-tab-title" class="text-lg sm:text-xl font-extrabold text-slate-900"></h2>
+        <p id="active-tab-instruction" class="text-sm sm:text-base text-sky-700 font-semibold mt-1"></p>
+      </div>
+      <button
+        id="reset-tab-btn"
+        type="button"
+        class="shrink-0 inline-flex items-center justify-center gap-1.5 bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-slate-700 font-semibold text-sm px-4 py-2.5 rounded-xl transition cursor-pointer"
+      >
+        <span>↻</span>
+        <span>Reset Tab</span>
+      </button>
+    </div>
+
+    <!-- Collapsible Bilingual Quick Rule Box -->
+    <details open class="mb-6 bg-sky-50/80 border border-sky-200 rounded-2xl p-4 shadow-xs group">
+      <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-sky-950 text-sm sm:text-base select-none">
+        <span class="flex items-center gap-2">
+          <span>📖</span>
+          <span>Γρήγορος Κανόνας / Quick Rule</span>
+        </span>
+        <span class="text-xs font-semibold text-sky-700 bg-white px-2.5 py-1 rounded-lg border border-sky-200 group-open:hidden">Εμφάνιση / Show</span>
+        <span class="text-xs font-semibold text-sky-700 bg-white px-2.5 py-1 rounded-lg border border-sky-200 hidden group-open:inline">Απόκρυψη / Hide</span>
+      </summary>
+      <div class="mt-3 pt-3 border-t border-sky-200/70 space-y-1.5 text-sm text-slate-800">
+        <p id="cheat-sheet-gr"></p>
+        <p id="cheat-sheet-en" class="text-slate-600"></p>
+      </div>
+    </details>
+
+    <!-- Exercise Cards Grid (All 20 Cards Rendered Here) -->
+    <section id="exercise-container" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5"></section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-sm font-semibold px-4 py-3 rounded-xl shadow-lg border border-slate-700 transition-opacity duration-200"
+  ></div>
+
+  <!-- Footer -->
+  <footer class="mt-10 py-5 border-t border-slate-200 bg-white text-center text-xs sm:text-sm text-slate-500">
+    🇬🇷 Ασκήσεις Εμπέδωσης (6 × 20 = 120 Ασκήσεις) • Δίφθογγοι, Συμπλέγματα &amp; Τονισμός • Bilingual GR + EN
+  </footer>
+
+  <script>
+    // =========================================================================
+    // STATE INITIALIZATION
+    // =========================================================================
+    const GREEK_LABELS = ['Α', 'Β', 'Γ', 'Δ'];
+    let activeTab = 'ex1';
+
+    const answersState = {
+      ex1: {},
+      ex2: {},
+      ex3: {},
+      ex4: {},
+      ex5: {},
+      ex6: {},
+    };
+
+    // =========================================================================
+    // ALL 6 TABS × 20 EXERCISES = 120 COMPLETE INTERACTIVE QUESTIONS
+    // =========================================================================
+    const EXERCISES = {
+      // -----------------------------------------------------------------------
+      // TAB 1 — Δίφθογγοι (αι, ει, οι, ου) — 20 items
+      // -----------------------------------------------------------------------
+      ex1: {
+        title: '1. Δίφθογγοι (αι, ει, οι, ου) / Vowel Diphthongs (20)',
+        instruction: '📢 Άκουσε τη λέξη με το 🔊 και διάλεξε τον σωστό ήχο (Α, Β, Γ) για τον τονισμένο δίφθογγο!',
+        ruleGr: '<strong>Ελληνικά:</strong> <strong>αι</strong> = «ε» | <strong>ει / οι</strong> = «ι» | <strong>ου</strong> = «ου».',
+        ruleEn: '<strong>English:</strong> <strong>αι</strong> = "e" (pet) | <strong>ει / οι</strong> = "ee" (see) | <strong>ου</strong> = "oo" (moon).',
+        items: [
+          { id: 1, word: 'παιδί', display: 'π<mark>αι</mark>δί', en: 'child', options: ['«ε» (e as in pet)', '«ι» (ee as in see)', '«ου» (oo as in moon)'], correct: 0, explain: 'αι = «ε» (e as in pet).' },
+          { id: 2, word: 'κλειδί', display: 'κλ<mark>ει</mark>δί', en: 'key', options: ['«ε» (e as in pet)', '«ι» (ee as in see)', '«ου» (oo as in moon)'], correct: 1, explain: 'ει = «ι» (ee as in see).' },
+          { id: 3, word: 'βουνό', display: 'β<mark>ου</mark>νό', en: 'mountain', options: ['«ε» (e as in pet)', '«ι» (ee as in see)', '«ου» (oo as in moon)'], correct: 2, explain: 'ου = «ου» (oo as in moon).' },
+          { id: 4, word: 'γυναίκα', display: 'γυν<mark>αί</mark>κα', en: 'woman', options: ['«ε» (e as in pet)', '«ι» (ee as in see)', '«ου» (oo as in moon)'], correct: 0, explain: 'αι = «ε» (e as in pet).' },
+          { id: 5, word: 'τοίχος', display: 'τ<mark>οί</mark>χος', en: 'wall', options: ['«ε» (e as in pet)', '«ι» (ee as in see)', '«ου» (oo as in moon)'], correct: 1, explain: 'οι = «ι» (ee as in see).' },
+          { id: 6, word: 'πουλί', display: 'π<mark>ου</mark>λί', en: 'bird', options: ['«ε» (e as in pet)', '«ι» (ee as in see)', '«ου» (oo as in moon)'], correct: 2, explain: 'ου = «ου» (oo as in moon).' },
+          { id: 7, word: 'μαχαίρι', display: 'μαχ<mark>αί</mark>ρι', en: 'knife', options: ['«ε» (e as in pet)', '«ι» (ee as in see)', '«ου» (oo as in moon)'], correct: 0, explain: 'αι = «ε» (e as in pet).' },
+          { id: 8, word: 'ειρήνη', display: '<mark>ει</mark>ρήνη', en: 'peace', options: ['«ε» (e as in pet)', '«ι» (ee as in see)', '«ου» (oo as in moon)'], correct: 1, explain: 'ει = «ι» (ee as in see).' },
+          { id: 9, word: 'κουζίνα', display: 'κ<mark>ου</mark>ζίνα', en: 'kitchen', options: ['«ε» (e as in pet)', '«ι» (ee as in see)', '«ου» (oo as in moon)'], correct: 2, explain: 'ου = «ου» (oo as in moon).' },
+          { id: 10, word: 'αίμα', display: '<mark>αί</mark>μα', en: 'blood', options: ['«ε» (e as in pet)', '«ι» (ee as in see)', '«ου» (oo as in moon)'], correct: 0, explain: 'αι = «ε» (e as in pet).' },
+          { id: 11, word: 'μοίρα', display: 'μ<mark>οί</mark>ρα', en: 'fate', options: ['«ε» (e as in pet)', '«ι» (ee as in see)', '«ου» (oo as in moon)'], correct: 1, explain: 'οι = «ι» (ee as in see).' },
+          { id: 12, word: 'φρούτο', display: 'φρ<mark>ού</mark>το', en: 'fruit', options: ['«ε» (e as in pet)', '«ι» (ee as in see)', '«ου» (oo as in moon)'], correct: 2, explain: 'ου = «ου» (oo as in moon).' },
+          { id: 13, word: 'σημαία', display: 'σημ<mark>αί</mark>α', en: 'flag', options: ['«ε» (e as in pet)', '«ι» (ee as in see)', '«ου» (oo as in moon)'], correct: 0, explain: 'αι = «ε» (e as in pet).' },
+          { id: 14, word: 'δείπνο', display: 'δ<mark>εί</mark>πνο', en: 'dinner', options: ['«ε» (e as in pet)', '«ι» (ee as in see)', '«ου» (oo as in moon)'], correct: 1, explain: 'ει = «ι» (ee as in see).' },
+          { id: 15, word: 'παπούτσι', display: 'παπ<mark>ού</mark>τσι', en: 'shoe', options: ['«ε» (e as in pet)', '«ι» (ee as in see)', '«ου» (oo as in moon)'], correct: 2, explain: 'ου = «ου» (oo as in moon).' },
+          { id: 16, word: 'ταινία', display: 'τ<mark>αι</mark>νία', en: 'movie', options: ['«ε» (e as in pet)', '«ι» (ee as in see)', '«ου» (oo as in moon)'], correct: 0, explain: 'αι = «ε» (e as in pet).' },
+          { id: 17, word: 'κοιλιά', display: 'κ<mark>οι</mark>λιά', en: 'belly', options: ['«ε» (e as in pet)', '«ι» (ee as in see)', '«ου» (oo as in moon)'], correct: 1, explain: 'οι = «ι» (ee as in see).' },
+          { id: 18, word: 'κουτάλι', display: 'κ<mark>ου</mark>τάλι', en: 'spoon', options: ['«ε» (e as in pet)', '«ι» (ee as in see)', '«ου» (oo as in moon)'], correct: 2, explain: 'ου = «ου» (oo as in moon).' },
+          { id: 19, word: 'κεραία', display: 'κερ<mark>αί</mark>α', en: 'antenna', options: ['«ε» (e as in pet)', '«ι» (ee as in see)', '«ου» (oo as in moon)'], correct: 0, explain: 'αι = «ε» (e as in pet).' },
+          { id: 20, word: 'πλοίο', display: 'πλ<mark>οί</mark>ο', en: 'ship', options: ['«ε» (e as in pet)', '«ι» (ee as in see)', '«ου» (oo as in moon)'], correct: 1, explain: 'οι = «ι» (ee as in see).' },
+        ],
+      },
+
+      // -----------------------------------------------------------------------
+      // TAB 2 — Προφορά αυ & ευ — 20 items
+      // -----------------------------------------------------------------------
+      ex2: {
+        title: '2. Προφορά αυ & ευ / Pronunciation of αυ & ευ (20)',
+        instruction: '📢 Διάλεξε αν το αυ / ευ προφέρεται Α: [αφ / εφ] ή Β: [αβ / εβ]!',
+        ruleGr: '<strong>Ελληνικά:</strong> Προφέρονται <strong>[αφ / εφ]</strong> πριν από <em>κ, π, τ, φ, θ, χ, σ, ξ, ψ</em> και <strong>[αβ / εβ]</strong> σε όλες τις άλλες περιπτώσεις.',
+        ruleEn: '<strong>English:</strong> Pronounced <strong>[af / ef]</strong> before <em>κ, π, τ, φ, θ, χ, σ, ξ, ψ</em> and <strong>[av / ev]</strong> everywhere else.',
+        items: [
+          { id: 1, word: 'αυστηρός', display: '<mark>αυ</mark>στηρός', en: 'strict', options: ['[αφ / εφ] (af / ef)', '[αβ / εβ] (av / ev)'], correct: 0, explain: 'Πριν από «σ» → [αφ] (af).' },
+          { id: 2, word: 'αυλή', display: '<mark>αυ</mark>λή', en: 'yard', options: ['[αφ / εφ] (af / ef)', '[αβ / εβ] (av / ev)'], correct: 1, explain: 'Πριν από «λ» → [αβ] (av).' },
+          { id: 3, word: 'ευτυχία', display: '<mark>ευ</mark>τυχία', en: 'happiness', options: ['[αφ / εφ] (af / ef)', '[αβ / εβ] (av / ev)'], correct: 0, explain: 'Πριν από «τ» → [εφ] (ef).' },
+          { id: 4, word: 'αυγό', display: '<mark>αυ</mark>γό', en: 'egg', options: ['[αφ / εφ] (af / ef)', '[αβ / εβ] (av / ev)'], correct: 1, explain: 'Πριν από «γ» → [αβ] (av).' },
+          { id: 5, word: 'εύκολος', display: '<mark>εύ</mark>κολος', en: 'easy', options: ['[αφ / εφ] (af / ef)', '[αβ / εβ] (av / ev)'], correct: 0, explain: 'Πριν από «κ» → [εφ] (ef).' },
+          { id: 6, word: 'θαύμα', display: 'θ<mark>αύ</mark>μα', en: 'miracle', options: ['[αφ / εφ] (af / ef)', '[αβ / εβ] (av / ev)'], correct: 1, explain: 'Πριν από «μ» → [αβ] (av).' },
+          { id: 7, word: 'ναύτης', display: 'ν<mark>αύ</mark>της', en: 'sailor', options: ['[αφ / εφ] (af / ef)', '[αβ / εβ] (av / ev)'], correct: 0, explain: 'Πριν από «τ» → [αφ] (af).' },
+          { id: 8, word: 'ρεύμα', display: 'ρ<mark>εύ</mark>μα', en: 'electricity / current', options: ['[αφ / εφ] (af / ef)', '[αβ / εβ] (av / ev)'], correct: 1, explain: 'Πριν από «μ» → [εβ] (ev).' },
+          { id: 9, word: 'ψεύτης', display: 'ψ<mark>εύ</mark>της', en: 'liar', options: ['[αφ / εφ] (af / ef)', '[αβ / εβ] (av / ev)'], correct: 0, explain: 'Πριν από «τ» → [εφ] (ef).' },
+          { id: 10, word: 'ευγενικός', display: '<mark>ευ</mark>γενικός', en: 'polite', options: ['[αφ / εφ] (af / ef)', '[αβ / εβ] (av / ev)'], correct: 1, explain: 'Πριν από «γ» → [εβ] (ev).' },
+          { id: 11, word: 'αυτί', display: '<mark>αυ</mark>τί', en: 'ear', options: ['[αφ / εφ] (af / ef)', '[αβ / εβ] (av / ev)'], correct: 0, explain: 'Πριν από «τ» → [αφ] (af).' },
+          { id: 12, word: 'ευλογία', display: '<mark>ευ</mark>λογία', en: 'blessing', options: ['[αφ / εφ] (af / ef)', '[αβ / εβ] (av / ev)'], correct: 1, explain: 'Πριν από «λ» → [εβ] (ev).' },
+          { id: 13, word: 'ευχή', display: '<mark>ευ</mark>χή', en: 'wish', options: ['[αφ / εφ] (af / ef)', '[αβ / εβ] (av / ev)'], correct: 0, explain: 'Πριν από «χ» → [εφ] (ef).' },
+          { id: 14, word: 'νεύρο', display: 'ν<mark>εύ</mark>ρο', en: 'nerve', options: ['[αφ / εφ] (af / ef)', '[αβ / εβ] (av / ev)'], correct: 1, explain: 'Πριν από «ρ» → [εβ] (ev).' },
+          { id: 15, word: 'αυτόματος', display: '<mark>αυ</mark>τόματος', en: 'automatic', options: ['[αφ / εφ] (af / ef)', '[αβ / εβ] (av / ev)'], correct: 0, explain: 'Πριν από «τ» → [αφ] (af).' },
+          { id: 16, word: 'μαύρος', display: 'μ<mark>αύ</mark>ρος', en: 'black', options: ['[αφ / εφ] (af / ef)', '[αβ / εβ] (av / ev)'], correct: 1, explain: 'Πριν από «ρ» → [αβ] (av).' },
+          { id: 17, word: 'ευθύνη', display: '<mark>ευ</mark>θύνη', en: 'responsibility', options: ['[αφ / εφ] (af / ef)', '[αβ / εβ] (av / ev)'], correct: 0, explain: 'Πριν από «θ» → [εφ] (ef).' },
+          { id: 18, word: 'σταυρός', display: 'στ<mark>αυ</mark>ρός', en: 'cross', options: ['[αφ / εφ] (af / ef)', '[αβ / εβ] (av / ev)'], correct: 1, explain: 'Πριν από «ρ» → [αβ] (av).' },
+          { id: 19, word: 'αύξηση', display: '<mark>αύ</mark>ξηση', en: 'increase', options: ['[αφ / εφ] (af / ef)', '[αβ / εβ] (av / ev)'], correct: 0, explain: 'Πριν από «ξ» → [αφ] (af).' },
+          { id: 20, word: 'χορεύω', display: 'χορ<mark>εύ</mark>ω', en: 'I dance', options: ['[αφ / εφ] (af / ef)', '[αβ / εβ] (av / ev)'], correct: 1, explain: 'Πριν από φωνήεν «ω» → [εβ] (ev).' },
+        ],
+      },
+
+      // -----------------------------------------------------------------------
+      // TAB 3 — Συμπλέγματα (μπ, ντ, γκ, τσ, τζ) — 20 items
+      // -----------------------------------------------------------------------
+      ex3: {
+        title: '3. Συμπλέγματα (μπ, ντ, γκ, τσ, τζ) / Consonant Clusters (20)',
+        instruction: '📢 Άκουσε τη λέξη με το 🔊 και διάλεξε το σωστό σύμπλεγμα (Α, Β, Γ, Δ)!',
+        ruleGr: '<strong>Ελληνικά:</strong> <strong>μπ</strong> = b/mb | <strong>ντ</strong> = d/nd | <strong>γκ</strong> = σκληρό g/ng | <strong>τσ</strong> = ts | <strong>τζ</strong> = dz.',
+        ruleEn: '<strong>English:</strong> <strong>μπ</strong> = b/mb | <strong>ντ</strong> = d/nd | <strong>γκ</strong> = hard g/ng | <strong>τσ</strong> = ts (cats) | <strong>τζ</strong> = dz (kids).',
+        items: [
+          { id: 1, blank: '__άλα', full: 'μπάλα', en: 'ball', options: ['μπ', 'ντ', 'γκ', 'τσ'], correct: 0, explain: 'μπάλα — «μπ» στην αρχή = "b".' },
+          { id: 2, blank: '__ομάτα', full: 'ντομάτα', en: 'tomato', options: ['μπ', 'ντ', 'τζ', 'γκ'], correct: 1, explain: 'ντομάτα — «ντ» στην αρχή = "d".' },
+          { id: 3, blank: '__άζι', full: 'γκάζι', en: 'gas / pedal', options: ['τσ', 'μπ', 'γκ', 'ντ'], correct: 2, explain: 'γκάζι — «γκ» στην αρχή = hard "g".' },
+          { id: 4, blank: '__άντα', full: 'τσάντα', en: 'bag', options: ['τσ', 'τζ', 'ντ', 'μπ'], correct: 0, explain: 'τσάντα — «τσ» = "ts" (cats).' },
+          { id: 5, blank: '__άκι', full: 'τζάκι', en: 'fireplace', options: ['τσ', 'τζ', 'γκ', 'ντ'], correct: 1, explain: 'τζάκι — «τζ» = "dz" (kids).' },
+          { id: 6, blank: '__άνιο', full: 'μπάνιο', en: 'bathroom', options: ['ντ', 'μπ', 'γκ', 'τζ'], correct: 1, explain: 'μπάνιο — «μπ» = "b".' },
+          { id: 7, blank: '__ουλάπα', full: 'ντουλάπα', en: 'wardrobe', options: ['ντ', 'μπ', 'τσ', 'γκ'], correct: 0, explain: 'ντουλάπα — «ντ» = "d".' },
+          { id: 8, blank: '__ρι', full: 'γκρι', en: 'grey', options: ['μπ', 'τζ', 'γκ', 'τσ'], correct: 2, explain: 'γκρι — «γκ» = hard "g".' },
+          { id: 9, blank: '__άι', full: 'τσάι', en: 'tea', options: ['τζ', 'τσ', 'ντ', 'μπ'], correct: 1, explain: 'τσάι — «τσ» = "ts".' },
+          { id: 10, blank: '__ιν', full: 'τζιν', en: 'jeans', options: ['τζ', 'τσ', 'γκ', 'ντ'], correct: 0, explain: 'τζιν — «τζ» = "dz".' },
+          { id: 11, blank: '__ανάνα', full: 'μπανάνα', en: 'banana', options: ['μπ', 'ντ', 'τσ', 'γκ'], correct: 0, explain: 'μπανάνα — «μπ» = "b".' },
+          { id: 12, blank: '__ους', full: 'ντους', en: 'shower', options: ['γκ', 'ντ', 'μπ', 'τζ'], correct: 1, explain: 'ντους — «ντ» = "d".' },
+          { id: 13, blank: '__ολ', full: 'γκολ', en: 'goal', options: ['γκ', 'τζ', 'μπ', 'ντ'], correct: 0, explain: 'γκολ — «γκ» = hard "g".' },
+          { id: 14, blank: '__έπη', full: 'τσέπη', en: 'pocket', options: ['τζ', 'ντ', 'τσ', 'μπ'], correct: 2, explain: 'τσέπη — «τσ» = "ts".' },
+          { id: 15, blank: '__ιπ', full: 'τζιπ', en: 'jeep', options: ['τσ', 'τζ', 'γκ', 'μπ'], correct: 1, explain: 'τζιπ — «τζ» = "dz".' },
+          { id: 16, blank: '__ύρα', full: 'μπύρα', en: 'beer', options: ['μπ', 'ντ', 'γκ', 'τσ'], correct: 0, explain: 'μπύρα — «μπ» = "b".' },
+          { id: 17, blank: '__όμινο', full: 'ντόμινο', en: 'domino', options: ['μπ', 'γκ', 'ντ', 'τζ'], correct: 2, explain: 'ντόμινο — «ντ» = "d".' },
+          { id: 18, blank: '__αράζ', full: 'γκαράζ', en: 'garage', options: ['γκ', 'τζ', 'τσ', 'ντ'], correct: 0, explain: 'γκαράζ — «γκ» = hard "g".' },
+          { id: 19, blank: '__ίχλα', full: 'τσίχλα', en: 'chewing gum', options: ['τζ', 'τσ', 'ντ', 'γκ'], correct: 1, explain: 'τσίχλα — «τσ» = "ts".' },
+          { id: 20, blank: '__άκετ', full: 'τζάκετ', en: 'jacket', options: ['τσ', 'μπ', 'τζ', 'ντ'], correct: 2, explain: 'τζάκετ — «τζ» = "dz".' },
+        ],
+      },
+
+      // -----------------------------------------------------------------------
+      // TAB 4 — Τονισμός & Νόημα — 20 items (dual 🔊 buttons)
+      // -----------------------------------------------------------------------
+      ex4: {
+        title: '4. Τονισμός & Νόημα / Stress Mark & Meaning (20)',
+        instruction: '📢 Άκουσε και τις δύο λέξεις με τα κουμπιά 🔊 και διάλεξε τη σωστή (Α ή Β)!',
+        ruleGr: '<strong>Ελληνικά:</strong> Ο τόνος (´) δείχνει ποια συλλαβή ακούγεται πιο δυνατά — αν αλλάξει θέση, αλλάζει ολόκληρο το νόημα της λέξης!',
+        ruleEn: '<strong>English:</strong> Moving the stress mark (´) to a different syllable changes both pronunciation and the entire meaning of the word!',
+        items: [
+          { id: 1, pair: ['γέρος', 'γερός'], promptGr: 'Ποια λέξη σημαίνει «old man»;', promptEn: 'Which word means "old man"?', options: ['γέρος', 'γερός'], correct: 0, explain: 'γέρος = old man | γερός = strong / healthy.' },
+          { id: 2, pair: ['νόμος', 'νομός'], promptGr: 'Ποια λέξη σημαίνει «prefecture / region»;', promptEn: 'Which word means "prefecture / region"?', options: ['νόμος', 'νομός'], correct: 1, explain: 'νομός = prefecture / region | νόμος = law.' },
+          { id: 3, pair: ['μόνος', 'μονός'], promptGr: 'Ποια λέξη σημαίνει «alone»;', promptEn: 'Which word means "alone"?', options: ['μόνος', 'μονός'], correct: 0, explain: 'μόνος = alone | μονός = single / odd.' },
+          { id: 4, pair: ['τέλεια', 'τελεία'], promptGr: 'Ποια λέξη σημαίνει «full stop / period (.)»;', promptEn: 'Which word means "full stop / period (.)"?', options: ['τέλεια', 'τελεία'], correct: 1, explain: 'τελεία = full stop / period (.) | τέλεια = perfectly.' },
+          { id: 5, pair: ['χάλια', 'χαλιά'], promptGr: 'Ποια λέξη σημαίνει «carpets»;', promptEn: 'Which word means "carpets"?', options: ['χάλια', 'χαλιά'], correct: 1, explain: 'χαλιά = carpets | χάλια = terrible / mess.' },
+          { id: 6, pair: ['φόρα', 'φορά'], promptGr: 'Ποια λέξη σημαίνει «time / occasion»;', promptEn: 'Which word means "time / occasion"?', options: ['φόρα', 'φορά'], correct: 1, explain: 'φορά = time / occasion | φόρα = momentum.' },
+          { id: 7, pair: ['όρος', 'ορός'], promptGr: 'Ποια λέξη σημαίνει «mountain / term»;', promptEn: 'Which word means "mountain / term"?', options: ['όρος', 'ορός'], correct: 0, explain: 'όρος = mountain / term | ορός = serum.' },
+          { id: 8, pair: ['κάλος', 'καλός'], promptGr: 'Ποια λέξη σημαίνει «good»;', promptEn: 'Which word means "good"?', options: ['κάλος', 'καλός'], correct: 1, explain: 'καλός = good | κάλος = callus.' },
+          { id: 9, pair: ['κύρια', 'κυρία'], promptGr: 'Ποια λέξη σημαίνει «Mrs. / lady»;', promptEn: 'Which word means "Mrs. / lady"?', options: ['κύρια', 'κυρία'], correct: 1, explain: 'κυρία = Mrs. / lady | κύρια = main.' },
+          { id: 10, pair: ['πάρα', 'παρά'], promptGr: 'Ποια λέξη σημαίνει «very / extremely» (π.χ. ___ πολύ);', promptEn: 'Which word means "very / extremely"?', options: ['πάρα', 'παρά'], correct: 0, explain: 'πάρα = very / extremely | παρά = except / than.' },
+          { id: 11, pair: ['πότε', 'ποτέ'], promptGr: 'Ποια λέξη σημαίνει «never»;', promptEn: 'Which word means "never"?', options: ['πότε', 'ποτέ'], correct: 1, explain: 'ποτέ = never | πότε = when?' },
+          { id: 12, pair: ['άλλα', 'αλλά'], promptGr: 'Ποια λέξη σημαίνει «but»;', promptEn: 'Which word means "but"?', options: ['άλλα', 'αλλά'], correct: 1, explain: 'αλλά = but | άλλα = other.' },
+          { id: 13, pair: ['θέα', 'θεά'], promptGr: 'Ποια λέξη σημαίνει «goddess»;', promptEn: 'Which word means "goddess"?', options: ['θέα', 'θεά'], correct: 1, explain: 'θεά = goddess | θέα = view.' },
+          { id: 14, pair: ['ζέστη', 'ζεστή'], promptGr: 'Ποια λέξη σημαίνει «heat (noun)»;', promptEn: 'Which word means "heat (noun)"?', options: ['ζέστη', 'ζεστή'], correct: 0, explain: 'ζέστη = heat (noun) | ζεστή = warm/hot (fem.).' },
+          { id: 15, pair: ['τζάμι', 'τζαμί'], promptGr: 'Ποια λέξη σημαίνει «mosque»;', promptEn: 'Which word means "mosque"?', options: ['τζάμι', 'τζαμί'], correct: 1, explain: 'τζαμί = mosque | τζάμι = glass pane.' },
+          { id: 16, pair: ['χώρα', 'χωρά'], promptGr: 'Ποια λέξη σημαίνει «country»;', promptEn: 'Which word means "country"?', options: ['χώρα', 'χωρά'], correct: 0, explain: 'χώρα = country | χωρά = fits.' },
+          { id: 17, pair: ['πού', 'που'], promptGr: 'Ποια λέξη σημαίνει «where?» (ερώτηση);', promptEn: 'Which word means "where?" (question)?', options: ['πού', 'που'], correct: 0, explain: 'πού = where? | που = that / which.' },
+          { id: 18, pair: ['πώς', 'πως'], promptGr: 'Ποια λέξη σημαίνει «how?» (ερώτηση);', promptEn: 'Which word means "how?" (question)?', options: ['πώς', 'πως'], correct: 0, explain: 'πώς = how? | πως = that.' },
+          { id: 19, pair: ['ή', 'η'], promptGr: 'Ποια λέξη σημαίνει «or»;', promptEn: 'Which word means "or"?', options: ['ή', 'η'], correct: 0, explain: 'ή = or | η = the (feminine).' },
+          { id: 20, pair: ['μίλα', 'μιλά'], promptGr: 'Ποια λέξη σημαίνει «speak!» (προστακτική);', promptEn: 'Which word means "speak!" (imperative)?', options: ['μίλα', 'μιλά'], correct: 0, explain: 'μίλα = speak! (imperative) | μιλά = he/she speaks.' },
+        ],
+      },
+
+      // -----------------------------------------------------------------------
+      // TAB 5 — Συμπλήρωσε τη Λέξη (Mixed Diphthongs & Clusters) — 20 items
+      // -----------------------------------------------------------------------
+      ex5: {
+        title: '5. Συμπλήρωσε τη Λέξη / Complete the Word (20)',
+        instruction: '📢 Άκουσε τη λέξη με το 🔊 και διάλεξε τον σωστό δίφθογγο ή σύμπλεγμα (Α, Β, Γ)!',
+        ruleGr: '<strong>Ελληνικά:</strong> Εξάσκηση σε μικτές λέξεις με διφθόγγους (<strong>αι, ει, οι, ου, αυ, ευ</strong>) και συμπλέγματα (<strong>μπ, ντ, γκ, τσ, τζ</strong>).',
+        ruleEn: '<strong>English:</strong> Mixed practice combining vowel diphthongs (<strong>αι, ει, οι, ου, αυ, ευ</strong>) and consonant clusters (<strong>μπ, ντ, γκ, τσ, τζ</strong>).',
+        items: [
+          { id: 1, blank: 'καλοκ__ρι', full: 'καλοκαίρι', en: 'summer', options: ['αι', 'ει', 'οι'], correct: 0, explain: 'καλοκαίρι — το «αι» προφέρεται «ε».' },
+          { id: 2, blank: 'σ__σμός', full: 'σεισμός', en: 'earthquake', options: ['αι', 'ει', 'ου'], correct: 1, explain: 'σεισμός — το «ει» προφέρεται «ι».' },
+          { id: 3, blank: '__κογένεια', full: 'οικογένεια', en: 'family', options: ['οι', 'αι', 'ου'], correct: 0, explain: 'οικογένεια — το «οι» προφέρεται «ι».' },
+          { id: 4, blank: 'λ__λούδι', full: 'λουλούδι', en: 'flower', options: ['οι', 'ει', 'ου'], correct: 2, explain: 'λουλούδι — το «ου» προφέρεται «ου» (oo).' },
+          { id: 5, blank: 'φ__ρνος', full: 'φούρνος', en: 'bakery', options: ['ου', 'οι', 'αι'], correct: 0, explain: 'φούρνος — το «ου» προφέρεται «ου» (oo).' },
+          { id: 6, blank: 'λεωφορ__ο', full: 'λεωφορείο', en: 'bus', options: ['αι', 'ει', 'ου'], correct: 1, explain: 'λεωφορείο — το «ει» προφέρεται «ι».' },
+          { id: 7, blank: '__θουσα', full: 'αίθουσα', en: 'classroom / hall', options: ['αι', 'ει', 'οι'], correct: 0, explain: 'αίθουσα — το «αι» προφέρεται «ε».' },
+          { id: 8, blank: 'κ__μενο', full: 'κείμενο', en: 'text', options: ['αι', 'ου', 'ει'], correct: 2, explain: 'κείμενο — το «ει» προφέρεται «ι».' },
+          { id: 9, blank: 'έτ__μος', full: 'έτοιμος', en: 'ready', options: ['οι', 'αι', 'ου'], correct: 0, explain: 'έτοιμος — το «οι» προφέρεται «ι».' },
+          { id: 10, blank: 'σ__πα', full: 'σούπα', en: 'soup', options: ['οι', 'ου', 'ει'], correct: 1, explain: 'σούπα — το «ου» προφέρεται «ου» (oo).' },
+          { id: 11, blank: '__αλκόνι', full: 'μπαλκόνι', en: 'balcony', options: ['μπ', 'ντ', 'γκ'], correct: 0, explain: 'μπαλκόνι — το «μπ» στην αρχή = "b".' },
+          { id: 12, blank: '__υμένος', full: 'ντυμένος', en: 'dressed', options: ['μπ', 'ντ', 'τσ'], correct: 1, explain: 'ντυμένος — το «ντ» στην αρχή = "d".' },
+          { id: 13, blank: 'α__αλιά', full: 'αγκαλιά', en: 'hug', options: ['μπ', 'ντ', 'γκ'], correct: 2, explain: 'αγκαλιά — το «γκ» = "g / ng".' },
+          { id: 14, blank: '__έλο', full: 'τσέλο', en: 'cello', options: ['τσ', 'τζ', 'γκ'], correct: 0, explain: 'τσέλο — το «τσ» = "ts".' },
+          { id: 15, blank: '__ατζίκι', full: 'τζατζίκι', en: 'tzatziki', options: ['τσ', 'τζ', 'μπ'], correct: 1, explain: 'τζατζίκι — το «τζ» = "dz".' },
+          { id: 16, blank: '__ρώ', full: 'ευρώ', en: 'euro', options: ['ευ', 'αυ', 'ου'], correct: 0, explain: 'ευρώ — το «ευ» πριν από «ρ» προφέρεται «εβ» (ev).' },
+          { id: 17, blank: '__στρία', full: 'Αυστρία', en: 'Austria', options: ['Ευ', 'Αυ', 'Ου'], correct: 1, explain: 'Αυστρία — το «Αυ» πριν από «σ» προφέρεται «αφ» (af).' },
+          { id: 18, blank: '__καιρία', full: 'ευκαιρία', en: 'opportunity', options: ['αυ', 'ου', 'ευ'], correct: 2, explain: 'ευκαιρία — το «ευ» πριν από «κ» προφέρεται «εφ» (ef).' },
+          { id: 19, blank: 'σφ__ρα', full: 'σφαίρα', en: 'sphere', options: ['αι', 'ει', 'ου'], correct: 0, explain: 'σφαίρα — το «αι» προφέρεται «ε».' },
+          { id: 20, blank: 'γ__τονας', full: 'γείτονας', en: 'neighbor', options: ['αι', 'ει', 'ου'], correct: 1, explain: 'γείτονας — το «ει» προφέρεται «ι».' },
+        ],
+      },
+
+      // -----------------------------------------------------------------------
+      // TAB 6 — Τελικό Κουίζ Όλης της Ύλης — 20 items
+      // -----------------------------------------------------------------------
+      ex6: {
+        title: '6. Τελικό Κουίζ Όλης της Ύλης / Final Comprehensive Quiz (20)',
+        instruction: '📢 Τελικός έλεγχος! Διάλεξε τη σωστή απάντηση (Α, Β, Γ, Δ) σε κάθε ερώτηση!',
+        ruleGr: '<strong>Ελληνικά:</strong> Ερωτήσεις εφ\' όλης της ύλης: δίφθογγοι (αι, ει, οι, ου, αυ, ευ), συμπλέγματα (μπ, ντ, γκ, τσ, τζ) και τονισμός.',
+        ruleEn: '<strong>English:</strong> Comprehensive quiz covering diphthongs, αυ/ευ rules, consonant clusters, and stress marks.',
+        items: [
+          {
+            id: 1,
+            word: 'παίζω',
+            qGr: 'Πώς προφέρεται το «αι» στη λέξη παίζω (I play);',
+            qEn: 'How is «αι» pronounced in παίζω?',
+            options: ['«ε»', '«α-ι»', '«ι»', '«ο»'],
+            correct: 0,
+            explain: 'Το «αι» προφέρεται πάντα «ε» (e as in pet).',
+          },
+          {
+            id: 2,
+            word: 'χειμώνας',
+            qGr: 'Πώς προφέρεται το «ει» στη λέξη χειμώνας (winter);',
+            qEn: 'How is «ει» pronounced in χειμώνας?',
+            options: ['«ε»', '«ι»', '«α-ι»', '«ου»'],
+            correct: 1,
+            explain: 'Το «ει» προφέρεται πάντα «ι» (ee as in see).',
+          },
+          {
+            id: 3,
+            word: 'ουρανός',
+            qGr: 'Ποια λέξη έχει τον ήχο «ου» (oo);',
+            qEn: 'Which word has the "oo" sound?',
+            options: ['γείτονας', 'ουρανός', 'σημαία', 'τοίχος'],
+            correct: 1,
+            explain: 'ουρανός (sky) περιέχει το «ου» = "oo".',
+          },
+          {
+            id: 4,
+            word: 'αυστηρός',
+            qGr: 'Πώς προφέρεται το «αυ» στη λέξη αυστηρός (strict);',
+            qEn: 'How is «αυ» pronounced in αυστηρός?',
+            options: ['αβ', 'αφ', 'αου', 'ευ'],
+            correct: 1,
+            explain: 'Πριν από «σ», το «αυ» προφέρεται «αφ» (af).',
+          },
+          {
+            id: 5,
+            word: 'ευγενικός',
+            qGr: 'Πώς προφέρεται το «ευ» στη λέξη ευγενικός (polite);',
+            qEn: 'How is «ευ» pronounced in ευγενικός?',
+            options: ['εφ', 'εβ', 'αφ', 'αβ'],
+            correct: 1,
+            explain: 'Πριν από «γ», το «ευ» προφέρεται «εβ» (ev).',
+          },
+          {
+            id: 6,
+            word: 'μπάλα',
+            qGr: 'Ποιο σύμπλεγμα προφέρεται «b» στην αρχή της λέξης;',
+            qEn: 'Which cluster sounds like "b" at the start of a word?',
+            options: ['ντ', 'γκ', 'μπ', 'τζ'],
+            correct: 2,
+            explain: 'Το «μπ» (π.χ. μπάλα) προφέρεται «b».',
+          },
+          {
+            id: 7,
+            word: 'ντομάτα',
+            qGr: 'Ποιο σύμπλεγμα προφέρεται «d» στην αρχή της λέξης;',
+            qEn: 'Which cluster sounds like "d" at the start of a word?',
+            options: ['μπ', 'ντ', 'γκ', 'τσ'],
+            correct: 1,
+            explain: 'Το «ντ» (π.χ. ντομάτα) προφέρεται «d».',
+          },
+          {
+            id: 8,
+            word: 'γκάζι',
+            qGr: 'Ποιο σύμπλεγμα προφέρεται «g» (hard g) στην αρχή της λέξης;',
+            qEn: 'Which cluster sounds like hard "g" at the start of a word?',
+            options: ['τζ', 'τσ', 'γκ', 'μπ'],
+            correct: 2,
+            explain: 'Το «γκ» (π.χ. γκάζι) προφέρεται σκληρό «g».',
+          },
+          {
+            id: 9,
+            word: 'τσάντα',
+            qGr: 'Ποια λέξη ξεκινάει με τον ήχο «ts»;',
+            qEn: 'Which word starts with the "ts" sound?',
+            options: ['τζάκι', 'τσάντα', 'γκάζι', 'ντομάτα'],
+            correct: 1,
+            explain: 'τσάντα — το «τσ» προφέρεται «ts» (cats).',
+          },
+          {
+            id: 10,
+            word: 'τζαμί',
+            qGr: 'Ποια λέξη ξεκινάει με τον ήχο «dz»;',
+            qEn: 'Which word starts with the "dz" sound?',
+            options: ['τζαμί', 'τσάι', 'τσέπη', 'μπάλα'],
+            correct: 0,
+            explain: 'τζαμί — το «τζ» προφέρεται «dz» (kids).',
+          },
+          {
+            id: 11,
+            word: 'μπουκάλι',
+            qGr: 'Ποιο σύμπλεγμα υπάρχει στη λέξη μπουκάλι (bottle);',
+            qEn: 'Which cluster is in the word μπουκάλι (bottle)?',
+            options: ['ντ', 'μπ', 'γκ', 'τζ'],
+            correct: 1,
+            explain: 'μπουκάλι ξεκινάει με το σύμπλεγμα «μπ».',
+          },
+          {
+            id: 12,
+            word: 'αίθουσα',
+            qGr: 'Πόσους διφθόγγους έχει η λέξη αίθουσα (classroom);',
+            qEn: 'How many diphthongs does αίθουσα (classroom) have?',
+            options: ['1', '2 (αι + ου)', '3', '0'],
+            correct: 1,
+            explain: 'Η λέξη αίθουσα έχει 2 διφθόγγους: «αί» και «ου».',
+          },
+          {
+            id: 13,
+            word: 'πότε',
+            qGr: 'Ποια λέξη σημαίνει «when?» (ερώτηση);',
+            qEn: 'Which word means "when?" (question)?',
+            options: ['ποτέ', 'πότε', 'που', 'πως'],
+            correct: 1,
+            explain: 'πότε = when? | ποτέ = never.',
+          },
+          {
+            id: 14,
+            word: 'γερός',
+            qGr: 'Ποια λέξη σημαίνει «strong / healthy»;',
+            qEn: 'Which word means "strong / healthy"?',
+            options: ['γέρος', 'γερός', 'γείτονας', 'γάτα'],
+            correct: 1,
+            explain: 'γερός = strong / healthy | γέρος = old man.',
+          },
+          {
+            id: 15,
+            word: 'χαλιά',
+            qGr: 'Ποια λέξη σημαίνει «carpets»;',
+            qEn: 'Which word means "carpets"?',
+            options: ['χάλια', 'χαλιά', 'χώρα', 'χωρά'],
+            correct: 1,
+            explain: 'χαλιά = carpets | χάλια = terrible / mess.',
+          },
+          {
+            id: 16,
+            word: 'λουλούδι',
+            qGr: 'Στη λέξη λουλούδι (flower), ποιος δίφθογγος εμφανίζεται δύο φορές;',
+            qEn: 'In λουλούδι (flower), which diphthong appears twice?',
+            options: ['οι', 'ει', 'αι', 'ου'],
+            correct: 3,
+            explain: 'Στη λέξη λουλούδι εμφανίζεται δύο φορές το «ου».',
+          },
+          {
+            id: 17,
+            word: 'χορεύω',
+            qGr: 'Στη λέξη χορεύω (I dance), πώς προφέρεται το «ευ»;',
+            qEn: 'In χορεύω (I dance), how is «ευ» pronounced?',
+            options: ['εφ', 'εβ', 'αφ', 'αβ'],
+            correct: 1,
+            explain: 'Πριν από φωνήεν («ω»), το «ευ» προφέρεται «εβ» (ev).',
+          },
+          {
+            id: 18,
+            word: 'αυτόματος',
+            qGr: 'Στη λέξη αυτόματος (automatic), πώς προφέρεται το «αυ»;',
+            qEn: 'In αυτόματος (automatic), how is «αυ» pronounced?',
+            options: ['αφ', 'αβ', 'εφ', 'εβ'],
+            correct: 0,
+            explain: 'Πριν από «τ», το «αυ» προφέρεται «αφ» (af).',
+          },
+          {
+            id: 19,
+            word: 'κυρία',
+            qGr: 'Ποια λέξη σημαίνει «Mrs. / lady»;',
+            qEn: 'Which word means "Mrs. / lady"?',
+            options: ['κύρια', 'κυρία', 'χώρα', 'θεά'],
+            correct: 1,
+            explain: 'κυρία = Mrs. / lady | κύρια = main.',
+          },
+          {
+            id: 20,
+            word: 'μίλα',
+            qGr: 'Ποια λέξη σημαίνει «speak!» (προστακτική);',
+            qEn: 'Which word means "speak!" (imperative)?',
+            options: ['μιλά', 'μίλα', 'μόνος', 'μονός'],
+            correct: 1,
+            explain: 'μίλα = speak! (imperative) | μιλά = he/she speaks.',
+          },
+        ],
+      },
+    };
+
+    // =========================================================================
+    // STUDENT-SAFE GREEK PRONUNCIATION ENGINE (Web Speech API, el-GR)
+    // =========================================================================
+    let greekVoices = [];
+    let selectedGreekVoice = null;
+    let speechRate = 0.85;
+    let activeSpeakingBtn = null;
+    let speakTimeoutId = null;
+
+    function rankGreekVoice(voice) {
+      const name = (voice.name || '').toLowerCase();
+      const lang = (voice.lang || '').toLowerCase();
+      if (name.includes('google') && (name.includes('ελλην') || name.includes('greek') || lang.startsWith('el'))) return 100;
+      if (name.includes('microsoft') && (name.includes('athina') || name.includes('stefanos')) && (name.includes('natural') || name.includes('online'))) return 95;
+      if (name.includes('microsoft') && (name.includes('athina') || name.includes('stefanos'))) return 90;
+      if (name.includes('melina') || name.includes('nikos')) return 85;
+      if (lang === 'el-gr' || lang === 'el_gr') return 70;
+      if (lang.startsWith('el')) return 60;
+      return 0;
+    }
+
+    function populateGreekVoices() {
+      const selectEl = document.getElementById('greek-voice-select');
+      const warningEl = document.getElementById('no-greek-voice-warning');
+      if (!selectEl || !('speechSynthesis' in window)) {
+        if (warningEl) warningEl.classList.remove('hidden');
+        return;
+      }
+
+      const allVoices = window.speechSynthesis.getVoices() || [];
+      greekVoices = allVoices
+        .filter((v) => v.lang && v.lang.toLowerCase().startsWith('el'))
+        .sort((a, b) => rankGreekVoice(b) - rankGreekVoice(a));
+
+      selectEl.innerHTML = '';
+
+      if (greekVoices.length === 0) {
+        const opt = document.createElement('option');
+        opt.value = '';
+        opt.textContent = '⚠️ Δεν βρέθηκε ελληνική φωνή / No Greek voice';
+        selectEl.appendChild(opt);
+        selectedGreekVoice = null;
+        if (warningEl) warningEl.classList.remove('hidden');
+        return;
+      }
+
+      if (warningEl) warningEl.classList.add('hidden');
+
+      greekVoices.forEach((voice, idx) => {
+        const opt = document.createElement('option');
+        opt.value = String(idx);
+        opt.textContent = `${voice.name} (${voice.lang})`;
+        selectEl.appendChild(opt);
+      });
+
+      if (!selectedGreekVoice || !greekVoices.includes(selectedGreekVoice)) {
+        selectedGreekVoice = greekVoices[0];
+        selectEl.value = '0';
+      } else {
+        selectEl.value = String(greekVoices.indexOf(selectedGreekVoice));
+      }
+    }
+
+    function sanitizeGreekForSpeech(rawText) {
+      if (!rawText || typeof rawText !== 'string') return '';
+      return rawText
+        .replace(/\(.*?\)/g, ' ')
+        .replace(/[_\-\[\]{}<>\/\\|]/g, ' ')
+        .replace(/[^\u0370-\u03FF\u1F00-\u1FFF\s.,!;]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .toLocaleLowerCase('el-GR');
+    }
+
+    function clearActiveSpeakingButton() {
+      if (activeSpeakingBtn) {
+        activeSpeakingBtn.classList.remove('ring-2', 'ring-teal-500', 'animate-pulse', 'bg-teal-200');
+        activeSpeakingBtn = null;
+      }
+    }
+
+    function speakGreek(text, buttonEl = null) {
+      try {
+        if (!('speechSynthesis' in window)) {
+          showToast('Η εκφώνηση δεν υποστηρίζεται σε αυτόν τον browser.');
+          return;
+        }
+
+        if (greekVoices.length === 0) {
+          populateGreekVoices();
+        }
+
+        if (!selectedGreekVoice) {
+          const warningEl = document.getElementById('no-greek-voice-warning');
+          if (warningEl) warningEl.classList.remove('hidden');
+          showToast('⚠️ Δεν βρέθηκε ελληνική φωνή (el-GR). Δοκιμάστε Chrome ή Edge.');
+          return;
+        }
+
+        const cleanWord = sanitizeGreekForSpeech(text);
+        if (!cleanWord) return;
+
+        clearTimeout(speakTimeoutId);
+        clearActiveSpeakingButton();
+        window.speechSynthesis.cancel();
+
+        // 40ms delay prevents Chrome's silent-drop bug after cancel()
+        speakTimeoutId = setTimeout(() => {
+          const utterance = new SpeechSynthesisUtterance(cleanWord);
+          utterance.lang = 'el-GR';
+          utterance.voice = selectedGreekVoice;
+          utterance.rate = speechRate;
+          utterance.pitch = 1.0;
+          utterance.volume = 1.0;
+
+          utterance.onstart = () => {
+            if (buttonEl) {
+              activeSpeakingBtn = buttonEl;
+              buttonEl.classList.add('ring-2', 'ring-teal-500', 'animate-pulse', 'bg-teal-200');
+            }
+          };
+          utterance.onend = () => clearActiveSpeakingButton();
+          utterance.onerror = () => clearActiveSpeakingButton();
+
+          window.speechSynthesis.speak(utterance);
+        }, 40);
+      } catch (err) {
+        clearActiveSpeakingButton();
+        showToast('Δεν ήταν δυνατή η αναπαραγωγή ήχου.');
+      }
+    }
+
+    if ('speechSynthesis' in window) {
+      populateGreekVoices();
+      window.speechSynthesis.onvoiceschanged = populateGreekVoices;
+    }
+
+    // Audio Control Bar Event Listeners
+    document.getElementById('greek-voice-select').addEventListener('change', (e) => {
+      const idx = parseInt(e.target.value, 10);
+      if (!Number.isNaN(idx) && greekVoices[idx]) {
+        selectedGreekVoice = greekVoices[idx];
+      }
+    });
+
+    document.getElementById('test-audio-btn').addEventListener('click', (e) => {
+      speakGreek('καλημέρα!', e.currentTarget);
+    });
+
+    document.querySelectorAll('.speed-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        speechRate = parseFloat(btn.dataset.rate) || 0.85;
+        document.querySelectorAll('.speed-btn').forEach((b) => {
+          if (b === btn) {
+            b.className = 'speed-btn px-2.5 py-1 rounded-lg font-bold text-xs sm:text-sm transition cursor-pointer bg-white text-sky-800 shadow-xs';
+          } else {
+            b.className = 'speed-btn px-2.5 py-1 rounded-lg font-bold text-xs sm:text-sm transition cursor-pointer text-slate-600 hover:text-slate-900';
+          }
+        });
+      });
+    });
+
+    // =========================================================================
+    // TOAST NOTIFICATION
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2400);
+    }
+
+    // =========================================================================
+    // SCORE & PROGRESS UPDATES
+    // =========================================================================
+    function getTabScore(tabKey) {
+      const items = EXERCISES[tabKey].items;
+      const tabAnswers = answersState[tabKey];
+      let correctCount = 0;
+      for (const item of items) {
+        if (tabAnswers[item.id] === item.correct) {
+          correctCount++;
+        }
+      }
+      return correctCount;
+    }
+
+    function updateScoresUI() {
+      let totalCorrect = 0;
+      let totalAnswered = 0;
+
+      ['ex1', 'ex2', 'ex3', 'ex4', 'ex5', 'ex6'].forEach((key) => {
+        const score = getTabScore(key);
+        const answered = Object.keys(answersState[key]).length;
+        totalCorrect += score;
+        totalAnswered += answered;
+
+        const badge = document.getElementById(`badge-${key}`);
+        if (badge) {
+          badge.textContent = `${score} / 20`;
+        }
+      });
+
+      document.getElementById('total-score-value').textContent = `${totalCorrect} / 120`;
+      const pct = Math.round((totalAnswered / 120) * 100);
+      document.getElementById('overall-progress-bar').style.width = `${pct}%`;
+    }
+
+    // =========================================================================
+    // TAB BUTTON STYLING
+    // =========================================================================
+    function updateTabButtonsUI() {
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        const key = btn.dataset.tab;
+        const badge = btn.querySelector('.tab-score');
+        if (key === activeTab) {
+          btn.className = 'tab-btn flex items-center justify-between gap-2 px-4 py-3 rounded-2xl border-2 border-sky-600 bg-sky-600 text-white text-left transition cursor-pointer shadow-md';
+          badge.className = 'tab-score shrink-0 text-xs font-extrabold px-2.5 py-1 rounded-full bg-white text-sky-700';
+        } else {
+          btn.className = 'tab-btn flex items-center justify-between gap-2 px-4 py-3 rounded-2xl border border-slate-200 bg-white hover:border-sky-300 hover:bg-sky-50/50 text-slate-700 text-left transition cursor-pointer shadow-xs';
+          badge.className = 'tab-score shrink-0 text-xs font-extrabold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700';
+        }
+      });
+    }
+
+    // =========================================================================
+    // RENDER ACTIVE EXERCISE TAB (ALL 20 CARDS)
+    // =========================================================================
+    function renderExercise() {
+      const config = EXERCISES[activeTab];
+      document.getElementById('active-tab-title').textContent = config.title;
+      document.getElementById('active-tab-instruction').textContent = config.instruction;
+      document.getElementById('cheat-sheet-gr').innerHTML = config.ruleGr;
+      document.getElementById('cheat-sheet-en').innerHTML = config.ruleEn;
+
+      const container = document.getElementById('exercise-container');
+      container.innerHTML = '';
+
+      config.items.forEach((item) => {
+        const selectedIdx = answersState[activeTab][item.id];
+        const isAnswered = selectedIdx !== undefined;
+        const isCorrect = isAnswered && selectedIdx === item.correct;
+
+        const card = document.createElement('article');
+        card.className = `bg-white rounded-2xl border-2 p-4 sm:p-5 shadow-xs transition flex flex-col justify-between ${
+          !isAnswered
+            ? 'border-slate-200 hover:border-sky-200'
+            : isCorrect
+              ? 'border-emerald-400 bg-emerald-50/30'
+              : 'border-rose-300 bg-rose-50/30'
+        }`;
+
+        const topDiv = document.createElement('div');
+        topDiv.className = 'mb-4';
+
+        if (activeTab === 'ex1' || activeTab === 'ex2') {
+          const styledWord = item.display.replace(
+            /<mark>(.*?)<\/mark>/g,
+            '<span class="bg-amber-100 text-sky-900 px-1.5 py-0.5 rounded-lg underline decoration-2 decoration-amber-500 underline-offset-4 font-extrabold">$1</span>'
+          );
+          topDiv.innerHTML = `
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="shrink-0 w-9 h-9 rounded-xl bg-sky-100 text-sky-800 font-extrabold text-sm flex items-center justify-center">${item.id}</span>
+                <div>
+                  <div class="text-xl sm:text-2xl font-bold text-slate-900 tracking-wide">${styledWord}</div>
+                  <div class="text-xs sm:text-sm text-slate-500 font-medium mt-1">${item.en}</div>
+                </div>
+              </div>
+              <button type="button" class="audio-btn shrink-0 w-10 h-10 rounded-xl bg-teal-50 hover:bg-teal-100 active:bg-teal-200 border border-teal-200 text-teal-700 flex items-center justify-center text-lg transition cursor-pointer" title="Listen: ${item.word}" aria-label="Pronounce ${item.word}">🔊</button>
+            </div>
+          `;
+          const audioBtn = topDiv.querySelector('.audio-btn');
+          audioBtn.addEventListener('click', () => speakGreek(item.word, audioBtn));
+        } else if (activeTab === 'ex3' || activeTab === 'ex5') {
+          const shownWord = isAnswered
+            ? `<span class="text-emerald-700 font-extrabold">${item.full}</span>`
+            : `<span class="font-extrabold text-sky-900 tracking-wide">${item.blank.replace('__', '<span class="inline-block px-2 mx-0.5 border-b-4 border-sky-500 text-sky-500">___</span>')}</span>`;
+          topDiv.innerHTML = `
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="shrink-0 w-9 h-9 rounded-xl bg-sky-100 text-sky-800 font-extrabold text-sm flex items-center justify-center">${item.id}</span>
+                <div>
+                  <div class="text-xl sm:text-2xl">${shownWord}</div>
+                  <div class="text-xs sm:text-sm text-slate-500 font-medium mt-1">${item.en}</div>
+                </div>
+              </div>
+              <button type="button" class="audio-btn shrink-0 w-10 h-10 rounded-xl bg-teal-50 hover:bg-teal-100 active:bg-teal-200 border border-teal-200 text-teal-700 flex items-center justify-center text-lg transition cursor-pointer" title="Listen: ${item.full}" aria-label="Pronounce ${item.full}">🔊</button>
+            </div>
+          `;
+          const audioBtn = topDiv.querySelector('.audio-btn');
+          audioBtn.addEventListener('click', () => speakGreek(item.full, audioBtn));
+        } else if (activeTab === 'ex4') {
+          topDiv.innerHTML = `
+            <div class="flex items-start gap-3">
+              <span class="shrink-0 w-9 h-9 rounded-xl bg-sky-100 text-sky-800 font-extrabold text-sm flex items-center justify-center mt-0.5">${item.id}</span>
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2 mb-2">
+                  <button type="button" data-speak="${item.pair[0]}" class="pair-audio-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-800 text-xs sm:text-sm font-bold transition cursor-pointer" title="Listen: ${item.pair[0]}">
+                    <span>🔊</span><span>${item.pair[0]}</span>
+                  </button>
+                  <span class="text-xs font-bold text-slate-400">vs</span>
+                  <button type="button" data-speak="${item.pair[1]}" class="pair-audio-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-800 text-xs sm:text-sm font-bold transition cursor-pointer" title="Listen: ${item.pair[1]}">
+                    <span>🔊</span><span>${item.pair[1]}</span>
+                  </button>
+                </div>
+                <p class="text-sm sm:text-base font-bold text-slate-900 leading-snug">${item.promptGr}</p>
+                <p class="text-xs sm:text-sm text-sky-700 font-semibold mt-1 leading-snug">${item.promptEn}</p>
+              </div>
+            </div>
+          `;
+          topDiv.querySelectorAll('.pair-audio-btn').forEach((btn) => {
+            btn.addEventListener('click', () => speakGreek(btn.dataset.speak, btn));
+          });
+        } else if (activeTab === 'ex6') {
+          topDiv.innerHTML = `
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-start gap-3">
+                <span class="shrink-0 w-9 h-9 rounded-xl bg-sky-100 text-sky-800 font-extrabold text-sm flex items-center justify-center mt-0.5">${item.id}</span>
+                <div>
+                  <p class="text-sm sm:text-base font-bold text-slate-900 leading-snug">${item.qGr}</p>
+                  <p class="text-xs sm:text-sm text-slate-500 font-medium mt-1 leading-snug">${item.qEn}</p>
+                </div>
+              </div>
+              <button type="button" class="audio-btn shrink-0 w-10 h-10 rounded-xl bg-teal-50 hover:bg-teal-100 active:bg-teal-200 border border-teal-200 text-teal-700 flex items-center justify-center text-lg transition cursor-pointer" title="Listen: ${item.word}" aria-label="Pronounce ${item.word}">🔊</button>
+            </div>
+          `;
+          const audioBtn = topDiv.querySelector('.audio-btn');
+          audioBtn.addEventListener('click', () => speakGreek(item.word, audioBtn));
+        }
+
+        card.appendChild(topDiv);
+
+        // Options Grid
+        const optionsGrid = document.createElement('div');
+        optionsGrid.className = item.options.length === 3
+          ? 'grid grid-cols-1 sm:grid-cols-3 gap-2.5'
+          : 'grid grid-cols-2 gap-2.5';
+
+        item.options.forEach((optText, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.disabled = isAnswered;
+
+          let btnStyle =
+            'bg-slate-50 hover:bg-sky-50 border-slate-200 hover:border-sky-400 text-slate-800 cursor-pointer';
+
+          if (isAnswered) {
+            if (idx === item.correct) {
+              btnStyle = 'bg-emerald-100 border-emerald-500 text-emerald-900 font-bold cursor-default';
+            } else if (idx === selectedIdx && idx !== item.correct) {
+              btnStyle = 'bg-rose-100 border-rose-500 text-rose-900 font-bold cursor-default';
+            } else {
+              btnStyle = 'bg-slate-50 border-slate-200 text-slate-400 opacity-65 cursor-default';
+            }
+          }
+
+          btn.className = `flex items-center gap-2.5 px-3 py-2.5 rounded-xl border-2 text-left text-sm sm:text-base font-semibold transition ${btnStyle}`;
+          btn.innerHTML = `
+            <span class="shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-xs sm:text-sm font-extrabold ${
+              isAnswered && idx === item.correct
+                ? 'bg-emerald-600 text-white'
+                : isAnswered && idx === selectedIdx && idx !== item.correct
+                  ? 'bg-rose-600 text-white'
+                  : 'bg-white border border-slate-300 text-sky-800'
+            }">${GREEK_LABELS[idx]}</span>
+            <span class="leading-snug">${optText}</span>
+          `;
+
+          btn.addEventListener('click', () => handleAnswer(item.id, idx));
+          optionsGrid.appendChild(btn);
+        });
+
+        card.appendChild(optionsGrid);
+
+        // Bilingual Feedback Box
+        if (isAnswered) {
+          const fb = document.createElement('div');
+          fb.className = `mt-3.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium border ${
+            isCorrect
+              ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
+              : 'bg-rose-50 border-rose-200 text-rose-900'
+          }`;
+          const statusLabel = isCorrect
+            ? '✅ Σωστά! / Correct!'
+            : `❌ Λάθος — Σωστή απάντηση: ${GREEK_LABELS[item.correct]} (${item.options[item.correct]})`;
+          fb.innerHTML = `
+            <div class="font-bold mb-0.5">${statusLabel}</div>
+            <div class="opacity-90">${item.explain}</div>
+          `;
+          card.appendChild(fb);
+        }
+
+        container.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // EVENT HANDLERS
+    // =========================================================================
+    function handleAnswer(questionId, optionIdx) {
+      if (answersState[activeTab][questionId] !== undefined) return;
+      answersState[activeTab][questionId] = optionIdx;
+      updateScoresUI();
+      renderExercise();
+    }
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.dataset.tab;
+        updateTabButtonsUI();
+        renderExercise();
+      });
+    });
+
+    document.getElementById('reset-tab-btn').addEventListener('click', () => {
+      answersState[activeTab] = {};
+      updateScoresUI();
+      renderExercise();
+      showToast('↻ Η τρέχουσα ενότητα μηδενίστηκε! / Current tab reset!');
+    });
+
+    document.getElementById('reset-all-btn').addEventListener('click', () => {
+      ['ex1', 'ex2', 'ex3', 'ex4', 'ex5', 'ex6'].forEach((k) => {
+        answersState[k] = {};
+      });
+      updateScoresUI();
+      renderExercise();
+      showToast('↻ Όλες οι 120 ασκήσεις μηδενίστηκαν! / All 120 exercises reset!');
+    });
+
+    // =========================================================================
+    // INITIALIZE APP
+    // =========================================================================
+    updateTabButtonsUI();
+    updateScoresUI();
+    renderExercise();
+  </script>
+</body>
+</html>
