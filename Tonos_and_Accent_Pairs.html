@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Greek Stress (Τόνος) & Accent Pairs — Savannah</title>
+<style>
+  :root {
+    --primary: #1B4965;
+    --primary-light: #2C6E91;
+    --accent: #D97706;
+    --accent-soft: #FEF3C7;
+    --teal: #0F766E;
+    --teal-soft: #CCFBF1;
+    --rose: #BE123C;
+    --rose-soft: #FFE4E6;
+    --bg: #F4F7FA;
+    --card: #FFFFFF;
+    --text: #1E293B;
+    --muted: #475569;
+    --border: #CBD5E1;
+    --success: #15803D;
+    --success-bg: #DCFCE7;
+    --error: #B91C1C;
+    --error-bg: #FEE2E2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    color: #fff;
+    padding: 24px 20px 20px;
+    box-shadow: 0 4px 14px rgba(27,73,101,0.18);
+  }
+  .header-inner {
+    max-width: 1050px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  header h1 {
+    margin: 0 0 4px;
+    font-size: 1.65rem;
+    letter-spacing: -0.01em;
+  }
+  header p {
+    margin: 0;
+    opacity: 0.92;
+    font-size: 0.98rem;
+  }
+  .score-box {
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 12px;
+    padding: 10px 18px;
+    text-align: center;
+    min-width: 170px;
+  }
+  .score-box .score-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.9; }
+  .score-box .score-val { font-size: 1.35rem; font-weight: 800; }
+
+  .container {
+    max-width: 1050px;
+    margin: 22px auto 50px;
+    padding: 0 18px;
+  }
+
+  /* Navigation Tabs */
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+  .tab-btn {
+    background: var(--card);
+    border: 2px solid var(--border);
+    color: var(--primary);
+    padding: 11px 16px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.94rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tab-btn:hover { border-color: var(--primary-light); background: #EDF5FA; }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 3px 10px rgba(27,73,101,0.22);
+  }
+  .badge {
+    background: rgba(0,0,0,0.12);
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+  }
+  .tab-btn.active .badge { background: rgba(255,255,255,0.25); }
+
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeIn 0.25s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Cards & Layout */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+  }
+  .card h2 {
+    margin: 0 0 12px;
+    color: var(--primary);
+    font-size: 1.28rem;
+    border-bottom: 2px solid #E2E8F0;
+    padding-bottom: 8px;
+  }
+  .card h3 {
+    margin: 14px 0 8px;
+    color: var(--primary-light);
+    font-size: 1.06rem;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px;
+  }
+
+  /* Visual Syllable Boxes */
+  .syllable-box {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    background: #F8FAFC;
+  }
+  .syllable-row {
+    display: flex;
+    gap: 6px;
+    margin: 10px 0 6px;
+    flex-wrap: wrap;
+  }
+  .syl {
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: #E2E8F0;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--text);
+  }
+  .syl.stressed {
+    background: var(--accent);
+    color: #fff;
+    transform: scale(1.05);
+    box-shadow: 0 2px 6px rgba(217,119,6,0.35);
+  }
+  .pron { font-size: 0.9rem; color: var(--muted); font-style: italic; }
+
+  /* Callouts */
+  .tip-box {
+    background: var(--teal-soft);
+    border-left: 5px solid var(--teal);
+    padding: 14px 16px;
+    border-radius: 8px;
+    margin: 12px 0;
+  }
+  .warn-box {
+    background: var(--accent-soft);
+    border-left: 5px solid var(--accent);
+    padding: 14px 16px;
+    border-radius: 8px;
+    margin: 12px 0;
+  }
+  .note-box {
+    background: var(--rose-soft);
+    border-left: 5px solid var(--rose);
+    padding: 14px 16px;
+    border-radius: 8px;
+    margin: 12px 0;
+  }
+
+  /* Twin Cards */
+  .twin-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+  }
+  .twin-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .num-pill {
+    background: var(--primary);
+    color: #fff;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.92rem;
+    flex-shrink: 0;
+  }
+  .twin-cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+  }
+  .twin-side {
+    border-radius: 10px;
+    padding: 14px;
+    border: 1px solid var(--border);
+  }
+  .twin-side.accented { background: #FFFBEB; border-color: #FCD34D; }
+  .twin-side.unaccented { background: #F0F9FF; border-color: #BAE6FD; }
+  .twin-word {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 4px;
+  }
+  .twin-meaning {
+    font-weight: 700;
+    color: var(--teal);
+    margin-bottom: 8px;
+  }
+  .twin-ex {
+    background: #fff;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    border: 1px dashed var(--border);
+  }
+  .trick {
+    margin-top: 10px;
+    font-size: 0.92rem;
+    color: var(--muted);
+    background: #F8FAFC;
+    padding: 8px 12px;
+    border-radius: 8px;
+  }
+
+  /* Interactive Questions */
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+  }
+  .q-title {
+    font-size: 1.06rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .q-en {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin: 0 0 12px 40px;
+    font-style: italic;
+  }
+  .options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    margin-left: 40px;
+  }
+  .opt-btn {
+    text-align: left;
+    background: #F8FAFC;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--primary-light);
+    background: #EDF5FA;
+  }
+  .opt-letter {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.85rem;
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .opt-btn.correct {
+    background: var(--success-bg);
+    border-color: var(--success);
+    color: var(--success);
+  }
+  .opt-btn.correct .opt-letter { background: var(--success); }
+  .opt-btn.wrong {
+    background: var(--error-bg);
+    border-color: var(--error);
+    color: var(--error);
+  }
+  .opt-btn.wrong .opt-letter { background: var(--error); }
+  .opt-btn:disabled { cursor: default; opacity: 0.92; }
+
+  .feedback {
+    margin: 10px 0 0 40px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.93rem;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--success-bg); color: var(--success); border-left: 4px solid var(--success); }
+  .feedback.no { background: var(--error-bg); color: var(--error); border-left: 4px solid var(--error); }
+
+  .reset-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+    background: #EDF5FA;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1px solid #BFDBFE;
+  }
+  .reset-btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+  .reset-btn:hover { background: var(--primary-light); }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 0.95rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    text-align: left;
+  }
+  th {
+    background: var(--primary);
+    color: #fff;
+  }
+  tr:nth-child(even) td { background: #F8FAFC; }
+
+  @media (max-width: 640px) {
+    .options, .q-en, .feedback { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <h1>Greek Stress (Ο Τόνος) &amp; Accent Pairs</h1>
+      <p>Interactive Guide &amp; Practice for Savannah — Screen-Share Friendly (1, 2, 3… &amp; A, B, C, D)</p>
+    </div>
+    <div class="score-box">
+      <div class="score-label">Total Practice Score</div>
+      <div class="score-val"><span id="totalScore">0</span> / <span id="totalMax">35</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <!-- NAVIGATION TABS -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('tab1', this)"><span class="badge">1</span> The Tonos Rules</button>
+    <button class="tab-btn" onclick="showTab('tab2', this)"><span class="badge">2</span> The "Twin" Words (ή/η, πού/που…)</button>
+    <button class="tab-btn" onclick="showTab('tab3', this)"><span class="badge">3</span> Stress Lab (10)</button>
+    <button class="tab-btn" onclick="showTab('tab4', this)"><span class="badge">4</span> Quiz 1: Twin Words (15)</button>
+    <button class="tab-btn" onclick="showTab('tab5', this)"><span class="badge">5</span> Quiz 2: Rules &amp; Detective (10)</button>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- TAB 1: THE TONOS RULES -->
+  <!-- ========================================================= -->
+  <div id="tab1" class="panel active">
+    <div class="card">
+      <h2>1. Why the Accent Mark (Τόνος) Is Your Best Friend</h2>
+      <p>In English, you have to guess which syllable to stress (<em>PHOtograph</em> vs. <em>phoTOgraphy</em>). In Modern Greek, you <strong>never have to guess!</strong> Every word with <strong>2 or more syllables</strong> has one accent mark (<strong>´</strong>) directly over the stressed vowel.</p>
+      <div class="tip-box">
+        <strong>Modern Greek = Monotonic System (since 1982):</strong> Only <strong>one accent mark (´)</strong> exists today (plus the diaeresis <strong>¨</strong> on letters like <em>παϊδάκια</em> or <em>Μάιος</em> to separate two vowels).
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. The Golden Rule of 3 Syllables (Ο Κανόνας της Τρισυλλαβίας)</h2>
+      <p>In Greek, stress can <strong>ONLY</strong> fall on one of the <strong>last three syllables</strong> of a word — never earlier!</p>
+      <div class="grid-3">
+        <div class="syllable-box">
+          <strong>A. Last Syllable (Λήγουσα)</strong>
+          <div class="syllable-row"><span class="syl">κα</span><span class="syl stressed">φές</span></div>
+          <div class="pron">kah-<strong>FES</strong> (coffee)</div>
+          <div class="syllable-row"><span class="syl">ευ</span><span class="syl">χα</span><span class="syl">ρι</span><span class="syl stressed">στώ</span></div>
+          <div class="pron">ef-ha-ree-<strong>STO</strong> (thank you)</div>
+        </div>
+        <div class="syllable-box">
+          <strong>B. 2nd from End (Παραλήγουσα)</strong>
+          <div class="syllable-row"><span class="syl stressed">φί</span><span class="syl">λος</span></div>
+          <div class="pron"><strong>FEE</strong>-los (friend)</div>
+          <div class="syllable-row"><span class="syl stressed">σπί</span><span class="syl">τι</span></div>
+          <div class="pron"><strong>SPEE</strong>-tee (house)</div>
+        </div>
+        <div class="syllable-box">
+          <strong>C. 3rd from End (Προπαραλήγουσα)</strong>
+          <div class="syllable-row"><span class="syl stressed">άν</span><span class="syl">θρω</span><span class="syl">πος</span></div>
+          <div class="pron"><strong>AHN</strong>-thro-pos (person)</div>
+          <div class="syllable-row"><span class="syl stressed">θά</span><span class="syl">λασ</span><span class="syl">σα</span></div>
+          <div class="pron"><strong>THAH</strong>-lah-sah (sea)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3. Why Does Stress Sometimes Move? (Stress Shift)</h2>
+      <p>Sometimes, when a noun or verb changes its ending (or gets an extra syllable), the stress has to "jump" one step to the right so it doesn't break the <strong>3-Syllable Rule</strong>!</p>
+      <table>
+        <thead>
+          <tr><th>Base Form</th><th>Changed Form</th><th>Why?</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>ο <strong>άν</strong>-θρω-πος (the person)</td><td>του αν-<strong>θρώ</strong>-που (of the person)</td><td>Genitive ending <em>-ου</em> is heavy → stress shifts right.</td></tr>
+          <tr><td>το <strong>μά</strong>-θη-μα (the lesson)</td><td>τα μα-<strong>θή</strong>-μα-τα (the lessons)</td><td>Word grew to 4 syllables! Stress cannot stay on the 4th from end, so it moves to the 3rd from end.</td></tr>
+          <tr><td>η <strong>θά</strong>-λασ-σα (the sea)</td><td>οι <strong>θά</strong>-λασ-σες (the seas)</td><td>Still 3 syllables → stress stays put!</td></tr>
+          <tr><td><strong>γρά</strong>-φω (I write)</td><td><strong>γρά</strong>-φου-με (we write)</td><td>3 syllables → still allowed on 3rd from end!</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>4. Monosyllables &amp; Capital Letters</h2>
+        <ul>
+          <li><strong>One-syllable words</strong> usually have <strong>NO accent</strong>: <em>και</em> (and), <em>να</em> (to), <em>με</em> (with), <em>το</em> (the), <em>δεν</em> (not).</li>
+          <li><strong>Exceptions (The Twin Words):</strong> A few one-syllable words <em>do</em> take an accent to tell them apart from a twin word (see <strong>Tab 2</strong>!).</li>
+          <li><strong>First Capital Letter:</strong> Gets an accent on the left side: <strong>Ά</strong>ννα, <strong>Έ</strong>λληνας, <strong>Ό</strong>χι.</li>
+          <li><strong>ALL CAPS:</strong> Drop the accent! <strong>ΕΛΛΑΔΑ</strong>, <strong>ΑΘΗΝΑ</strong> (not ΕΛΛΆΔΑ).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>5. Pronunciation &amp; Typing Tips</h2>
+        <div class="warn-box">
+          <strong>Pronunciation Secret:</strong> In English, unstressed vowels turn into a lazy "uh" sound (like <em>ba-NA-nuh</em>). In Greek, <strong>pronounce every vowel clearly</strong>! Just make the stressed syllable slightly louder and longer.
+        </div>
+        <div class="tip-box">
+          <strong>How to Type Accents (Greek Keyboard):</strong><br>
+          Press the <strong>;</strong> key (next to L) <em>first</em>, then press the vowel!<br>
+          Example: <strong>;</strong> + <strong>α</strong> = <strong>ά</strong> &nbsp;|&nbsp; <strong>;</strong> + <strong>ε</strong> = <strong>έ</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- TAB 2: THE TWIN WORDS -->
+  <!-- ========================================================= -->
+  <div id="tab2" class="panel">
+    <div class="card">
+      <h2>The 6 Essential "Twin" Pairs (Words Distinguished by Accent or Comma)</h2>
+      <p>These tiny pairs look almost identical, but the accent (or comma) completely changes the meaning. Let's master each pair with simple, everyday A1/A2 examples!</p>
+    </div>
+
+    <!-- Pair 1 -->
+    <div class="twin-card">
+      <div class="twin-header"><span class="num-pill">1</span><strong>ή &nbsp;vs.&nbsp; η</strong></div>
+      <div class="twin-cols">
+        <div class="twin-side accented">
+          <div class="twin-word">ή (with accent)</div>
+          <div class="twin-meaning">= OR (choice / separating conjunction)</div>
+          <div class="twin-ex">Θέλεις καφέ <strong>ή</strong> τσάι;<br><em>Do you want coffee <strong>or</strong> tea?</em></div>
+        </div>
+        <div class="twin-side unaccented">
+          <div class="twin-word">η (no accent)</div>
+          <div class="twin-meaning">= THE (feminine singular article)</div>
+          <div class="twin-ex"><strong>Η</strong> φίλη μου μένει στην Αθήνα.<br><em><strong>The</strong> (my) friend lives in Athens.</em></div>
+        </div>
+      </div>
+      <div class="trick">💡 <strong>Memory Trick:</strong> Think of the accent on <strong>ή</strong> as a finger pointing between two choices (A <strong>or</strong> B)!</div>
+    </div>
+
+    <!-- Pair 2 -->
+    <div class="twin-card">
+      <div class="twin-header"><span class="num-pill">2</span><strong>πού &nbsp;vs.&nbsp; που</strong></div>
+      <div class="twin-cols">
+        <div class="twin-side accented">
+          <div class="twin-word">πού (with accent)</div>
+          <div class="twin-meaning">= WHERE? (question word — direct or indirect)</div>
+          <div class="twin-ex"><strong>Πού</strong> μένεις; / Δεν ξέρω <strong>πού</strong> είναι το βιβλίο.<br><em><strong>Where</strong> do you live? / I don't know <strong>where</strong> the book is.</em></div>
+        </div>
+        <div class="twin-side unaccented">
+          <div class="twin-word">που (no accent)</div>
+          <div class="twin-meaning">= THAT / WHO / WHICH (connects two ideas)</div>
+          <div class="twin-ex">Ο φίλος <strong>που</strong> μιλάει ελληνικά.<br><em>The friend <strong>who</strong> speaks Greek.</em></div>
+        </div>
+      </div>
+      <div class="trick">💡 <strong>Memory Trick:</strong> Asking for a <strong>place</strong> (Where?)? Always put the accent on <strong>πού</strong> — even inside a statement like <em>Δεν ξέρω πού μένει</em>!</div>
+    </div>
+
+    <!-- Pair 3 -->
+    <div class="twin-card">
+      <div class="twin-header"><span class="num-pill">3</span><strong>πώς &nbsp;vs.&nbsp; πως</strong></div>
+      <div class="twin-cols">
+        <div class="twin-side accented">
+          <div class="twin-word">πώς (with accent)</div>
+          <div class="twin-meaning">= HOW? (question word — manner)</div>
+          <div class="twin-ex"><strong>Πώς</strong> είσαι; / <strong>Πώς</strong> το λένε στα ελληνικά;<br><em><strong>How</strong> are you? / <strong>How</strong> do you say it in Greek?</em></div>
+        </div>
+        <div class="twin-side unaccented">
+          <div class="twin-word">πως (no accent)</div>
+          <div class="twin-meaning">= THAT (same meaning as <em>ότι</em> — after think, believe, say)</div>
+          <div class="twin-ex">Νομίζω <strong>πως</strong> μιλάς πολύ καλά!<br><em>I think <strong>that</strong> you speak very well!</em></div>
+        </div>
+      </div>
+      <div class="trick">💡 <strong>Memory Trick:</strong> If you can replace the word with <strong>"how"</strong> in English → <strong>πώς</strong>. If you can replace it with <strong>"that"</strong> → <strong>πως</strong>.</div>
+    </div>
+
+    <!-- Pair 4 -->
+    <div class="twin-card">
+      <div class="twin-header"><span class="num-pill">4</span><strong>ό,τι &nbsp;vs.&nbsp; ότι</strong> <span style="font-size:0.85rem; color:var(--rose); margin-left:6px;">(Important Clarification!)</span></div>
+      <div class="note-box" style="margin-top:0;">
+        <strong>Teacher's Clarification:</strong> Notice that <strong>BOTH</strong> words carry an accent on the <strong>ό</strong> (because both have 2 syllables)! What separates them is the little comma (<em>υποδιαστολή</em>) inside <strong>ό,τι</strong>.
+      </div>
+      <div class="twin-cols">
+        <div class="twin-side accented">
+          <div class="twin-word">ό,τι (WITH comma)</div>
+          <div class="twin-meaning">= WHATEVER / ANYTHING THAT</div>
+          <div class="twin-ex">Πάρε <strong>ό,τι</strong> θέλεις!<br><em>Take <strong>whatever</strong> you want!</em></div>
+        </div>
+        <div class="twin-side unaccented">
+          <div class="twin-word">ότι (NO comma)</div>
+          <div class="twin-meaning">= THAT (exact synonym of unaccented <em>πως</em>)</div>
+          <div class="twin-ex">Ξέρω <strong>ότι</strong> αγαπάς την Ελλάδα.<br><em>I know <strong>that</strong> you love Greece.</em></div>
+        </div>
+      </div>
+      <div class="trick">💡 <strong>Memory Trick:</strong> <strong>ό,τι</strong> has a comma because it means "any<strong>,</strong>thing / what<strong>,</strong>ever". <strong>ότι</strong> (no comma) = simple "that".</div>
+    </div>
+
+    <!-- Pair 5 -->
+    <div class="twin-card">
+      <div class="twin-header"><span class="num-pill">5</span><strong>πότε &nbsp;vs.&nbsp; ποτέ</strong></div>
+      <div class="twin-cols">
+        <div class="twin-side accented">
+          <div class="twin-word">πότε (PO-te)</div>
+          <div class="twin-meaning">= WHEN? (question word)</div>
+          <div class="twin-ex"><strong>Πότε</strong> έχουμε μάθημα;<br><em><strong>When</strong> do we have a lesson?</em></div>
+        </div>
+        <div class="twin-side unaccented">
+          <div class="twin-word">ποτέ (po-TE)</div>
+          <div class="twin-meaning">= NEVER / EVER</div>
+          <div class="twin-ex">Δεν πίνω <strong>ποτέ</strong> καφέ το βράδυ.<br><em>I <strong>never</strong> drink coffee at night.</em></div>
+        </div>
+      </div>
+      <div class="trick">💡 <strong>Memory Trick:</strong> <strong>ΠΌτε</strong> starts strong at the front (just like "WHEN?"). <strong>ΠοτΈ</strong> pushes the accent to the very end ("nev-ER!").</div>
+    </div>
+
+    <!-- Pair 6 -->
+    <div class="twin-card">
+      <div class="twin-header"><span class="num-pill">6</span><strong>Same Letters, Different Stress! (νόμος / νομός &amp; more)</strong></div>
+      <div class="twin-cols">
+        <div class="twin-side accented">
+          <div class="twin-word">νόμος (NO-mos)</div>
+          <div class="twin-meaning">= law</div>
+          <div class="twin-ex">Ο <strong>νόμος</strong> είναι σαφής. (<em>The law is clear.</em>)</div>
+        </div>
+        <div class="twin-side unaccented">
+          <div class="twin-word">νομός (no-MOS)</div>
+          <div class="twin-meaning">= prefecture / region</div>
+          <div class="twin-ex">Ο <strong>νομός</strong> Αττικής. (<em>The prefecture of Attica.</em>)</div>
+        </div>
+      </div>
+      <div class="trick">💡 <strong>Bonus Pair:</strong> <strong>γέρος</strong> (YE-ros = old man) vs. <strong>γερός</strong> (ye-ROS = strong, healthy)!</div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- TAB 3: INTERACTIVE STRESS LAB (10 ITEMS) -->
+  <!-- ========================================================= -->
+  <div id="tab3" class="panel">
+    <div class="reset-bar">
+      <div><strong>Exercise 1 — Stress Lab (10 Words):</strong> Which syllable carries the accent? Tell Dimitra the letter (<strong>A, B, or C</strong>)!</div>
+      <button class="reset-btn" onclick="resetSection('lab')">Reset Stress Lab</button>
+    </div>
+    <div id="lab-container"></div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- TAB 4: QUIZ 1 — TWIN WORDS (15 ITEMS) -->
+  <!-- ========================================================= -->
+  <div id="tab4" class="panel">
+    <div class="reset-bar">
+      <div><strong>Exercise 2 — Twin Words Challenge (15 Questions):</strong> Choose <strong>A, B, C, or D</strong> to complete each sentence!</div>
+      <button class="reset-btn" onclick="resetSection('quiz1')">Reset Quiz 1</button>
+    </div>
+    <div id="quiz1-container"></div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- TAB 5: QUIZ 2 — RULES & DETECTIVE (10 ITEMS) -->
+  <!-- ========================================================= -->
+  <div id="tab5" class="panel">
+    <div class="reset-bar">
+      <div><strong>Exercise 3 — Tonos Rules &amp; Mistake Detective (10 Questions):</strong> Choose <strong>A, B, C, or D</strong>!</div>
+      <button class="reset-btn" onclick="resetSection('quiz2')">Reset Quiz 2</button>
+    </div>
+    <div id="quiz2-container"></div>
+  </div>
+</div>
+
+<script>
+const labQuestions = [
+  { q: "καφές (coffee) — Which syllable is stressed?", en: "Pronounced: kah-FES", opts: ["κα- (1st)", "-φές (Last syllable)", "No stress"], ans: 1, exp: "Correct! κα-ΦΕΣ is stressed on the last syllable (λήγουσα)." },
+  { q: "θάλασσα (sea) — Which syllable is stressed?", en: "Pronounced: THAH-lah-sah", opts: ["θά- (3rd from end)", "-λασ- (2nd from end)", "-σα (Last)"], ans: 0, exp: "Correct! ΘΑ-λασ-σα is stressed on the 3rd syllable from the end (προπαραλήγουσα)." },
+  { q: "φίλος (friend) — Which syllable is stressed?", en: "Pronounced: FEE-los", opts: ["φί- (2nd from end)", "-λος (Last)", "Both syllables"], ans: 0, exp: "Correct! ΦΙ-λος is stressed on the 2nd syllable from the end (παραλήγουσα)." },
+  { q: "Ελλάδα (Greece) — Which syllable is stressed?", en: "Pronounced: eh-LAH-dha", opts: ["Ελ- (3rd from end)", "-λά- (2nd from end)", "-δα (Last)"], ans: 1, exp: "Correct! Ελ-ΛΑ-δα is stressed on the 2nd syllable from the end." },
+  { q: "άνθρωπος (person) — Which syllable is stressed?", en: "Pronounced: AHN-thro-pos", opts: ["άν- (3rd from end)", "-θρω- (2nd from end)", "-πος (Last)"], ans: 0, exp: "Correct! ΑΝ-θρω-πος is stressed on the 3rd syllable from the end." },
+  { q: "ευχαριστώ (thank you) — Which syllable is stressed?", en: "Pronounced: ef-ha-ree-STO", opts: ["-χα- (3rd from end)", "-ρι- (2nd from end)", "-στώ (Last)"], ans: 2, exp: "Correct! ευ-χα-ρι-ΣΤΩ is stressed on the last syllable." },
+  { q: "βιβλίο (book) — Which syllable is stressed?", en: "Pronounced: vee-VLEE-oh", opts: ["βι- (3rd from end)", "-βλί- (2nd from end)", "-ο (Last)"], ans: 1, exp: "Correct! βι-ΒΛΙ-ο is stressed on the 2nd syllable from the end." },
+  { q: "μάθημα (lesson) — Which syllable is stressed?", en: "Pronounced: MAH-thee-mah", opts: ["μά- (3rd from end)", "-θη- (2nd from end)", "-μα (Last)"], ans: 0, exp: "Correct! ΜΑ-θη-μα is stressed on the 3rd syllable from the end (and in plural, τα μαθήματα shifts to -θή-!)." },
+  { q: "αγαπάω (I love) — Which syllable is stressed?", en: "Pronounced: ah-ghah-PAH-oh", opts: ["-γα- (3rd from end)", "-πά- (2nd from end)", "-ω (Last)"], ans: 1, exp: "Correct! α-γα-ΠΑ-ω is stressed on the 2nd syllable from the end." },
+  { q: "παιδιά (children) — Which syllable is stressed?", en: "Pronounced: peh-DHYAH", opts: ["παι- (2nd from end)", "-διά (Last)", "No accent"], ans: 1, exp: "Correct! παι-ΔΙΑ is stressed on the last syllable." }
+];
+
+const quiz1Questions = [
+  { q: "Θέλεις νερό ___ χυμό;", en: "Do you want water or juice?", opts: ["η", "ή", "που", "πως"], ans: 1, exp: "ή (with accent) = 'or' for giving a choice." },
+  { q: "___ μένεις τώρα, Savannah;", en: "Where do you live now, Savannah?", opts: ["Που", "Πού", "Πως", "Πώς"], ans: 1, exp: "Πού (with accent) = 'Where?' (question word)." },
+  { q: "___ είσαι σήμερα;", en: "How are you today?", opts: ["Πως", "Πώς", "Που", "Πού"], ans: 1, exp: "Πώς (with accent) = 'How?' (question word)." },
+  { q: "___ Μαρία μιλάει πολύ καλά αγγλικά.", en: "Maria speaks English very well.", opts: ["Ή", "Η", "Πού", "Ό,τι"], ans: 1, exp: "Η (no accent) = feminine definite article 'the' (used before names in Greek)." },
+  { q: "Αυτό είναι το βιβλίο ___ διαβάζω τώρα.", en: "This is the book that I am reading now.", opts: ["πού", "που", "πώς", "πότε"], ans: 1, exp: "που (no accent) = 'that / which' connecting two parts of a sentence." },
+  { q: "Πάρε ___ θέλεις από το τραπέζι!", en: "Take whatever you want from the table!", opts: ["ότι", "ό,τι", "πως", "πού"], ans: 1, exp: "ό,τι (with comma) = 'whatever / anything that'." },
+  { q: "Νομίζω ___ τα ελληνικά είναι ωραία γλώσσα.", en: "I think that Greek is a nice language.", opts: ["πώς", "πως", "ό,τι", "πού"], ans: 1, exp: "πως (no accent) = 'that' (after νομίζω, πιστεύω, λέω)." },
+  { q: "___ έχουμε το επόμενο μάθημα;", en: "When do we have the next lesson?", opts: ["Ποτέ", "Πότε", "Πού", "Πώς"], ans: 1, exp: "Πότε (accent on the first syllable) = 'When?'." },
+  { q: "Εγώ δεν πίνω ___ καφέ το βράδυ.", en: "I never drink coffee in the evening.", opts: ["πότε", "ποτέ", "που", "ή"], ans: 1, exp: "ποτέ (accent on the last syllable) = 'never'." },
+  { q: "Ξέρω ___ μένεις στην Αμερική.", en: "I know that you live in America.", opts: ["ό,τι", "ότι", "πώς", "ή"], ans: 1, exp: "ότι (no comma) = 'that'." },
+  { q: "Δεν ξέρω ___ είναι τα κλειδιά μου!", en: "I don't know where my keys are!", opts: ["που", "πού", "πως", "πώς"], ans: 1, exp: "Even inside a statement, 'where' is an indirect question, so it takes an accent: πού!" },
+  { q: "Ο φίλος ___ δουλεύει εδώ είναι από την Ελλάδα.", en: "The friend who works here is from Greece.", opts: ["πού", "που", "πώς", "ό,τι"], ans: 1, exp: "που (no accent) = 'who / that'." },
+  { q: "Μπορείς να φας μακαρόνια ___ σαλάτα.", en: "You can eat pasta or salad.", opts: ["η", "ή", "που", "ότι"], ans: 1, exp: "ή (with accent) = 'or'." },
+  { q: "Κάνε ___ σου αρέσει το Σαββατοκύριακο!", en: "Do whatever you like on the weekend!", opts: ["ότι", "ό,τι", "πως", "ποτέ"], ans: 1, exp: "ό,τι (with comma) = 'whatever'." },
+  { q: "Πιστεύω ___ θα τα πας τέλεια!", en: "I believe that you will do great!", opts: ["πώς", "πως", "ό,τι", "πού"], ans: 1, exp: "πως (no accent) = 'that' (synonym of ότι)." }
+];
+
+const quiz2Questions = [
+  { q: "Which word breaks the 3-Syllable Rule (impossible in Greek)?", en: "Remember: stress can ONLY be on one of the last 3 syllables.", opts: ["άνθρωπος", "θάλασσα", "μάθηματα", "μαθήματα"], ans: 2, exp: "Correct! 'μάθηματα' puts the accent on the 4th syllable from the end — impossible! That's why it shifts to 'μαθήματα'." },
+  { q: "Which one-syllable word should have NO accent?", en: "Monosyllables don't take an accent unless they are a special twin word.", opts: ["καί (and)", "ή (or)", "πού (where?)", "πώς (how?)"], ans: 0, exp: "Correct! 'και' (and) is a normal monosyllable and NEVER takes an accent." },
+  { q: "How do we write 'GREECE' in ALL CAPITAL LETTERS?", en: "Think about the capital letters rule.", opts: ["ΕΛΛΆΔΑ", "ΕΛΛΑΔΑ", "ΈΛΛΑΔΑ", "Ελλάδα"], ans: 1, exp: "Correct! In ALL CAPS, accents are dropped: ΕΛΛΑΔΑ." },
+  { q: "How do we write the name 'Anna' with a capital first letter?", en: "Only the first letter is capitalized.", opts: ["Αννα", "Άννα", "Αννά", "ΑΝΝΑ"], ans: 1, exp: "Correct! When only the first letter is capitalized and stressed, the accent goes to its left: Άννα." },
+  { q: "What is the difference between «νόμος» and «νομός»?", en: "Accent placement changes meaning!", opts: ["νόμος = law / νομός = prefecture", "νόμος = prefecture / νομός = law", "They mean the exact same thing", "νομός is plural"], ans: 0, exp: "Correct! νόμος (NO-mos) = law, whereas νομός (no-MOS) = prefecture/region." },
+  { q: "Find the mistake: «Που δουλεύεις;»", en: "Asking 'Where do you work?'", opts: ["δουλεύεις needs another accent", "Που needs an accent → Πού", "No mistake at all", "Should be Πώς"], ans: 1, exp: "Correct! Because it's a question ('Where?'), it must be accented: Πού δουλεύεις;" },
+  { q: "How do you type an accented «ά» on a Greek keyboard?", en: "Practical typing tip!", opts: ["Press α then ;", "Press ; then α", "Press Shift + α", "Press Ctrl + α"], ans: 1, exp: "Correct! Press the accent key (;) FIRST, then the vowel (α) → ά." },
+  { q: "Why does «ο άνθρωπος» become «του ανθρώπου»?", en: "Stress shift in inflected forms.", opts: ["It's a typo", "The accent moves right because of the genitive ending -ου", "All nouns change stress in genitive", "Only masculine words have accents"], ans: 1, exp: "Correct! When the ending changes to -ου, the stress shifts one syllable to the right: ανθρώπου." },
+  { q: "What is the real difference between «ότι» and «ό,τι»?", en: "Careful! Both have an accent on ό!", opts: ["Only ό,τι has an accent", "The comma: ότι = 'that', ό,τι = 'whatever'", "ότι = 'whatever', ό,τι = 'that'", "There is no difference"], ans: 1, exp: "Correct! Both are accented on ό; the comma distinguishes ό,τι ('whatever') from ότι ('that')." },
+  { q: "Which sentence is 100% CORRECT?", en: "Look closely at every accent!", opts: ["Η γάτα η ο σκύλος;", "Δεν ξέρω πως το λένε αυτό.", "Πότε έρχεσαι ή δεν έρχεσαι ποτέ;", "Που είναι η καφές;"], ans: 2, exp: "Correct! 'Πότε έρχεσαι ή δεν έρχεσαι ποτέ;' (When are you coming, or are you never coming?) uses πότε, ή, and ποτέ perfectly!" }
+];
+
+const letters = ["A", "B", "C", "D"];
+const sectionScores = { lab: 0, quiz1: 0, quiz2: 0 };
+
+function updateTotalScore() {
+  const total = sectionScores.lab + sectionScores.quiz1 + sectionScores.quiz2;
+  document.getElementById("totalScore").textContent = total;
+}
+
+function renderSection(containerId, data, secKey) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+  data.forEach((item, idx) => {
+    const card = document.createElement("div");
+    card.className = "q-card";
+    card.innerHTML = `
+      <div class="q-title"><span class="num-pill">${idx + 1}</span><span>${item.q}</span></div>
+      <div class="q-en">${item.en}</div>
+      <div class="options" id="${secKey}-opts-${idx}">
+        ${item.opts.map((opt, oIdx) => `
+          <button class="opt-btn" onclick="checkAnswer('${secKey}', ${idx}, ${oIdx})">
+            <span class="opt-letter">${letters[oIdx]}</span>
+            <span>${opt}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="feedback" id="${secKey}-fb-${idx}"></div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function checkAnswer(secKey, qIdx, chosenIdx) {
+  const data = secKey === "lab" ? labQuestions : (secKey === "quiz1" ? quiz1Questions : quiz2Questions);
+  const item = data[qIdx];
+  const optsDiv = document.getElementById(`${secKey}-opts-${qIdx}`);
+  const buttons = optsDiv.querySelectorAll("button");
+  const fb = document.getElementById(`${secKey}-fb-${qIdx}`);
+
+  buttons.forEach((btn, idx) => {
+    btn.disabled = true;
+    if (idx === item.ans) btn.classList.add("correct");
+    if (idx === chosenIdx && chosenIdx !== item.ans) btn.classList.add("wrong");
+  });
+
+  if (chosenIdx === item.ans) {
+    sectionScores[secKey]++;
+    updateTotalScore();
+    fb.className = "feedback show ok";
+    fb.innerHTML = `✅ ${item.exp}`;
+  } else {
+    fb.className = "feedback show no";
+    fb.innerHTML = `❌ Not quite! The right answer is <strong>${letters[item.ans]} (${item.opts[item.ans]})</strong>. ${item.exp}`;
+  }
+}
+
+function resetSection(secKey) {
+  sectionScores[secKey] = 0;
+  updateTotalScore();
+  if (secKey === "lab") renderSection("lab-container", labQuestions, "lab");
+  if (secKey === "quiz1") renderSection("quiz1-container", quiz1Questions, "quiz1");
+  if (secKey === "quiz2") renderSection("quiz2-container", quiz2Questions, "quiz2");
+}
+
+function showTab(tabId, btn) {
+  document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById(tabId).classList.add("active");
+  btn.classList.add("active");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// Initial Render
+renderSection("lab-container", labQuestions, "lab");
+renderSection("quiz1-container", quiz1Questions, "quiz1");
+renderSection("quiz2-container", quiz2Questions, "quiz2");
+document.getElementById("totalMax").textContent = labQuestions.length + quiz1Questions.length + quiz2Questions.length;
+</script>
+</body>
+</html>
