@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Greek A1 — Interactive Lesson (Preply)</title>
+<style>
+  :root {
+    --navy: #1B3A5C;
+    --teal: #2B6C7A;
+    --bg: #F4F7FA;
+    --card: #FFFFFF;
+    --text: #1F2933;
+    --muted: #5A6775;
+    --border: #D5E0EA;
+    --ok-bg: #E6F4EA;
+    --ok-border: #2E7D32;
+    --ok-text: #1B5E20;
+    --err-bg: #FDECEA;
+    --err-border: #C62828;
+    --err-text: #8E0000;
+    --accent: #E8F1F8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    padding-bottom: 50px;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--navy);
+    color: #fff;
+    padding: 14px 24px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand h1 { font-size: 1.2rem; font-weight: 700; }
+  .brand p { font-size: 0.85rem; color: #CFE0EE; }
+  .score-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255,255,255,0.12);
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .btn-reset {
+    background: #fff;
+    color: var(--navy);
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.85rem;
+  }
+  .btn-reset:hover { background: #E3EDF5; }
+  .tabs {
+    max-width: 1100px;
+    margin: 20px auto 0;
+    padding: 0 16px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    flex: 1;
+    min-width: 180px;
+    padding: 13px 18px;
+    border: 2px solid var(--border);
+    background: #fff;
+    color: var(--navy);
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-btn.active {
+    background: var(--teal);
+    color: #fff;
+    border-color: var(--teal);
+    box-shadow: 0 4px 10px rgba(43,108,122,0.25);
+  }
+  .container {
+    max-width: 1100px;
+    margin: 18px auto;
+    padding: 0 16px;
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 6px rgba(27,58,92,0.05);
+  }
+  .card-title {
+    font-size: 1.15rem;
+    color: var(--navy);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 7px;
+    border-radius: 6px;
+    background: var(--navy);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+  .badge-letter {
+    background: var(--teal);
+  }
+  .rule-text {
+    font-size: 0.96rem;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+  .rule-list {
+    margin: 8px 0 12px 20px;
+    font-size: 0.95rem;
+  }
+  .rule-list li { margin-bottom: 5px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 0.95rem;
+  }
+  th, td {
+    padding: 9px 11px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  th {
+    background: var(--navy);
+    color: #fff;
+    font-weight: 600;
+  }
+  tr:nth-child(even) td { background: #F8FAFC; }
+  .tip-box {
+    background: #FDF6EC;
+    border-left: 4px solid #D97706;
+    padding: 11px 14px;
+    border-radius: 6px;
+    margin-top: 12px;
+    font-size: 0.93rem;
+  }
+  .reading-box {
+    background: var(--accent);
+    border-left: 5px solid var(--teal);
+    padding: 15px 18px;
+    border-radius: 8px;
+    font-size: 1.03rem;
+  }
+  .translation-box {
+    display: none;
+    background: #F8FAFC;
+    border: 1px dashed var(--teal);
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-top: 10px;
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+  .translation-box.visible { display: block; }
+  /* Quiz Options */
+  .q-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    background: #FCFDFF;
+  }
+  .q-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 1.02rem;
+    margin-bottom: 10px;
+  }
+  .q-en {
+    display: block;
+    font-weight: 400;
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 9px;
+  }
+  .opt-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 2px solid var(--border);
+    background: #fff;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.96rem;
+    text-align: left;
+    transition: 0.15s;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--teal); background: #F2F9FA; }
+  .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 700; }
+  .opt-btn.wrong { background: var(--err-bg); border-color: var(--err-border); color: var(--err-text); }
+  .feedback {
+    margin-top: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    min-height: 20px;
+  }
+  .feedback.ok { color: var(--ok-text); }
+  .feedback.err { color: var(--err-text); }
+
+  /* Fill-in-the-blank & Negation */
+  .input-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .text-in {
+    padding: 8px 12px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.98rem;
+    min-width: 210px;
+    flex: 1;
+  }
+  .text-in.ok { border-color: var(--ok-border); background: var(--ok-bg); }
+  .text-in.err { border-color: var(--err-border); background: var(--err-bg); }
+  .btn-check {
+    background: var(--teal);
+    color: #fff;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-check:hover { background: var(--navy); }
+
+  /* Match Up Game */
+  .match-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 680px) { .match-grid { grid-template-columns: 1fr; } }
+  .match-col { display: flex; flex-direction: column; gap: 9px; }
+  .match-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    border: 2px solid var(--border);
+    border-radius: 9px;
+    background: #fff;
+    cursor: pointer;
+    font-size: 0.98rem;
+    font-weight: 600;
+    transition: 0.15s;
+  }
+  .match-box:hover:not(.matched) { border-color: var(--teal); background: #F0F7F9; }
+  .match-box.selected { border-color: #D97706; background: #FEF3C7; }
+  .match-box.matched { border-color: var(--ok-border); background: var(--ok-bg); color: var(--ok-text); cursor: default; }
+  .match-box.wrong-flash { border-color: var(--err-border); background: var(--err-bg); }
+
+  /* Speaking Cards */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+    margin-top: 12px;
+  }
+  .speak-card {
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 15px;
+    background: #fff;
+    cursor: pointer;
+    transition: 0.2s;
+    min-height: 135px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .speak-card:hover { border-color: var(--teal); transform: translateY(-2px); }
+  .speak-card.flipped { background: #EEF6F8; border-color: var(--teal); }
+  .speak-card.highlighted { border-color: #D97706; box-shadow: 0 0 0 3px rgba(217,119,6,0.25); }
+  .card-back { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--teal); color: var(--navy); font-size: 0.92rem; }
+  .speak-card.flipped .card-back { display: block; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>Greek A1 — Numbers, Countries, Professions, Question Words &amp; Negation</h1>
+    <p>Interactive screen-sharing lesson (Preply 50') — All questions, options &amp; boxes are numbered</p>
+  </div>
+  <div class="score-box">
+    <span>Score: <strong id="scoreVal">0</strong> / <strong id="totalVal">32</strong></span>
+    <button class="btn-reset" onclick="resetAll()">Reset</button>
+  </div>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('theory', this)">1. Theory &amp; Vocabulary (English)</button>
+  <button class="tab-btn" onclick="switchTab('games', this)">2. Interactive Games</button>
+  <button class="tab-btn" onclick="switchTab('exercises', this)">3. Exercises &amp; Auto-Check</button>
+</div>
+
+<div class="container">
+
+  <!-- ==================== TAB 1: THEORY (IN ENGLISH) ==================== -->
+  <div id="theory" class="panel active">
+
+    <div class="card">
+      <div class="card-title"><span class="badge">1</span> Numbers (0–1000)</div>
+      <p class="rule-text">In Greek, numbers <strong>1, 3, and 4</strong> change depending on the gender of the noun (masculine, feminine, or neuter). The same applies to the hundreds from <strong>200 to 900</strong> when they precede a noun (e.g., <em>διακόσιοι άντρες</em> [m.], <em>διακόσιες γυναίκες</em> [f.], <em>διακόσια ευρώ</em> [n.]).</p>
+      <table>
+        <tr><th>0–10</th><th>11–20</th><th>Tens (20–90)</th><th>Hundreds (100–1000)</th></tr>
+        <tr><td><strong>0</strong> μηδέν <em>(mi-THEN)</em><br><strong>1</strong> ένα <em>(E-na)</em><br><strong>2</strong> δύο <em>(THEE-o)</em></td><td><strong>11</strong> έντεκα <em>(EN-de-ka)</em><br><strong>12</strong> δώδεκα <em>(THO-the-ka)</em></td><td><strong>20</strong> είκοσι <em>(EE-ko-si)</em><br><strong>30</strong> τριάντα <em>(tri-AN-da)</em></td><td><strong>100</strong> εκατό <em>(e-ka-TO)</em><br><strong>101</strong> εκατόν ένα</td></tr>
+        <tr><td><strong>3</strong> τρία <em>(TREE-a)</em><br><strong>4</strong> τέσσερα <em>(TE-se-ra)</em><br><strong>5</strong> πέντε <em>(PEN-de)</em></td><td><strong>13</strong> δεκατρία<br><strong>14</strong> δεκατέσσερα<br><strong>15</strong> δεκαπέντε</td><td><strong>40</strong> σαράντα <em>(sa-RAN-da)</em><br><strong>50</strong> πενήντα <em>(pe-NEEN-da)</em></td><td><strong>200</strong> διακόσια <em>(thya-KO-sya)</em><br><strong>300</strong> τριακόσια <em>(tri-a-KO-sya)</em><br><strong>400</strong> τετρακόσια</td></tr>
+        <tr><td><strong>6</strong> έξι <em>(EK-si)</em><br><strong>7</strong> επτά / εφτά<br><strong>8</strong> οκτώ / οχτώ</td><td><strong>16</strong> δεκαέξι<br><strong>17</strong> δεκαεπτά<br><strong>18</strong> δεκαοκτώ</td><td><strong>60</strong> εξήντα <em>(ek-SEEN-da)</em><br><strong>70</strong> εβδομήντα <em>(ev-tho-MEEN-da)</em></td><td><strong>500</strong> πεντακόσια<br><strong>600</strong> εξακόσια<br><strong>700</strong> επτακόσια</td></tr>
+        <tr><td><strong>9</strong> εννέα / εννιά<br><strong>10</strong> δέκα <em>(THE-ka)</em></td><td><strong>19</strong> δεκαεννέα<br><strong>20</strong> είκοσι</td><td><strong>80</strong> ογδόντα <em>(og-THON-da)</em><br><strong>90</strong> ενενήντα <em>(e-ne-NEEN-da)</em></td><td><strong>800</strong> οκτακόσια • <strong>900</strong> εννιακόσια<br><strong>1000</strong> χίλια <em>(HEE-lya)</em></td></tr>
+      </table>
+      <div class="tip-box">
+        <strong>Common Mistakes to Avoid:</strong>
+        <ul class="rule-list" style="margin-bottom:0;">
+          <li><strong>100 vs. 101+:</strong> 100 alone is <em>εκατό</em>, but before another number it adds <strong>-ν</strong> → <em>εκατόν ένα</em> (101), <em>εκατόν είκοσι πέντε</em> (125).</li>
+          <li><strong>Gender for 1, 3, 4:</strong> <em>ένας καφές</em> (m.), <em>μία φίλη</em> (f.), <em>ένα βιβλίο</em> (n.) — <em>τρεις μήνες / τρία χρόνια</em> — <em>τέσσερις ώρες / τέσσερα ευρώ</em>.</li>
+          <li><strong>Age &amp; Prices:</strong> Use <em>Είμαι 35 χρονών</em> (I am 35 years old) and <em>Κάνει 15 ευρώ</em> (It costs 15 euros).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="badge">2</span> Countries, Nationalities &amp; Professions</div>
+      <p class="rule-text">To say where you are from, use <strong>Είμαι από + definite article (accusative) + country</strong> (e.g., <em>Είμαι από την Ελλάδα / τον Καναδά / το Μεξικό</em>). To state your nationality or profession, use <strong>Είμαι + noun</strong> with <strong>NO indefinite article</strong>.</p>
+      <table>
+        <tr><th>Country (with article)</th><th>Nationality (Masc. / Fem.)</th><th>Profession (Masc. / Fem.)</th><th>English</th></tr>
+        <tr><td>η Ελλάδα <em>(Greece)</em></td><td>Έλληνας / Ελληνίδα</td><td>ο / η γιατρός</td><td>doctor</td></tr>
+        <tr><td>η Αγγλία <em>(England)</em></td><td>Άγγλος / Αγγλίδα</td><td>ο δάσκαλος / η δασκάλα</td><td>primary teacher</td></tr>
+        <tr><td>η Γερμανία <em>(Germany)</em></td><td>Γερμανός / Γερμανίδα</td><td>ο / η δικηγόρος</td><td>lawyer</td></tr>
+        <tr><td>η Ιταλία <em>(Italy)</em></td><td>Ιταλός / Ιταλίδα</td><td>ο / η αρχιτέκτονας</td><td>architect</td></tr>
+        <tr><td>η Γαλλία <em>(France)</em></td><td>Γάλλος / Γαλλίδα</td><td>ο προγραμματιστής / η προγραμματίστρια</td><td>programmer</td></tr>
+        <tr><td>η Ισπανία <em>(Spain)</em></td><td>Ισπανός / Ισπανίδα</td><td>ο μάγειρας / η μαγείρισσα</td><td>chef / cook</td></tr>
+        <tr><td>ο Καναδάς <em>(Canada)</em></td><td>Καναδός / Καναδή</td><td>ο / η δημοσιογράφος</td><td>journalist</td></tr>
+        <tr><td>η Κύπρος <em>(Cyprus)</em></td><td>Κύπριος / Κύπρια</td><td>ο / η μηχανικός</td><td>engineer</td></tr>
+        <tr><td>η Αμερική <em>(USA)</em></td><td>Αμερικανός / Αμερικανίδα</td><td>ο / η υπάλληλος</td><td>office employee</td></tr>
+        <tr><td>η Αυστραλία <em>(Australia)</em></td><td>Αυστραλός / Αυστραλή</td><td>ο νοσοκόμος / η νοσοκόμα</td><td>nurse</td></tr>
+      </table>
+      <div class="tip-box">
+        <strong>Key Grammar Rules:</strong>
+        <ul class="rule-list" style="margin-bottom:0;">
+          <li><strong>No "a / an" before professions:</strong> Say <em>Είμαι γιατρός</em> (Correct), NOT <em>Είμαι ένας γιατρός</em> (Incorrect).</li>
+          <li><strong>Countries ALWAYS take an article:</strong> Say <em>Είμαι από την Ιταλία</em> (Correct), NOT <em>Είμαι από Ιταλία</em> (Incorrect).</li>
+          <li><strong>Capitalization:</strong> Countries and nationalities are capitalized (<em>Ελλάδα, Έλληνας</em>), while professions are lowercase (<em>γιατρός</em>).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="badge">3</span> Question Words &amp; Negation with «δεν»</div>
+      <p class="rule-text"><strong>Question Mark:</strong> In Greek, the question mark is a semicolon <strong>(;)</strong>, not (?). Raise your voice intonation at the end of a question.<br>
+      <strong>Negation:</strong> Place <strong>δεν</strong> (or <em>δε</em>) <strong>directly before the verb</strong> to make any statement negative. Keep the final <strong>-ν</strong> before vowels and the consonants <em>κ, π, τ, ξ, ψ, γκ, μπ, ντ, τσ, τζ</em>.</p>
+      <table>
+        <tr><th>Question Word</th><th>Meaning</th><th>Greek Example</th><th>Negative Example (δεν + verb)</th></tr>
+        <tr><td><strong>Τι;</strong></td><td>What?</td><td>Τι δουλειά κάνεις; <em>(What do you do?)</em></td><td>Δεν είμαι γιατρός. <em>(I am not a doctor.)</em></td></tr>
+        <tr><td><strong>Πού;</strong></td><td>Where?</td><td>Πού μένεις τώρα; <em>(Where do you live now?)</em></td><td>Δεν μένω στην Αθήνα. <em>(I don't live in Athens.)</em></td></tr>
+        <tr><td><strong>Πώς;</strong></td><td>How?</td><td>Πώς σε λένε; <em>(What is your name?)</em></td><td>Δεν μιλάω γαλλικά. <em>(I don't speak French.)</em></td></tr>
+        <tr><td><strong>Ποιος / Ποια / Ποιο;</strong></td><td>Who / Which?</td><td>Ποιος είναι ο φίλος σου; <em>(Who is your friend?)</em></td><td>Δεν ξέρω αυτόν τον κύριο. <em>(I don't know this man.)</em></td></tr>
+        <tr><td><strong>Πόσο / Πόσοι / Πόσες;</strong></td><td>How much / many?</td><td>Πόσο κάνει ο καφές; <em>(How much is the coffee?)</em></td><td>Δεν κοστίζει πολύ. <em>(It doesn't cost much.)</em></td></tr>
+        <tr><td><strong>Πότε;</strong></td><td>When?</td><td>Πότε έχεις μάθημα; <em>(When do you have class?)</em></td><td>Δεν δουλεύω την Κυριακή. <em>(I don't work on Sunday.)</em></td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="badge">4</span> Short Reading &amp; Translation Practice</div>
+      <p class="rule-text">Read the Greek paragraph aloud and translate it into English. Click the button below to check the English translation.</p>
+      <div class="reading-box">
+        Η Μαρία είναι τριάντα δύο χρονών και είναι από την Ελλάδα, αλλά τώρα μένει στο Λονδίνο.<br>
+        Δουλεύει ως γιατρός σε ένα μεγάλο νοσοκομείο με διακόσιους πενήντα υπαλλήλους.<br>
+        Οι φίλοι της είναι από πολλές χώρες: ο Πέδρο είναι Ισπανός μάγειρας και η Σάρα είναι Καναδή δικηγόρος.<br>
+        Η Μαρία δεν δουλεύει τα Σαββατοκύριακα, οπότε συναντιούνται κάθε Σάββατο στις επτά το απόγευμα.<br>
+        Μιλάνε αγγλικά και ελληνικά και σχεδιάζουν το επόμενο ταξίδι τους στην Κύπρο.
+      </div>
+      <div style="margin-top:10px;">
+        <button class="btn-check" onclick="document.getElementById('readingTrans').classList.toggle('visible')">Show / Hide English Translation</button>
+      </div>
+      <div class="translation-box" id="readingTrans">
+        Maria is thirty-two years old and is from Greece, but now she lives in London.<br>
+        She works as a doctor at a large hospital with two hundred and fifty employees.<br>
+        Her friends are from many countries: Pedro is a Spanish chef and Sarah is a Canadian lawyer.<br>
+        Maria doesn't work on weekends, so they meet every Saturday at seven in the evening.<br>
+        They speak English and Greek and are planning their next trip to Cyprus.
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 2: GAMES ==================== -->
+  <div id="games" class="panel">
+    <div class="card">
+      <div class="card-title"><span class="badge">Π1</span> Game 1: Match Up (8 points)</div>
+      <p style="margin-bottom:12px; color:var(--muted);">Screen-sharing cue: Say a number (<strong>1–8</strong>) and a Greek letter (<strong>Α–Θ</strong>), e.g., "1 with Γ".</p>
+      <div class="match-grid">
+        <div class="match-col" id="matchLeft"></div>
+        <div class="match-col" id="matchRight"></div>
+      </div>
+      <div class="feedback" id="matchFeedback"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="badge">Π2</span> Game 2: Speaking Cards (Fluency Practice)</div>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+        <span style="color:var(--muted);">Click any card (1–8) to reveal the model answer, or click "Random Card".</span>
+        <button class="btn-check" onclick="pickRandomCard()">Random Card</button>
+      </div>
+      <div class="cards-grid" id="speakingCardsGrid"></div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 3: EXERCISES ==================== -->
+  <div id="exercises" class="panel">
+    <div class="card">
+      <div class="card-title"><span class="badge">Α1</span> Exercise 1: Multiple Choice (10 questions — Options Α, Β, Γ, Δ)</div>
+      <div id="mcContainer"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="badge">Α2</span> Exercise 2: Fill in the Blank (8 boxes)</div>
+      <p style="margin-bottom:12px; color:var(--muted);">Type the missing Greek word (with or without accent marks) and click "Check".</p>
+      <div id="fillContainer"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="badge">Α3</span> Exercise 3: Make it Negative with «δεν» (6 boxes)</div>
+      <p style="margin-bottom:12px; color:var(--muted);">Rewrite each sentence in the negative form (e.g., «Μένω στην Αθήνα.» → «Δεν μένω στην Αθήνα.»).</p>
+      <div id="negContainer"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const GREEK_LETTERS = ['Α', 'Β', 'Γ', 'Δ', 'Ε', 'Ζ', 'Η', 'Θ'];
+let score = 0;
+const scoredKeys = new Set();
+
+function addPoint(key) {
+  if (!scoredKeys.has(key)) {
+    scoredKeys.add(key);
+    score++;
+    document.getElementById('scoreVal').textContent = score;
+  }
+}
+
+function normalizeGreek(str) {
+  return str.trim().toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[.,;?!]/g, '')
+    .replace(/\s+/g, ' ');
+}
+
+function switchTab(tabId, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ==================== GAME 1: MATCH UP (8 items) ====================
+const matchPairs = [
+  { id: 1, left: "τετρακόσια", right: "400" },
+  { id: 2, left: "ο δικηγόρος", right: "lawyer" },
+  { id: 3, left: "Πότε;", right: "When?" },
+  { id: 4, left: "εβδομήντα", right: "70" },
+  { id: 5, left: "η Γερμανίδα", right: "German (woman)" },
+  { id: 6, left: "Πόσο;", right: "How much?" },
+  { id: 7, left: "ο αρχιτέκτονας", right: "architect" },
+  { id: 8, left: "εννιακόσια", right: "900" }
+];
+const matchRightOrder = [3, 1, 6, 8, 2, 7, 4, 5];
+let selectedLeft = null;
+
+function renderMatch() {
+  const leftDiv = document.getElementById('matchLeft');
+  const rightDiv = document.getElementById('matchRight');
+  leftDiv.innerHTML = '';
+  rightDiv.innerHTML = '';
+  matchPairs.forEach((p, idx) => {
+    const b = document.createElement('button');
+    b.className = 'match-box';
+    b.id = 'ml-' + p.id;
+    b.innerHTML = `<span class="badge">${idx + 1}</span> <span>${p.left}</span>`;
+    b.onclick = () => selectMatchLeft(p.id, b);
+    leftDiv.appendChild(b);
+  });
+  matchRightOrder.forEach((pid, idx) => {
+    const p = matchPairs.find(x => x.id === pid);
+    const b = document.createElement('button');
+    b.className = 'match-box';
+    b.id = 'mr-' + p.id;
+    b.innerHTML = `<span class="badge badge-letter">${GREEK_LETTERS[idx]}</span> <span>${p.right}</span>`;
+    b.onclick = () => selectMatchRight(p.id, b);
+    rightDiv.appendChild(b);
+  });
+}
+
+function selectMatchLeft(id, el) {
+  if (el.classList.contains('matched')) return;
+  document.querySelectorAll('#matchLeft .match-box').forEach(x => x.classList.remove('selected'));
+  selectedLeft = id;
+  el.classList.add('selected');
+}
+
+function selectMatchRight(id, el) {
+  if (el.classList.contains('matched') || selectedLeft === null) return;
+  const leftEl = document.getElementById('ml-' + selectedLeft);
+  const fb = document.getElementById('matchFeedback');
+  if (selectedLeft === id) {
+    leftEl.classList.remove('selected');
+    leftEl.classList.add('matched');
+    el.classList.add('matched');
+    addPoint('match-' + id);
+    fb.className = 'feedback ok';
+    fb.textContent = 'Μπράβο! Correct match!';
+    selectedLeft = null;
+  } else {
+    el.classList.add('wrong-flash');
+    fb.className = 'feedback err';
+    fb.textContent = 'Try again! Those two do not match.';
+    setTimeout(() => el.classList.remove('wrong-flash'), 500);
+  }
+}
+
+// ==================== GAME 2: SPEAKING CARDS (8 cards) ====================
+const speakingCards = [
+  { front: "Από πού είσαι και πού μένεις τώρα;", en: "Where are you from and where do you live now?", model: "Είμαι από... και τώρα μένω στο/στη..." },
+  { front: "Τι δουλειά κάνεις; Δουλεύεις από το σπίτι;", en: "What do you do? Do you work from home?", model: "Είμαι... Ναι, δουλεύω από το σπίτι / Όχι, δεν δουλεύω από το σπίτι." },
+  { front: "Πες τους αριθμούς: 15, 48, 120, 650!", en: "Say the numbers aloud in Greek!", model: "δεκαπέντε, σαράντα οκτώ, εκατόν είκοσι, εξακόσια πενήντα" },
+  { front: "Πες δύο πράγματα που ΔΕΝ κάνεις το Σάββατο.", en: "Say two things you don't do on Saturday.", model: "Το Σάββατο δεν δουλεύω και δεν ξυπνάω νωρίς." },
+  { front: "Ρώτα πόσο κάνει ένας καφές και ένα βιβλίο.", en: "Ask how much a coffee and a book cost.", model: "Πόσο κάνει ο καφές; Πόσο κάνει αυτό το βιβλίο;" },
+  { front: "Πότε έχεις μάθημα ελληνικών;", en: "When do you have Greek class?", model: "Έχω μάθημα ελληνικών κάθε... στις..." },
+  { front: "Είσαι από την Ελλάδα; Απάντησε αρνητικά!", en: "Are you from Greece? Answer negatively!", model: "Όχι, δεν είμαι από την Ελλάδα. Είμαι από..." },
+  { front: "Ποιος είναι ο αγαπημένος σου προορισμός;", en: "What is your favorite destination?", model: "Ο αγαπημένος μου προορισμός είναι η Ιταλία / η Ελλάδα." }
+];
+
+function renderSpeakingCards() {
+  const grid = document.getElementById('speakingCardsGrid');
+  grid.innerHTML = '';
+  speakingCards.forEach((c, idx) => {
+    const div = document.createElement('div');
+    div.className = 'speak-card';
+    div.id = 'sc-' + idx;
+    div.innerHTML = `
+      <div>
+        <div style="display:flex; gap:8px; align-items:center; margin-bottom:8px;">
+          <span class="badge">${idx + 1}</span>
+          <strong style="color:var(--navy);">Card ${idx + 1}</strong>
+        </div>
+        <div style="font-weight:600;">${c.front}</div>
+        <div class="q-en">${c.en}</div>
+      </div>
+      <div class="card-back"><strong>Model Answer:</strong> ${c.model}</div>
+    `;
+    div.onclick = () => div.classList.toggle('flipped');
+    grid.appendChild(div);
+  });
+}
+
+function pickRandomCard() {
+  document.querySelectorAll('.speak-card').forEach(c => c.classList.remove('highlighted'));
+  const r = Math.floor(Math.random() * speakingCards.length);
+  const el = document.getElementById('sc-' + r);
+  el.classList.add('highlighted');
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+// ==================== EXERCISE 1: MULTIPLE CHOICE (10 items) ====================
+const mcData = [
+  { q: "Πώς γράφεται σωστά το 105;", en: "How is 105 written correctly?", opts: ["εκατό πέντε", "εκατόν πέντε", "πεντακόσια ένα", "δεκαπέντε"], ans: 1, exp: "Before another number, 100 becomes «εκατόν»." },
+  { q: "«Είμαι από _______ Ισπανία.»", en: "I am from Spain.", opts: ["ο", "το", "την", "— (no article)"], ans: 2, exp: "Countries always take an article: από την Ισπανία." },
+  { q: "«_______ μένεις τώρα;» — «Μένω στο Λονδίνο.»", en: "Where do you live now?", opts: ["Πότε", "Πόσο", "Πού", "Ποιος"], ans: 2, exp: "«Πού;» means Where?" },
+  { q: "Ποια πρόταση είναι σωστή;", en: "Which sentence is correct?", opts: ["Είμαι ένας γιατρός.", "Είμαι γιατρός.", "Είμαι μία γιατρός.", "Είμαι το γιατρός."], ans: 1, exp: "Do not use an indefinite article (ένας/μία) before professions." },
+  { q: "Ποιος αριθμός είναι το «διακόσια ογδόντα»;", en: "Which number is 'διακόσια ογδόντα'?", opts: ["208", "218", "280", "820"], ans: 2, exp: "διακόσια (200) + ογδόντα (80) = 280." },
+  { q: "Επιλέξτε τη σωστή άρνηση: «Μιλάω ιταλικά.»", en: "Choose the correct negation.", opts: ["Μιλάω δεν ιταλικά.", "Όχι μιλάω ιταλικά.", "Δεν μιλάω ιταλικά.", "Ιταλικά δεν."], ans: 2, exp: "«δεν» always goes directly before the verb." },
+  { q: "«_______ κάνει αυτό το εισιτήριο;» — «Κάνει δώδεκα ευρώ.»", en: "How much does this ticket cost?", opts: ["Πόσο", "Πότε", "Πώς", "Τι"], ans: 0, exp: "«Πόσο κάνει;» = How much does it cost?" },
+  { q: "Ποια είναι η θηλυκή εθνικότητα για τη Γαλλία;", en: "Feminine nationality for France?", opts: ["Γάλλος", "Γαλλίδα", "Γαλλικά", "Γαλλία"], ans: 1, exp: "ο Γάλλος (m.) / η Γαλλίδα (f.)." },
+  { q: "«_______ ξεκινάει το μάθημα;» — «Στις έξι.»", en: "When does the lesson start?", opts: ["Πού", "Ποιος", "Πότε", "Πώς"], ans: 2, exp: "«Πότε;» asks about time (When?)." },
+  { q: "«Έχω _______ βιβλία.» (3 books)", en: "I have three books.", opts: ["τρεις", "τρία", "τριάντα", "τριακόσια"], ans: 1, exp: "Neuter plural «βιβλία» takes «τρία»." }
+];
+
+function renderMC() {
+  const cont = document.getElementById('mcContainer');
+  cont.innerHTML = '';
+  mcData.forEach((item, idx) => {
+    const div = document.createElement('div');
+    div.className = 'q-item';
+    div.innerHTML = `
+      <div class="q-head">
+        <span class="badge">${idx + 1}</span>
+        <div>${item.q}<span class="q-en">${item.en}</span></div>
+      </div>
+      <div class="options-grid" id="mc-opts-${idx}"></div>
+      <div class="feedback" id="mc-fb-${idx}"></div>
+    `;
+    cont.appendChild(div);
+    const grid = div.querySelector(`#mc-opts-${idx}`);
+    item.opts.forEach((opt, oIdx) => {
+      const btn = document.createElement('button');
+      btn.className = 'opt-btn';
+      btn.innerHTML = `<span class="badge badge-letter">${GREEK_LETTERS[oIdx]}</span> <span>${opt}</span>`;
+      btn.onclick = () => checkMC(idx, oIdx, btn);
+      grid.appendChild(btn);
+    });
+  });
+}
+
+function checkMC(qIdx, oIdx, btn) {
+  const item = mcData[qIdx];
+  const fb = document.getElementById('mc-fb-' + qIdx);
+  const allBtns = document.querySelectorAll(`#mc-opts-${qIdx} .opt-btn`);
+  allBtns.forEach(b => b.disabled = true);
+  if (oIdx === item.ans) {
+    btn.classList.add('correct');
+    fb.className = 'feedback ok';
+    fb.textContent = 'Correct! ' + item.exp;
+    addPoint('mc-' + qIdx);
+  } else {
+    btn.classList.add('wrong');
+    allBtns[item.ans].classList.add('correct');
+    fb.className = 'feedback err';
+    fb.textContent = `Not quite. Correct answer: ${GREEK_LETTERS[item.ans]} (${item.opts[item.ans]}). ${item.exp}`;
+  }
+}
+
+// ==================== EXERCISE 2: FILL IN THE BLANK (8 items) ====================
+const fillData = [
+  { pre: "_______ σε λένε; — Με λένε Άννα.", en: "What is your name? (How do they call you?)", ans: ["πως"] },
+  { pre: "Ο Μάρκο είναι από την Ιταλία, είναι _______.", en: "Marco is Italian (m.).", ans: ["ιταλος"] },
+  { pre: "Η Σάρα _______ δουλεύει την Κυριακή.", en: "Sara does NOT work on Sunday.", ans: ["δεν", "δε"] },
+  { pre: "_______ δουλειά κάνεις; — Είμαι μηχανικός.", en: "What do you do for a living?", ans: ["τι"] },
+  { pre: "Ο αριθμός 50 στα ελληνικά είναι _______.", en: "Write 50 in Greek.", ans: ["πενηντα"] },
+  { pre: "Είμαι από _______ Καναδά.", en: "I am from Canada (article).", ans: ["τον"] },
+  { pre: "_______ είναι ο διευθυντής σας; — Ο κύριος Κώστας.", en: "Who is your manager?", ans: ["ποιος"] },
+  { pre: "Ο αριθμός 1000 στα ελληνικά είναι _______.", en: "Write 1000 in Greek.", ans: ["χιλια"] }
+];
+
+function renderFill() {
+  const cont = document.getElementById('fillContainer');
+  cont.innerHTML = '';
+  fillData.forEach((item, idx) => {
+    const div = document.createElement('div');
+    div.className = 'q-item';
+    div.innerHTML = `
+      <div class="q-head">
+        <span class="badge">${idx + 1}</span>
+        <div>${item.pre}<span class="q-en">${item.en}</span></div>
+      </div>
+      <div class="input-row">
+        <input class="text-in" id="fill-in-${idx}" type="text" placeholder="Box ${idx + 1}: type your answer...">
+        <button class="btn-check" onclick="checkFill(${idx})">Check</button>
+      </div>
+      <div class="feedback" id="fill-fb-${idx}"></div>
+    `;
+    cont.appendChild(div);
+  });
+}
+
+function checkFill(idx) {
+  const inp = document.getElementById('fill-in-' + idx);
+  const fb = document.getElementById('fill-fb-' + idx);
+  const val = normalizeGreek(inp.value);
+  const item = fillData[idx];
+  if (item.ans.includes(val)) {
+    inp.classList.remove('err'); inp.classList.add('ok');
+    fb.className = 'feedback ok';
+    fb.textContent = 'Μπράβο! Correct answer!';
+    addPoint('fill-' + idx);
+  } else {
+    inp.classList.remove('ok'); inp.classList.add('err');
+    fb.className = 'feedback err';
+    fb.textContent = 'Try again! (Correct answer: ' + item.ans[0] + ')';
+  }
+}
+
+// ==================== EXERCISE 3: NEGATION (6 items) ====================
+const negData = [
+  { pos: "Είμαι από τη Γερμανία.", en: "I am not from Germany.", ans: ["δεν ειμαι απο τη γερμανια", "δεν ειμαι απο την γερμανια"] },
+  { pos: "Μένω στην Αθήνα.", en: "I do not live in Athens.", ans: ["δεν μενω στην αθηνα", "δε μενω στην αθηνα"] },
+  { pos: "Η Άννα είναι δικηγόρος.", en: "Anna is not a lawyer.", ans: ["η αννα δεν ειναι δικηγορος"] },
+  { pos: "Μιλάω γαλλικά.", en: "I do not speak French.", ans: ["δεν μιλαω γαλλικα", "δε μιλαω γαλλικα"] },
+  { pos: "Έχω μάθημα σήμερα.", en: "I do not have a lesson today.", ans: ["δεν εχω μαθημα σημερα"] },
+  { pos: "Ο Νίκος δουλεύει το Σάββατο.", en: "Nikos does not work on Saturday.", ans: ["ο νικος δεν δουλευει το σαββατο", "ο νικος δε δουλευει το σαββατο"] }
+];
+
+function renderNeg() {
+  const cont = document.getElementById('negContainer');
+  cont.innerHTML = '';
+  negData.forEach((item, idx) => {
+    const div = document.createElement('div');
+    div.className = 'q-item';
+    div.innerHTML = `
+      <div class="q-head">
+        <span class="badge">${idx + 1}</span>
+        <div>${item.pos}<span class="q-en">${item.en}</span></div>
+      </div>
+      <div class="input-row">
+        <input class="text-in" id="neg-in-${idx}" type="text" placeholder="Box ${idx + 1}: type the negative sentence...">
+        <button class="btn-check" onclick="checkNeg(${idx})">Check</button>
+      </div>
+      <div class="feedback" id="neg-fb-${idx}"></div>
+    `;
+    cont.appendChild(div);
+  });
+}
+
+function checkNeg(idx) {
+  const inp = document.getElementById('neg-in-' + idx);
+  const fb = document.getElementById('neg-fb-' + idx);
+  const val = normalizeGreek(inp.value);
+  const item = negData[idx];
+  if (item.ans.includes(val)) {
+    inp.classList.remove('err'); inp.classList.add('ok');
+    fb.className = 'feedback ok';
+    fb.textContent = 'Excellent! Correct negation!';
+    addPoint('neg-' + idx);
+  } else {
+    inp.classList.remove('ok'); inp.classList.add('err');
+    fb.className = 'feedback err';
+    fb.textContent = 'Check the position of «δεν»! (Model: ' + item.ans[0] + ')';
+  }
+}
+
+function resetAll() {
+  score = 0;
+  scoredKeys.clear();
+  selectedLeft = null;
+  document.getElementById('scoreVal').textContent = '0';
+  document.getElementById('matchFeedback').textContent = '';
+  renderMatch();
+  renderSpeakingCards();
+  renderMC();
+  renderFill();
+  renderNeg();
+}
+
+document.getElementById('totalVal').textContent = matchPairs.length + mcData.length + fillData.length + negData.length;
+resetAll();
+</script>
+</body>
+</html>
