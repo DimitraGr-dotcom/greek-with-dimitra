@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Τονισμός &amp; Νόημα — Stress Mark &amp; Meaning (2×30 Ασκήσεις)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    /* Highlight tonos clearly for adult learners */
+    .greek-word-btn {
+      font-feature-settings: "kern" 1;
+      letter-spacing: 0.01em;
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+      }
+      .exercise-card {
+        break-inside: avoid;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- Top Header / Preply Teaching Bar -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-sky-600 text-white font-extrabold text-lg shadow-sm">΄</span>
+          <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+            Τονισμός &amp; Νόημα <span class="text-sky-600 font-semibold text-base sm:text-lg">/ Stress Mark &amp; Meaning</span>
+          </h1>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1">
+          Εξάσκηση για ενήλικες μαθητές (Α2–Β2) • 60 Νέες Προτάσεις (2 × 30) • Preply Interactive Worksheet
+        </p>
+      </div>
+
+      <!-- Tutor Controls -->
+      <div class="flex flex-wrap items-center gap-2 no-print">
+        <button id="toggleEnBtn" onclick="toggleEnglish()"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition cursor-pointer">
+          <span id="enEyeIcon">👁️</span>
+          <span id="enBtnLabel">Απόκρυψη Αγγλικών</span>
+        </button>
+
+        <button onclick="resetCurrentSet()"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition cursor-pointer">
+          <span>↺</span> Επαναφορά
+        </button>
+
+        <button onclick="window.print()"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 text-white hover:bg-slate-700 transition cursor-pointer">
+          <span>🖨️</span> Εκτύπωση / PDF
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs & Live Progress -->
+    <div class="bg-slate-50 border-t border-slate-200/80 no-print">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex flex-wrap gap-2">
+          <button id="tab-set1" onclick="switchTab('set1')"
+            class="px-4 py-2 rounded-xl text-sm font-bold transition cursor-pointer bg-sky-600 text-white shadow-sm">
+            Άσκηση 1 (1–30): Ουσιαστικά &amp; Επίθετα
+          </button>
+          <button id="tab-set2" onclick="switchTab('set2')"
+            class="px-4 py-2 rounded-xl text-sm font-bold transition cursor-pointer bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">
+            Άσκηση 2 (31–60): Ρήματα &amp; Διακρίσεις
+          </button>
+          <button id="tab-glossary" onclick="switchTab('glossary')"
+            class="px-4 py-2 rounded-xl text-sm font-bold transition cursor-pointer bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">
+            📖 Λεξιλόγιο (60 Ζεύγη)
+          </button>
+        </div>
+
+        <!-- Score Badge -->
+        <div id="scoreBar" class="flex items-center gap-3 bg-white px-3.5 py-1.5 rounded-xl border border-slate-200 text-sm">
+          <span class="text-slate-500 font-medium">Πρόοδος:</span>
+          <span id="answeredCount" class="font-bold text-slate-800">0 / 30</span>
+          <span class="text-slate-300">|</span>
+          <span class="text-slate-500 font-medium">Σωστά:</span>
+          <span id="correctCount" class="font-extrabold text-emerald-600">0</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- Instruction Banner -->
+    <div id="instructionBanner" class="mb-6 bg-gradient-to-r from-sky-50 to-indigo-50 border border-sky-200/80 rounded-2xl p-4 sm:p-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 id="sectionTitle" class="text-base sm:text-lg font-bold text-sky-950">
+            Μέρος Α: Επιλέξτε τη σωστή λέξη ανάλογα με τον τόνο (1–30)
+          </h2>
+          <p id="sectionSubtitle" class="text-xs sm:text-sm text-sky-800 mt-0.5">
+            Οι δύο επιλογές έχουν <strong>ακριβώς τα ίδια γράμματα</strong>, αλλά διαφορετικό τόνο και σημασία. Κάντε κλικ στη σωστή λέξη για να συμπληρώσετε την πρόταση.
+          </p>
+        </div>
+        <span class="self-start sm:self-center shrink-0 inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-white text-sky-700 border border-sky-200">
+          Tip: Χρησιμοποιήστε «Απόκρυψη Αγγλικών» για τεστ!
+        </span>
+      </div>
+    </div>
+
+    <!-- Exercises Container -->
+    <div id="exercisesContainer" class="space-y-4"></div>
+
+    <!-- Glossary Container (Hidden by default) -->
+    <div id="glossaryContainer" class="hidden">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Πίνακας Αναφοράς: Όλα τα 60 Ζεύγη Ομογράφων</h3>
+            <p class="text-xs sm:text-sm text-slate-500">Reference guide for all 60 minimal pairs used in Sets 1 &amp; 2</p>
+          </div>
+          <input id="glossarySearch" type="text" oninput="renderGlossary()" placeholder="Αναζήτηση λέξης ή σημασίας..."
+            class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 w-full sm:w-64" />
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-600 text-xs uppercase tracking-wider border-b border-slate-200">
+                <th class="py-3 px-4">#</th>
+                <th class="py-3 px-4">Λέξη Α &amp; Σημασία</th>
+                <th class="py-3 px-4">Λέξη Β &amp; Σημασία</th>
+                <th class="py-3 px-4">Ενότητα</th>
+              </tr>
+            </thead>
+            <tbody id="glossaryTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Completion Card -->
+    <div id="completionBanner" class="hidden mt-8 bg-emerald-50 border border-emerald-200 rounded-2xl p-6 text-center">
+      <div class="text-3xl mb-2">🎉</div>
+      <h3 class="text-xl font-extrabold text-emerald-900">Συγχαρητήρια! Ολοκληρώσατε την ενότητα!</h3>
+      <p id="finalScoreText" class="text-sm sm:text-base text-emerald-800 mt-1 font-medium"></p>
+      <div class="mt-4 flex flex-wrap justify-center gap-3 no-print">
+        <button onclick="resetCurrentSet()" class="px-4 py-2 rounded-xl bg-white text-emerald-800 border border-emerald-300 font-semibold text-sm hover:bg-emerald-100 transition cursor-pointer">
+          Επανάληψη Ενότητας
+        </button>
+        <button id="nextSetBtn" onclick="switchTab('set2')" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-semibold text-sm hover:bg-emerald-700 transition cursor-pointer">
+          Μετάβαση στην Άσκηση 2 →
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-400 no-print">
+    Ελληνικά ως Ξένη Γλώσσα • Ειδικό Υλικό Preply για τον Τονισμό (Ομόγραφα Ζεύγη)
+  </footer>
+
+  <script>
+    // =========================================================================
+    // DATA: 60 BRAND-NEW GREEK STRESS MINIMAL PAIRS (2 SETS OF 30)
+    // Strictly excluding all 20 previously used pairs.
+    // Every pair consists of identical letters differing ONLY in stress (τόνος).
+    // =========================================================================
+
+    const EXERCISES_SET_1 = [
+      {
+        id: 1,
+        before: "Όταν μαγειρεύει, φοράει πάντα μια καθαρή",
+        after: "για να μη λερωθεί.",
+        options: ["πόδια", "ποδιά"],
+        correct: "ποδιά",
+        en: "When she cooks, she always wears a clean apron so she doesn't get dirty.",
+        noteA: "τα πόδια = feet / legs",
+        noteB: "η ποδιά = apron"
+      },
+      {
+        id: 2,
+        before: "Έριξε μια γρήγορη",
+        after: "στο ρολόι του και έφυγε τρέχοντας.",
+        options: ["μάτια", "ματιά"],
+        correct: "ματιά",
+        en: "He cast a quick glance at his watch and left running.",
+        noteA: "τα μάτια = eyes",
+        noteB: "η ματιά = glance / look"
+      },
+      {
+        id: 3,
+        before: "Ρίξε μια",
+        after: "αλάτι στην κατσαρόλα καθώς βράζει το νερό.",
+        options: ["χέρια", "χεριά"],
+        correct: "χεριά",
+        en: "Throw a handful of salt into the pot while the water is boiling.",
+        noteA: "τα χέρια = hands",
+        noteB: "η χεριά = handful"
+      },
+      {
+        id: 4,
+        before: "Την Πρωτοχρονιά ευχόμαστε σε όλους «Καλή",
+        after: "με υγεία και χαρά!»",
+        options: ["χρόνια", "χρονιά"],
+        correct: "χρονιά",
+        en: "On New Year's Day we wish everyone 'Happy New Year with health and joy!'",
+        noteA: "τα χρόνια = years (plural)",
+        noteB: "η χρονιά = year / calendar season (singular)"
+      },
+      {
+        id: 5,
+        before: "Το μωρό της έχει τόση",
+        after: "που όλοι θέλουν να το αγκαλιάσουν.",
+        options: ["γλυκά", "γλύκα"],
+        correct: "γλύκα",
+        en: "Her baby has so much sweetness that everyone wants to hug it.",
+        noteA: "τα γλυκά = sweets / desserts",
+        noteB: "η γλύκα = sweetness / cuteness"
+      },
+      {
+        id: 6,
+        before: "Ένιωσε μεγάλη",
+        after: "όταν ο καλύτερός του φίλος έφυγε χωρίς να τον αποχαιρετήσει.",
+        options: ["πικρά", "πίκρα"],
+        correct: "πίκρα",
+        en: "He felt great sorrow/bitterness when his best friend left without saying goodbye.",
+        noteA: "τα πικρά = bitter (things)",
+        noteB: "η πίκρα = bitterness / sorrow"
+      },
+      {
+        id: 7,
+        before: "Πλήρωσαν τον λογαριασμό",
+        after: ", ο καθένας ό,τι έφαγε και ήπιε.",
+        options: ["χωριά", "χώρια"],
+        correct: "χώρια",
+        en: "They paid the bill separately, each for whatever they ate and drank.",
+        noteA: "τα χωριά = villages",
+        noteB: "χώρια = separately / apart (adverb)"
+      },
+      {
+        id: 8,
+        before: "Σήμερα ο ουρανός είναι γκρίζος και έχει πολλή",
+        after: ".",
+        options: ["σύννεφα", "συννεφιά"],
+        correct: "συννεφιά",
+        en: "Today the sky is gray and there is heavy cloudiness.",
+        noteA: "τα σύννεφα = clouds",
+        noteB: "η συννεφιά = cloudy weather / overcast"
+      },
+      {
+        id: 9,
+        before: "Αγόρασε ένα",
+        after: "πουλόβερ για τον χειμώνα, σε πολύ έντονο χρώμα.",
+        options: ["πορτοκάλι", "πορτοκαλί"],
+        correct: "πορτοκαλί",
+        en: "She bought an orange sweater for winter, in a very bright color.",
+        noteA: "το πορτοκάλι = orange (the fruit)",
+        noteB: "πορτοκαλί = orange (the color)"
+      },
+      {
+        id: 10,
+        before: "Στύψε μισό",
+        after: "πάνω στις ψητές σαρδέλες.",
+        options: ["λεμόνι", "λεμονί"],
+        correct: "λεμόνι",
+        en: "Squeeze half a lemon over the grilled sardines.",
+        noteA: "το λεμόνι = lemon (the fruit)",
+        noteB: "λεμονί = lemon-yellow (the color)"
+      },
+      {
+        id: 11,
+        before: "Έβαψε τα μαλλιά της",
+        after: "και της πηγαίνει πάρα πολύ.",
+        options: ["κάστανο", "καστανό"],
+        correct: "καστανό",
+        en: "She dyed her hair chestnut-brown and it suits her very well.",
+        noteA: "το κάστανο = chestnut (the nut)",
+        noteB: "καστανό = brown / chestnut (the color)"
+      },
+      {
+        id: 12,
+        before: "Το αυτοκίνητό του έχει μεταλλικό",
+        after: "χρώμα.",
+        options: ["ασήμι", "ασημί"],
+        correct: "ασημί",
+        en: "His car has a metallic silver color.",
+        noteA: "το ασήμι = silver (the precious metal)",
+        noteB: "ασημί = silver-colored"
+      },
+      {
+        id: 13,
+        before: "Οι τοίχοι του παιδικού δωματίου είναι βαμμένοι σε απαλό",
+        after: ".",
+        options: ["φιστίκι", "φιστικί"],
+        correct: "φιστικί",
+        en: "The walls of the children's room are painted in soft pistachio-green.",
+        noteA: "το φιστίκι = pistachio / peanut",
+        noteB: "φιστικί = pistachio-green (color)"
+      },
+      {
+        id: 14,
+        before: "Φόρεσε ένα κομψό",
+        after: "φορέμα στη δεξίωση.",
+        options: ["μπουκάλι", "μπουκαλί"],
+        correct: "μπουκαλί",
+        en: "She wore an elegant bottle-green dress to the reception.",
+        noteA: "το μπουκάλι = bottle",
+        noteB: "μπουκαλί = bottle-green (dark green color)"
+      },
+      {
+        id: 15,
+        before: "Στην αυλή του παππού μου υπάρχει μια μεγάλη",
+        after: "γεμάτη καρπούς.",
+        options: ["λεμόνια", "λεμονιά"],
+        correct: "λεμονιά",
+        en: "In my grandfather's yard there is a big lemon tree full of fruit.",
+        noteA: "τα λεμόνια = lemons",
+        noteB: "η λεμονιά = lemon tree"
+      },
+      {
+        id: 16,
+        before: "Το χωριό μας φημίζεται για τα ζουμερά",
+        after: "του.",
+        options: ["πορτοκάλια", "πορτοκαλιά"],
+        correct: "πορτοκάλια",
+        en: "Our village is famous for its juicy oranges.",
+        noteA: "τα πορτοκάλια = oranges",
+        noteB: "η πορτοκαλιά = orange tree"
+      },
+      {
+        id: 17,
+        before: "Την άνοιξη η",
+        after: "στον κήπο γεμίζει λευκά άνθη.",
+        options: ["αχλάδια", "αχλαδιά"],
+        correct: "αχλαδιά",
+        en: "In spring the pear tree in the garden fills with white blossoms.",
+        noteA: "τα αχλάδια = pears",
+        noteB: "η αχλαδιά = pear tree"
+      },
+      {
+        id: 18,
+        before: "Το καλοκαίρι τρώμε κάθε μέρα φρέσκα",
+        after: "από το κτήμα.",
+        options: ["κεράσια", "κερασιά"],
+        correct: "κεράσια",
+        en: "In summer we eat fresh cherries from the orchard every day.",
+        noteA: "τα κεράσια = cherries",
+        noteB: "η κερασιά = cherry tree"
+      },
+      {
+        id: 19,
+        before: "Το πλοίο ταξίδευε με",
+        after: "ρυθμό λόγω της πυκνής ομίχλης.",
+        options: ["βράδυ", "βραδύ"],
+        correct: "βραδύ",
+        en: "The ship was traveling at a slow pace due to the thick fog.",
+        noteA: "το βράδυ = evening",
+        noteB: "βραδύ = slow (neuter of βραδύς)"
+      },
+      {
+        id: 20,
+        before: "Οι διαδηλωτές κρατούσαν ένα μεγάλο",
+        after: "με συνθήματα.",
+        options: ["πάνω", "πανώ"],
+        correct: "πανώ",
+        en: "The protesters were holding a large banner with slogans.",
+        noteA: "πάνω = up / above / on",
+        noteB: "το πανώ = banner / placard"
+      },
+      {
+        id: 21,
+        before: "Στη στροφή θα στρίψεις",
+        after: "και θα δεις αμέσως το φαρμακείο.",
+        options: ["αριστερά", "αριστέρα"],
+        correct: "αριστερά",
+        en: "At the corner you will turn left and you will immediately see the pharmacy.",
+        noteA: "αριστερά = to the left (direction)",
+        noteB: "η Αριστερά = the political Left"
+      },
+      {
+        id: 22,
+        before: "Τον χειμώνα στα ορεινά επικρατούν πολικά",
+        after: ".",
+        options: ["ψυχή", "ψύχη"],
+        correct: "ψύχη",
+        en: "In winter in the mountains, polar freezing temperatures prevail.",
+        noteA: "η ψυχή = soul",
+        noteB: "τα ψύχη = freezing colds / frosts (plural of ψύχος)"
+      },
+      {
+        id: 23,
+        before: "Στήσαμε το τάβλι στο τραπέζι, αλλά έλειπαν δύο άσπρα",
+        after: ".",
+        options: ["πουλιά", "πούλια"],
+        correct: "πούλια",
+        en: "We set up the backgammon board on the table, but two white checkers were missing.",
+        noteA: "τα πουλιά = birds",
+        noteB: "τα πούλια = backgammon / checkers pieces"
+      },
+      {
+        id: 24,
+        before: "Κατά λάθος, τα αεροπλάνα έριξαν",
+        after: "πυρά κατά τη διάρκεια της άσκησης.",
+        options: ["φιλιά", "φίλια"],
+        correct: "φίλια",
+        en: "By mistake, the planes opened friendly fire during the exercise.",
+        noteA: "τα φιλιά = kisses",
+        noteB: "φίλια = friendly / allied (neuter plural of φίλιος)"
+      },
+      {
+        id: 25,
+        before: "Η γάτα μού έκανε μια βαθιά",
+        after: "στο χέρι όταν προσπάθησα να τη σηκώσω.",
+        options: ["νύχια", "νυχιά"],
+        correct: "νυχιά",
+        en: "The cat gave me a deep scratch on the hand when I tried to pick her up.",
+        noteA: "τα νύχια = fingernails / claws",
+        noteB: "η νυχιά = scratch mark"
+      },
+      {
+        id: 26,
+        before: "Το κουτάβι άφησε μια μικρή",
+        after: "πάνω στο δερμάτινο παπούτσι.",
+        options: ["δόντια", "δοντιά"],
+        correct: "δοντιά",
+        en: "The puppy left a small bite mark on the leather shoe.",
+        noteA: "τα δόντια = teeth",
+        noteB: "η δοντιά = bite / tooth mark"
+      },
+      {
+        id: 27,
+        before: "Τα λόγια του ήταν σαν",
+        after: "στην καρδιά μου.",
+        options: ["μαχαίρια", "μαχαιριά"],
+        correct: "μαχαιριά",
+        en: "His words were like a stab to my heart.",
+        noteA: "τα μαχαίρια = knives",
+        noteB: "η μαχαιριά = stab / knife wound"
+      },
+      {
+        id: 28,
+        before: "Στη λαϊκή αγορά βρίσκεις κάθε",
+        after: "φρούτα και λαχανικά.",
+        options: ["λόγια", "λογιά"],
+        correct: "λογιά",
+        en: "At the farmers' market you find every kind/sort of fruit and vegetable.",
+        noteA: "τα λόγια = words",
+        noteB: "η λογιά (κάθε λογιάς) = kind / sort / variety"
+      },
+      {
+        id: 29,
+        before: "Ποια ήταν η πραγματική",
+        after: "που ακυρώθηκε η συναυλία;",
+        options: ["αίτια", "αιτία"],
+        correct: "αιτία",
+        en: "What was the real reason/cause that the concert was canceled?",
+        noteA: "τα αίτια = causes (neuter plural)",
+        noteB: "η αιτία = cause / reason (feminine singular)"
+      },
+      {
+        id: 30,
+        before: "Στην αρχαιότητα η",
+        after: "θεωρούνταν φυσικό φαινόμενο σε πολλές κοινωνίες.",
+        options: ["δουλειά", "δούλεια"],
+        correct: "δούλεια",
+        en: "In antiquity, slavery/servitude was considered a natural phenomenon in many societies.",
+        noteA: "η δουλειά = work / job",
+        noteB: "η δούλεια = servitude / slavery"
+      }
+    ];
+
+    const EXERCISES_SET_2 = [
+      {
+        id: 31,
+        before: "«",
+        after: "το ζεστό σου μπουφάν, γιατί έξω έχει παγωνιά!» είπε η μητέρα.",
+        options: ["Φόρα", "Φορά"],
+        correct: "Φόρα",
+        en: "'Put on your warm jacket, because it's freezing outside!' said the mother.",
+        noteA: "φόρα = wear! (imperative) / momentum",
+        noteB: "φορά = he/she wears / time, occasion"
+      },
+      {
+        id: 32,
+        before: "Ο ταμίας",
+        after: "προσεκτικά τα χαρτονομίσματα πριν κλείσει το ταμείο.",
+        options: ["μέτρα", "μετρά"],
+        correct: "μετρά",
+        en: "The cashier carefully counts the banknotes before closing the register.",
+        noteA: "μέτρα = count! / measures / meters",
+        noteB: "μετρά = he/she counts or measures"
+      },
+      {
+        id: 33,
+        before: "«",
+        after: "γερά την ομπρέλα, φυσάει πολύ δυνατά!»",
+        options: ["Κράτα", "Κρατά"],
+        correct: "Κράτα",
+        en: "'Hold the umbrella tightly, the wind is blowing very strongly!'",
+        noteA: "κράτα = hold! (imperative)",
+        noteB: "κρατά = he/she holds"
+      },
+      {
+        id: 34,
+        before: "Ο δημοσιογράφος",
+        after: "τον υπουργό για τα νέα οικονομικά μέτρα.",
+        options: ["ρώτα", "ρωτά"],
+        correct: "ρωτά",
+        en: "The journalist asks the minister about the new economic measures.",
+        noteA: "ρώτα = ask! (imperative)",
+        noteB: "ρωτά = he/she asks"
+      },
+      {
+        id: 35,
+        before: "«",
+        after: "πόσο όμορφο είναι το ηλιοβασίλεμα από το μπαλκόνι!»",
+        options: ["Κοίτα", "Κοιτά"],
+        correct: "Κοίτα",
+        en: "'Look how beautiful the sunset is from the balcony!'",
+        noteA: "κοίτα = look! (imperative)",
+        noteB: "κοιτά = he/she looks"
+      },
+      {
+        id: 36,
+        before: "Ο αετός",
+        after: "ψηλά πάνω από τις κορυφές του Ολύμπου.",
+        options: ["πέτα", "πετά"],
+        correct: "πετά",
+        en: "The eagle flies high above the peaks of Mount Olympus.",
+        noteA: "πέτα = throw! / fly! (imperative)",
+        noteB: "πετά = he/she/it flies or throws"
+      },
+      {
+        id: 37,
+        before: "«Έλα,",
+        after: "μέσα στο σαλόνι να σου φτιάξω έναν ελληνικό καφέ!»",
+        options: ["πέρνα", "περνά"],
+        correct: "πέρνα",
+        en: "'Come on, step inside the living room so I can make you a Greek coffee!'",
+        noteA: "πέρνα = come in / pass! (imperative)",
+        noteB: "περνά = he/she/it passes"
+      },
+      {
+        id: 38,
+        before: "Σήμερα",
+        after: "ο Γιώργος, επειδή έχει τα γενέθλιά του!",
+        options: ["κέρνα", "κερνά"],
+        correct: "κερνά",
+        en: "Today Giorgos is treating everyone, because it's his birthday!",
+        noteA: "κέρνα = treat / buy a round! (imperative)",
+        noteB: "κερνά = he/she treats (pays for others)"
+      },
+      {
+        id: 39,
+        before: "«Μην ανησυχείς,",
+        after: "αυτό το δυσάρεστο περιστατικό και προχώρα μπροστά.»",
+        options: ["ξέχνα", "ξεχνά"],
+        correct: "ξέχνα",
+        en: "'Don't worry, forget that unpleasant incident and move forward.'",
+        noteA: "ξέχνα = forget! (imperative)",
+        noteB: "ξεχνά = he/she forgets"
+      },
+      {
+        id: 40,
+        before: "Όποτε ακούει αυτό το αστείο,",
+        after: "με την ψυχή της.",
+        options: ["γέλα", "γελά"],
+        correct: "γελά",
+        en: "Whenever she hears this joke, she laughs with all her heart.",
+        noteA: "γέλα = laugh! (imperative)",
+        noteB: "γελά = he/she laughs"
+      },
+      {
+        id: 41,
+        before: "«",
+        after: "πρώτα την πόρτα πριν μπεις στο γραφείο του διευθυντή.»",
+        options: ["Χτύπα", "Χτυπά"],
+        correct: "Χτύπα",
+        en: "'Knock on the door first before entering the director's office.'",
+        noteA: "χτύπα = knock / hit! (imperative)",
+        noteB: "χτυπά = he/she/it knocks or hits"
+      },
+      {
+        id: 42,
+        before: "Για να ανάψει η οθόνη,",
+        after: "το πράσινο κουμπί.",
+        options: ["πάτα", "πατά"],
+        correct: "πάτα",
+        en: "To turn on the screen, press the green button.",
+        noteA: "πάτα = press / step on! (imperative)",
+        noteB: "πατά = he/she presses or steps on"
+      },
+      {
+        id: 43,
+        before: "Το άλογο",
+        after: "με ευκολία το ξύλινο κάρο στον ανηφορικό δρόμο.",
+        options: ["τράβα", "τραβά"],
+        correct: "τραβά",
+        en: "The horse easily pulls the wooden cart up the uphill road.",
+        noteA: "τράβα = pull / go! (imperative)",
+        noteB: "τραβά = he/she/it pulls"
+      },
+      {
+        id: 44,
+        before: "«",
+        after: "τα κεράκια της τούρτας και κάνε μια ευχή!»",
+        options: ["Φύσα", "Φυσά"],
+        correct: "Φύσα",
+        en: "'Blow out the candles on the cake and make a wish!'",
+        noteA: "φύσα = blow! (imperative)",
+        noteB: "φυσά = it blows (wind)"
+      },
+      {
+        id: 45,
+        before: "Ο παλιός μου γείτονας",
+        after: "το εξοχικό του σπίτι στην Άνδρο.",
+        options: ["πούλα", "πουλά"],
+        correct: "πουλά",
+        en: "My old neighbor is selling his holiday home on Andros.",
+        noteA: "πούλα = sell! (imperative)",
+        noteB: "πουλά = he/she sells"
+      },
+      {
+        id: 46,
+        before: "Το φρέσκο γάλα",
+        after: "γρήγορα αν μείνει έξω από το ψυγείο.",
+        options: ["χάλα", "χαλά"],
+        correct: "χαλά",
+        en: "Fresh milk spoils quickly if left outside the fridge.",
+        noteA: "χάλα = break / spoil! (imperative)",
+        noteB: "χαλά = it breaks / spoils"
+      },
+      {
+        id: 47,
+        before: "«Αν χρειαστείς βοήθεια,",
+        after: "μου ό,τι θέλεις χωρίς δισταγμό.»",
+        options: ["ζήτα", "ζητά"],
+        correct: "ζήτα",
+        en: "'If you need help, ask me for whatever you want without hesitation.'",
+        noteA: "ζήτα = ask for! (imperative) / letter Z",
+        noteB: "ζητά = he/she asks for"
+      },
+      {
+        id: 48,
+        before: "Όταν αλλάζει ο καιρός, τον",
+        after: "το παλιό του τραύμα στο γόνατο.",
+        options: ["πόνα", "πονά"],
+        correct: "πονά",
+        en: "When the weather changes, his old knee injury hurts him.",
+        noteA: "πόνα = feel pain! (imperative)",
+        noteB: "πονά = it hurts / he/she is in pain"
+      },
+      {
+        id: 49,
+        before: "«",
+        after: "το παξιμάδι μέσα στο ελαιόλαδο και τη ντομάτα, είναι πεντανόστιμο!»",
+        options: ["Βούτα", "Βουτά"],
+        correct: "Βούτα",
+        en: "'Dip the barley rusk into the olive oil and tomato, it's delicious!'",
+        noteA: "βούτα = dip / dive! (imperative)",
+        noteB: "βουτά = he/she dips or dives"
+      },
+      {
+        id: 50,
+        before: "Ο γιατρός συμβουλεύει: «Τρώγε αργά και",
+        after: "καλά την τροφή σου.»",
+        options: ["μάσα", "μασά"],
+        correct: "μάσα",
+        en: "The doctor advises: 'Eat slowly and chew your food well.'",
+        noteA: "μάσα = chew! (imperative)",
+        noteB: "μασά = he/she chews"
+      },
+      {
+        id: 51,
+        before: "Ο χρόνος",
+        after: "σαν νερό όταν περνάς όμορφα με καλή παρέα.",
+        options: ["κύλα", "κυλά"],
+        correct: "κυλά",
+        en: "Time flows like water when you have a great time in good company.",
+        noteA: "κύλα = roll! (imperative)",
+        noteB: "κυλά = it rolls / flows"
+      },
+      {
+        id: 52,
+        before: "Μετά από δύο ώρες τρέξιμο στον ήλιο, ένιωθε τρομερή",
+        after: ".",
+        options: ["δίψα", "διψά"],
+        correct: "δίψα",
+        en: "After two hours of running in the sun, he felt terrible thirst.",
+        noteA: "η δίψα = thirst (noun)",
+        noteB: "διψά = he/she is thirsty (verb)"
+      },
+      {
+        id: 53,
+        before: "Ο πιστός σκύλος",
+        after: "την είσοδο του σπιτιού όλη τη νύχτα.",
+        options: ["φύλα", "φυλά"],
+        correct: "φυλά",
+        en: "The loyal dog guards the entrance of the house all night.",
+        noteA: "τα φύλα = genders / tribes",
+        noteB: "φυλά = he/she/it guards"
+      },
+      {
+        id: 54,
+        before: "Έριξε τον",
+        after: "σπαθί στο τραπέζι και κέρδισε την παρτίδα της δηλωτής.",
+        options: ["βάλε", "βαλέ"],
+        correct: "βαλέ",
+        en: "He threw the jack of spades on the table and won the card game.",
+        noteA: "βάλε = put! (imperative of βάζω)",
+        noteB: "ο βαλέ(ς) = jack (in playing cards)"
+      },
+      {
+        id: 55,
+        before: "«Έλα,",
+        after: ", μη θυμώνεις για ένα τόσο ασήμαντο πράγμα!»",
+        options: ["κάλε", "καλέ"],
+        correct: "καλέ",
+        en: "'Come on, my dear, don't get angry over such a trivial thing!'",
+        noteA: "κάλε = call! (imperative of καλώ)",
+        noteB: "καλέ = hey / my dear (friendly interjection)"
+      },
+      {
+        id: 56,
+        before: "«",
+        after: "πιο καθαρά, γιατί δεν μπορώ να διαβάσω τα γράμματά σου.»",
+        options: ["Γράφε", "Γραφέ"],
+        correct: "Γράφε",
+        en: "'Write more neatly, because I can't read your handwriting.'",
+        noteA: "γράφε = write! (imperative)",
+        noteB: "γραφέ = scribe / writer (vocative of γραφέας)"
+      },
+      {
+        id: 57,
+        before: "Ο Αύγουστος είναι ο πιο ζεστός",
+        after: "του ελληνικού καλοκαιριού.",
+        options: ["μήνας", "μηνάς"],
+        correct: "μήνας",
+        en: "August is the hottest month of the Greek summer.",
+        noteA: "ο μήνας = month",
+        noteB: "μηνάς = you send word / notify (from μηνώ)"
+      },
+      {
+        id: 58,
+        before: "Η ώρα είναι τέσσερις",
+        after: "δέκα· πρέπει να φύγουμε αμέσως!",
+        options: ["πάρα", "παρά"],
+        correct: "παρά",
+        en: "It is ten to four; we must leave immediately!",
+        noteA: "πάρα = too / very (πάρα πολύ)",
+        noteB: "παρά = to (telling time) / despite / than"
+      },
+      {
+        id: 59,
+        before: "Ο αθλητής ολοκλήρωσε την τελευταία",
+        after: "του σταδίου με δυνατό σπριντ.",
+        options: ["γύρα", "γυρά"],
+        correct: "γύρα",
+        en: "The athlete completed the final lap of the stadium with a strong sprint.",
+        noteA: "η γύρα = lap / round / turn",
+        noteB: "γυρά = bent / stooped (neuter plural of γυρός)"
+      },
+      {
+        id: 60,
+        before: "Στο υγρό δάσος φύτρωσε μια καταπράσινη άγρια",
+        after: ".",
+        options: ["φτερά", "φτέρα"],
+        correct: "φτέρα",
+        en: "In the damp forest, a bright green wild fern grew.",
+        noteA: "τα φτερά = wings / feathers",
+        noteB: "η φτέρα = fern (plant)"
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    let currentTab = 'set1';
+    let showEnglish = true;
+    // userAnswers[id] = selectedWord
+    let userAnswers = {};
+
+    function getActiveExercises() {
+      return currentTab === 'set1' ? EXERCISES_SET_1 : EXERCISES_SET_2;
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+
+      // Update Tab styles
+      ['set1', 'set2', 'glossary'].forEach(t => {
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tab) {
+          btn.className = "px-4 py-2 rounded-xl text-sm font-bold transition cursor-pointer bg-sky-600 text-white shadow-sm";
+        } else {
+          btn.className = "px-4 py-2 rounded-xl text-sm font-bold transition cursor-pointer bg-white text-slate-700 border border-slate-200 hover:bg-slate-100";
+        }
+      });
+
+      const exercisesEl = document.getElementById('exercisesContainer');
+      const glossaryEl = document.getElementById('glossaryContainer');
+      const bannerEl = document.getElementById('instructionBanner');
+      const scoreBarEl = document.getElementById('scoreBar');
+      const completionEl = document.getElementById('completionBanner');
+
+      if (tab === 'glossary') {
+        exercisesEl.classList.add('hidden');
+        bannerEl.classList.add('hidden');
+        scoreBarEl.classList.add('hidden');
+        completionEl.classList.add('hidden');
+        glossaryEl.classList.remove('hidden');
+        renderGlossary();
+      } else {
+        glossaryEl.classList.add('hidden');
+        exercisesEl.classList.remove('hidden');
+        bannerEl.classList.remove('hidden');
+        scoreBarEl.classList.remove('hidden');
+
+        if (tab === 'set1') {
+          document.getElementById('sectionTitle').textContent = "Μέρος Α: Επιλέξτε τη σωστή λέξη ανάλογα με τον τόνο (1–30)";
+          document.getElementById('sectionSubtitle').innerHTML = "Εστίαση σε <strong>ουσιαστικά, επίθετα, χρώματα, δέντρα &amp; καθημερινές φράσεις</strong>. Οι δύο επιλογές έχουν τα ίδια γράμματα αλλά διαφορετικό τόνο.";
+        } else {
+          document.getElementById('sectionTitle').textContent = "Μέρος Β: Ρήματα, Προστακτική & Λεπτές Διακρίσεις (31–60)";
+          document.getElementById('sectionSubtitle').innerHTML = "Εστίαση σε <strong>Προστακτική vs. Οριστική (π.χ. φόρα / φορά)</strong> και ειδικά ομόγραφα ζεύγη.";
+        }
+
+        renderExercises();
+        updateScoreUI();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleEnglish() {
+      showEnglish = !showEnglish;
+      const label = document.getElementById('enBtnLabel');
+      const icon = document.getElementById('enEyeIcon');
+      label.textContent = showEnglish ? "Απόκρυψη Αγγλικών" : "Εμφάνιση Αγγλικών";
+      icon.textContent = showEnglish ? "👁️" : "🙈";
+      if (currentTab !== 'glossary') {
+        renderExercises();
+      }
+    }
+
+    function selectAnswer(id, word) {
+      userAnswers[id] = word;
+      renderExercises();
+      updateScoreUI();
+    }
+
+    function resetCurrentSet() {
+      const list = getActiveExercises();
+      list.forEach(item => {
+        delete userAnswers[item.id];
+      });
+      renderExercises();
+      updateScoreUI();
+    }
+
+    function updateScoreUI() {
+      const list = getActiveExercises();
+      let answered = 0;
+      let correct = 0;
+      list.forEach(item => {
+        if (userAnswers[item.id]) {
+          answered++;
+          if (userAnswers[item.id] === item.correct) {
+            correct++;
+          }
+        }
+      });
+
+      document.getElementById('answeredCount').textContent = `${answered} / ${list.length}`;
+      document.getElementById('correctCount').textContent = `${correct}`;
+
+      const completionEl = document.getElementById('completionBanner');
+      if (answered === list.length) {
+        completionEl.classList.remove('hidden');
+        const pct = Math.round((correct / list.length) * 100);
+        document.getElementById('finalScoreText').textContent =
+          `Πετύχατε ${correct} στις ${list.length} σωστές απαντήσεις (${pct}%).`;
+        const nextBtn = document.getElementById('nextSetBtn');
+        if (currentTab === 'set1') {
+          nextBtn.classList.remove('hidden');
+        } else {
+          nextBtn.classList.add('hidden');
+        }
+      } else {
+        completionEl.classList.add('hidden');
+      }
+    }
+
+    function renderExercises() {
+      const container = document.getElementById('exercisesContainer');
+      const list = getActiveExercises();
+      container.innerHTML = '';
+
+      list.forEach((item, idx) => {
+        const chosen = userAnswers[item.id];
+        const isAnswered = Boolean(chosen);
+        const isCorrect = chosen === item.correct;
+
+        let cardBorder = "border-slate-200";
+        if (isAnswered) {
+          cardBorder = isCorrect ? "border-emerald-300 bg-emerald-50/20" : "border-rose-300 bg-rose-50/20";
+        }
+
+        // Blank display
+        let blankHtml = `<span class="inline-block min-w-[95px] text-center px-2.5 py-0.5 mx-1 rounded-lg border-b-2 border-dashed border-sky-400 bg-sky-50/70 text-sky-700 font-bold">______</span>`;
+        if (isAnswered) {
+          if (isCorrect) {
+            blankHtml = `<span class="inline-block px-2.5 py-0.5 mx-1 rounded-lg bg-emerald-100 text-emerald-800 font-extrabold border border-emerald-300">${chosen}</span>`;
+          } else {
+            blankHtml = `<span class="inline-block px-2.5 py-0.5 mx-1 rounded-lg bg-rose-100 text-rose-800 font-bold line-through border border-rose-300">${chosen}</span>` +
+                        `<span class="inline-block px-2.5 py-0.5 mx-1 rounded-lg bg-emerald-100 text-emerald-800 font-extrabold border border-emerald-300">${item.correct}</span>`;
+          }
+        }
+
+        // Option buttons
+        const buttonsHtml = item.options.map(opt => {
+          let btnStyle = "bg-white text-slate-800 border-slate-300 hover:border-sky-500 hover:bg-sky-50";
+          if (isAnswered) {
+            if (opt === item.correct) {
+              btnStyle = "bg-emerald-600 text-white border-emerald-600 shadow-sm";
+            } else if (opt === chosen && !isCorrect) {
+              btnStyle = "bg-rose-600 text-white border-rose-600 shadow-sm";
+            } else {
+              btnStyle = "bg-slate-100 text-slate-400 border-slate-200";
+            }
+          }
+          return `
+            <button onclick="selectAnswer(${item.id}, '${opt}')"
+              class="greek-word-btn px-4 py-2 rounded-xl border-2 text-base sm:text-lg font-bold transition cursor-pointer ${btnStyle}">
+              ${opt}
+            </button>
+          `;
+        }).join('');
+
+        const card = document.createElement('div');
+        card.className = `exercise-card bg-white rounded-2xl border ${cardBorder} p-4 sm:p-5 shadow-sm transition`;
+
+        card.innerHTML = `
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="flex-1">
+              <div class="flex items-start gap-3">
+                <span class="shrink-0 inline-flex items-center justify-center w-7 h-7 rounded-lg bg-slate-100 text-slate-600 font-bold text-xs mt-0.5">
+                  ${item.id}
+                </span>
+                <div class="space-y-1.5">
+                  <p class="text-base sm:text-lg text-slate-900 leading-relaxed font-medium">
+                    ${item.before} ${blankHtml} ${item.after}
+                  </p>
+                  ${showEnglish ? `<p class="text-xs sm:text-sm text-slate-500 italic">${item.en}</p>` : ''}
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2.5 pl-10 lg:pl-0 shrink-0 no-print">
+              ${buttonsHtml}
+            </div>
+          </div>
+
+          ${isAnswered ? `
+            <div class="mt-3.5 pt-3 border-t border-slate-100 pl-10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm">
+              <div class="flex flex-wrap gap-x-5 gap-y-1 text-slate-700">
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+                  <strong>${item.noteA}</strong>
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+                  <strong>${item.noteB}</strong>
+                </span>
+              </div>
+              <span class="font-bold ${isCorrect ? 'text-emerald-600' : 'text-rose-600'}">
+                ${isCorrect ? '✓ Σωστό!' : '✗ Προσοχή στον τόνο!'}
+              </span>
+            </div>
+          ` : ''}
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    function renderGlossary() {
+      const tbody = document.getElementById('glossaryTableBody');
+      const query = (document.getElementById('glossarySearch').value || '').toLowerCase().trim();
+      const allItems = [
+        ...EXERCISES_SET_1.map(x => ({ ...x, setLabel: 'Άσκηση 1' })),
+        ...EXERCISES_SET_2.map(x => ({ ...x, setLabel: 'Άσκηση 2' }))
+      ];
+
+      const filtered = allItems.filter(item =>
+        !query ||
+        item.noteA.toLowerCase().includes(query) ||
+        item.noteB.toLowerCase().includes(query) ||
+        item.options.join(' ').toLowerCase().includes(query)
+      );
+
+      tbody.innerHTML = filtered.map(item => `
+        <tr class="hover:bg-slate-50 transition">
+          <td class="py-3 px-4 font-bold text-slate-400">${item.id}</td>
+          <td class="py-3 px-4 font-medium text-slate-800">${item.noteA}</td>
+          <td class="py-3 px-4 font-medium text-slate-800">${item.noteB}</td>
+          <td class="py-3 px-4">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold ${item.setLabel === 'Άσκηση 1' ? 'bg-sky-50 text-sky-700' : 'bg-indigo-50 text-indigo-700'}">
+              ${item.setLabel}
+            </span>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // Initialize on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderExercises();
+      updateScoreUI();
+    });
+  </script>
+</body>
+</html>
