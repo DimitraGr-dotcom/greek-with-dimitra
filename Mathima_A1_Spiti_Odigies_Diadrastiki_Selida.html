@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Greek A1 — House, Prepositions, Place Adverbs &amp; Directions (Preply)</title>
+<style>
+  :root {
+    --navy: #1E3557;
+    --teal: #2A6F6B;
+    --bg: #F3F7F6;
+    --card: #FFFFFF;
+    --text: #1F2933;
+    --muted: #5A6775;
+    --border: #CFDCE4;
+    --ok-bg: #E6F4EA;
+    --ok-border: #2E7D32;
+    --ok-text: #1B5E20;
+    --err-bg: #FDECEA;
+    --err-border: #C62828;
+    --err-text: #8E0000;
+    --accent: #E8F3F1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    padding-bottom: 50px;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--navy);
+    color: #fff;
+    padding: 14px 24px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand h1 { font-size: 1.2rem; font-weight: 700; }
+  .brand p { font-size: 0.85rem; color: #CFE0EE; }
+  .score-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255,255,255,0.12);
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .btn-reset {
+    background: #fff;
+    color: var(--navy);
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.85rem;
+  }
+  .btn-reset:hover { background: #E3EDF5; }
+  .tabs {
+    max-width: 1100px;
+    margin: 20px auto 0;
+    padding: 0 16px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    flex: 1;
+    min-width: 180px;
+    padding: 13px 18px;
+    border: 2px solid var(--border);
+    background: #fff;
+    color: var(--navy);
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-btn.active {
+    background: var(--teal);
+    color: #fff;
+    border-color: var(--teal);
+    box-shadow: 0 4px 10px rgba(42,111,107,0.25);
+  }
+  .container {
+    max-width: 1100px;
+    margin: 18px auto;
+    padding: 0 16px;
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 6px rgba(30,53,87,0.05);
+  }
+  .card-title {
+    font-size: 1.15rem;
+    color: var(--navy);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 7px;
+    border-radius: 6px;
+    background: var(--navy);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+  .badge-letter { background: var(--teal); }
+  .rule-text { font-size: 0.96rem; color: var(--text); margin-bottom: 10px; }
+  .rule-list { margin: 8px 0 10px 20px; font-size: 0.94rem; }
+  .rule-list li { margin-bottom: 5px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 0.95rem;
+  }
+  th, td {
+    padding: 9px 11px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  th { background: var(--navy); color: #fff; font-weight: 600; }
+  tr:nth-child(even) td { background: #F7FAFA; }
+  .tip-box {
+    background: #FDF6EC;
+    border-left: 4px solid #D97706;
+    padding: 11px 14px;
+    border-radius: 6px;
+    margin-top: 12px;
+    font-size: 0.93rem;
+  }
+  .reading-box {
+    background: var(--accent);
+    border-left: 5px solid var(--teal);
+    padding: 15px 18px;
+    border-radius: 8px;
+    font-size: 1.03rem;
+  }
+  .translation-box {
+    display: none;
+    background: #F8FAFC;
+    border: 1px dashed var(--teal);
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-top: 10px;
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+  .translation-box.visible { display: block; }
+  .q-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    background: #FCFEFE;
+  }
+  .q-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 1.02rem;
+    margin-bottom: 10px;
+  }
+  .q-en {
+    display: block;
+    font-weight: 400;
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 9px;
+  }
+  .opt-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 2px solid var(--border);
+    background: #fff;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.96rem;
+    text-align: left;
+    transition: 0.15s;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--teal); background: #F0F8F7; }
+  .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 700; }
+  .opt-btn.wrong { background: var(--err-bg); border-color: var(--err-border); color: var(--err-text); }
+  .feedback { margin-top: 8px; font-size: 0.9rem; font-weight: 600; min-height: 20px; }
+  .feedback.ok { color: var(--ok-text); }
+  .feedback.err { color: var(--err-text); }
+  .input-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .text-in {
+    padding: 8px 12px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.98rem;
+    min-width: 210px;
+    flex: 1;
+  }
+  .text-in.ok { border-color: var(--ok-border); background: var(--ok-bg); }
+  .text-in.err { border-color: var(--err-border); background: var(--err-bg); }
+  .btn-check {
+    background: var(--teal);
+    color: #fff;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-check:hover { background: var(--navy); }
+  .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 680px) { .match-grid { grid-template-columns: 1fr; } }
+  .match-col { display: flex; flex-direction: column; gap: 9px; }
+  .match-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    border: 2px solid var(--border);
+    border-radius: 9px;
+    background: #fff;
+    cursor: pointer;
+    font-size: 0.98rem;
+    font-weight: 600;
+    transition: 0.15s;
+  }
+  .match-box:hover:not(.matched) { border-color: var(--teal); background: #EFF7F6; }
+  .match-box.selected { border-color: #D97706; background: #FEF3C7; }
+  .match-box.matched { border-color: var(--ok-border); background: var(--ok-bg); color: var(--ok-text); cursor: default; }
+  .match-box.wrong-flash { border-color: var(--err-border); background: var(--err-bg); }
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+    margin-top: 12px;
+  }
+  .speak-card {
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 15px;
+    background: #fff;
+    cursor: pointer;
+    transition: 0.2s;
+    min-height: 135px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .speak-card:hover { border-color: var(--teal); transform: translateY(-2px); }
+  .speak-card.flipped { background: #ECF5F4; border-color: var(--teal); }
+  .speak-card.highlighted { border-color: #D97706; box-shadow: 0 0 0 3px rgba(217,119,6,0.25); }
+  .card-back { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--teal); color: var(--navy); font-size: 0.92rem; }
+  .speak-card.flipped .card-back { display: block; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>Greek A1 — Preposition «σε + article», Place Adverbs, Directions &amp; House</h1>
+    <p>Interactive screen-sharing lesson (Preply 50') — All questions, options &amp; boxes are numbered</p>
+  </div>
+  <div class="score-box">
+    <span>Score: <strong id="scoreVal">0</strong> / <strong id="totalVal">32</strong></span>
+    <button class="btn-reset" onclick="resetAll()">Reset</button>
+  </div>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('theory', this)">1. Theory &amp; Vocabulary (English)</button>
+  <button class="tab-btn" onclick="switchTab('games', this)">2. Interactive Games</button>
+  <button class="tab-btn" onclick="switchTab('exercises', this)">3. Exercises &amp; Auto-Check</button>
+</div>
+
+<div class="container">
+
+  <!-- ==================== TAB 1: THEORY IN ENGLISH ==================== -->
+  <div id="theory" class="panel active">
+
+    <div class="card">
+      <div class="card-title"><span class="badge">1</span> Preposition «σε» + Definite Article (στον, στην, στο)</div>
+      <p class="rule-text">In Greek, the preposition <strong>σε</strong> (meaning <em>in, at, to, on</em>) <strong>always merges</strong> with the accusative definite article into a single word. You never say <em>σε τον</em> or <em>σε το</em>.</p>
+      <table>
+        <tr><th>Gender</th><th>Singular</th><th>Plural</th><th>Example &amp; Translation</th></tr>
+        <tr><td><strong>Masculine</strong></td><td>σε + τον = <strong>στον / στο</strong></td><td>σε + τους = <strong>στους</strong></td><td>Πάω <strong>στον</strong> σταθμό. <em>(I am going to the station.)</em></td></tr>
+        <tr><td><strong>Feminine</strong></td><td>σε + την = <strong>στην / στη</strong></td><td>σε + τις = <strong>στις</strong></td><td>Είμαι <strong>στην</strong> κουζίνα / <strong>στη</strong> γωνία. <em>(I am in the kitchen / on the corner.)</em></td></tr>
+        <tr><td><strong>Neuter</strong></td><td>σε + το = <strong>στο</strong></td><td>σε + τα = <strong>στα</strong></td><td>Μένω <strong>στο</strong> κέντρο. <em>(I live in the center.)</em></td></tr>
+      </table>
+      <div class="tip-box">
+        <strong>Key Rules &amp; Common Mistakes:</strong>
+        <ul class="rule-list" style="margin-bottom:0;">
+          <li><strong>Final -ν rule:</strong> Keep <strong>-ν</strong> in <em>στον / στην</em> before vowels (<em>α, ε, η, ι, ο, υ, ω</em>) and the consonants <em>κ, π, τ, ξ, ψ, γκ, μπ, ντ, τσ, τζ</em> (e.g., <em>στην Αθήνα, στον κήπο, στην τράπεζα</em>). Drop it before other consonants (e.g., <em>στη γωνία, στη βεράντα</em>).</li>
+          <li><strong>Location AND Movement:</strong> Greek uses the exact same form for both "at/in" and "to": <em>Είμαι στο σπίτι</em> (I am at home) / <em>Πάω στο σπίτι</em> (I am going home).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="badge">2</span> Place Adverbs (πάνω, κάτω, δίπλα, απέναντι…)</div>
+      <p class="rule-text">When followed by a noun, Greek place adverbs pair with either <strong>σε + article</strong> (<em>στο, στην, στον</em>) or <strong>από + article</strong> (<em>από το, από την, από τον</em>).</p>
+      <table>
+        <tr><th>Adverb</th><th>Meaning</th><th>Preposition Pair</th><th>Example Sentence</th></tr>
+        <tr><td><strong>πάνω</strong></td><td>on / up / above</td><td>πάνω <strong>σε</strong> (στο/στην/στον)</td><td>Το κλειδί είναι <strong>πάνω στο</strong> τραπέζι. <em>(The key is on the table.)</em></td></tr>
+        <tr><td><strong>κάτω</strong></td><td>under / down</td><td>κάτω <strong>από</strong></td><td>Τα παπούτσια είναι <strong>κάτω από</strong> το κρεβάτι. <em>(The shoes are under the bed.)</em></td></tr>
+        <tr><td><strong>δίπλα</strong></td><td>next to / beside</td><td>δίπλα <strong>σε</strong> (στο/στην/στον)</td><td>Το φαρμακείο είναι <strong>δίπλα στην</strong> τράπεζα. <em>(The pharmacy is next to the bank.)</em></td></tr>
+        <tr><td><strong>απέναντι</strong></td><td>opposite / across</td><td>απέναντι <strong>από</strong></td><td>Το πάρκο είναι <strong>απέναντι από</strong> το σπίτι. <em>(The park is opposite the house.)</em></td></tr>
+        <tr><td><strong>μέσα</strong></td><td>inside / in</td><td>μέσα <strong>σε</strong> (στο/στην/στον)</td><td>Το γάλα είναι <strong>μέσα στο</strong> ψυγείο. <em>(The milk is inside the fridge.)</em></td></tr>
+        <tr><td><strong>έξω</strong></td><td>outside</td><td>έξω <strong>από</strong></td><td>Περιμένω <strong>έξω από</strong> το μετρό. <em>(I am waiting outside the metro.)</em></td></tr>
+        <tr><td><strong>μπροστά</strong></td><td>in front of</td><td>μπροστά <strong>από</strong></td><td>Η στάση είναι <strong>μπροστά από</strong> το σούπερ μάρκετ. <em>(The stop is in front of the supermarket.)</em></td></tr>
+        <tr><td><strong>πίσω</strong></td><td>behind</td><td>πίσω <strong>από</strong></td><td>Ο κήπος είναι <strong>πίσω από</strong> το σπίτι. <em>(The garden is behind the house.)</em></td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="badge">3</span> House, Rooms &amp; Street Directions Vocabulary</div>
+      <table>
+        <tr><th>House &amp; Rooms</th><th>English</th><th>Directions &amp; City</th><th>English</th></tr>
+        <tr><td>το σπίτι / το διαμέρισμα</td><td>house / apartment</td><td>Πηγαίνετε ευθεία.</td><td>Go straight ahead.</td></tr>
+        <tr><td>το σαλόνι</td><td>living room</td><td>Στρίψτε δεξιά / αριστερά.</td><td>Turn right / left.</td></tr>
+        <tr><td>η κουζίνα</td><td>kitchen</td><td>Περάστε απέναντι.</td><td>Cross to the other side.</td></tr>
+        <tr><td>το υπνοδωμάτιο</td><td>bedroom</td><td>στο πρώτο / δεύτερο φανάρι</td><td>at the 1st / 2nd traffic light</td></tr>
+        <tr><td>το μπάνιο</td><td>bathroom</td><td>στη γωνία</td><td>on the corner</td></tr>
+        <tr><td>το μπαλκόνι / η βεράντα</td><td>balcony / terrace</td><td>η πλατεία / ο δρόμος</td><td>square / street</td></tr>
+        <tr><td>ο καναπές / το τραπέζι</td><td>sofa / table</td><td>ο σταθμός μετρό / η στάση</td><td>metro station / bus stop</td></tr>
+        <tr><td>το κρεβάτι / η ντουλάπα</td><td>bed / wardrobe</td><td>το φαρμακείο / ο φούρνος</td><td>pharmacy / bakery</td></tr>
+        <tr><td>το γραφείο / το παράθυρο</td><td>desk / window</td><td>κοντά / μακριά</td><td>near / far</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="badge">4</span> Short Reading &amp; Translation Practice</div>
+      <p class="rule-text">Read the Greek text aloud and translate it into English. Click the button below to verify your translation.</p>
+      <div class="reading-box">
+        Η Κατερίνα μένει σε ένα άνετο διαμέρισμα στον δεύτερο όροφο, κοντά στο κέντρο της πόλης.<br>
+        Στο σαλόνι υπάρχει ένας μεγάλος καναπές, ένα τραπέζι και δίπλα στο παράθυρο είναι το γραφείο της.<br>
+        Πάνω στο γραφείο έχει τον υπολογιστή της και κάτω από το τραπέζι κοιμάται η γάτα της.<br>
+        Η κουζίνα είναι μικρή αλλά φωτεινή, και το μπαλκόνι βλέπει σε ένα ήσυχο πάρκο.<br>
+        Απέναντι από το σπίτι της υπάρχει ένας καλός φούρνος και πέντε λεπτά ευθεία είναι ο σταθμός του μετρό.
+      </div>
+      <div style="margin-top:10px;">
+        <button class="btn-check" onclick="document.getElementById('readingTrans').classList.toggle('visible')">Show / Hide English Translation</button>
+      </div>
+      <div class="translation-box" id="readingTrans">
+        Katerina lives in a comfortable apartment on the second floor, near the city center.<br>
+        In the living room there is a big sofa, a table, and next to the window is her desk.<br>
+        On the desk she has her computer, and under the table her cat is sleeping.<br>
+        The kitchen is small but bright, and the balcony overlooks a quiet park.<br>
+        Opposite her house there is a good bakery, and five minutes straight ahead is the metro station.
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 2: GAMES ==================== -->
+  <div id="games" class="panel">
+    <div class="card">
+      <div class="card-title"><span class="badge">Π1</span> Game 1: Match Up (8 points)</div>
+      <p style="margin-bottom:12px; color:var(--muted);">Screen-sharing cue: Say a number (<strong>1–8</strong>) and a Greek letter (<strong>Α–Θ</strong>), e.g., "1 with Γ".</p>
+      <div class="match-grid">
+        <div class="match-col" id="matchLeft"></div>
+        <div class="match-col" id="matchRight"></div>
+      </div>
+      <div class="feedback" id="matchFeedback"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="badge">Π2</span> Game 2: Speaking Cards (Fluency Practice)</div>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+        <span style="color:var(--muted);">Click any card (1–8) to reveal the model answer, or click "Random Card".</span>
+        <button class="btn-check" onclick="pickRandomCard()">Random Card</button>
+      </div>
+      <div class="cards-grid" id="speakingCardsGrid"></div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 3: EXERCISES ==================== -->
+  <div id="exercises" class="panel">
+    <div class="card">
+      <div class="card-title"><span class="badge">Α1</span> Exercise 1: Multiple Choice (10 questions — Options Α, Β, Γ, Δ)</div>
+      <div id="mcContainer"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="badge">Α2</span> Exercise 2: Fill in the Blank (8 boxes — στον/στην/στο &amp; Adverbs)</div>
+      <p style="margin-bottom:12px; color:var(--muted);">Type the missing Greek word (with or without accent marks) and click "Check".</p>
+      <div id="fillContainer"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="badge">Α3</span> Exercise 3: Fix the Mistake / Rewrite Correctly (6 boxes)</div>
+      <p style="margin-bottom:12px; color:var(--muted);">Each sentence has ONE grammar mistake (preposition or adverb). Rewrite the full sentence correctly.</p>
+      <div id="fixContainer"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const GREEK_LETTERS = ['Α', 'Β', 'Γ', 'Δ', 'Ε', 'Ζ', 'Η', 'Θ'];
+let score = 0;
+const scoredKeys = new Set();
+
+function addPoint(key) {
+  if (!scoredKeys.has(key)) {
+    scoredKeys.add(key);
+    score++;
+    document.getElementById('scoreVal').textContent = score;
+  }
+}
+
+function normalizeGreek(str) {
+  return str.trim().toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[.,;?!]/g, '')
+    .replace(/\s+/g, ' ');
+}
+
+function switchTab(tabId, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ==================== GAME 1: MATCH UP (8 items) ====================
+const matchPairs = [
+  { id: 1, left: "το υπνοδωμάτιο", right: "bedroom" },
+  { id: 2, left: "απέναντι από", right: "opposite" },
+  { id: 3, left: "στρίψτε αριστερά", right: "turn left" },
+  { id: 4, left: "η ντουλάπα", right: "wardrobe / closet" },
+  { id: 5, left: "το φανάρι", right: "traffic light" },
+  { id: 6, left: "κάτω από", right: "under" },
+  { id: 7, left: "ο φούρνος", right: "bakery" },
+  { id: 8, left: "πηγαίνετε ευθεία", right: "go straight ahead" }
+];
+const matchRightOrder = [4, 1, 7, 2, 8, 5, 3, 6];
+let selectedLeft = null;
+
+function renderMatch() {
+  const leftDiv = document.getElementById('matchLeft');
+  const rightDiv = document.getElementById('matchRight');
+  leftDiv.innerHTML = '';
+  rightDiv.innerHTML = '';
+  matchPairs.forEach((p, idx) => {
+    const b = document.createElement('button');
+    b.className = 'match-box';
+    b.id = 'ml-' + p.id;
+    b.innerHTML = `<span class="badge">${idx + 1}</span> <span>${p.left}</span>`;
+    b.onclick = () => selectMatchLeft(p.id, b);
+    leftDiv.appendChild(b);
+  });
+  matchRightOrder.forEach((pid, idx) => {
+    const p = matchPairs.find(x => x.id === pid);
+    const b = document.createElement('button');
+    b.className = 'match-box';
+    b.id = 'mr-' + p.id;
+    b.innerHTML = `<span class="badge badge-letter">${GREEK_LETTERS[idx]}</span> <span>${p.right}</span>`;
+    b.onclick = () => selectMatchRight(p.id, b);
+    rightDiv.appendChild(b);
+  });
+}
+
+function selectMatchLeft(id, el) {
+  if (el.classList.contains('matched')) return;
+  document.querySelectorAll('#matchLeft .match-box').forEach(x => x.classList.remove('selected'));
+  selectedLeft = id;
+  el.classList.add('selected');
+}
+
+function selectMatchRight(id, el) {
+  if (el.classList.contains('matched') || selectedLeft === null) return;
+  const leftEl = document.getElementById('ml-' + selectedLeft);
+  const fb = document.getElementById('matchFeedback');
+  if (selectedLeft === id) {
+    leftEl.classList.remove('selected');
+    leftEl.classList.add('matched');
+    el.classList.add('matched');
+    addPoint('match-' + id);
+    fb.className = 'feedback ok';
+    fb.textContent = 'Μπράβο! Correct match!';
+    selectedLeft = null;
+  } else {
+    el.classList.add('wrong-flash');
+    fb.className = 'feedback err';
+    fb.textContent = 'Try again! Those two do not match.';
+    setTimeout(() => el.classList.remove('wrong-flash'), 500);
+  }
+}
+
+// ==================== GAME 2: SPEAKING CARDS (8 cards) ====================
+const speakingCards = [
+  { front: "Μένεις σε σπίτι ή σε διαμέρισμα; Πόσα δωμάτια έχει;", en: "Do you live in a house or apartment? How many rooms?", model: "Μένω σε διαμέρισμα στον δεύτερο όροφο. Έχει σαλόνι, κουζίνα, μπάνιο και δύο υπνοδωμάτια." },
+  { front: "Τι υπάρχει πάνω στο γραφείο ή στο τραπέζι σου τώρα;", en: "What is on your desk or table right now?", model: "Πάνω στο γραφείο μου υπάρχει ένας υπολογιστής, ένα σημειωματάριο και ένα ποτήρι νερό." },
+  { front: "Τι υπάρχει δίπλα και απέναντι από το σπίτι σου;", en: "What is next to and opposite your house?", model: "Δίπλα στο σπίτι μου υπάρχει ένας φούρνος και απέναντι από το σπίτι μου υπάρχει ένα πάρκο." },
+  { front: "Πώς πάω στον σταθμό του μετρό; Δώσε 3 οδηγίες!", en: "How do I get to the metro station? Give 3 directions!", model: "Πηγαίνετε ευθεία, στο πρώτο φανάρι στρίψτε δεξιά και περάστε απέναντι." },
+  { front: "Ποιο είναι το αγαπημένο σου δωμάτιο στο σπίτι και γιατί;", en: "Which is your favorite room at home and why?", model: "Το αγαπημένο μου δωμάτιο είναι το σαλόνι γιατί είναι μεγάλο και φωτεινό." },
+  { front: "Πού είναι τα κλειδιά, το κινητό και τα παπούτσια σου;", en: "Where are your keys, phone, and shoes?", model: "Τα κλειδιά είναι πάνω στο τραπέζι, το κινητό δίπλα μου και τα παπούτσια κάτω από την καρέκλα." },
+  { front: "Ρώτα έναν περαστικό πού είναι το φαρμακείο και αν είναι κοντά.", en: "Ask a passerby where the pharmacy is and if it's near.", model: "Συγγνώμη, πού είναι το φαρμακείο; Είναι κοντά με τα πόδια;" },
+  { front: "Πού πας συνήθως το πρωί (στον φούρνο, στο γραφείο, στο πάρκο);", en: "Where do you usually go in the morning?", model: "Το πρωί πάω στον φούρνο και μετά στο γραφείο." }
+];
+
+function renderSpeakingCards() {
+  const grid = document.getElementById('speakingCardsGrid');
+  grid.innerHTML = '';
+  speakingCards.forEach((c, idx) => {
+    const div = document.createElement('div');
+    div.className = 'speak-card';
+    div.id = 'sc-' + idx;
+    div.innerHTML = `
+      <div>
+        <div style="display:flex; gap:8px; align-items:center; margin-bottom:8px;">
+          <span class="badge">${idx + 1}</span>
+          <strong style="color:var(--navy);">Card ${idx + 1}</strong>
+        </div>
+        <div style="font-weight:600;">${c.front}</div>
+        <div class="q-en">${c.en}</div>
+      </div>
+      <div class="card-back"><strong>Model Answer:</strong> ${c.model}</div>
+    `;
+    div.onclick = () => div.classList.toggle('flipped');
+    grid.appendChild(div);
+  });
+}
+
+function pickRandomCard() {
+  document.querySelectorAll('.speak-card').forEach(c => c.classList.remove('highlighted'));
+  const r = Math.floor(Math.random() * speakingCards.length);
+  const el = document.getElementById('sc-' + r);
+  el.classList.add('highlighted');
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+// ==================== EXERCISE 1: MULTIPLE CHOICE (10 items) ====================
+const mcData = [
+  { q: "«Η Ελένη μαγειρεύει _______ κουζίνα.»", en: "Eleni is cooking in the kitchen.", opts: ["στον", "στην", "στο", "στα"], ans: 1, exp: "«η κουζίνα» is feminine before κ → στην κουζίνα." },
+  { q: "«Πάω _______ σταθμό του μετρό.»", en: "I am going to the metro station.", opts: ["στον", "στην", "στο", "στις"], ans: 0, exp: "«ο σταθμός» is masculine → στον σταθμό." },
+  { q: "«Το βιβλίο είναι _______ στο τραπέζι.»", en: "The book is ON the table.", opts: ["κάτω", "πάνω", "απέναντι", "πίσω"], ans: 1, exp: "«πάνω στο» means 'on the'." },
+  { q: "«Η γάτα κοιμάται _______ από το κρεβάτι.»", en: "The cat is sleeping UNDER the bed.", opts: ["πάνω", "δίπλα", "κάτω", "μέσα"], ans: 2, exp: "«κάτω από» means 'under'." },
+  { q: "Ποια φράση είναι σωστή;", en: "Which phrase is grammatically correct?", opts: ["απέναντι στο πάρκο", "απέναντι από το πάρκο", "απέναντι το πάρκο", "απέναντι σε το πάρκο"], ans: 1, exp: "«απέναντι» always takes «από»." },
+  { q: "«Το φαρμακείο είναι _______ στη γωνία, _______ από την πλατεία.»", en: "The pharmacy is on the corner, opposite the square.", opts: ["ακριβώς / απέναντι", "κάτω / δίπλα", "μέσα / πάνω", "πίσω / ευθεία"], ans: 0, exp: "«στη γωνία» + «απέναντι από την πλατεία»." },
+  { q: "«Στο πρώτο φανάρι στρίψτε _______.»", en: "At the first traffic light turn RIGHT.", opts: ["ευθεία", "αριστερά", "δεξιά", "μακριά"], ans: 2, exp: "«δεξιά» = right." },
+  { q: "«Τα ρούχα είναι _______ στην ντουλάπα.»", en: "The clothes are INSIDE the wardrobe.", opts: ["έξω", "μέσα", "κάτω", "απέναντι"], ans: 1, exp: "«μέσα σε» = inside." },
+  { q: "«Μένω _______ δεύτερο όροφο.»", en: "I live on the second floor.", opts: ["στην", "στο", "στον", "στις"], ans: 2, exp: "«ο όροφος» is masculine → στον δεύτερο όροφο." },
+  { q: "«Τα κλειδιά είναι _______ δωμάτια.» (neuter plural)", en: "The keys are in the rooms.", opts: ["στους", "στις", "στα", "στο"], ans: 2, exp: "Neuter plural «τα δωμάτια» → στα δωμάτια." }
+];
+
+function renderMC() {
+  const cont = document.getElementById('mcContainer');
+  cont.innerHTML = '';
+  mcData.forEach((item, idx) => {
+    const div = document.createElement('div');
+    div.className = 'q-item';
+    div.innerHTML = `
+      <div class="q-head">
+        <span class="badge">${idx + 1}</span>
+        <div>${item.q}<span class="q-en">${item.en}</span></div>
+      </div>
+      <div class="options-grid" id="mc-opts-${idx}"></div>
+      <div class="feedback" id="mc-fb-${idx}"></div>
+    `;
+    cont.appendChild(div);
+    const grid = div.querySelector(`#mc-opts-${idx}`);
+    item.opts.forEach((opt, oIdx) => {
+      const btn = document.createElement('button');
+      btn.className = 'opt-btn';
+      btn.innerHTML = `<span class="badge badge-letter">${GREEK_LETTERS[oIdx]}</span> <span>${opt}</span>`;
+      btn.onclick = () => checkMC(idx, oIdx, btn);
+      grid.appendChild(btn);
+    });
+  });
+}
+
+function checkMC(qIdx, oIdx, btn) {
+  const item = mcData[qIdx];
+  const fb = document.getElementById('mc-fb-' + qIdx);
+  const allBtns = document.querySelectorAll(`#mc-opts-${qIdx} .opt-btn`);
+  allBtns.forEach(b => b.disabled = true);
+  if (oIdx === item.ans) {
+    btn.classList.add('correct');
+    fb.className = 'feedback ok';
+    fb.textContent = 'Correct! ' + item.exp;
+    addPoint('mc-' + qIdx);
+  } else {
+    btn.classList.add('wrong');
+    allBtns[item.ans].classList.add('correct');
+    fb.className = 'feedback err';
+    fb.textContent = `Not quite. Correct answer: ${GREEK_LETTERS[item.ans]} (${item.opts[item.ans]}). ${item.exp}`;
+  }
+}
+
+// ==================== EXERCISE 2: FILL IN THE BLANK (8 items) ====================
+const fillData = [
+  { pre: "Ο καναπές είναι _______ σαλόνι.", en: "The sofa is in the living room (σε + το).", ans: ["στο"] },
+  { pre: "Η τράπεζα είναι _______ γωνία.", en: "The bank is on the corner (σε + τη).", ans: ["στη", "στην"] },
+  { pre: "Ο φούρνος είναι _______ στο φαρμακείο.", en: "The bakery is NEXT TO the pharmacy.", ans: ["διπλα"] },
+  { pre: "Το πάρκο είναι _______ από το σπίτι μου.", en: "The park is OPPOSITE my house.", ans: ["απεναντι"] },
+  { pre: "Πηγαίνετε _______ και μετά στρίψτε αριστερά.", en: "Go STRAIGHT and then turn left.", ans: ["ευθεια"] },
+  { pre: "Περιμένω _______ από το μετρό.", en: "I am waiting OUTSIDE the metro.", ans: ["εξω"] },
+  { pre: "Το γάλα είναι μέσα _______ ψυγείο.", en: "The milk is inside the fridge (σε + το).", ans: ["στο"] },
+  { pre: "Πάω _______ κήπο για να διαβάσω.", en: "I am going to the garden (σε + τον).", ans: ["στον"] }
+];
+
+function renderFill() {
+  const cont = document.getElementById('fillContainer');
+  cont.innerHTML = '';
+  fillData.forEach((item, idx) => {
+    const div = document.createElement('div');
+    div.className = 'q-item';
+    div.innerHTML = `
+      <div class="q-head">
+        <span class="badge">${idx + 1}</span>
+        <div>${item.pre}<span class="q-en">${item.en}</span></div>
+      </div>
+      <div class="input-row">
+        <input class="text-in" id="fill-in-${idx}" type="text" placeholder="Box ${idx + 1}: type the missing word...">
+        <button class="btn-check" onclick="checkFill(${idx})">Check</button>
+      </div>
+      <div class="feedback" id="fill-fb-${idx}"></div>
+    `;
+    cont.appendChild(div);
+  });
+}
+
+function checkFill(idx) {
+  const inp = document.getElementById('fill-in-' + idx);
+  const fb = document.getElementById('fill-fb-' + idx);
+  const val = normalizeGreek(inp.value);
+  const item = fillData[idx];
+  if (item.ans.includes(val)) {
+    inp.classList.remove('err'); inp.classList.add('ok');
+    fb.className = 'feedback ok';
+    fb.textContent = 'Μπράβο! Correct answer!';
+    addPoint('fill-' + idx);
+  } else {
+    inp.classList.remove('ok'); inp.classList.add('err');
+    fb.className = 'feedback err';
+    fb.textContent = 'Try again! (Correct answer: ' + item.ans[0] + ')';
+  }
+}
+
+// ==================== EXERCISE 3: FIX THE MISTAKE (6 items) ====================
+const fixData = [
+  { wrong: "Είμαι σε το μπάνιο.", en: "Hint: Combine «σε + το».", ans: ["ειμαι στο μπανιο"] },
+  { wrong: "Το πάρκο είναι απέναντι στο σπίτι.", en: "Hint: «απέναντι» takes «από».", ans: ["το παρκο ειναι απεναντι απο το σπιτι"] },
+  { wrong: "Τα παπούτσια είναι κάτω στο κρεβάτι.", en: "Hint: «κάτω» takes «από».", ans: ["τα παπουτσια ειναι κατω απο το κρεβατι"] },
+  { wrong: "Πάω στην φούρνο.", en: "Hint: «ο φούρνος» is masculine.", ans: ["παω στον φουρνο", "παω στο φουρνο"] },
+  { wrong: "Το γραφείο είναι δίπλα από το παράθυρο.", en: "Hint: «δίπλα» takes «σε» (στο).", ans: ["το γραφειο ειναι διπλα στο παραθυρο"] },
+  { wrong: "Η Μαρία μένει σε την Αθήνα.", en: "Hint: Combine «σε + την».", ans: ["η μαρια μενει στην αθηνα"] }
+];
+
+function renderFix() {
+  const cont = document.getElementById('fixContainer');
+  cont.innerHTML = '';
+  fixData.forEach((item, idx) => {
+    const div = document.createElement('div');
+    div.className = 'q-item';
+    div.innerHTML = `
+      <div class="q-head">
+        <span class="badge">${idx + 1}</span>
+        <div><span style="color:var(--err-text); text-decoration:line-through;">${item.wrong}</span><span class="q-en">${item.en}</span></div>
+      </div>
+      <div class="input-row">
+        <input class="text-in" id="fix-in-${idx}" type="text" placeholder="Box ${idx + 1}: write the corrected sentence...">
+        <button class="btn-check" onclick="checkFix(${idx})">Check</button>
+      </div>
+      <div class="feedback" id="fix-fb-${idx}"></div>
+    `;
+    cont.appendChild(div);
+  });
+}
+
+function checkFix(idx) {
+  const inp = document.getElementById('fix-in-' + idx);
+  const fb = document.getElementById('fix-fb-' + idx);
+  const val = normalizeGreek(inp.value);
+  const item = fixData[idx];
+  if (item.ans.includes(val)) {
+    inp.classList.remove('err'); inp.classList.add('ok');
+    fb.className = 'feedback ok';
+    fb.textContent = 'Excellent! Spot-on correction!';
+    addPoint('fix-' + idx);
+  } else {
+    inp.classList.remove('ok'); inp.classList.add('err');
+    fb.className = 'feedback err';
+    fb.textContent = 'Not quite. Model answer: ' + item.ans[0];
+  }
+}
+
+function resetAll() {
+  score = 0;
+  scoredKeys.clear();
+  selectedLeft = null;
+  document.getElementById('scoreVal').textContent = '0';
+  document.getElementById('matchFeedback').textContent = '';
+  renderMatch();
+  renderSpeakingCards();
+  renderMC();
+  renderFill();
+  renderFix();
+}
+
+document.getElementById('totalVal').textContent = matchPairs.length + mcData.length + fillData.length + fixData.length;
+resetAll();
+</script>
+</body>
+</html>
