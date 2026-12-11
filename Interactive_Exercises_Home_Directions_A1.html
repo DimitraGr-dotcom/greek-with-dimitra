@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Greek A1 Interactive Practice – Home & Directions</title>
+<style>
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f2f5f9;color:#202a35;margin:0;padding:18px;line-height:1.5}main{max-width:980px;margin:auto}h1,h2{color:#17466d}.panel{background:#fff;border:1px solid #dce4ec;border-radius:13px;padding:18px;margin:16px 0}.q{padding:13px 4px;border-bottom:1px solid #e9edf2}.opts label{display:block;padding:5px 8px;cursor:pointer}.opts input{margin-right:8px}button{background:#174d7a;color:white;border:0;border-radius:8px;padding:11px 16px;cursor:pointer;margin:8px 5px 4px 0}button.secondary{background:#667789}.feedback{font-weight:bold;margin-left:8px}.correct{color:#137a43}.wrong{color:#b42318}#score{font-size:20px;font-weight:bold;background:#e8f2fb;padding:12px;border-radius:9px}input[type=text]{padding:9px;border:1px solid #bac7d5;border-radius:7px;max-width:100%;width:260px}.tag{color:#5d6e7e;font-size:13px}.letter{font-weight:bold;margin-right:5px}
+</style></head><body><main>
+<h1>Greek A1 – At Home and Around the Neighbourhood</h1>
+<p>Interactive practice · English instructions · Instant feedback · 30 scored questions</p>
+<div class="panel"><h2>How to use this page</h2><p>Choose an answer or type a word. Select <b>Check all answers</b> to see corrections and your score. All questions and answer options are numbered for screen sharing.</p><div id="score">Score: 0 / 30</div></div>
+<div class="panel"><h2>Part A – Choose the correct answer</h2><div id="mc"></div></div>
+<div class="panel"><h2>Part B – Complete the sentence</h2><p class="tag">Type the missing Greek word or expression.</p><div id="fill"></div></div>
+<div class="panel"><h2>Part C – Choose the correct location or direction</h2><div id="loc"></div></div>
+<div class="panel"><h2>Part D – Speaking challenge (not included in automatic score)</h2><ol id="oral"></ol><p class="tag">The teacher checks spoken answers for accuracy, vocabulary and fluency.</p></div>
+<button onclick="checkAll()">Check all answers</button><button class="secondary" onclick="resetAll()">Reset</button>
+</main><script>
+const mc=[
+["σε + τον κήπο = ?","στον κήπο",["στον κήπο","στην κήπο","στο κήπο","σε τον κήπο"]],
+["σε + την κουζίνα = ?","στην κουζίνα",["στον κουζίνα","στο κουζίνα","στην κουζίνα","σε την κουζίνα"]],
+["σε + το μπάνιο = ?","στο μπάνιο",["στο μπάνιο","στην μπάνιο","στον μπάνιο","σε το μπάνιο"]],
+["Which means 'next to'?","δίπλα σε",["απέναντι από","δίπλα σε","κάτω από","μακριά από"]],
+["Which means 'opposite'?","απέναντι από",["πάνω από","μέσα σε","απέναντι από","μπροστά από"]],
+["Which means 'under'?","κάτω από",["κάτω από","πάνω από","δίπλα σε","έξω από"]],
+["Which instruction means 'Turn left'?","Στρίψε αριστερά.",["Στρίψε δεξιά.","Πήγαινε ευθεία.","Στρίψε αριστερά.","Πέρασε απέναντι."]],
+["Which instruction means 'Go straight'?","Πήγαινε ευθεία.",["Στρίψε αριστερά.","Πήγαινε ευθεία.","Σταμάτα εδώ.","Γύρνα πίσω."]],
+["Where do you usually cook?","Στην κουζίνα.",["Στο μπάνιο.","Στην κουζίνα.","Στο υπνοδωμάτιο.","Στον διάδρομο."]],
+["Where do you usually sleep?","Στο υπνοδωμάτιο.",["Στο σαλόνι.","Στην είσοδο.","Στο υπνοδωμάτιο.","Στην κουζίνα."]]
+];
+const fill=[
+["Το βιβλίο είναι ___ στο τραπέζι. (above)","πάνω"],
+["Η γάτα είναι ___ από το κρεβάτι. (under)","κάτω"],
+["Το πάρκο είναι ___ από το σχολείο. (opposite)","απέναντι"],
+["Το φαρμακείο είναι ___ στην τράπεζα. (next to)","δίπλα"],
+["Μένω ___ δεύτερο όροφο. (masculine: on the)","στον"],
+["Η τσάντα είναι ___ ντουλάπα. (feminine: in the)","στην"],
+["Το αυτοκίνητο είναι ___ γκαράζ. (neuter: in the)","στο"],
+["Στο φανάρι, στρίψε ___. (right)","δεξιά"],
+["Στην επόμενη οδό, στρίψε ___. (left)","αριστερά"],
+["Για να πας στο μουσείο, πήγαινε ___. (straight)","ευθεία"]
+];
+const loc=[
+["The pharmacy is across from the bank.","Το φαρμακείο είναι απέναντι από την τράπεζα.",["Το φαρμακείο είναι μέσα στην τράπεζα.","Το φαρμακείο είναι απέναντι από την τράπεζα.","Το φαρμακείο είναι κάτω από την τράπεζα.","Το φαρμακείο είναι μακριά από την τράπεζα."]],
+["The cat is under the table.","Η γάτα είναι κάτω από το τραπέζι.",["Η γάτα είναι πάνω από το τραπέζι.","Η γάτα είναι δίπλα στο τραπέζι.","Η γάτα είναι κάτω από το τραπέζι.","Η γάτα είναι απέναντι από το τραπέζι."]],
+["The living room is next to the kitchen.","Το σαλόνι είναι δίπλα στην κουζίνα.",["Το σαλόνι είναι δίπλα στην κουζίνα.","Το σαλόνι είναι πάνω από την κουζίνα.","Το σαλόνι είναι απέναντι στην κουζίνα.","Το σαλόνι είναι κάτω στην κουζίνα."]],
+["Excuse me, how do I get to the station?","Συγγνώμη, πώς πάω στον σταθμό;",["Συγγνώμη, πού μένεις στον σταθμό;","Συγγνώμη, πώς πάω στον σταθμό;","Συγγνώμη, τι είναι ο σταθμός;","Συγγνώμη, πότε είναι ο σταθμός;"]],
+["The house is near the park.","Το σπίτι είναι κοντά στο πάρκο.",["Το σπίτι είναι μακριά στο πάρκο.","Το σπίτι είναι κοντά στο πάρκο.","Το σπίτι είναι κάτω από το πάρκο.","Το σπίτι είναι απέναντι στο πάρκο."]],
+["The car is in the garage.","Το αυτοκίνητο είναι στο γκαράζ.",["Το αυτοκίνητο είναι στην γκαράζ.","Το αυτοκίνητο είναι στον γκαράζ.","Το αυτοκίνητο είναι στο γκαράζ.","Το αυτοκίνητο είναι σε το γκαράζ."]],
+["The bus stop is on your right.","Η στάση είναι στα δεξιά σου.",["Η στάση είναι στα αριστερά σου.","Η στάση είναι στα δεξιά σου.","Η στάση είναι πίσω σου.","Η στάση είναι πάνω σου."]],
+["The garden is behind the house.","Ο κήπος είναι πίσω από το σπίτι.",["Ο κήπος είναι μπροστά από το σπίτι.","Ο κήπος είναι δίπλα στο σπίτι.","Ο κήπος είναι πίσω από το σπίτι.","Ο κήπος είναι μέσα στο σπίτι."]],
+["Cross the street.","Πέρασε απέναντι.",["Πήγαινε ευθεία.","Πέρασε απέναντι.","Στρίψε δεξιά.","Σταμάτα στο φανάρι."]],
+["The bathroom is at the end of the hallway.","Το μπάνιο είναι στο τέλος του διαδρόμου.",["Το μπάνιο είναι στην αρχή του δρόμου.","Το μπάνιο είναι στο τέλος του διαδρόμου.","Το μπάνιο είναι απέναντι από την πόλη.","Το μπάνιο είναι κάτω από τον διάδρομο."]]
+];
+const oral=["Describe your home using at least four room names.","Say where three objects are in your room.","Use στον, στην and στο in three different sentences.","Give directions from your home to a nearby shop.","Ask a stranger politely how to get to the bus stop.","Describe what is opposite, next to and behind your home."];
+function render(){
+document.getElementById('mc').innerHTML=mc.map((q,i)=>`<div class="q"><b>${i+1}. ${q[0]}</b><div class="opts">${q[2].map((o,j)=>`<label><input type="radio" name="m${i}" value="${o}"><span class="letter">${"ΑΒΓΔ"[j]}.</span>${o}</label>`).join("")}</div><span id="fm${i}" class="feedback"></span></div>`).join("");
+document.getElementById('fill').innerHTML=fill.map((q,i)=>`<div class="q"><b>${i+11}. ${q[0]}</b><br><input type="text" id="f${i}" placeholder="Type your answer"><span id="ff${i}" class="feedback"></span></div>`).join("");
+document.getElementById('loc').innerHTML=loc.map((q,i)=>`<div class="q"><b>${i+21}. ${q[0]}</b><div class="opts">${q[2].map((o,j)=>`<label><input type="radio" name="l${i}" value="${o}"><span class="letter">${"ΑΒΓΔ"[j]}.</span>${o}</label>`).join("")}</div><span id="fl${i}" class="feedback"></span></div>`).join("");
+document.getElementById('oral').innerHTML=oral.map(x=>`<li>${x}</li>`).join("");
+}
+function norm(s){return (s||"").trim().toLocaleLowerCase("el").replace(/[.!;?]/g,"").replace(/\s+/g," ")}
+function checkAll(){let score=0,total=30;
+mc.forEach((q,i)=>{let v=document.querySelector(`input[name=m${i}]:checked`);let ok=v&&v.value===q[1];let el=document.getElementById(`fm${i}`);el.textContent=ok?"✓ Correct":"✗ Correct answer: "+q[1];el.className="feedback "+(ok?"correct":"wrong");if(ok)score++;});
+fill.forEach((q,i)=>{let ok=norm(document.getElementById(`f${i}`).value)===norm(q[1]);let el=document.getElementById(`ff${i}`);el.textContent=ok?"✓ Correct":"✗ Correct answer: "+q[1];el.className="feedback "+(ok?"correct":"wrong");if(ok)score++;});
+loc.forEach((q,i)=>{let v=document.querySelector(`input[name=l${i}]:checked`);let ok=v&&v.value===q[1];let el=document.getElementById(`fl${i}`);el.textContent=ok?"✓ Correct":"✗ Correct answer: "+q[1];el.className="feedback "+(ok?"correct":"wrong");if(ok)score++;});
+document.getElementById('score').textContent=`Score: ${score} / ${total} (${Math.round(score/total*100)}%)`;
+}
+function resetAll(){document.querySelectorAll('input').forEach(x=>{if(x.type==="radio")x.checked=false;else x.value=""});document.querySelectorAll('.feedback').forEach(x=>x.textContent="");document.getElementById('score').textContent="Score: 0 / 30";}
+render();
+</script></body></html>
