@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="el"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enzo – Μαθαίνω να διαβάζω ελληνικά</title>
+<style>
+:root{--navy:#203451;--blue:#4776a8;--pale:#eaf3ff;--gold:#ffd66b;--green:#dff5e7;--ink:#243247}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#edf5ff,#fff8e9);font-family:Arial,sans-serif;color:var(--ink)}
+header{background:var(--navy);color:white;text-align:center;padding:22px 14px}header h1{margin:0 0 8px;font-size:clamp(23px,4vw,34px)}header p{margin:0}
+.wrap{max-width:1050px;margin:auto;padding:16px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.tab{background:#fff;color:var(--navy);border:2px solid #d5e2f1}.tab.active{background:var(--gold);border-color:#e2b94f}
+.view{display:none;background:white;border-radius:20px;padding:20px;box-shadow:0 7px 22px #24324718;margin:12px 0}.view.active{display:block}
+h2{color:var(--navy);margin-top:0}.theorygrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.letter{background:var(--pale);border-radius:16px;text-align:center;padding:14px}.letter strong{display:block;font-size:40px}.letter span{font-size:15px}
+.rule{background:#fff5d8;border-left:5px solid var(--gold);padding:12px 15px;border-radius:10px;margin:10px 0;line-height:1.5}
+.lessonlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}.lessonbtn{background:var(--blue);color:white;border:0;border-radius:12px;padding:12px;font-weight:bold}
+.lessonbtn.active{background:var(--gold);color:var(--navy)}
+.exercise{background:#f8fbff;border:2px solid #dce8f5;border-radius:17px;padding:16px;margin:14px 0}
+.prompt{text-align:center;font-size:19px;background:var(--pale);padding:12px;border-radius:12px}
+.target{font-size:clamp(36px,7vw,58px);font-weight:bold;text-align:center;margin:15px}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.opt{background:white;border:2px solid #cbd9e8;border-radius:13px;min-height:66px;font-size:24px;font-weight:bold;display:flex;align-items:center;gap:10px;text-align:left;padding:10px;cursor:pointer}
+.opt:hover{background:#fff5d8}.num{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;border-radius:50%;background:var(--navy);color:white;font-size:18px}
+.feedback{text-align:center;min-height:28px;font-size:18px;font-weight:bold;margin:10px}.small{color:#65758a;font-size:14px}.tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px}.btn{background:var(--navy);color:white;border:0;border-radius:12px;padding:10px 14px;font-size:16px;cursor:pointer}
+.progress{height:9px;background:#e6edf5;border-radius:20px;overflow:hidden;margin:12px 0}.bar{height:100%;width:0;background:#63b782}
+footer{text-align:center;color:#63748a;padding:20px}
+@media(max-width:560px){.options{grid-template-columns:1fr}.view{padding:14px}}
+</style></head>
+<body>
+<header><h1>📚 Enzo – Μαθαίνω να διαβάζω ελληνικά</h1><p>Από τα γράμματα στις συλλαβές και από τις συλλαβές στις λέξεις!</p></header>
+<main class="wrap">
+<div class="tabs"><button class="tab active" onclick="showView('theory',this)">📖 Θεωρία</button><button class="tab" onclick="showView('practice',this)">🎮 Ασκήσεις</button></div>
+<section id="theory" class="view active">
+<h2>1. Γνωρίζω τα γράμματα</h2>
+<p>Ξεκινάμε με τα γράμματα που έχει ήδη γνωρίσει ο Enzo και προσθέτουμε λίγα καινούρια κάθε φορά.</p>
+<div class="theorygrid" id="letters"></div>
+<div class="rule"><b>Θυμάμαι:</b> Κάθε γράμμα έχει όνομα και ήχο. Για να διαβάσω, προσπαθώ να ενώσω τους ήχους: Β + Α = ΒΑ.</div>
+<h2>2. Πώς διαβάζω τις συλλαβές;</h2>
+<div class="rule"><b>Βήμα 1:</b> Κοιτάζω το πρώτο γράμμα και λέω τον ήχο του.</div>
+<div class="rule"><b>Βήμα 2:</b> Κοιτάζω το δεύτερο γράμμα και λέω τον ήχο του.</div>
+<div class="rule"><b>Βήμα 3:</b> Ενώνω τους ήχους χωρίς μεγάλη παύση: Β…Α → ΒΑ.</div>
+<div class="theorygrid">
+<div class="letter"><strong>ΒΑ</strong><span>β + α</span></div><div class="letter"><strong>ΓΑ</strong><span>γ + α</span></div><div class="letter"><strong>ΔΑ</strong><span>δ + α</span></div><div class="letter"><strong>ΜΑ</strong><span>μ + α</span></div>
+</div>
+<h2>3. Κεφαλαία και πεζά</h2>
+<div class="theorygrid" id="pairs"></div>
+<div class="rule"><b>Σημαντικό:</b> Δεν βιαζόμαστε. Ο Enzo πρώτα αναγνωρίζει, μετά ενώνει συλλαβές και στη συνέχεια διαβάζει μικρές λέξεις. Αν δυσκολεύεται, επιστρέφουμε στο γράμμα και στον ήχο.</div>
+<h2>4. Η σειρά των 10 μικρών μαθημάτων</h2>
+<div class="lessonlist" id="lessonplan"></div>
+<p class="small">Προτεινόμενη χρήση: 5–8 λεπτά θεωρία και 10–15 λεπτά εξάσκηση κάθε φορά. Δεν χρειάζεται να ολοκληρωθούν όλες οι ενότητες σε ένα μάθημα.</p>
+</section>
+<section id="practice" class="view">
+<h2>🎯 10 ενότητες × 10 ερωτήσεις</h2>
+<p>Ο Enzo απαντά προφορικά λέγοντας τον αριθμό 1, 2, 3 ή 4. Εσύ χειρίζεσαι την οθόνη.</p>
+<div class="lessonlist" id="lessonbuttons"></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div id="exercisearea"></div>
+</section>
+</main><footer>Μπράβο, Enzo! Κάθε γράμμα είναι ένα μικρό βήμα προς την ανάγνωση. ⭐</footer>
+<script>
+const alphabet=[
+["Α","α","άλφα","a"],["Β","β","βήτα","v"],["Γ","γ","γάμμα","gh"],["Δ","δ","δέλτα","th"],["Μ","μ","μι","m"],["Π","π","πι","p"],["Τ","τ","ταυ","t"],["Κ","κ","κάππα","k"],["Λ","λ","λάμδα","l"],["Ν","ν","νι","n"],["Ρ","ρ","ρο","r"],["Σ","σ","σίγμα","s"],["Ε","ε","έψιλον","e"],["Ι","ι","ιώτα","i"],["Ο","ο","όμικρον","o"]
+];
+const lessons=[
+{title:"1. Α, Β, Γ, Δ",theory:"Θυμάμαι τα πρώτα τέσσερα γράμματα και τον ήχο τους.",items:[
+["sy","ΒΑ",["ΒΑ","ΔΑ","ΓΑ","ΜΑ"],0],["sy","ΓΑ",["ΔΑ","ΓΑ","ΒΑ","ΠΑ"],1],["sy","ΔΑ",["ΒΑ","ΓΑ","ΔΑ","ΤΑ"],2],["sy","ΑΒ",["ΑΒ","ΑΔ","ΑΓ","ΒΑ"],0],["sy","ΑΓ",["ΑΔ","ΑΒ","ΑΓ","ΓΑ"],2],
+["word","γάτα",["γάτα","βάρκα","δώρο","μήλο"],0],["word","δώρο",["γάλα","δώρο","παπί","νερό"],1],["word","βάρκα",["γάτα","δέντρο","βάρκα","μήλο"],2],["word","γάλα",["δώρο","βουνό","γάλα","παπί"],2],["word","άλογο",["άλογο","γάτα","βιβλίο","δέντρο"],0]]},
+{title:"2. Προσθέτω Μ, Π",theory:"Μαθαίνω τους ήχους μ και π. Ενώνω με το α.",items:[
+["sy","ΜΑ",["ΜΑ","ΠΑ","ΒΑ","ΓΑ"],0],["sy","ΠΑ",["ΤΑ","ΜΑ","ΠΑ","ΔΑ"],2],["sy","ΑΜ",["ΑΜ","ΑΠ","ΑΒ","ΑΓ"],0],["sy","ΑΠ",["ΑΒ","ΑΠ","ΑΔ","ΑΓ"],1],["sy","ΜΠΑ",["ΜΑ","ΠΑ","ΜΠΑ","ΔΑ"],2],
+["word","μαμά",["μαμά","γάτα","δώρο","βάρκα"],0],["word","παπί",["μήλο","παπί","γάλα","δέντρο"],1],["word","πατάτα",["βιβλίο","πατάτα","άλογο","δώρο"],1],["word","μπάλα",["μπάλα","γάτα","νερό","βουνό"],0],["word","παλάτι",["παλάτι","αχλάδι","δρόμος","βάρκα"],0]]},
+{title:"3. Προσθέτω Τ, Κ",theory:"Γνωρίζω τα τ και κ. Διαβάζω συλλαβές με α.",items:[
+["sy","ΤΑ",["ΚΑ","ΤΑ","ΠΑ","ΜΑ"],1],["sy","ΚΑ",["ΓΑ","ΒΑ","ΚΑ","ΔΑ"],2],["sy","ΑΤ",["ΑΚ","ΑΤ","ΑΜ","ΑΠ"],1],["sy","ΑΚ",["ΑΚ","ΑΤ","ΑΠ","ΑΒ"],0],["sy","ΚΑΤ",["ΚΑΤ","ΤΑΚ","ΠΑΤ","ΜΑΚ"],0],
+["word","καπέλο",["καπέλο","μαμά","γάλα","δώρο"],0],["word","καρότο",["παπί","καρότο","βάρκα","γάτα"],1],["word","τομάτα",["δέντρο","τομάτα","άλογο","βιβλίο"],1],["word","τόπι",["τόπι","γάλα","παλάτι","δώρο"],0],["word","πατάκι",["πατάκι","αχλάδι","βουνό","γάτα"],0]]},
+{title:"4. Προσθέτω Λ, Ν",theory:"Μαθαίνω τα λ και ν. Προσέχω να ενώνω ομαλά τους ήχους.",items:[
+["sy","ΛΑ",["ΝΑ","ΛΑ","ΜΑ","ΤΑ"],1],["sy","ΝΑ",["ΒΑ","ΓΑ","ΝΑ","ΠΑ"],2],["sy","ΛΑΜ",["ΛΑΜ","ΝΑΛ","ΜΑΛ","ΤΑΝ"],0],["sy","ΝΑΛ",["ΛΑΝ","ΝΑΛ","ΜΑΝ","ΠΑΛ"],1],["sy","ΛΙ",["ΛΑ","ΛΙ","ΝΙ","ΜΙ"],1],
+["word","λεμόνι",["λεμόνι","καπέλο","παπί","γάλα"],0],["word","νερό",["δώρο","νερό","τόπι","μαμά"],1],["word","νύχτα",["βάρκα","νύχτα","μήλο","καρότο"],1],["word","λάμα",["λάμα","γάτα","πατάτα","άλογο"],0],["word","λιμάνι",["λιμάνι","παλάτι","αχλάδι","δέντρο"],0]]},
+{title:"5. Προσθέτω Ρ, Σ",theory:"Γνωρίζω τα ρ και σ. Αρχίζω να διαβάζω περισσότερες συλλαβές.",items:[
+["sy","ΡΑ",["ΡΑ","ΣΑ","ΛΑ","ΝΑ"],0],["sy","ΣΑ",["ΜΑ","ΠΑ","ΣΑ","ΤΑ"],2],["sy","ΡΟ",["ΡΑ","ΡΟ","ΣΟ","ΛΟ"],1],["sy","ΣΟ",["ΣΑ","ΣΟ","ΡΟ","ΝΟ"],1],["sy","ΡΕ",["ΡΑ","ΡΕ","ΣΕ","ΛΕ"],1],
+["word","σαπούνι",["σαπούνι","λεμόνι","καπέλο","βάρκα"],0],["word","ρόδα",["ρόδα","γάλα","παπί","δώρο"],0],["word","σάκος",["δέντρο","σάκος","άλογο","πατάτα"],1],["word","ρόδι",["ρόδι","μήλο","καρότο","βουνό"],0],["word","σούπα",["σούπα","νερό","βιβλίο","γάτα"],0]]},
+{title:"6. Προσθέτω Ε, Ι",theory:"Μαθαίνω τα φωνήεντα ε και ι. Διαβάζω νέους συνδυασμούς.",items:[
+["sy","ΒΕ",["ΒΑ","ΒΕ","ΒΙ","ΒΟ"],1],["sy","ΓΙ",["ΓΑ","ΓΕ","ΓΙ","ΓΟ"],2],["sy","ΜΕ",["ΜΑ","ΜΕ","ΜΙ","ΜΟ"],1],["sy","ΠΙ",["ΠΑ","ΠΕ","ΠΙ","ΠΟ"],2],["sy","ΤΕ",["ΤΑ","ΤΕ","ΤΙ","ΤΟ"],1],
+["word","μήλο",["μήλο","ρόδα","βάρκα","γάτα"],0],["word","βέλος",["βέλος","παπί","σούπα","λεμόνι"],0],["word","τίγρη",["τίγρη","δέντρο","δώρο","καρότο"],0],["word","πίτα",["πίτα","νερό","βουνό","γάλα"],0],["word","μέλι",["μέλι","παλάτι","αχλάδι","τόπι"],0]]},
+{title:"7. Προσθέτω Ο",theory:"Μαθαίνω το ο και διαβάζω συλλαβές με ο.",items:[
+["sy","ΒΟ",["ΒΑ","ΒΕ","ΒΙ","ΒΟ"],3],["sy","ΓΟ",["ΓΑ","ΓΕ","ΓΙ","ΓΟ"],3],["sy","ΜΟ",["ΜΑ","ΜΕ","ΜΙ","ΜΟ"],3],["sy","ΠΟ",["ΠΑ","ΠΕ","ΠΙ","ΠΟ"],3],["sy","ΤΟ",["ΤΑ","ΤΕ","ΤΙ","ΤΟ"],3],
+["word","πόδι",["πόδι","μήλο","σούπα","λεμόνι"],0],["word","τόνος",["τόνος","γάτα","βάρκα","δώρο"],0],["word","γόμα",["γόμα","παπί","καπέλο","νερό"],0],["word","μπότα",["μπότα","αχλάδι","ρόδα","μέλι"],0],["word","κουτί",["κουτί","πατάτα","γάλα","δέντρο"],0]]},
+{title:"8. Διαβάζω μικρές λέξεις",theory:"Σπάω τη λέξη σε συλλαβές και μετά τη διαβάζω ολόκληρη.",items:[
+["sy","ΠΑ-ΠΙ",["ΠΑ-ΠΙ","ΜΑ-ΜΑ","ΓΑ-ΤΑ","ΔΩ-ΡΟ"],0],["sy","ΓΑ-ΤΑ",["ΠΑ-ΠΙ","ΓΑ-ΤΑ","ΜΗ-ΛΟ","ΒΑΡ-ΚΑ"],1],["sy","ΜΗ-ΛΟ",["ΔΩ-ΡΟ","ΝΕ-ΡΟ","ΜΗ-ΛΟ","ΠΑ-ΠΙ"],2],["sy","ΔΩ-ΡΟ",["ΓΑ-ΤΑ","ΒΑΡ-ΚΑ","ΔΩ-ΡΟ","ΜΑ-ΜΑ"],2],["sy","ΝΕ-ΡΟ",["ΝΕ-ΡΟ","ΜΗ-ΛΟ","ΠΑ-ΠΙ","ΓΑ-ΤΑ"],0],
+["word","βιβλίο",["βιβλίο","σαπούνι","πατάτα","τίγρη"],0],["word","δέντρο",["λεμόνι","δέντρο","μπότα","ρόδα"],1],["word","αχλάδι",["αχλάδι","παλάτι","σούπα","καπέλο"],0],["word","βουνό",["βουνό","γάλα","μήλο","παπί"],0],["word","δάσος",["δάσος","τόπι","βέλος","νερό"],0]]},
+{title:"9. Διαβάζω χωρίς βιασύνη",theory:"Διαβάζω πρώτα αργά, χωρίζω σε συλλαβές και μετά ενώνω.",items:[
+["sy","ΚΑ-ΡΟ",["ΚΑ-ΡΟ","ΠΑ-ΤΑ","ΜΑ-ΛΑ","ΓΑ-ΝΑ"],0],["sy","ΛΕ-ΜΟ",["ΛΕ-ΜΟ","ΝΕ-ΡΟ","ΡΟ-ΔΑ","ΜΗ-ΛΟ"],0],["sy","ΣΑ-ΚΟ",["ΠΑ-ΠΙ","ΣΑ-ΚΟ","ΓΑ-ΤΑ","ΔΩ-ΡΟ"],1],["sy","ΤΟ-ΠΙ",["ΤΟ-ΠΙ","ΠΑ-ΠΙ","ΜΑ-ΜΑ","ΒΑ-ΡΚΑ"],0],["sy","ΜΠΟ-ΤΑ",["ΜΗ-ΛΟ","ΜΠΟ-ΤΑ","ΝΕ-ΡΟ","ΛΕ-ΜΟ"],1],
+["word","καμήλα",["καμήλα","δέντρο","βιβλίο","σούπα"],0],["word","παράθυρο",["παράθυρο","βέλος","ρόδα","τόπι"],0],["word","μανιτάρι",["μανιτάρι","βουνό","δώρο","γάτα"],0],["word","καναπές",["καναπές","αχλάδι","παπί","μήλο"],0],["word","πεπόνι",["πεπόνι","βάρκα","σαπούνι","δρόμος"],0]]},
+{title:"10. Μικρή αναγνωστική αποστολή",theory:"Διαβάζω γνώριμες λέξεις. Αν χρειαστεί, τις χωρίζω σε συλλαβές.",items:[
+["word","παγωτό",["παγωτό","καπέλο","δέντρο","ρόδα"],0],["word","μπανάνα",["μπανάνα","λεμόνι","πατάτα","βιβλίο"],0],["word","καρπούζι",["καρπούζι","βουνό","σούπα","μήλο"],0],["word","πεταλούδα",["πεταλούδα","γάλα","παπί","δώρο"],0],["word","καμηλοπάρδαλη",["καμηλοπάρδαλη","τόπι","βάρκα","γόμα"],0],
+["word","μπαλόνι",["μπαλόνι","νερό","ρόδα","δάσος"],0],["word","παράδεισος",["παράδεισος","καρότο","σαπούνι","αχλάδι"],0],["word","λεωφορείο",["λεωφορείο","πατάτα","μήλο","βουνό"],0],["word","περιπέτεια",["περιπέτεια","γάτα","βιβλίο","δώρο"],0],["word","διακοπές",["διακοπές","παπί","τόπι","μέλι"],0]]}
+];
+const lettersDiv=document.getElementById("letters"),pairsDiv=document.getElementById("pairs");
+alphabet.forEach((x,i)=>{let d=document.createElement("div");d.className="letter";d.innerHTML=`<strong>${x[0]} ${x[1]}</strong><span>${x[2]}</span>`;lettersDiv.appendChild(d);if(i<4){let p=d.cloneNode(true);pairsDiv.appendChild(p)}});
+const plan=document.getElementById("lessonplan"),buttons=document.getElementById("lessonbuttons");
+lessons.forEach((x,i)=>{let d=document.createElement("div");d.className="rule";d.textContent=x.title+" – "+x.theory;plan.appendChild(d);let b=document.createElement("button");b.className="lessonbtn";b.textContent=x.title;b.onclick=()=>loadLesson(i);buttons.appendChild(b)});
+function showView(id,btn){document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));btn.classList.add("active");}
+let activeLesson=0,done=0,score=0;
+function loadLesson(i){activeLesson=i;done=0;score=0;document.querySelectorAll(".lessonbtn").forEach((b,j)=>b.classList.toggle("active",j===i));document.getElementById("bar").style.width="0%";renderQuestion(0)}
+function speak(t){if(!window.speechSynthesis)return;let u=new SpeechSynthesisUtterance(t);u.lang="el-GR";u.rate=.78;speechSynthesis.cancel();speechSynthesis.speak(u)}
+function renderQuestion(n){let area=document.getElementById("exercisearea"),lesson=lessons[activeLesson];if(n>=10){area.innerHTML=`<div class="exercise"><h2>🎉 Μπράβο, Enzo!</h2><p>Ολοκλήρωσες την ενότητα ${activeLesson+1}.</p><p>Σωστές απαντήσεις: <b>${score}/10</b></p><button class="btn" onclick="renderQuestion(0)">Ξαναπαίζω</button> <button class="btn" onclick="loadLesson((activeLesson+1)%10)">Επόμενη ενότητα</button></div>`;return}
+let item=lesson.items[n],type=item[0],target=item[1],opts=item[2],correct=item[3];let display=type==="sy"?"Διάβασε τη συλλαβή ή την ομάδα συλλαβών.":"Διάβασε τη λέξη. Μπορείς πρώτα να τη χωρίσεις σε συλλαβές.";
+area.innerHTML=`<div class="exercise"><div class="small">${lesson.title} • Ερώτηση ${n+1}/10</div><div class="progress"><div class="bar" style="width:${n*10}%"></div></div><div class="prompt">${display}<br><b>Πες τον αριθμό της σωστής απάντησης.</b></div><div class="target">${target}</div><div class="tools"><button class="btn" id="hear">🔊 Άκου</button></div><div class="options" id="opts"></div><div class="feedback" id="fb"></div><div class="small">Σκορ ενότητας: ${score} σωστές απαντήσεις</div></div>`;
+document.getElementById("hear").onclick=()=>speak(target.replaceAll("-",""));let box=document.getElementById("opts");
+opts.forEach((x,j)=>{let b=document.createElement("button");b.className="opt";b.innerHTML=`<span class="num">${j+1}</span><span>${x}</span>`;b.onclick=()=>{let ok=j===correct;let fb=document.getElementById("fb");fb.textContent=ok?"🌟 Μπράβο! Σωστά!":"Καλή προσπάθεια! Άκου ξανά και δοκίμασε.";fb.style.color=ok?"#21834b":"#b45b35";if(ok){score++;done++;[...box.children].forEach(z=>z.disabled=true);setTimeout(()=>renderQuestion(n+1),850)}};box.appendChild(b)});
+}
+loadLesson(0);
+</script></body></html>
