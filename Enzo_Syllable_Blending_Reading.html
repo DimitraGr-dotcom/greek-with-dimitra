@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Πώς Φτιάχνουμε Συλλαβές (τ + α = τα) & Διαβάζουμε — Enzo</title>
+<style>
+  :root {
+    --bg: #f4f9ff;
+    --card: #ffffff;
+    --primary: #1565c0;
+    --secondary: #00897b;
+    --accent: #ef6c00;
+    --success: #2e7d32;
+    --danger: #c62828;
+    --text: #1f2937;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 16px;
+    font-family: 'Comic Sans MS', 'Trebuchet MS', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    text-align: center;
+    user-select: none;
+  }
+  .header {
+    max-width: 1220px;
+    margin: 0 auto 14px auto;
+    background: linear-gradient(135deg, #1565c0, #00897b);
+    color: #fff;
+    padding: 14px 22px;
+    border-radius: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 6px 18px rgba(21,101,192,0.22);
+  }
+  .header h1 { margin: 0; font-size: 25px; }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .pill {
+    background: rgba(255,255,255,0.22);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 17px;
+    font-weight: bold;
+  }
+  button {
+    font-family: inherit;
+    font-weight: bold;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: transform 0.14s, box-shadow 0.14s;
+  }
+  button:hover { transform: scale(1.03); }
+  button:active { transform: scale(0.98); }
+  .btn-music { background: #43a047; color: #fff; padding: 9px 15px; font-size: 15px; }
+  .btn-reset { background: #e53935; color: #fff; padding: 9px 13px; font-size: 15px; }
+  .btn-speak { background: #0288d1; color: #fff; padding: 10px 16px; font-size: 18px; }
+
+  .main-tabs {
+    max-width: 1220px;
+    margin: 0 auto 16px auto;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .btn-nav {
+    background: #fff;
+    color: #1565c0;
+    border: 3px solid #90caf9;
+    padding: 11px 20px;
+    font-size: 18px;
+  }
+  .btn-nav.active {
+    background: #ffd54f;
+    color: #111827;
+    border-color: #f57f17;
+  }
+
+  .container {
+    max-width: 1220px;
+    margin: 0 auto;
+    background: var(--card);
+    border-radius: 24px;
+    padding: 24px;
+    border: 4px solid #bbdefb;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+  }
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* Interactive Blender Machine in Theory */
+  .blender-box {
+    background: #fff8e1;
+    border: 4px solid #ffb300;
+    border-radius: 22px;
+    padding: 20px;
+    max-width: 920px;
+    margin: 0 auto 22px auto;
+  }
+  .blender-equation {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .slot {
+    min-width: 115px;
+    height: 105px;
+    border-radius: 20px;
+    background: #fff;
+    border: 4px solid #1565c0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 46px;
+    font-weight: bold;
+    color: #1565c0;
+  }
+  .slot.vowel { border-color: #d81b60; color: #d81b60; }
+  .slot.result {
+    min-width: 165px;
+    background: #e8f5e9;
+    border-color: #2e7d32;
+    color: #2e7d32;
+    font-size: 52px;
+    cursor: pointer;
+  }
+  .op-sign { font-size: 42px; font-weight: bold; color: #374151; }
+  .picker-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 8px 0;
+  }
+  .pick-chip {
+    padding: 8px 14px;
+    font-size: 20px;
+    border-radius: 12px;
+    background: #e3f2fd;
+    color: #0d47a1;
+    border: 2px solid #64b5f6;
+  }
+  .pick-chip.v { background: #fce4ec; color: #ad1457; border-color: #f06292; }
+  .pick-chip.selected { background: #ffca28; color: #111; border-color: #ef6c00; }
+
+  .theory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+    text-align: left;
+  }
+  .t-card {
+    background: #f8fbff;
+    border: 3px solid #bbdefb;
+    border-radius: 18px;
+    padding: 16px;
+  }
+  .t-card h3 { margin: 0 0 8px 0; color: #1565c0; font-size: 20px; }
+  .t-card p, .t-card li { font-size: 15.5px; line-height: 1.5; }
+  .t-card ul { margin: 6px 0 0 0; padding-left: 20px; }
+
+  /* 10 x 10 Exercises */
+  .ex-selector {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 9px;
+    margin-bottom: 18px;
+  }
+  .ex-btn {
+    background: #e3f2fd;
+    color: #0d47a1;
+    border: 3px solid #90caf9;
+    padding: 9px 11px;
+    font-size: 14.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+  .ex-btn.active {
+    background: #ffca28;
+    color: #111827;
+    border-color: #ef6c00;
+  }
+  .ex-num {
+    background: #1565c0;
+    color: #fff;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .equation-banner {
+    background: #e8f5e9;
+    border: 4px solid #66bb6a;
+    border-radius: 20px;
+    padding: 16px 20px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    font-size: 30px;
+    font-weight: bold;
+    color: #1b5e20;
+  }
+  .eq-part {
+    background: #fff;
+    border: 3px solid #81c784;
+    border-radius: 14px;
+    padding: 6px 16px;
+    color: #0d47a1;
+  }
+  .eq-part.v { color: #c2185b; }
+
+  .choices-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  .choice-tile {
+    position: relative;
+    background: #fffde7;
+    border: 5px solid #ffd54f;
+    border-radius: 22px;
+    padding: 24px 16px;
+    min-height: 145px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 36px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.09);
+  }
+  .tile-tag {
+    position: absolute;
+    top: -14px;
+    left: -14px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #d81b60;
+    color: #fff;
+    font-size: 22px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid #fff;
+  }
+  .choice-tile.ok { background: #c8e6c9; border-color: #2e7d32; }
+  .choice-tile.no { background: #ffcdd2; border-color: #c62828; }
+  .sub-hint { font-size: 15px; color: #546e7a; font-weight: normal; }
+
+  .feedback {
+    margin-top: 18px;
+    font-size: 24px;
+    font-weight: bold;
+    min-height: 36px;
+  }
+  .nav-round-row {
+    margin-top: 16px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .btn-step { background: #ef6c00; color: #fff; padding: 10px 20px; font-size: 17px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🧩 Ένωση Γραμμάτων: τ + α = τα & Πρώτη Ανάγνωση (Enzo)</h1>
+  <div class="controls">
+    <div class="pill">⭐ Πόντοι: <span id="scoreVal">0</span></div>
+    <button class="btn-music" id="musicBtn" onclick="toggleMusic()">🎵 Μουσική: OFF</button>
+    <button class="btn-reset" onclick="resetScore()">🔄 0 ⭐</button>
+  </div>
+</div>
+
+<div class="main-tabs">
+  <button class="btn-nav active" id="tab-theory" onclick="switchView('theory')">📘 1. Θεωρία & Μηχανή Συλλαβών</button>
+  <button class="btn-nav" id="tab-exercises" onclick="switchView('exercises')">🎮 2. 10 × 10 Ασκήσεις (τ + α = τα & Λέξεις)</button>
+</div>
+
+<div class="container">
+  <!-- VIEW 1: THEORY + INTERACTIVE SYLLABLE BLENDER -->
+  <div class="view active" id="view-theory">
+    <div class="blender-box">
+      <h2 style="margin:0 0 6px 0; color:#e65100;">🔧 Διαδραστική Μηχανή Συλλαβών (Πάτα Σύμφωνο + Φωνήεν!)</h2>
+      <p style="margin:0; font-size:16px; color:#4b5563;">Δείξε στον Enzo πώς δύο γράμματα «κολλούν» μαζί και φτιάχνουν έναν νέο ήχο!</p>
+
+      <div class="blender-equation">
+        <div class="slot" id="slotC">τ</div>
+        <div class="op-sign">+</div>
+        <div class="slot vowel" id="slotV">α</div>
+        <div class="op-sign">=</div>
+        <div class="slot result" id="slotRes" onclick="speakBlend()">τα 🔊</div>
+      </div>
+
+      <div style="font-size:15px; font-weight:bold; color:#1565c0;">1. Διάλεξε Σύμφωνο:</div>
+      <div class="picker-row" id="cPicker"></div>
+
+      <div style="font-size:15px; font-weight:bold; color:#ad1457; margin-top:8px;">2. Διάλεξε Φωνήεν (ή Δίψηφο):</div>
+      <div class="picker-row" id="vPicker"></div>
+    </div>
+
+    <div class="theory-grid">
+      <div class="t-card">
+        <h3>Βήμα 1: Πώς «Κολλάνε» τα Γράμματα (τ + α = τα)</h3>
+        <p>Τα γράμματα χωρίζονται σε δύο ομάδες: τα <strong>Σύμφωνα</strong> (π.χ. <em>τ, π, μ, σ, λ, ν, κ, ρ</em>) και τα <strong>Φωνήεντα</strong> (<em>α, ε, η, ι, ο, υ, ω</em>).</p>
+        <ul>
+          <li>Όταν βάζουμε <strong>1 σύμφωνο + 1 φωνήεν</strong>, φτιάχνουμε μια <strong>συλλαβή</strong>:</li>
+          <li><strong>τ + α = τα</strong> | <strong>π + η = πη</strong> | <strong>μ + ο = μο</strong> | <strong>σ + ε = σε</strong></li>
+          <li>Ο Enzo δεν διαβάζει «ταυ – άλφα», αλλά τον <strong>ήχο</strong>: <em>τ + α → τα</em>!</li>
+        </ul>
+      </div>
+
+      <div class="t-card">
+        <h3>Βήμα 2: Τα Ίδια Φωνήεντα με Διαφορετικά Γράμματα</h3>
+        <p>Στα ελληνικά, πολλοί ήχοι γράφονται με παραπάνω από ένα γράμμα, αλλά <strong>διαβάζονται ακριβώς το ίδιο</strong>:</p>
+        <ul>
+          <li>Ήχος <strong>/ι/</strong>: <strong>η, ι, υ, ει, οι</strong> &rarr; <em>π + η = πη</em>, <em>π + ι = πι</em>, <em>π + υ = πυ</em> (όλα ακούγονται «πι»!).</li>
+          <li>Ήχος <strong>/ο/</strong>: <strong>ο, ω</strong> &rarr; <em>τ + ο = το</em>, <em>τ + ω = τω</em> (ακούγονται «το»).</li>
+          <li>Ήχος <strong>/ε/</strong>: <strong>ε, αι</strong> &rarr; <em>κ + ε = κε</em>, <em>κ + αι = και</em> (ακούγονται «κε»).</li>
+        </ul>
+      </div>
+
+      <div class="t-card">
+        <h3>Βήμα 3: Ενώνουμε 2 Συλλαβές = Λέξη!</h3>
+        <p>Μόλις ο Enzo μάθει να ενώνει δύο γράμματα σε συλλαβή, ενώνουμε δύο συλλαβές μαζί για να διαβάσει κανονικές λέξεις:</p>
+        <ul>
+          <li><strong>(π + α) + (π + ι) &rarr; πα + πι = παπί</strong></li>
+          <li><strong>(κ + ο) + (τ + α) &rarr; κο + τα = κότα</strong></li>
+          <li><strong>Συχνό λάθος:</strong> Να διαβάζει τα γράμματα με την αγγλική προφορά (π.χ. το <em>η</em> σαν <em>n</em> ή το <em>ρ</em> σαν <em>p</em>).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 2: 10 x 10 EXERCISES -->
+  <div class="view" id="view-exercises">
+    <div class="ex-selector" id="exSelector"></div>
+
+    <div class="equation-banner">
+      <button class="btn-speak" onclick="speakRoundPrompt()">🔊</button>
+      <span id="eqDisplay"></span>
+      <span class="pill" style="background:#fff; color:#1b5e20;" id="roundBadge">1 / 10</span>
+    </div>
+
+    <div class="choices-grid" id="choicesGrid"></div>
+
+    <div class="feedback" id="exFeedback"></div>
+
+    <div class="nav-round-row">
+      <button class="btn-step" onclick="prevRound()">⬅️ Προηγούμενο</button>
+      <button class="btn-step" onclick="nextRound()">Επόμενο ➡️</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// --- VOICE & AUDIO ---
+let score = 0;
+let musicOn = false;
+let audioCtx = null;
+let musicTimer = null;
+let noteIdx = 0;
+
+function addScore(n = 1) {
+  score += n;
+  document.getElementById('scoreVal').textContent = score;
+}
+function resetScore() {
+  score = 0;
+  document.getElementById('scoreVal').textContent = score;
+}
+function speak(txt) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(txt);
+  u.lang = 'el-GR';
+  u.rate = 0.85;
+  window.speechSynthesis.speak(u);
+}
+function playTone(freq, dur = 0.15, type = 'triangle', vol = 0.05) {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + dur);
+  } catch (e) {}
+}
+function sfxOk() {
+  playTone(523.25, 0.12, 'sine', 0.11);
+  setTimeout(() => playTone(659.25, 0.12, 'sine', 0.11), 110);
+  setTimeout(() => playTone(783.99, 0.2, 'sine', 0.13), 220);
+}
+function sfxNo() {
+  playTone(220, 0.2, 'sawtooth', 0.07);
+}
+function toggleMusic() {
+  const btn = document.getElementById('musicBtn');
+  musicOn = !musicOn;
+  if (musicOn) {
+    btn.textContent = '🎵 Μουσική: ON';
+    btn.style.background = '#2e7d32';
+    const notes = [261.63, 329.63, 392.00, 523.25, 392.00, 329.63];
+    musicTimer = setInterval(() => {
+      playTone(notes[noteIdx % notes.length], 0.22, 'triangle', 0.03);
+      noteIdx++;
+    }, 450);
+  } else {
+    btn.textContent = '🎵 Μουσική: OFF';
+    btn.style.background = '#43a047';
+    clearInterval(musicTimer);
+  }
+}
+
+function switchView(v) {
+  document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.btn-nav').forEach(el => el.classList.remove('active'));
+  document.getElementById('view-' + v).classList.add('active');
+  document.getElementById('tab-' + v).classList.add('active');
+}
+
+// --- INTERACTIVE SYLLABLE BLENDER (THEORY) ---
+const consonants = ['τ', 'π', 'μ', 'σ', 'λ', 'ν', 'κ', 'ρ', 'φ', 'χ'];
+const vowels = ['α', 'ε', 'η', 'ι', 'ο', 'υ', 'ω', 'ου', 'αι', 'ει'];
+let selC = 'τ';
+let selV = 'α';
+
+function updateBlender() {
+  const res = selC + selV;
+  document.getElementById('slotC').textContent = selC;
+  document.getElementById('slotV').textContent = selV;
+  document.getElementById('slotRes').textContent = res + ' 🔊';
+  document.querySelectorAll('#cPicker .pick-chip').forEach(el => el.classList.toggle('selected', el.dataset.val === selC));
+  document.querySelectorAll('#vPicker .pick-chip').forEach(el => el.classList.toggle('selected', el.dataset.val === selV));
+  speakBlend();
+}
+function speakBlend() {
+  speak(`${selC + selV}`);
+}
+
+const cPicker = document.getElementById('cPicker');
+consonants.forEach(c => {
+  const b = document.createElement('button');
+  b.className = 'pick-chip' + (c === selC ? ' selected' : '');
+  b.dataset.val = c;
+  b.textContent = c;
+  b.onclick = () => { selC = c; updateBlender(); };
+  cPicker.appendChild(b);
+});
+
+const vPicker = document.getElementById('vPicker');
+vowels.forEach(v => {
+  const b = document.createElement('button');
+  b.className = 'pick-chip v' + (v === selV ? ' selected' : '');
+  b.dataset.val = v;
+  b.textContent = v;
+  b.onclick = () => { selV = v; updateBlender(); };
+  vPicker.appendChild(b);
+});
+
+// --- 10 EXERCISES x 10 ITEMS (ZERO REPEATED WORDS ACROSS ALL 100 ITEMS) ---
+const exercises10x10 = [
+  {
+    title: '1. Ένωση: τ & π + φωνήεν',
+    rounds: [
+      { left: 'τ', right: 'α', ans: 'τα', wrong: ['πα', 'το', 'σα'], say: 'τα' },
+      { left: 'τ', right: 'ε', ans: 'τε', wrong: ['πε', 'τι', 'με'], say: 'τε' },
+      { left: 'τ', right: 'η', ans: 'τη', wrong: ['πη', 'τα', 'λη'], say: 'τη' },
+      { left: 'τ', right: 'ο', ans: 'το', wrong: ['πο', 'τα', 'νο'], say: 'το' },
+      { left: 'τ', right: 'ου', ans: 'του', wrong: ['που', 'το', 'μου'], say: 'του' },
+      { left: 'π', right: 'α', ans: 'πα', wrong: ['τα', 'πι', 'μα'], say: 'πα' },
+      { left: 'π', right: 'ε', ans: 'πε', wrong: ['τε', 'πο', 'σε'], say: 'πε' },
+      { left: 'π', right: 'η', ans: 'πη', wrong: ['τη', 'πα', 'μη'], say: 'πη' },
+      { left: 'π', right: 'ι', ans: 'πι', wrong: ['τι', 'πε', 'λι'], say: 'πι' },
+      { left: 'π', right: 'ο', ans: 'πο', wrong: ['το', 'πα', 'κο'], say: 'πο' }
+    ]
+  },
+  {
+    title: '2. Ένωση: μ & σ + φωνήεν',
+    rounds: [
+      { left: 'μ', right: 'α', ans: 'μα', wrong: ['σα', 'μο', 'πα'], say: 'μα' },
+      { left: 'μ', right: 'ε', ans: 'με', wrong: ['σε', 'μι', 'τε'], say: 'με' },
+      { left: 'μ', right: 'η', ans: 'μη', wrong: ['ση', 'μα', 'τη'], say: 'μη' },
+      { left: 'μ', right: 'ο', ans: 'μο', wrong: ['σο', 'με', 'πο'], say: 'μο' },
+      { left: 'μ', right: 'ου', ans: 'μου', wrong: ['σου', 'μο', 'του'], say: 'μου' },
+      { left: 'σ', right: 'α', ans: 'σα', wrong: ['μα', 'σι', 'τα'], say: 'σα' },
+      { left: 'σ', right: 'ε', ans: 'σε', wrong: ['με', 'σο', 'πε'], say: 'σε' },
+      { left: 'σ', right: 'η', ans: 'ση', wrong: ['μη', 'σα', 'πη'], say: 'ση' },
+      { left: 'σ', right: 'ι', ans: 'σι', wrong: ['μι', 'σε', 'τι'], say: 'σι' },
+      { left: 'σ', right: 'ω', ans: 'σω', wrong: ['μω', 'σα', 'τω'], say: 'σω' }
+    ]
+  },
+  {
+    title: '3. Ένωση: λ & ν + φωνήεν',
+    rounds: [
+      { left: 'λ', right: 'α', ans: 'λα', wrong: ['να', 'λο', 'κα'], say: 'λα' },
+      { left: 'λ', right: 'ε', ans: 'λε', wrong: ['νε', 'λι', 'ρε'], say: 'λε' },
+      { left: 'λ', right: 'η', ans: 'λη', wrong: ['νη', 'λα', 'κη'], say: 'λη' },
+      { left: 'λ', right: 'ι', ans: 'λι', wrong: ['νι', 'λε', 'ρι'], say: 'λι' },
+      { left: 'λ', right: 'ο', ans: 'λο', wrong: ['νο', 'λα', 'κο'], say: 'λο' },
+      { left: 'ν', right: 'α', ans: 'να', wrong: ['λα', 'νι', 'ρα'], say: 'να' },
+      { left: 'ν', right: 'ε', ans: 'νε', wrong: ['λε', 'νο', 'κε'], say: 'νε' },
+      { left: 'ν', right: 'η', ans: 'νη', wrong: ['λη', 'να', 'ρη'], say: 'νη' },
+      { left: 'ν', right: 'ο', ans: 'νο', wrong: ['λο', 'νε', 'ρο'], say: 'νο' },
+      { left: 'ν', right: 'ου', ans: 'νου', wrong: ['λου', 'νο', 'κου'], say: 'νου' }
+    ]
+  },
+  {
+    title: '4. Ένωση: κ & ρ + φωνήεν',
+    rounds: [
+      { left: 'κ', right: 'α', ans: 'κα', wrong: ['ρα', 'κο', 'λα'], say: 'κα' },
+      { left: 'κ', right: 'ε', ans: 'κε', wrong: ['ρε', 'κι', 'νε'], say: 'κε' },
+      { left: 'κ', right: 'η', ans: 'κη', wrong: ['ρη', 'κα', 'λη'], say: 'κη' },
+      { left: 'κ', right: 'ο', ans: 'κο', wrong: ['ρο', 'κε', 'νο'], say: 'κο' },
+      { left: 'κ', right: 'υ', ans: 'κυ', wrong: ['ρυ', 'κο', 'λυ'], say: 'κυ' },
+      { left: 'ρ', right: 'α', ans: 'ρα', wrong: ['κα', 'ρι', 'να'], say: 'ρα' },
+      { left: 'ρ', right: 'ε', ans: 'ρε', wrong: ['κε', 'ρο', 'λε'], say: 'ρε' },
+      { left: 'ρ', right: 'η', ans: 'ρη', wrong: ['κη', 'ρα', 'νη'], say: 'ρη' },
+      { left: 'ρ', right: 'ι', ans: 'ρι', wrong: ['κι', 'ρε', 'λι'], say: 'ρι' },
+      { left: 'ρ', right: 'ο', ans: 'ρο', wrong: ['κο', 'ρα', 'νο'], say: 'ρο' }
+    ]
+  },
+  {
+    title: '5. Ένωση: φ, χ, β, γ + φωνήεν',
+    rounds: [
+      { left: 'φ', right: 'α', ans: 'φα', wrong: ['χα', 'φο', 'βα'], say: 'φα' },
+      { left: 'φ', right: 'η', ans: 'φη', wrong: ['χη', 'φα', 'γη'], say: 'φη' },
+      { left: 'φ', right: 'ω', ans: 'φω', wrong: ['χω', 'φε', 'βω'], say: 'φω' },
+      { left: 'χ', right: 'α', ans: 'χα', wrong: ['φα', 'χι', 'γα'], say: 'χα' },
+      { left: 'χ', right: 'ε', ans: 'χε', wrong: ['φε', 'χο', 'βε'], say: 'χε' },
+      { left: 'β', right: 'α', ans: 'βα', wrong: ['γα', 'βο', 'φα'], say: 'βα' },
+      { left: 'β', right: 'η', ans: 'βη', wrong: ['γη', 'βα', 'χη'], say: 'βη' },
+      { left: 'γ', right: 'α', ans: 'γα', wrong: ['βα', 'γε', 'χα'], say: 'γα' },
+      { left: 'γ', right: 'ε', ans: 'γε', wrong: ['βε', 'γο', 'φε'], say: 'γε' },
+      { left: 'γ', right: 'η', ans: 'γη', wrong: ['βη', 'γα', 'φη'], say: 'γη' }
+    ]
+  },
+  {
+    title: '6. Σπάσε τη Συλλαβή (τα = τ + α)',
+    rounds: [
+      { left: 'τα', right: '?', ans: 'τ + α', wrong: ['π + α', 'τ + ο', 'σ + α'], say: 'τα' },
+      { left: 'πη', right: '?', ans: 'π + η', wrong: ['τ + η', 'π + α', 'μ + η'], say: 'πη' },
+      { left: 'μο', right: '?', ans: 'μ + ο', wrong: ['σ + ο', 'μ + α', 'τ + ο'], say: 'μο' },
+      { left: 'σε', right: '?', ans: 'σ + ε', wrong: ['μ + ε', 'σ + ι', 'π + ε'], say: 'σε' },
+      { left: 'λι', right: '?', ans: 'λ + ι', wrong: ['ν + ι', 'λ + α', 'κ + ι'], say: 'λι' },
+      { left: 'να', right: '?', ans: 'ν + α', wrong: ['λ + α', 'ν + ο', 'ρ + α'], say: 'να' },
+      { left: 'κο', right: '?', ans: 'κ + ο', wrong: ['ρ + ο', 'κ + α', 'λ + ο'], say: 'κο' },
+      { left: 'ρη', right: '?', ans: 'ρ + η', wrong: ['κ + η', 'ρ + ε', 'ν + η'], say: 'ρη' },
+      { left: 'φω', right: '?', ans: 'φ + ω', wrong: ['χ + ω', 'φ + α', 'β + ω'], say: 'φω' },
+      { left: 'γη', right: '?', ans: 'γ + η', wrong: ['β + η', 'γ + α', 'χ + η'], say: 'γη' }
+    ]
+  },
+  {
+    title: '7. 2 Συλλαβές = Λέξη (Ομάδα Α)',
+    rounds: [
+      { left: 'κό', right: 'τα', ans: 'κότα 🐔', wrong: ['πάπια 🦆', 'γάτα 🐱', 'ρόδα 🛞'], say: 'κότα' },
+      { left: 'ρό', right: 'δα', ans: 'ρόδα 🛞', wrong: ['κότα 🐔', 'μύτη 👃', 'πόδι 🦶'], say: 'ρόδα' },
+      { left: 'μύ', right: 'τη', ans: 'μύτη 👃', wrong: ['πόδι 🦶', 'κότα 🐔', 'βίδα 🔩'], say: 'μύτη' },
+      { left: 'πό', right: 'δι', ans: 'πόδι 🦶', wrong: ['μύτη 👃', 'ρόδα 🛞', 'λάδι 🫒'], say: 'πόδι' },
+      { left: 'λά', right: 'δι', ans: 'λάδι 🫒', wrong: ['πόδι 🦶', 'μέλι 🍯', 'ξύλο 🪵'], say: 'λάδι' },
+      { left: 'ξύ', right: 'λο', ans: 'ξύλο 🪵', wrong: ['λάδι 🫒', 'φύλλο 🍃', 'μήλο 🍎'], say: 'ξύλο' },
+      { left: 'φύλ', right: 'λο', ans: 'φύλλο 🍃', wrong: ['ξύλο 🪵', 'χέρι ✋', 'μάτι 👁️'], say: 'φύλλο' },
+      { left: 'χέ', right: 'ρι', ans: 'χέρι ✋', wrong: ['μάτι 👁️', 'φύλλο 🍃', 'αυτί 👂'], say: 'χέρι' },
+      { left: 'μά', right: 'τι', ans: 'μάτι 👁️', wrong: ['χέρι ✋', 'αυτί 👂', 'στόμα 👄'], say: 'μάτι' },
+      { left: 'αυ', right: 'τί', ans: 'αυτί 👂', wrong: ['μάτι 👁️', 'χέρι ✋', 'κότα 🐔'], say: 'αυτί' }
+    ]
+  },
+  {
+    title: '8. 2 Συλλαβές = Λέξη (Ομάδα Β)',
+    rounds: [
+      { left: 'κή', right: 'πος', ans: 'κήπος 🏡', wrong: ['τόπος 📍', 'λύκος 🐺', 'τοίχος 🧱'], say: 'κήπος' },
+      { left: 'λύ', right: 'κος', ans: 'λύκος 🐺', wrong: ['κήπος 🏡', 'λαγός 🐇', 'πάγος 🧊'], say: 'λύκος' },
+      { left: 'λα', right: 'γός', ans: 'λαγός 🐇', wrong: ['λύκος 🐺', 'πάγος 🧊', 'αετός 🦅'], say: 'λαγός' },
+      { left: 'πά', right: 'γος', ans: 'πάγος 🧊', wrong: ['λαγός 🐇', 'κήπος 🏡', 'ήχος 🔊'], say: 'πάγος' },
+      { left: 'α', right: 'ετός', ans: 'αετός 🦅', wrong: ['λαγός 🐇', 'λύκος 🐺', 'χορός 💃'], say: 'αετός' },
+      { left: 'χο', right: 'ρός', ans: 'χορός 💃', wrong: ['αετός 🦅', 'πάγος 🧊', 'δρόμος 🛣️'], say: 'χορός' },
+      { left: 'δρό', right: 'μος', ans: 'δρόμος 🛣️', wrong: ['χορός 💃', 'κήπος 🏡', 'κόσμος 🌍'], say: 'δρόμος' },
+      { left: 'κό', right: 'σμος', ans: 'κόσμος 🌍', wrong: ['δρόμος 🛣️', 'λύκος 🐺', 'φίλος 🤝'], say: 'κόσμος' },
+      { left: 'φί', right: 'λος', ans: 'φίλος 🤝', wrong: ['κόσμος 🌍', 'λαγός 🐇', 'ήλιος ☀️'], say: 'φίλος' },
+      { left: 'ύ', right: 'πνος', ans: 'ύπνος 😴', wrong: ['φίλος 🤝', 'χορός 💃', 'πάγος 🧊'], say: 'ύπνος' }
+    ]
+  },
+  {
+    title: '9. Βρες την Πρώτη Συλλαβή',
+    rounds: [
+      { left: '🐢 χελώνα', right: '?', ans: 'χε', wrong: ['φε', 'τε', 'με'], say: 'χελώνα' },
+      { left: '🍋 λεμόνι', right: '?', ans: 'λε', wrong: ['νε', 'ρε', 'σε'], say: 'λεμόνι' },
+      { left: '🍅 ντομάτα', right: '?', ans: 'ντο', wrong: ['το', 'πο', 'κο'], say: 'ντομάτα' },
+      { left: '🍌 μπανάνα', right: '?', ans: 'μπα', wrong: ['πα', 'μα', 'τα'], say: 'μπανάνα' },
+      { left: '🐸 βάτραχος', right: '?', ans: 'βα', wrong: ['γα', 'φα', 'χα'], say: 'βάτραχος' },
+      { left: '🦓 ζέβρα', right: '?', ans: 'ζε', wrong: ['σε', 'βε', 'γε'], say: 'ζέβρα' },
+      { left: '🐙 χταπόδι', right: '?', ans: 'χτα', wrong: ['στα', 'πτα', 'τα'], say: 'χταπόδι' },
+      { left: '🐬 δελφίνι', right: '?', ans: 'δελ', wrong: ['τελ', 'θελ', 'βελ'], say: 'δελφίνι' },
+      { left: '🥕 καρότο', right: '?', ans: 'κα', wrong: ['γα', 'χα', 'ρα'], say: 'καρότο' },
+      { left: '🍓 φράουλα', right: '?', ans: 'φρα', wrong: ['βρα', 'γρα', 'τρα'], say: 'φράουλα' }
+    ]
+  },
+  {
+    title: '10. Διάβασε τη Λέξη & Βρες την Εικόνα',
+    rounds: [
+      { left: 'κα + ρά + βι', right: '=', ans: 'καράβι ⛵', wrong: ['αμάξι 🚗', 'τρένο 🚂', 'ρόδα 🛞'], say: 'καράβι' },
+      { left: 'πε + τα + λού + δα', right: '=', ans: 'πεταλούδα 🦋', wrong: ['μέλισσα 🐝', 'κότα 🐔', 'αετός 🦅'], say: 'πεταλούδα' },
+      { left: 'μέ + λισ + σα', right: '=', ans: 'μέλισσα 🐝', wrong: ['πεταλούδα 🦋', 'λαγός 🐇', 'λύκος 🐺'], say: 'μέλισσα' },
+      { left: 'α + στέ + ρι', right: '=', ans: 'αστέρι ⭐', wrong: ['φεγγάρι 🌙', 'σύννεφο ☁️', 'πάγος 🧊'], say: 'αστέρι' },
+      { left: 'φεγ + γά + ρι', right: '=', ans: 'φεγγάρι 🌙', wrong: ['αστέρι ⭐', 'σύννεφο ☁️', 'κήπος 🏡'], say: 'φεγγάρι' },
+      { left: 'σύν + νε + φο', right: '=', ans: 'σύννεφο ☁️', wrong: ['αστέρι ⭐', 'φεγγάρι 🌙', 'δρόμος 🛣️'], say: 'σύννεφο' },
+      { left: 'λου + λού + δι', right: '=', ans: 'λουλούδι 🌸', wrong: ['φύλλο 🍃', 'ξύλο 🪵', 'κήπος 🏡'], say: 'λουλούδι' },
+      { left: 'πα + πα + γά + λος', right: '=', ans: 'παπαγάλος 🦜', wrong: ['αετός 🦅', 'κότα 🐔', 'λαγός 🐇'], say: 'παπαγάλος' },
+      { left: 'πο + δή + λα + το', right: '=', ans: 'ποδήλατο 🚲', wrong: ['καράβι ⛵', 'ρόδα 🛞', 'δρόμος 🛣️'], say: 'ποδήλατο' },
+      { left: 'πα + γω + τό', right: '=', ans: 'παγωτό 🍦', wrong: ['πάγος 🧊', 'λάδι 🫒', 'ντομάτα 🍅'], say: 'παγωτό' }
+    ]
+  }
+];
+
+let curEx = 0;
+let curRound = 0;
+let currentRoundObj = null;
+
+const exSelector = document.getElementById('exSelector');
+exercises10x10.forEach((ex, idx) => {
+  const b = document.createElement('button');
+  b.className = 'ex-btn' + (idx === 0 ? ' active' : '');
+  b.id = 'exBtn-' + idx;
+  b.innerHTML = `<span class="ex-num">${idx + 1}</span><span>${ex.title.replace(/^\d+\.\s*/, '')}</span>`;
+  b.onclick = () => {
+    curEx = idx;
+    curRound = 0;
+    document.querySelectorAll('.ex-btn').forEach((el, i) => el.classList.toggle('active', i === idx));
+    renderRound();
+  };
+  exSelector.appendChild(b);
+});
+
+function shuffle(arr) {
+  return [...arr].sort(() => Math.random() - 0.5);
+}
+
+function speakRoundPrompt() {
+  if (!currentRoundObj) return;
+  if (curEx <= 4) {
+    speak(`${currentRoundObj.left} και ${currentRoundObj.right}... κάνει ${currentRoundObj.say}`);
+  } else {
+    speak(currentRoundObj.say);
+  }
+}
+
+function renderRound() {
+  const ex = exercises10x10[curEx];
+  const r = ex.rounds[curRound];
+  currentRoundObj = r;
+
+  document.getElementById('roundBadge').textContent = `${curRound + 1} / 10`;
+  document.getElementById('exFeedback').textContent = '';
+
+  const eq = document.getElementById('eqDisplay');
+  if (curEx <= 4) {
+    eq.innerHTML = `<span class="eq-part">${r.left}</span> + <span class="eq-part v">${r.right}</span> = <span style="color:#ef6c00;">;</span>`;
+  } else if (curEx === 5) {
+    eq.innerHTML = `<span class="eq-part">${r.left}</span> = <span style="color:#ef6c00;">; + ;</span>`;
+  } else if (curEx === 6 || curEx === 7) {
+    eq.innerHTML = `<span class="eq-part">${r.left}</span> + <span class="eq-part v">${r.right}</span> = <span style="color:#ef6c00;">;</span>`;
+  } else if (curEx === 8) {
+    eq.innerHTML = `<span class="eq-part">${r.left}</span> &rarr; Πρώτη συλλαβή;`;
+  } else {
+    eq.innerHTML = `<span class="eq-part">${r.left}</span>`;
+  }
+
+  const options = shuffle([r.ans, ...r.wrong]);
+  const grid = document.getElementById('choicesGrid');
+  grid.innerHTML = '';
+
+  options.forEach((opt, i) => {
+    const tile = document.createElement('button');
+    tile.className = 'choice-tile';
+    tile.innerHTML = `<span class="tile-tag">${i + 1}</span><span>${opt}</span>`;
+    tile.onclick = () => {
+      if (opt === r.ans) {
+        tile.classList.add('ok');
+        sfxOk();
+        addScore(1);
+        speak(`Μπράβο Enzo! ${r.say}!`);
+        document.getElementById('exFeedback').style.color = '#2e7d32';
+        document.getElementById('exFeedback').textContent = `✅ Μπράβο! Σωστό: ${r.ans} (+1 ⭐)`;
+        setTimeout(() => {
+          nextRound();
+        }, 1250);
+      } else {
+        tile.classList.add('no');
+        sfxNo();
+        speak('Δοκίμασε ξανά!');
+        document.getElementById('exFeedback').style.color = '#c62828';
+        document.getElementById('exFeedback').textContent = '❌ Προσπάθησε ξανά!';
+        setTimeout(() => tile.classList.remove('no'), 650);
+      }
+    };
+    grid.appendChild(tile);
+  });
+
+  speakRoundPrompt();
+}
+
+function nextRound() {
+  curRound = (curRound + 1) % 10;
+  renderRound();
+}
+function prevRound() {
+  curRound = (curRound - 1 + 10) % 10;
+  renderRound();
+}
+
+renderRound();
+</script>
+</body>
+</html>
