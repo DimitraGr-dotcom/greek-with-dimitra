@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Είδη Ουσιαστικών | Greek Nouns Interactive Lesson</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans for crisp Greek typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans"', '"Inter"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            masc: { DEFAULT: '#2563eb', soft: '#dbeafe', dark: '#1d4ed8' },
+            fem:  { DEFAULT: '#db2777', soft: '#fce7f3', dark: '#be185d' },
+            neut: { DEFAULT: '#16a34a', soft: '#dcfce7', dark: '#15803d' },
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Noto Sans', 'Inter', system-ui, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    /* Toggle English visibility cleanly across the entire app */
+    body.hide-en .en-text {
+      display: none !important;
+    }
+
+    /* Smooth tab & card transitions */
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.2s ease-out;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Custom scrollbar for horizontal tab bar on smaller screens */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Ending highlight in declension tables */
+    .end-m { color: #2563eb; font-weight: 800; }
+    .end-f { color: #db2777; font-weight: 800; }
+    .end-n { color: #16a34a; font-weight: 800; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
+      <!-- Top Row: Title, Global Progress, English Toggle -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 via-pink-600 to-green-600 flex items-center justify-center text-white font-extrabold text-lg shadow-sm shrink-0">
+            Ω
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight">
+              Είδη Ουσιαστικών: Γένος, Αριθμός, Πτώση &amp; Κλίσεις
+            </h1>
+            <p class="en-text text-xs sm:text-sm text-slate-500 font-medium">
+              Greek Nouns: Types, Gender, Number, Cases &amp; Declensions
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 flex-wrap">
+          <!-- Global Progress Pill -->
+          <div class="flex items-center gap-2.5 bg-slate-100 border border-slate-200 rounded-xl px-3 py-1.5">
+            <div class="text-xs font-semibold text-slate-600">
+              <span>Πρόοδος</span>
+              <span class="en-text text-slate-400"> / Score</span>
+            </div>
+            <span id="global-score-text" class="text-sm font-extrabold text-slate-900">0 / 75</span>
+            <div class="w-20 sm:w-24 h-2 bg-slate-200 rounded-full overflow-hidden">
+              <div id="global-progress-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <!-- Bilingual Toggle Button -->
+          <button
+            id="toggle-en-btn"
+            type="button"
+            onclick="toggleEnglish()"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all bg-indigo-50 text-indigo-700 border-indigo-200 hover:bg-indigo-100 active:scale-95"
+            title="Show or hide English translations"
+          >
+            <span id="toggle-en-dot" class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
+            <span>Αγγλικά / English: <strong id="toggle-en-label">ON</strong></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Gender Legend & Navigation Tabs -->
+      <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-col gap-2.5">
+        <!-- 6 Navigation Tabs -->
+        <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" aria-label="Lesson Sections">
+          <button onclick="switchTab('theory')" data-tab="theory" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-slate-900 text-white shadow-sm">
+            📖 Θεωρία <span class="en-text font-normal opacity-80">/ Theory</span>
+          </button>
+          <button onclick="switchTab('ex1')" data-tab="ex1" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+            1. Γένος &amp; Άρθρο <span class="ml-1 text-xs opacity-75" id="nav-badge-ex1">(0/15)</span>
+          </button>
+          <button onclick="switchTab('ex2')" data-tab="ex2" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+            2. Ενικός → Πληθ. <span class="ml-1 text-xs opacity-75" id="nav-badge-ex2">(0/15)</span>
+          </button>
+          <button onclick="switchTab('ex3')" data-tab="ex3" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+            3. Πτώσεις <span class="ml-1 text-xs opacity-75" id="nav-badge-ex3">(0/15)</span>
+          </button>
+          <button onclick="switchTab('ex4')" data-tab="ex4" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+            4. Είδη &amp; Κλίσεις <span class="ml-1 text-xs opacity-75" id="nav-badge-ex4">(0/15)</span>
+          </button>
+          <button onclick="switchTab('ex5')" data-tab="ex5" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+            5. Μεικτή Επανάληψη <span class="ml-1 text-xs opacity-75" id="nav-badge-ex5">(0/15)</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ============================================================ -->
+    <!-- TAB 1: THEORY / ΘΕΩΡΙΑ                                       -->
+    <!-- ============================================================ -->
+    <section id="panel-theory" class="tab-panel active space-y-6">
+
+      <!-- Gender Color Code Banner -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Χρωματικός Κώδικας Γενών</h2>
+          <p class="en-text text-xs sm:text-sm text-slate-500">Gender Color Coding used throughout the lesson</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-masc-soft text-masc font-bold text-sm border border-blue-200">
+            <span class="w-3 h-3 rounded-full bg-masc"></span>
+            Αρσενικό (ο) <span class="en-text font-medium opacity-80">Masculine</span>
+          </span>
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-fem-soft text-fem font-bold text-sm border border-pink-200">
+            <span class="w-3 h-3 rounded-full bg-fem"></span>
+            Θηλυκό (η) <span class="en-text font-medium opacity-80">Feminine</span>
+          </span>
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-neut-soft text-neut font-bold text-sm border border-green-200">
+            <span class="w-3 h-3 rounded-full bg-neut"></span>
+            Ουδέτερο (το) <span class="en-text font-medium opacity-80">Neuter</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- 1. ΕΙΔΗ ΟΥΣΙΑΣΤΙΚΩΝ / TYPES OF NOUNS -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <button type="button" onclick="toggleAccordion('acc-types')" class="w-full px-5 py-4 flex items-center justify-between bg-slate-50 hover:bg-slate-100 transition-colors text-left">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">1. Είδη Ουσιαστικών</h2>
+            <p class="en-text text-sm text-slate-500 font-medium">Types of Nouns</p>
+          </div>
+          <span id="icon-acc-types" class="text-slate-500 font-bold text-xl transition-transform">−</span>
+        </button>
+        <div id="acc-types" class="p-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Pair 1 -->
+          <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/50">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-bold text-slate-900">Κύρια vs. Κοινά</h3>
+              <span class="en-text text-xs font-semibold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-lg">Proper vs. Common</span>
+            </div>
+            <ul class="space-y-2 text-sm text-slate-700">
+              <li><strong class="text-slate-900">Κύρια</strong> <span class="en-text text-slate-500">(Proper - Capitalized)</span>: <span class="font-semibold text-indigo-700">Ελλάδα, Αθήνα, Μαρία, Νίκος</span></li>
+              <li><strong class="text-slate-900">Κοινά</strong> <span class="en-text text-slate-500">(Common - General)</span>: <span class="font-semibold text-slate-800">σπίτι, δάσκαλος, πόλη</span></li>
+            </ul>
+          </div>
+
+          <!-- Pair 2 -->
+          <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/50">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-bold text-slate-900">Συγκεκριμένα vs. Αφηρημένα</h3>
+              <span class="en-text text-xs font-semibold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-lg">Concrete vs. Abstract</span>
+            </div>
+            <ul class="space-y-2 text-sm text-slate-700">
+              <li><strong class="text-slate-900">Συγκεκριμένα</strong> <span class="en-text text-slate-500">(Concrete - Physical)</span>: <span class="font-semibold text-slate-800">τραπέζι, βιβλίο, καρέκλα</span></li>
+              <li><strong class="text-slate-900">Αφηρημένα</strong> <span class="en-text text-slate-500">(Abstract - Ideas/Feelings)</span>: <span class="font-semibold text-indigo-700">αγάπη, χαρά, ελευθερία</span></li>
+            </ul>
+          </div>
+
+          <!-- Pair 3 -->
+          <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/50">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-bold text-slate-900">Έμψυχα vs. Άψυχα</h3>
+              <span class="en-text text-xs font-semibold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-lg">Animate vs. Inanimate</span>
+            </div>
+            <ul class="space-y-2 text-sm text-slate-700">
+              <li><strong class="text-slate-900">Έμψυχα</strong> <span class="en-text text-slate-500">(Living beings)</span>: <span class="font-semibold text-slate-800">παιδί, σκύλος, γιατρός</span></li>
+              <li><strong class="text-slate-900">Άψυχα</strong> <span class="en-text text-slate-500">(Non-living things)</span>: <span class="font-semibold text-slate-800">δρόμος, καρέκλα, ποτήρι</span></li>
+            </ul>
+          </div>
+
+          <!-- Pair 4 -->
+          <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/50">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-bold text-slate-900">Μετρήσιμα vs. Μη μετρήσιμα</h3>
+              <span class="en-text text-xs font-semibold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-lg">Countable vs. Uncountable</span>
+            </div>
+            <ul class="space-y-2 text-sm text-slate-700">
+              <li><strong class="text-slate-900">Μετρήσιμα</strong> <span class="en-text text-slate-500">(Countable)</span>: <span class="font-semibold text-slate-800">ένα μήλο, δύο μήλα</span></li>
+              <li><strong class="text-slate-900">Μη μετρήσιμα</strong> <span class="en-text text-slate-500">(Uncountable)</span>: <span class="font-semibold text-indigo-700">νερό, καφές, ζάχαρη, αλάτι</span></li>
+            </ul>
+          </div>
+
+          <!-- Pair 5 (Full Width) -->
+          <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/50 md:col-span-2">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-bold text-slate-900">Ισοσύλλαβα vs. Ανισοσύλλαβα</h3>
+              <span class="en-text text-xs font-semibold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-lg">Equal vs. Unequal Syllables in Plural</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-700">
+              <div class="bg-white p-3 rounded-lg border border-slate-200">
+                <strong class="text-slate-900">Ισοσύλλαβα</strong> <span class="en-text text-slate-500">(Same # of syllables)</span>:<br />
+                <span class="text-masc font-bold">ο φί-λος</span> (2) → <span class="text-masc font-bold">οι φί-λοι</span> (2)
+              </div>
+              <div class="bg-white p-3 rounded-lg border border-slate-200">
+                <strong class="text-slate-900">Ανισοσύλλαβα</strong> <span class="en-text text-slate-500">(+1 extra syllable in plural)</span>:<br />
+                <span class="text-masc font-bold">ο κα-φές</span> (2) → <span class="text-masc font-bold">οι κα-φέ-δες</span> (3)<br />
+                <span class="text-neut font-bold">το ό-νο-μα</span> (3) → <span class="text-neut font-bold">τα ο-νό-μα-τα</span> (4)
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. ΤΑ 3 ΓΕΝΗ / THE 3 GENDERS -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <button type="button" onclick="toggleAccordion('acc-genders')" class="w-full px-5 py-4 flex items-center justify-between bg-slate-50 hover:bg-slate-100 transition-colors text-left">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">2. Τα 3 Γένη &amp; οι Καταλήξεις τους</h2>
+            <p class="en-text text-sm text-slate-500 font-medium">The 3 Genders &amp; Typical Endings</p>
+          </div>
+          <span id="icon-acc-genders" class="text-slate-500 font-bold text-xl">−</span>
+        </button>
+        <div id="acc-genders" class="p-5 grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Masculine -->
+          <div class="rounded-2xl border-2 border-blue-200 bg-blue-50/60 p-4">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-lg font-extrabold text-masc">Αρσενικά (ο)</h3>
+              <span class="en-text text-xs font-bold bg-blue-100 text-masc px-2.5 py-1 rounded-lg">Masculine</span>
+            </div>
+            <ul class="space-y-2 text-sm">
+              <li class="bg-white rounded-lg px-3 py-2 border border-blue-100 flex justify-between"><span><strong class="text-masc">-ος</strong>: ο φίλος</span><span class="en-text text-slate-400">friend</span></li>
+              <li class="bg-white rounded-lg px-3 py-2 border border-blue-100 flex justify-between"><span><strong class="text-masc">-ας</strong>: ο άντρας</span><span class="en-text text-slate-400">man</span></li>
+              <li class="bg-white rounded-lg px-3 py-2 border border-blue-100 flex justify-between"><span><strong class="text-masc">-ης</strong>: ο μαθητής</span><span class="en-text text-slate-400">student</span></li>
+              <li class="bg-white rounded-lg px-3 py-2 border border-blue-100 flex justify-between"><span><strong class="text-masc">-ες</strong>: ο καφές</span><span class="en-text text-slate-400">coffee</span></li>
+              <li class="bg-white rounded-lg px-3 py-2 border border-blue-100 flex justify-between"><span><strong class="text-masc">-ους</strong>: ο παππούς</span><span class="en-text text-slate-400">grandpa</span></li>
+            </ul>
+          </div>
+
+          <!-- Feminine -->
+          <div class="rounded-2xl border-2 border-pink-200 bg-pink-50/60 p-4">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-lg font-extrabold text-fem">Θηλυκά (η)</h3>
+              <span class="en-text text-xs font-bold bg-pink-100 text-fem px-2.5 py-1 rounded-lg">Feminine</span>
+            </div>
+            <ul class="space-y-2 text-sm">
+              <li class="bg-white rounded-lg px-3 py-2 border border-pink-100 flex justify-between"><span><strong class="text-fem">-α</strong>: η μητέρα</span><span class="en-text text-slate-400">mother</span></li>
+              <li class="bg-white rounded-lg px-3 py-2 border border-pink-100 flex justify-between"><span><strong class="text-fem">-η</strong>: η αδερφή</span><span class="en-text text-slate-400">sister</span></li>
+              <li class="bg-white rounded-lg px-3 py-2 border border-pink-100 flex justify-between"><span><strong class="text-fem">-η</strong>: η πόλη</span><span class="en-text text-slate-400">city</span></li>
+              <li class="bg-white rounded-lg px-3 py-2 border border-pink-200 flex justify-between"><span><strong class="text-fem">-ος*</strong>: η οδός <em class="text-xs text-rose-500">(εξαίρεση!)</em></span><span class="en-text text-slate-400">street</span></li>
+              <li class="bg-white rounded-lg px-3 py-2 border border-pink-100 flex justify-between"><span><strong class="text-fem">-ου</strong>: η αλεπού</span><span class="en-text text-slate-400">fox</span></li>
+            </ul>
+          </div>
+
+          <!-- Neuter -->
+          <div class="rounded-2xl border-2 border-green-200 bg-green-50/60 p-4">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-lg font-extrabold text-neut">Ουδέτερα (το)</h3>
+              <span class="en-text text-xs font-bold bg-green-100 text-neut px-2.5 py-1 rounded-lg">Neuter</span>
+            </div>
+            <ul class="space-y-2 text-sm">
+              <li class="bg-white rounded-lg px-3 py-2 border border-green-100 flex justify-between"><span><strong class="text-neut">-ο</strong>: το βιβλίο</span><span class="en-text text-slate-400">book</span></li>
+              <li class="bg-white rounded-lg px-3 py-2 border border-green-100 flex justify-between"><span><strong class="text-neut">-ι</strong>: το παιδί</span><span class="en-text text-slate-400">child</span></li>
+              <li class="bg-white rounded-lg px-3 py-2 border border-green-100 flex justify-between"><span><strong class="text-neut">-μα</strong>: το όνομα</span><span class="en-text text-slate-400">name</span></li>
+              <li class="bg-white rounded-lg px-3 py-2 border border-green-100 flex justify-between"><span><strong class="text-neut">-ος</strong>: το δάσος</span><span class="en-text text-slate-400">forest</span></li>
+              <li class="bg-white rounded-lg px-3 py-2 border border-green-100 flex justify-between"><span><strong class="text-neut">-ας/-ως</strong>: το κρέας, το φως</span><span class="en-text text-slate-400">meat, light</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. ΟΙ 2 ΑΡΙΘΜΟΙ / THE 2 NUMBERS -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <button type="button" onclick="toggleAccordion('acc-numbers')" class="w-full px-5 py-4 flex items-center justify-between bg-slate-50 hover:bg-slate-100 transition-colors text-left">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">3. Οι 2 Αριθμοί (Ενικός → Πληθυντικός)</h2>
+            <p class="en-text text-sm text-slate-500 font-medium">The 2 Numbers (Singular → Plural)</p>
+          </div>
+          <span id="icon-acc-numbers" class="text-slate-500 font-bold text-xl">−</span>
+        </button>
+        <div id="acc-numbers" class="p-5 overflow-x-auto">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700">
+                <th class="p-3 rounded-tl-xl font-bold">Γένος <span class="en-text font-normal text-slate-500">/ Gender</span></th>
+                <th class="p-3 font-bold">Άρθρο <span class="en-text font-normal text-slate-500">/ Article</span></th>
+                <th class="p-3 font-bold">Κατάληξη <span class="en-text font-normal text-slate-500">/ Ending</span></th>
+                <th class="p-3 rounded-tr-xl font-bold">Παράδειγμα <span class="en-text font-normal text-slate-500">/ Example</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr class="bg-blue-50/40">
+                <td class="p-3 font-bold text-masc">Αρσενικό</td>
+                <td class="p-3 font-bold text-masc">ο → οι</td>
+                <td class="p-3 font-bold">-ος → -οι</td>
+                <td class="p-3">ο φίλ<span class="end-m">ος</span> → οι φίλ<span class="end-m">οι</span> <span class="en-text text-slate-400">(friends)</span></td>
+              </tr>
+              <tr class="bg-blue-50/40">
+                <td class="p-3 font-bold text-masc">Αρσενικό</td>
+                <td class="p-3 font-bold text-masc">ο → οι</td>
+                <td class="p-3 font-bold">-ας / -ης → -ες</td>
+                <td class="p-3">ο άντρ<span class="end-m">ας</span> → οι άντρ<span class="end-m">ες</span>, ο μαθητ<span class="end-m">ής</span> → οι μαθητ<span class="end-m">ές</span></td>
+              </tr>
+              <tr class="bg-blue-50/40">
+                <td class="p-3 font-bold text-masc">Αρσενικό</td>
+                <td class="p-3 font-bold text-masc">ο → οι</td>
+                <td class="p-3 font-bold">-ές → -έδες</td>
+                <td class="p-3">ο καφ<span class="end-m">ές</span> → οι καφ<span class="end-m">έδες</span> <span class="en-text text-slate-400">(coffees)</span></td>
+              </tr>
+              <tr class="bg-pink-50/40">
+                <td class="p-3 font-bold text-fem">Θηλυκό</td>
+                <td class="p-3 font-bold text-fem">η → οι</td>
+                <td class="p-3 font-bold">-α / -η → -ες</td>
+                <td class="p-3">η μέρ<span class="end-f">α</span> → οι μέρ<span class="end-f">ες</span>, η αδερφ<span class="end-f">ή</span> → οι αδερφ<span class="end-f">ές</span></td>
+              </tr>
+              <tr class="bg-pink-50/40">
+                <td class="p-3 font-bold text-fem">Θηλυκό</td>
+                <td class="p-3 font-bold text-fem">η → οι</td>
+                <td class="p-3 font-bold">-η → -εις</td>
+                <td class="p-3">η πόλ<span class="end-f">η</span> → οι πόλ<span class="end-f">εις</span> <span class="en-text text-slate-400">(cities)</span></td>
+              </tr>
+              <tr class="bg-green-50/40">
+                <td class="p-3 font-bold text-neut">Ουδέτερο</td>
+                <td class="p-3 font-bold text-neut">το → τα</td>
+                <td class="p-3 font-bold">-ο → -α</td>
+                <td class="p-3">το βιβλί<span class="end-n">ο</span> → τα βιβλί<span class="end-n">α</span> <span class="en-text text-slate-400">(books)</span></td>
+              </tr>
+              <tr class="bg-green-50/40">
+                <td class="p-3 font-bold text-neut">Ουδέτερο</td>
+                <td class="p-3 font-bold text-neut">το → τα</td>
+                <td class="p-3 font-bold">-ι → -ια</td>
+                <td class="p-3">το παιδ<span class="end-n">ί</span> → τα παιδ<span class="end-n">ιά</span> <span class="en-text text-slate-400">(children)</span></td>
+              </tr>
+              <tr class="bg-green-50/40">
+                <td class="p-3 font-bold text-neut">Ουδέτερο</td>
+                <td class="p-3 font-bold text-neut">το → τα</td>
+                <td class="p-3 font-bold">-μα → -ματα</td>
+                <td class="p-3">το όνο<span class="end-n">μα</span> → τα ονό<span class="end-n">ματα</span> <span class="en-text text-slate-400">(names)</span></td>
+              </tr>
+              <tr class="bg-green-50/40">
+                <td class="p-3 font-bold text-neut">Ουδέτερο</td>
+                <td class="p-3 font-bold text-neut">το → τα</td>
+                <td class="p-3 font-bold">-ος → -η</td>
+                <td class="p-3">το δάσ<span class="end-n">ος</span> → τα δάσ<span class="end-n">η</span> <span class="en-text text-slate-400">(forests)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 4. ΟΙ 4 ΠΤΩΣΕΙΣ & ΑΡΘΡΑ / THE 4 CASES & ARTICLES -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <button type="button" onclick="toggleAccordion('acc-cases')" class="w-full px-5 py-4 flex items-center justify-between bg-slate-50 hover:bg-slate-100 transition-colors text-left">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">4. Οι 4 Πτώσεις &amp; τα Άρθρα</h2>
+            <p class="en-text text-sm text-slate-500 font-medium">The 4 Cases &amp; Definite / Indefinite Articles</p>
+          </div>
+          <span id="icon-acc-cases" class="text-slate-500 font-bold text-xl">−</span>
+        </button>
+        <div id="acc-cases" class="p-5 space-y-6">
+          <!-- 4 Cases Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="rounded-xl border border-slate-200 p-4 bg-slate-50">
+              <div class="text-xs font-bold uppercase tracking-wide text-indigo-600">1. Ονομαστική</div>
+              <div class="en-text text-xs text-slate-500 mb-2">Nominative (Subject)</div>
+              <p class="text-xs font-semibold text-slate-700 mb-2">Ποιος; Τι; <span class="en-text text-slate-400">/ Who? What?</span></p>
+              <p class="text-sm font-bold text-slate-900 bg-white p-2 rounded-lg border border-slate-200">
+                <span class="text-masc">Ο φίλος</span> διαβάζει.
+              </p>
+            </div>
+            <div class="rounded-xl border border-slate-200 p-4 bg-slate-50">
+              <div class="text-xs font-bold uppercase tracking-wide text-indigo-600">2. Γενική</div>
+              <div class="en-text text-xs text-slate-500 mb-2">Genitive (Possession)</div>
+              <p class="text-xs font-semibold text-slate-700 mb-2">Ποιανού; Τίνος; <span class="en-text text-slate-400">/ Whose? Of what?</span></p>
+              <p class="text-sm font-bold text-slate-900 bg-white p-2 rounded-lg border border-slate-200">
+                Το βιβλίο <span class="text-masc">του φίλου</span>.
+              </p>
+            </div>
+            <div class="rounded-xl border border-slate-200 p-4 bg-slate-50">
+              <div class="text-xs font-bold uppercase tracking-wide text-indigo-600">3. Αιτιατική</div>
+              <div class="en-text text-xs text-slate-500 mb-2">Accusative (Object / Prepositions)</div>
+              <p class="text-xs font-semibold text-slate-700 mb-2">Ποιον; Τι; <span class="en-text text-slate-400">/ Whom? What?</span></p>
+              <p class="text-sm font-bold text-slate-900 bg-white p-2 rounded-lg border border-slate-200">
+                Βλέπω <span class="text-masc">τον φίλο</span>.
+              </p>
+            </div>
+            <div class="rounded-xl border border-slate-200 p-4 bg-slate-50">
+              <div class="text-xs font-bold uppercase tracking-wide text-indigo-600">4. Κλητική</div>
+              <div class="en-text text-xs text-slate-500 mb-2">Vocative (Addressing)</div>
+              <p class="text-xs font-semibold text-slate-700 mb-2">Προσφώνηση <span class="en-text text-slate-400">/ Calling someone</span></p>
+              <p class="text-sm font-bold text-slate-900 bg-white p-2 rounded-lg border border-slate-200">
+                <span class="text-masc">Φίλε</span>, έλα εδώ!
+              </p>
+            </div>
+          </div>
+
+          <!-- Articles Reference Table -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <!-- Definite Articles -->
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+              <div class="bg-slate-100 px-4 py-2.5 font-bold text-sm text-slate-800">
+                Οριστικό Άρθρο <span class="en-text font-normal text-slate-500">/ Definite Article (the)</span>
+              </div>
+              <table class="w-full text-sm text-center">
+                <thead>
+                  <tr class="border-b border-slate-200 text-xs">
+                    <th class="p-2 text-left text-slate-500">Πτώση</th>
+                    <th class="p-2 bg-masc-soft text-masc">Αρσ. (Εν./Πλ.)</th>
+                    <th class="p-2 bg-fem-soft text-fem">Θηλ. (Εν./Πλ.)</th>
+                    <th class="p-2 bg-neut-soft text-neut">Ουδ. (Εν./Πλ.)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 font-semibold">
+                  <tr>
+                    <td class="p-2 text-left text-slate-600">Ονομαστική</td>
+                    <td class="p-2 text-masc">ο / οι</td>
+                    <td class="p-2 text-fem">η / οι</td>
+                    <td class="p-2 text-neut">το / τα</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 text-left text-slate-600">Γενική</td>
+                    <td class="p-2 text-masc">του / των</td>
+                    <td class="p-2 text-fem">της / των</td>
+                    <td class="p-2 text-neut">του / των</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 text-left text-slate-600">Αιτιατική</td>
+                    <td class="p-2 text-masc">το(ν) / τους</td>
+                    <td class="p-2 text-fem">τη(ν) / τις</td>
+                    <td class="p-2 text-neut">το / τα</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 text-left text-slate-600">Κλητική</td>
+                    <td class="p-2 text-slate-400">—</td>
+                    <td class="p-2 text-slate-400">—</td>
+                    <td class="p-2 text-slate-400">—</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Indefinite Articles -->
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+              <div class="bg-slate-100 px-4 py-2.5 font-bold text-sm text-slate-800">
+                Αόριστο Άρθρο <span class="en-text font-normal text-slate-500">/ Indefinite Article (a / an — Singular only)</span>
+              </div>
+              <table class="w-full text-sm text-center">
+                <thead>
+                  <tr class="border-b border-slate-200 text-xs">
+                    <th class="p-2 text-left text-slate-500">Πτώση</th>
+                    <th class="p-2 bg-masc-soft text-masc">Αρσενικό</th>
+                    <th class="p-2 bg-fem-soft text-fem">Θηλυκό</th>
+                    <th class="p-2 bg-neut-soft text-neut">Ουδέτερο</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 font-semibold">
+                  <tr>
+                    <td class="p-2 text-left text-slate-600">Ονομαστική</td>
+                    <td class="p-2 text-masc">ένας</td>
+                    <td class="p-2 text-fem">μία / μια</td>
+                    <td class="p-2 text-neut">ένα</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 text-left text-slate-600">Γενική</td>
+                    <td class="p-2 text-masc">ενός</td>
+                    <td class="p-2 text-fem">μίας / μιας</td>
+                    <td class="p-2 text-neut">ενός</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 text-left text-slate-600">Αιτιατική</td>
+                    <td class="p-2 text-masc">ένα(ν)</td>
+                    <td class="p-2 text-fem">μία / μια</td>
+                    <td class="p-2 text-neut">ένα</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 text-left text-slate-600">Κλητική</td>
+                    <td class="p-2 text-slate-400">—</td>
+                    <td class="p-2 text-slate-400">—</td>
+                    <td class="p-2 text-slate-400">—</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. ΚΛΙΣΕΙΣ ΟΥΣΙΑΣΤΙΚΩΝ / DECLENSION TABLES -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">5. Πίνακες Κλίσεων Ουσιαστικών</h2>
+            <p class="en-text text-sm text-slate-500 font-medium">Noun Declension Tables (Endings highlighted)</p>
+          </div>
+          <!-- Sub-tabs for Genders -->
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="switchDeclensionTab('masc')" id="decl-btn-masc" class="px-3.5 py-2 rounded-xl text-sm font-bold bg-masc text-white shadow-sm transition-all">
+              Αρσενικά (ο)
+            </button>
+            <button type="button" onclick="switchDeclensionTab('fem')" id="decl-btn-fem" class="px-3.5 py-2 rounded-xl text-sm font-bold bg-fem-soft text-fem hover:bg-pink-200 transition-all">
+              Θηλυκά (η)
+            </button>
+            <button type="button" onclick="switchDeclensionTab('neut')" id="decl-btn-neut" class="px-3.5 py-2 rounded-xl text-sm font-bold bg-neut-soft text-neut hover:bg-green-200 transition-all">
+              Ουδέτερα (το)
+            </button>
+          </div>
+        </div>
+
+        <!-- Masculine Declensions -->
+        <div id="decl-panel-masc" class="p-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- ο φίλος -->
+          <div class="rounded-xl border border-blue-200 overflow-hidden">
+            <div class="bg-masc-soft px-4 py-2 font-bold text-masc flex justify-between">
+              <span>ο φίλος (-ος)</span><span class="en-text font-normal text-xs">the friend</span>
+            </div>
+            <table class="w-full text-sm">
+              <thead class="bg-slate-50 text-xs text-slate-500">
+                <tr><th class="p-2 text-left">Πτώση</th><th class="p-2 text-left">Ενικός</th><th class="p-2 text-left">Πληθυντικός</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr><td class="p-2 font-semibold text-slate-500">Ονομ.</td><td class="p-2">ο φίλ<span class="end-m">ος</span></td><td class="p-2">οι φίλ<span class="end-m">οι</span></td></tr>
+                <tr><td class="p-2 font-semibold text-slate-500">Γεν.</td><td class="p-2">του φίλ<span class="end-m">ου</span></td><td class="p-2">των φίλ<span class="end-m">ων</span></td></tr>
+                <tr><td class="p-2 font-semibold text-slate-500">Αιτ.</td><td class="p-2">τον φίλ<span class="end-m">ο</span></td><td class="p-2">τους φίλ<span class="end-m">ους</span></td></tr>
+                <tr><td class="p-2 font-semibold text-slate-500">Κλητ.</td><td class="p-2">φίλ<span class="end-m">ε</span></td><td class="p-2">φίλ<span class="end-m">οι</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- ο άντρας -->
+          <div class="rounded-xl border border-blue-200 overflow-hidden">
+            <div class="bg-masc-soft px-4 py-2 font-bold text-masc flex justify-between">
+              <span>ο άντρας (-ας)</span><span class="en-text font-normal text-xs">the man</span>
+            </div>
+            <table class="w-full text-sm">
+              <thead class="bg-slate-50 text-xs text-slate-500">
+                <tr><th class="p-2 text-left">Πτώση</th><th class="p-2 text-left">Ενικός</th><th class="p-2 text-left">Πληθυντικός</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr><td class="p-2 font-semibold text-slate-500">Ονομ.</td><td class="p-2">ο άντρ<span class="end-m">ας</span></td><td class="p-2">οι άντρ<span class="end-m">ες</span></td></tr>
+                <tr><td class="p-2 font-semibold text-slate-500">Γεν.</td><td class="p-2">του άντρ<span class="end-m">α</span></td><td class="p-2">των αντρ<span class="end-m">ών</span></td></tr>
+                <tr><td class="p-2 font-semibold text-slate-500">Αιτ.</td><td class="p-2">τον άντρ<span class="end-m">α</span></td><td class="p-2">τους άντρ<span class="end-m">ες</span></td></tr>
+                <tr><td class="p-2 font-semibold text-slate-500">Κλητ.</td><td class="p-2">άντρ<span class="end-m">α</span></td><td class="p-2">άντρ<span class="end-m">ες</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- ο μαθητής -->
+          <div class="rounded-xl border border-blue-200 overflow-hidden">
+            <div class="bg-masc-soft px-4 py-2 font-bold text-masc flex justify-between">
+              <span>ο μαθητής (-ης)</span><span class="en-text font-normal text-xs">the student</span>
+            </div>
+            <table class="w-full text-sm">
+              <thead class="bg-slate-50 text-xs text-slate-500">
+                <tr><th class="p-2 text-left">Πτώση</th><th class="p-2 text-left">Ενικός</th><th class="p-2 text-left">Πληθυντικός</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr><td class="p-2 font-semibold text-slate-500">Ονομ.</td><td class="p-2">ο μαθητ<span class="end-m">ής</span></td><td class="p-2">οι μαθητ<span class="end-m">ές</span></td></tr>
+                <tr><td class="p-2 font-semibold text-slate-500">Γεν.</td><td class="p-2">του μαθητ<span class="end-m">ή</span></td><td class="p-2">των μαθητ<span class="end-m">ών</span></td></tr>
+                <tr><td class="p-2 font-semibold text-slate-500">Αιτ.</td><td class="p-2">τον μαθητ<span class="end-m">ή</span></td><td class="p-2">τους μαθητ<span class="end-m">ές</span></td></tr>
+                <tr><td class="p-2 font-semibold text-slate-500">Κλητ.</td><td class="p-2">μαθητ<span class="end-m">ή</span></td><td class="p-2">μαθητ<span class="end-m">ές</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- ο καφές -->
+          <div class="rounded-xl border border-blue-200 overflow-hidden">
+            <div class="bg-masc-soft px-4 py-2 font-bold text-masc flex justify-between">
+              <span>ο καφές (-ές, ανισοσύλλαβο)</span><span class="en-text font-normal text-xs">the coffee</span>
+            </div>
+            <table class="w-full text-sm">
+              <thead class="bg-slate-50 text-xs text-slate-500">
+                <tr><th class="p-2 text-left">Πτώση</th><th class="p-2 text-left">Ενικός</th><th class="p-2 text-left">Πληθυντικός</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr><td class="p-2 font-semibold text-slate-500">Ονομ.</td><td class="p-2">ο καφ<span class="end-m">ές</span></td><td class="p-2">οι καφ<span class="end-m">έδες</span></td></tr>
+                <tr><td class="p-2 font-semibold text-slate-500">Γεν.</td><td class="p-2">του καφ<span class="end-m">έ</span></td><td class="p-2">των καφ<span class="end-m">έδων</span></td></tr>
+                <tr><td class="p-2 font-semibold text-slate-500">Αιτ.</td><td class="p-2">τον καφ<span class="end-m">έ</span></td><td class="p-2">τους καφ<span class="end-m">έδες</span></td></tr>
+                <tr><td class="p-2 font-semibold text-slate-500">Κλητ.</td><td class="p-2">καφ<span class="end-m">έ</span></td><td class="p-2">καφ<span class="end-m">έδες</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Feminine Declensions -->
+        <div id="decl-panel-fem" class="hidden p-5 grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- η μητέρα -->
+          <div class="rounded-xl border border-pink-200 overflow-hidden">
+            <div class="bg-fem-soft px-4 py-2 font-bold text-fem flex justify-between">
+              <span>η μητέρα (-α)</span><span class="en-text font-normal text-xs">the mother</span>
+            </div>
+            <table class="w-full text-sm">
+              <thead class="bg-slate-50 text-xs text-slate-500">
+                <tr><th class="p-2 text-left">Πτώση</th><th class="p-2 text-left">Ενικός</th><th class="p-2 text-left">Πληθυντικός</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr><td class="p-2 font-semibold text-slate-500">Ονομ.</td><td class="p-2">η μητέρ<span class="end-f">α</span></td><td class="p-2">οι μητέρ<span class="end-f">ες</span></td></tr>
+                <tr><td class="p-2 font-semibold text-slate-500">Γεν.</td><td class="p-2">της μητέρ<span class="end-f">ας</span></td><td class="p-2">των μητέρ<span class="end-f">ων</span></td></tr>
+                <tr><td class="p-2 font-semibold text-slate-500">Αιτ.</td><td class="p-2">τη μητέρ<span class="end-f">α</span></td><td class="p-2">τις μητέρ<span class="end-f">ες</span></td></tr>
+                <tr><td class="p-2 font-semibold text-slate-500">Κλητ.</td><td class="p-2">μητέρ<span class="end-f">α</span></td><td class="p-2">μητέρ<span class="end-f">ες</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- η αδερφή -->
+          <div class="rounded-xl border border-pink-200 overflow-hidden">
+            <div class="bg-fem-soft px-4 py-2 font-bold text-fem flex justify-between">
+              <span>η αδερφή (-η)</span><span class="en-text font-normal text-xs">the sister</span>
+            </div>
+            <table class="w-full text-sm">
+              <thead class="bg-slate-50 text-xs text-slate-500">
+                <tr><th class="p-2 text-left">Πτώση</th><th class="p-2 text-left">Ενικός</th><th class="p-2 text-left">Πληθυντικός</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr><td class="p-2 font-semibold text-slate-500">Ονομ.</td><td class="p-2">η αδερφ<span class="end-f">ή</span></td><td class="p-2">οι αδερφ<span class="end-f">ές</span></td></tr>
+                <tr><td class="p-2 font-semibold text-slate-500">Γεν.</td><td class="p-2">της αδερφ<span class="end-f">ής</span></td><td class="p-2">των αδερφ<span class="end-f">ών</span></td></tr>
+                <tr><td class="p-2 font-semibold text-slate-500">Αιτ.</td><td class="p-2">την αδερφ<span class="end-f">ή</span></td><td class="p-2">τις αδερφ<span class="end-f">ές</span></td></tr>
+                <tr><td class="p-2 font-semibold text-slate-500">Κλητ.</td><td class="p-2">αδερφ<span class="end-f">ή</span></td><td class="p-2">αδερφ<span class="end-f">ές</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- η πόλη -->
+          <div class="rounded-xl border border-pink-200 overflow-hidden">
+            <div class="bg-fem-soft px-4 py-2 font-bold text-fem flex justify-between">
+              <span>η πόλη (-η → -εις)</span><span class="en-text font-normal text-xs">the city</span>
+            </div>
+            <table class="w-full text-sm">
+              <thead class="bg-slate-50 text-xs text-slate-500">
+                <tr><th class="p-2 text-left">Πτώση</th><th class="p-2 text-left">Ενικός</th><th class="p-2 text-left">Πληθυντικός</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr><td class="p-2 font-semibold text-slate-500">Ονομ.</td><td class="p-2">η πόλ<span class="end-f">η</span></td><td class="p-2">οι πόλ<span class="end-f">εις</span></td></tr>
+                <tr><td class="p-2 font-semibold text-slate-500">Γεν.</td><td class="p-2">της πόλ<span class="end-f">ης</span></td><td class="p-2">των πόλ<span class="end-f">εων</span></td></tr>
+                <tr><td class="p-2 font-semibold text-slate-500">Αιτ.</td><td class="p-2">την πόλ<span class="end-f">η</span></td><td class="p-2">τις πόλ<span class="end-f">εις</span></td></tr>
+                <tr><td class="p-2 font-semibold text-slate-500">Κλητ.</td><td class="p-2">πόλ<span class="end-f">η</span></td><td class="p-2">πόλ<span class="end-f">εις</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Neuter Declensions -->
+        <div id="decl-panel-neut" class="hidden p-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- το βιβλίο -->
+          <div class="rounded-xl border border-green-200 overflow-hidden">
+            <div class="bg-neut-soft px-4 py-2 font-bold text-neut flex justify-between">
+              <span>το βιβλίο (-ο)</span><span class="en-text font-normal text-xs">the book</span>
+            </div>
+            <table class="w-full text-sm">
+              <thead class="bg-slate-50 text-xs text-slate-500">
+                <tr><th class="p-2 text-left">Πτώση</th><th class="p-2 text-left">Ενικός</th><th class="p-2 text-left">Πληθυντικός</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr><td class="p-2 font-semibold text-slate-500">Ονομ.</td><td class="p-2">το βιβλί<span class="end-n">ο</span></td><td class="p-2">τα βιβλί<span class="end-n">α</span></td></tr>
+                <tr><td class="p-2 font-semibold text-slate-500">Γεν.</td><td class="p-2">του βιβλί<span class="end-n">ου</span></td><td class="p-2">των βιβλί<span class="end-n">ων</span></td></tr>
+                <tr><td class="p-2 font-semibold text-slate-500">Αιτ.</td><td class="p-2">το βιβλί<span class="end-n">ο</span></td><td class="p-2">τα βιβλί<span class="end-n">α</span></td></tr>
+                <tr><td class="p-2 font-semibold text-slate-500">Κλητ.</td><td class="p-2">βιβλί<span class="end-n">ο</span></td><td class="p-2">βιβλί<span class="end-n">α</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- το παιδί -->
+          <div class="rounded-xl border border-green-200 overflow-hidden">
+            <div class="bg-neut-soft px-4 py-2 font-bold text-neut flex justify-between">
+              <span>το παιδί (-ι)</span><span class="en-text font-normal text-xs">the child</span>
+            </div>
+            <table class="w-full text-sm">
+              <thead class="bg-slate-50 text-xs text-slate-500">
+                <tr><th class="p-2 text-left">Πτώση</th><th class="p-2 text-left">Ενικός</th><th class="p-2 text-left">Πληθυντικός</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr><td class="p-2 font-semibold text-slate-500">Ονομ.</td><td class="p-2">το παιδ<span class="end-n">ί</span></td><td class="p-2">τα παιδ<span class="end-n">ιά</span></td></tr>
+                <tr><td class="p-2 font-semibold text-slate-500">Γεν.</td><td class="p-2">του παιδ<span class="end-n">ιού</span></td><td class="p-2">των παιδ<span class="end-n">ιών</span></td></tr>
+                <tr><td class="p-2 font-semibold text-slate-500">Αιτ.</td><td class="p-2">το παιδ<span class="end-n">ί</span></td><td class="p-2">τα παιδ<span class="end-n">ιά</span></td></tr>
+                <tr><td class="p-2 font-semibold text-slate-500">Κλητ.</td><td class="p-2">παιδ<span class="end-n">ί</span></td><td class="p-2">παιδ<span class="end-n">ιά</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- το όνομα -->
+          <div class="rounded-xl border border-green-200 overflow-hidden">
+            <div class="bg-neut-soft px-4 py-2 font-bold text-neut flex justify-between">
+              <span>το όνομα (-μα)</span><span class="en-text font-normal text-xs">the name</span>
+            </div>
+            <table class="w-full text-sm">
+              <thead class="bg-slate-50 text-xs text-slate-500">
+                <tr><th class="p-2 text-left">Πτώση</th><th class="p-2 text-left">Ενικός</th><th class="p-2 text-left">Πληθυντικός</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr><td class="p-2 font-semibold text-slate-500">Ονομ.</td><td class="p-2">το όνο<span class="end-n">μα</span></td><td class="p-2">τα ονό<span class="end-n">ματα</span></td></tr>
+                <tr><td class="p-2 font-semibold text-slate-500">Γεν.</td><td class="p-2">του ονό<span class="end-n">ματος</span></td><td class="p-2">των ονο<span class="end-n">μάτων</span></td></tr>
+                <tr><td class="p-2 font-semibold text-slate-500">Αιτ.</td><td class="p-2">το όνο<span class="end-n">μα</span></td><td class="p-2">τα ονό<span class="end-n">ματα</span></td></tr>
+                <tr><td class="p-2 font-semibold text-slate-500">Κλητ.</td><td class="p-2">όνο<span class="end-n">μα</span></td><td class="p-2">ονό<span class="end-n">ματα</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- το δάσος -->
+          <div class="rounded-xl border border-green-200 overflow-hidden">
+            <div class="bg-neut-soft px-4 py-2 font-bold text-neut flex justify-between">
+              <span>το δάσος (-ος)</span><span class="en-text font-normal text-xs">the forest</span>
+            </div>
+            <table class="w-full text-sm">
+              <thead class="bg-slate-50 text-xs text-slate-500">
+                <tr><th class="p-2 text-left">Πτώση</th><th class="p-2 text-left">Ενικός</th><th class="p-2 text-left">Πληθυντικός</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr><td class="p-2 font-semibold text-slate-500">Ονομ.</td><td class="p-2">το δάσ<span class="end-n">ος</span></td><td class="p-2">τα δάσ<span class="end-n">η</span></td></tr>
+                <tr><td class="p-2 font-semibold text-slate-500">Γεν.</td><td class="p-2">του δάσ<span class="end-n">ους</span></td><td class="p-2">των δασ<span class="end-n">ών</span></td></tr>
+                <tr><td class="p-2 font-semibold text-slate-500">Αιτ.</td><td class="p-2">το δάσ<span class="end-n">ος</span></td><td class="p-2">τα δάσ<span class="end-n">η</span></td></tr>
+                <tr><td class="p-2 font-semibold text-slate-500">Κλητ.</td><td class="p-2">δάσ<span class="end-n">ος</span></td><td class="p-2">δάσ<span class="end-n">η</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA to start exercises -->
+      <div class="flex justify-end">
+        <button type="button" onclick="switchTab('ex1')" class="px-6 py-3 rounded-xl bg-slate-900 text-white font-bold text-sm hover:bg-slate-800 shadow-sm transition-all">
+          Πάμε στην Άσκηση 1 → <span class="en-text font-normal opacity-80">Start Exercise 1</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- EXERCISE CONTAINERS (Dynamically Rendered by JS)             -->
+    <!-- ============================================================ -->
+    <section id="panel-ex1" class="tab-panel"></section>
+    <section id="panel-ex2" class="tab-panel"></section>
+    <section id="panel-ex3" class="tab-panel"></section>
+    <section id="panel-ex4" class="tab-panel"></section>
+    <section id="panel-ex5" class="tab-panel"></section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-slate-200 bg-white py-4 mt-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+      <span>Διαδραστικό Υλικό Ελληνικών ως Ξένης Γλώσσας • Preply Classroom Edition</span>
+      <span class="en-text">Modern Greek Grammar: Nouns (5 × 15 Interactive Exercises)</span>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // 1. EXERCISE DATA (5 x 15 = 75 ITEMS)
+    // =========================================================================
+
+    const EX1_DATA = [
+      { id: 1,  word: 'φίλος',     en: 'friend (m)',          ans: 'ο',  expGr: 'Αρσενικό σε -ος (ο φίλος).', expEn: 'Masculine noun ending in -ος.' },
+      { id: 2,  word: 'θάλασσα',   en: 'sea',                 ans: 'η',  expGr: 'Θηλυκό σε -α (η θάλασσα).', expEn: 'Feminine noun ending in -α.' },
+      { id: 3,  word: 'παιδί',     en: 'child',               ans: 'το', expGr: 'Ουδέτερο σε -ι (το παιδί).', expEn: 'Neuter noun ending in -ι.' },
+      { id: 4,  word: 'μαθητής',   en: 'student (m)',         ans: 'ο',  expGr: 'Αρσενικό σε -ης (ο μαθητής).', expEn: 'Masculine noun ending in -ης.' },
+      { id: 5,  word: 'πόλη',      en: 'city',                ans: 'η',  expGr: 'Θηλυκό σε -η (η πόλη).', expEn: 'Feminine noun ending in -η.' },
+      { id: 6,  word: 'βιβλίο',    en: 'book',                ans: 'το', expGr: 'Ουδέτερο σε -ο (το βιβλίο).', expEn: 'Neuter noun ending in -ο.' },
+      { id: 7,  word: 'καφές',     en: 'coffee',              ans: 'ο',  expGr: 'Αρσενικό σε -ές (ο καφές).', expEn: 'Masculine noun ending in -ές.' },
+      { id: 8,  word: 'πρόβλημα',  en: 'problem',             ans: 'το', expGr: 'Ουδέτερο σε -μα (το πρόβλημα).', expEn: 'Neuter noun ending in -μα.' },
+      { id: 9,  word: 'οδός',      en: 'street (exception!)', ans: 'η',  expGr: 'Εξαίρεση! Θηλυκό σε -ος (η οδός).', expEn: 'Exception! Feminine noun ending in -ος.' },
+      { id: 10, word: 'δάσος',     en: 'forest (neuter -ος)', ans: 'το', expGr: 'Ουδέτερο σε -ος (το δάσος).', expEn: 'Neuter noun ending in -ος.' },
+      { id: 11, word: 'άντρας',    en: 'man',                 ans: 'ο',  expGr: 'Αρσενικό σε -ας (ο άντρας).', expEn: 'Masculine noun ending in -ας.' },
+      { id: 12, word: 'μητέρα',    en: 'mother',              ans: 'η',  expGr: 'Θηλυκό σε -α (η μητέρα).', expEn: 'Feminine noun ending in -α.' },
+      { id: 13, word: 'κρέας',     en: 'meat',                ans: 'το', expGr: 'Ουδέτερο σε -ας (το κρέας).', expEn: 'Neuter noun ending in -ας.' },
+      { id: 14, word: 'αλεπού',    en: 'fox',                 ans: 'η',  expGr: 'Θηλυκό σε -ου (η αλεπού).', expEn: 'Feminine noun ending in -ου.' },
+      { id: 15, word: 'παππούς',   en: 'grandfather',         ans: 'ο',  expGr: 'Αρσενικό σε -ους (ο παππούς).', expEn: 'Masculine noun ending in -ους.' },
+    ];
+
+    const EX2_DATA = [
+      { id: 1,  prompt: 'ο δρόμος',   en: 'the road',     options: ['οι δρόμοι', 'οι δρόμες', 'τα δρόμα'],       ans: 'οι δρόμοι',     expGr: 'Αρσενικά σε -ος → -οι.', expEn: 'Masculine -ος becomes -οι.' },
+      { id: 2,  prompt: 'η μέρα',     en: 'the day',      options: ['οι μέροι', 'οι μέρες', 'τα μέρα'],          ans: 'οι μέρες',      expGr: 'Θηλυκά σε -α → -ες.', expEn: 'Feminine -α becomes -ες.' },
+      { id: 3,  prompt: 'το σπίτι',   en: 'the house',    options: ['τα σπίτα', 'οι σπίτες', 'τα σπίτια'],       ans: 'τα σπίτια',     expGr: 'Ουδέτερα σε -ι → -ια.', expEn: 'Neuter -ι becomes -ια.' },
+      { id: 4,  prompt: 'ο μαθητής',  en: 'the student',  options: ['οι μαθητοί', 'οι μαθητές', 'οι μαθητήδες'], ans: 'οι μαθητές',    expGr: 'Αρσενικά σε -ης → -ες.', expEn: 'Masculine -ης becomes -ες.' },
+      { id: 5,  prompt: 'το όνομα',   en: 'the name',     options: ['τα ονόμα', 'τα ονόματα', 'οι ονόμες'],      ans: 'τα ονόματα',    expGr: 'Ουδέτερα σε -μα → -ματα (ανισοσύλλαβο).', expEn: 'Neuter -μα becomes -ματα.' },
+      { id: 6,  prompt: 'ο καφές',    en: 'the coffee',   options: ['οι καφές', 'οι καφέοι', 'οι καφέδες'],      ans: 'οι καφέδες',    expGr: 'Αρσενικά σε -ές → -έδες (ανισοσύλλαβο).', expEn: 'Masculine -ές becomes -έδες.' },
+      { id: 7,  prompt: 'το δάσος',   en: 'the forest',   options: ['τα δάσα', 'οι δάσοι', 'τα δάση'],           ans: 'τα δάση',       expGr: 'Ουδέτερα σε -ος → -η.', expEn: 'Neuter -ος becomes -η.' },
+      { id: 8,  prompt: 'η πόλη',     en: 'the city',     options: ['οι πόλες', 'οι πόλεις', 'τα πόλια'],        ans: 'οι πόλεις',     expGr: 'Θηλυκά σε -η (λόγια) → -εις.', expEn: 'Feminine -η (like πόλη) becomes -εις.' },
+      { id: 9,  prompt: 'ο άντρας',   en: 'the man',      options: ['οι άντροι', 'οι άντρες', 'οι άντραδες'],    ans: 'οι άντρες',     expGr: 'Αρσενικά σε -ας → -ες.', expEn: 'Masculine -ας becomes -ες.' },
+      { id: 10, prompt: 'το βιβλίο',  en: 'the book',     options: ['τα βιβλία', 'οι βιβλίοι', 'τα βιβλίματα'],  ans: 'τα βιβλία',     expGr: 'Ουδέτερα σε -ο → -α.', expEn: 'Neuter -ο becomes -α.' },
+      { id: 11, prompt: 'η γιαγιά',   en: 'the grandma',  options: ['οι γιαγιές', 'οι γιαγιάδες', 'τα γιαγιά'],  ans: 'οι γιαγιάδες',  expGr: 'Ανισοσύλλαβο θηλυκό σε -ά → -άδες.', expEn: 'Unequal-syllable feminine -ά → -άδες.' },
+      { id: 12, prompt: 'το λουλούδι',en: 'the flower',   options: ['τα λουλούδα', 'τα λουλούδια', 'οι λουλούδες'], ans: 'τα λουλούδια', expGr: 'Ουδέτερα σε -ι → -ια.', expEn: 'Neuter -ι becomes -ια.' },
+      { id: 13, prompt: 'η αδερφή',   en: 'the sister',   options: ['οι αδερφές', 'οι αδερφοί', 'οι αδερφείς'],  ans: 'οι αδερφές',    expGr: 'Θηλυκά σε -η → -ες.', expEn: 'Feminine -η becomes -ες.' },
+      { id: 14, prompt: 'το πρόβλημα',en: 'the problem',  options: ['τα προβλήμα', 'τα προβλήματα', 'τα προβλήμη'], ans: 'τα προβλήματα', expGr: 'Ουδέτερα σε -μα → -ματα.', expEn: 'Neuter -μα becomes -ματα.' },
+      { id: 15, prompt: 'ο ήλιος',    en: 'the sun',      options: ['οι ήλιοι', 'οι ήλιες', 'τα ήλια'],          ans: 'οι ήλιοι',      expGr: 'Αρσενικά σε -ος → -οι.', expEn: 'Masculine -ος becomes -οι.' },
+    ];
+
+    const EX3_DATA = [
+      { id: 1,  sentence: '___ διαβάζει ένα βιβλίο.', en: 'The student (m) is reading a book.', options: ['Ο μαθητής', 'Τον μαθητή', 'Του μαθητή'], ans: 'Ο μαθητής', expGr: 'Ονομαστική (υποκείμενο της πρότασης).', expEn: 'Nominative (subject of the sentence).' },
+      { id: 2,  sentence: 'Αυτό είναι το αυτοκίνητο ___.', en: "This is the teacher's (m) car.", options: ['ο δάσκαλος', 'του δασκάλου', 'τον δάσκαλο'], ans: 'του δασκάλου', expGr: 'Γενική ενικού (κτήση — ποιανού;).', expEn: 'Genitive singular (possession — whose?).' },
+      { id: 3,  sentence: 'Βλέπω ___ στο πάρκο.', en: 'I see my friend (m) in the park.', options: ['ο φίλος μου', 'του φίλου μου', 'τον φίλο μου'], ans: 'τον φίλο μου', expGr: 'Αιτιατική ενικού (αντικείμενο του «βλέπω»).', expEn: 'Accusative singular (direct object).' },
+      { id: 4,  sentence: '___, έλα λίγο εδώ!', en: 'Nikos, come here a bit!', options: ['Νίκος', 'Νίκο', 'Νίκου'], ans: 'Νίκο', expGr: 'Κλητική (προσφώνηση). Τα ονόματα σε -ος χάνουν το -ς.', expEn: 'Vocative (addressing someone).' },
+      { id: 5,  sentence: 'Πίνω έναν καφέ με ___.', en: "I'm drinking a coffee with my sister.", options: ['η αδερφή μου', 'της αδερφής μου', 'την αδερφή μου'], ans: 'την αδερφή μου', expGr: 'Αιτιατική μετά την πρόθεση «με».', expEn: 'Accusative after the preposition "με" (with).' },
+      { id: 6,  sentence: 'Η πόρτα ___ είναι ανοιχτή.', en: 'The door of the house is open.', options: ['το σπίτι', 'του σπιτιού', 'τα σπίτια'], ans: 'του σπιτιού', expGr: 'Γενική ενικού ουδετέρου σε -ι → του σπιτιού.', expEn: 'Genitive singular of neuter -ι noun.' },
+      { id: 7,  sentence: '___ παίζουν στην αυλή.', en: 'The children are playing in the yard.', options: ['Τα παιδιά', 'Των παιδιών', 'Το παιδί'], ans: 'Τα παιδιά', expGr: 'Ονομαστική πληθυντικού (υποκείμενο).', expEn: 'Nominative plural (subject).' },
+      { id: 8,  sentence: 'Θέλω να επισκεφτώ ___ της Ελλάδας.', en: 'I want to visit the islands of Greece.', options: ['των νησιών', 'τα νησιά', 'το νησί'], ans: 'τα νησιά', expGr: 'Αιτιατική πληθυντικού (αντικείμενο).', expEn: 'Accusative plural (direct object).' },
+      { id: 9,  sentence: 'Αυτό είναι το όνομα ___.', en: 'This is the name of the city.', options: ['η πόλη', 'την πόλη', 'της πόλης'], ans: 'της πόλης', expGr: 'Γενική ενικού θηλυκού (της πόλης).', expEn: 'Genitive singular feminine.' },
+      { id: 10, sentence: 'Αγαπώ πολύ ___.', en: 'I love Greece very much.', options: ['η Ελλάδα', 'της Ελλάδας', 'την Ελλάδα'], ans: 'την Ελλάδα', expGr: 'Αιτιατική ενικού (αντικείμενο του «αγαπώ»).', expEn: 'Accusative singular (direct object).' },
+      { id: 11, sentence: 'Οι γονείς ___ μένουν στη Θεσσαλονίκη.', en: "The children's parents live in Thessaloniki.", options: ['τα παιδιά', 'των παιδιών', 'του παιδιού'], ans: 'των παιδιών', expGr: 'Γενική πληθυντικού (ποιανών οι γονείς;).', expEn: 'Genitive plural (possession).' },
+      { id: 12, sentence: '___, πού είναι τα κλειδιά μου;', en: 'Mom, where are my keys?', options: ['Μαμά', 'Μαμάς', 'Η μαμά'], ans: 'Μαμά', expGr: 'Κλητική (χωρίς άρθρο).', expEn: 'Vocative (no article).' },
+      { id: 13, sentence: 'Ο Γιάννης μιλάει με ___.', en: 'Giannis is talking with the friends (m).', options: ['οι φίλοι', 'των φίλων', 'τους φίλους'], ans: 'τους φίλους', expGr: 'Αιτιατική πληθυντικού μετά το «με».', expEn: 'Accusative plural after "με".' },
+      { id: 14, sentence: 'Το χρώμα ___ είναι μπλε.', en: 'The color of the sea is blue.', options: ['η θάλασσα', 'της θάλασσας', 'τη θάλασσα'], ans: 'της θάλασσας', expGr: 'Γενική ενικού θηλυκού σε -α → -ας.', expEn: 'Genitive singular feminine (-α → -ας).' },
+      { id: 15, sentence: '___ είναι πολύ ζεστός σήμερα.', en: 'The coffee is very hot today.', options: ['Ο καφές', 'Τον καφέ', 'Του καφέ'], ans: 'Ο καφές', expGr: 'Ονομαστική ενικού (υποκείμενο).', expEn: 'Nominative singular (subject).' },
+    ];
+
+    const EX4_DATA = [
+      // Part A: Multiple choice (1-6)
+      { id: 1, type: 'mc', prompt: '«Αθήνα» — Τι είδους ουσιαστικό είναι;', en: '"Athens" — What type of noun is it?', options: ['Κύριο ουσιαστικό (Proper)', 'Κοινό ουσιαστικό (Common)', 'Αφηρημένο (Abstract)'], ans: 'Κύριο ουσιαστικό (Proper)', expGr: 'Τα ονόματα πόλεων/χωρών/ανθρώπων είναι Κύρια ουσιαστικά.', expEn: 'Names of cities, countries, and people are Proper nouns.' },
+      { id: 2, type: 'mc', prompt: '«αγάπη» — Τι είδους ουσιαστικό είναι;', en: '"love" — What type of noun is it?', options: ['Συγκεκριμένο (Concrete)', 'Αφηρημένο (Abstract)', 'Κύριο (Proper)'], ans: 'Αφηρημένο (Abstract)', expGr: 'Τα συναισθήματα και οι έννοιες είναι Αφηρημένα ουσιαστικά.', expEn: 'Feelings and concepts are Abstract nouns.' },
+      { id: 3, type: 'mc', prompt: '«τραπέζι» — Τι είδους ουσιαστικό είναι;', en: '"table" — What type of noun is it?', options: ['Συγκεκριμένο (Concrete)', 'Αφηρημένο (Abstract)', 'Μη μετρήσιμο (Uncountable)'], ans: 'Συγκεκριμένο (Concrete)', expGr: 'Αντικείμενο που αγγίζουμε/βλέπουμε → Συγκεκριμένο.', expEn: 'A physical object we can see/touch → Concrete.' },
+      { id: 4, type: 'mc', prompt: '«νερό» — Τι είδους ουσιαστικό είναι;', en: '"water" — What type of noun is it?', options: ['Μετρήσιμο (Countable)', 'Μη μετρήσιμο (Uncountable)', 'Έμψυχο (Animate)'], ans: 'Μη μετρήσιμο (Uncountable)', expGr: 'Υγρά και ουσίες (νερό, ζάχαρη) είναι Μη μετρήσιμα.', expEn: 'Liquids and substances are Uncountable.' },
+      { id: 5, type: 'mc', prompt: '«ο καφές → οι καφέδες» — Πώς λέγεται αυτό το ουσιαστικό;', en: '"coffee → coffees" (2 → 3 syllables)', options: ['Ισοσύλλαβο (Equal syllables)', 'Ανισοσύλλαβο (Unequal syllables)', 'Κύριο (Proper)'], ans: 'Ανισοσύλλαβο (Unequal syllables)', expGr: 'Έχει μία επιπλέον συλλαβή στον πληθυντικό (κα-φές → κα-φέ-δες).', expEn: 'Gains an extra syllable in the plural.' },
+      { id: 6, type: 'mc', prompt: '«ο φίλος → οι φίλοι» — Πώς λέγεται αυτό το ουσιαστικό;', en: '"friend → friends" (2 → 2 syllables)', options: ['Ισοσύλλαβο (Equal syllables)', 'Ανισοσύλλαβο (Unequal syllables)', 'Αφηρημένο (Abstract)'], ans: 'Ισοσύλλαβο (Equal syllables)', expGr: 'Έχει τον ίδιο αριθμό συλλαβών (φί-λος → φί-λοι).', expEn: 'Keeps the same number of syllables in the plural.' },
+      // Part B: Fill-in-the-blank (7-15)
+      { id: 7,  type: 'input', labelGr: 'Γενική ενικού:', labelEn: 'Genitive singular:', prefix: 'ο φίλος → του', suffix: '', ans: 'φίλου', expGr: 'ο φίλος → του φίλου (-ος → -ου).', expEn: 'Masculine -ος takes -ου in genitive singular.' },
+      { id: 8,  type: 'input', labelGr: 'Αιτιατική ενικού:', labelEn: 'Accusative singular:', prefix: 'ο άντρας → τον', suffix: '', ans: 'άντρα', expGr: 'ο άντρας → τον άντρα (χάνει το -ς).', expEn: 'Masculine -ας drops the -ς in accusative.' },
+      { id: 9,  type: 'input', labelGr: 'Κλητική ενικού:', labelEn: 'Vocative singular:', prefix: 'ο Γιώργος →', suffix: '!', ans: 'Γιώργο', expGr: 'ο Γιώργος → Γιώργο! (ονόματα σε -ος → -ο).', expEn: 'Proper names in -ος drop -ς in vocative.' },
+      { id: 10, type: 'input', labelGr: 'Γενική ενικού:', labelEn: 'Genitive singular:', prefix: 'η μητέρα → της', suffix: '', ans: 'μητέρας', expGr: 'η μητέρα → της μητέρας (παίρνει -ς).', expEn: 'Feminine -α adds -ς in genitive singular.' },
+      { id: 11, type: 'input', labelGr: 'Γενική ενικού:', labelEn: 'Genitive singular:', prefix: 'το παιδί → του', suffix: '', ans: 'παιδιού', expGr: 'το παιδί → του παιδιού (-ι → -ιού).', expEn: 'Neuter -ι takes -ιού in genitive singular.' },
+      { id: 12, type: 'input', labelGr: 'Πληθυντικός ονομαστική:', labelEn: 'Nominative plural:', prefix: 'το όνομα → τα', suffix: '', ans: 'ονόματα', expGr: 'το όνομα → τα ονόματα (-μα → -ματα).', expEn: 'Neuter -μα becomes -ματα in plural.' },
+      { id: 13, type: 'input', labelGr: 'Αιτιατική πληθυντικού:', labelEn: 'Accusative plural:', prefix: 'ο φίλος → τους', suffix: '', ans: 'φίλους', expGr: 'ο φίλος → τους φίλους (-ος → -ους).', expEn: 'Masculine -ος takes -ους in accusative plural.' },
+      { id: 14, type: 'input', labelGr: 'Γενική πληθυντικού:', labelEn: 'Genitive plural:', prefix: 'η χώρα → των', suffix: '', ans: 'χωρών', expGr: 'η χώρα → των χωρών (ο τόνος κατεβαίνει στη λήγουσα).', expEn: 'Genitive plural ends in -ών (stress shifts to last syllable).' },
+      { id: 15, type: 'input', labelGr: 'Πληθυντικός ονομαστική:', labelEn: 'Nominative plural:', prefix: 'το δάσος → τα', suffix: '', ans: 'δάση', expGr: 'το δάσος → τα δάση (ουδέτερο σε -ος → -η).', expEn: 'Neuter -ος becomes -η in plural.' },
+    ];
+
+    const EX5_DATA = [
+      { id: 1,  q: 'Στην πρόταση «<strong class="text-indigo-700">Ο σκύλος</strong> τρέχει», σε ποια πτώση είναι το «Ο σκύλος»;', en: 'In "The dog is running", what case is "Ο σκύλος"?', options: ['Ονομαστική', 'Γενική', 'Αιτιατική', 'Κλητική'], ans: 'Ονομαστική', expGr: 'Είναι το υποκείμενο (Ποιος τρέχει; Ο σκύλος).', expEn: 'It is the subject → Nominative.' },
+      { id: 2,  q: 'Στην πρόταση «Διάβασα το βιβλίο <strong class="text-indigo-700">του πατέρα</strong>», σε ποια πτώση είναι το «του πατέρα»;', en: 'In "I read the father\'s book", what case is "του πατέρα"?', options: ['Ονομαστική', 'Γενική', 'Αιτιατική', 'Κλητική'], ans: 'Γενική', expGr: 'Δείχνει κτήση (Ποιανού το βιβλίο; Του πατέρα).', expEn: 'Shows possession → Genitive.' },
+      { id: 3,  q: 'Στην πρόταση «Αγόρασα <strong class="text-indigo-700">ένα μήλο</strong>», σε ποια πτώση είναι το «ένα μήλο»;', en: 'In "I bought an apple", what case is "ένα μήλο"?', options: ['Ονομαστική', 'Γενική', 'Αιτιατική', 'Κλητική'], ans: 'Αιτιατική', expGr: 'Είναι το άμεσο αντικείμενο (Τι αγόρασα; Ένα μήλο).', expEn: 'Direct object → Accusative.' },
+      { id: 4,  q: 'Στην πρόταση «<strong class="text-indigo-700">Φίλε</strong>, τι κάνεις;», σε ποια πτώση είναι το «Φίλε»;', en: 'In "Friend, how are you?", what case is "Φίλε"?', options: ['Ονομαστική', 'Γενική', 'Αιτιατική', 'Κλητική'], ans: 'Κλητική', expGr: 'Απευθυνόμαστε σε κάποιον → Κλητική.', expEn: 'Addressing someone directly → Vocative.' },
+      { id: 5,  q: 'Ποιο είναι σωστό;', en: 'Which one is correct? ("I see the man")', options: ['Βλέπω ο άντρας', 'Βλέπω τον άντρα', 'Βλέπω τον άντρας'], ans: 'Βλέπω τον άντρα', expGr: 'Αιτιατική ενικού: τον άντρα (χωρίς -ς).', expEn: 'Accusative singular drops the final -ς.' },
+      { id: 6,  q: 'Ποιο ουσιαστικό σε -ος είναι <span class="text-fem font-bold">ΘΗΛΥΚΟ</span>;', en: 'Which noun ending in -ος is FEMININE?', options: ['ο δρόμος', 'η οδός', 'το δάσος'], ans: 'η οδός', expGr: '«η οδός» είναι θηλυκό σε -ος (εξαίρεση).', expEn: '"η οδός" (street) is a feminine noun in -ος.' },
+      { id: 7,  q: 'Ποιο ουσιαστικό σε -ος είναι <span class="text-neut font-bold">ΟΥΔΕΤΕΡΟ</span>;', en: 'Which noun ending in -ος is NEUTER?', options: ['ο ήλιος', 'η μέθοδος', 'το λάθος'], ans: 'το λάθος', expGr: '«το λάθος» είναι ουδέτερο σε -ος (πληθ. τα λάθη).', expEn: '"το λάθος" (mistake) is neuter.' },
+      { id: 8,  q: 'Ποια είναι η σωστή γενική ενικού του «το όνομα»;', en: 'What is the correct genitive singular of "το όνομα"?', options: ['του όνομα', 'του ονόματος', 'του ονόμου'], ans: 'του ονόματος', expGr: 'Τα ουδέτερα σε -μα κάνουν γενική σε -ματος.', expEn: 'Neuter -μα nouns take -ματος in genitive singular.' },
+      { id: 9,  q: 'Ποια είναι η σωστή αιτιατική ενικού του «ο μαθητής»;', en: 'What is the correct accusative singular of "ο μαθητής"?', options: ['τον μαθητή', 'τον μαθητής', 'του μαθητή'], ans: 'τον μαθητή', expGr: 'Τα αρσενικά σε -ης χάνουν το -ς στην αιτιατική.', expEn: 'Masculine -ης drops -ς in accusative.' },
+      { id: 10, q: 'Στην πρόταση «Τα φύλλα <strong class="text-indigo-700">των δέντρων</strong> πέφτουν», σε ποια πτώση είναι το «των δέντρων»;', en: 'In "The leaves of the trees are falling", what case is "των δέντρων"?', options: ['Ονομαστική πληθυντικού', 'Γενική πληθυντικού', 'Αιτιατική πληθυντικού'], ans: 'Γενική πληθυντικού', expGr: 'Άρθρο «των» + κατάληξη -ων → Γενική πληθυντικού.', expEn: 'Article "των" + -ων ending → Genitive plural.' },
+      { id: 11, q: 'Ποιο ουσιαστικό ΔΕΝ αλλάζει μορφή μεταξύ ονομαστικής και αιτιατικής ενικού;', en: 'Which noun does NOT change form between nominative & accusative singular?', options: ['ο φίλος', 'ο δάσκαλος', 'το βιβλίο'], ans: 'το βιβλίο', expGr: 'Όλα τα ουδέτερα έχουν ίδια ονομαστική και αιτιατική!', expEn: 'All neuter nouns have identical nominative and accusative forms.' },
+      { id: 12, q: 'Ποια είναι η σωστή κλητική του «ο κύριος»;', en: 'What is the correct vocative of "ο κύριος" (Sir / Mr.)?', options: ['κύριος!', 'κύριο!', 'κύριε!'], ans: 'κύριε!', expGr: 'Τα αρσενικά σε -ος σχηματίζουν κλητική σε -ε (κύριε, φίλε).', expEn: 'Masculine -ος nouns form the vocative in -ε.' },
+      { id: 13, q: 'Ποιο είναι σωστό στον πληθυντικό;', en: 'Which is correct in the plural? ("The doctors are here")', options: ['Οι γιατροί είναι εδώ', 'Οι γιατρές είναι εδώ', 'Τα γιατρά είναι εδώ'], ans: 'Οι γιατροί είναι εδώ', expGr: 'ο γιατρός → οι γιατροί (-ος → -οι).', expEn: 'Masculine -ος → -οι in plural.' },
+      { id: 14, q: 'Στην πρόταση «Μένω στην <strong class="text-indigo-700">Αθήνα</strong>», σε ποια πτώση είναι το «Αθήνα»;', en: 'In "I live in Athens", what case is "Αθήνα"?', options: ['Ονομαστική', 'Γενική', 'Αιτιατική'], ans: 'Αιτιατική', expGr: 'Μετά την πρόθεση «σε» (στην = σε + την) έχουμε πάντα Αιτιατική.', expEn: 'After the preposition "σε" (στην), we always use Accusative.' },
+      { id: 15, q: 'Ποιο ζευγάρι είναι σωστό (Ενικός → Πληθυντικός);', en: 'Which Singular → Plural pair is correct?', options: ['η πόλη → οι πόλες', 'η πόλη → οι πόλεις', 'το δάσος → τα δάσα'], ans: 'η πόλη → οι πόλεις', expGr: 'η πόλη → οι πόλεις (και το δάσος → τα δάση).', expEn: 'η πόλη → οι πόλεις is the correct plural.' },
+    ];
+
+    // =========================================================================
+    // 2. STATE MANAGEMENT
+    // =========================================================================
+    const state = {
+      ex1: {}, // { itemId: { selected, correct } }
+      ex2: {},
+      ex3: {},
+      ex4: {},
+      ex5: {},
+      showEn: true,
+      activeTab: 'theory',
+    };
+
+    // Normalize Greek string (case-insensitive & accent-forgiving) for Ex4 inputs
+    function normalizeGreek(str) {
+      return (str || '')
+        .trim()
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/ς/g, 'σ');
+    }
+
+    // =========================================================================
+    // 3. UI HELPERS (TABS, ACCORDIONS, BILINGUAL TOGGLE, SCORES)
+    // =========================================================================
+    function toggleEnglish() {
+      state.showEn = !state.showEn;
+      document.body.classList.toggle('hide-en', !state.showEn);
+      document.getElementById('toggle-en-label').textContent = state.showEn ? 'ON' : 'OFF';
+      const btn = document.getElementById('toggle-en-btn');
+      const dot = document.getElementById('toggle-en-dot');
+      if (state.showEn) {
+        btn.className = 'inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all bg-indigo-50 text-indigo-700 border-indigo-200 hover:bg-indigo-100 active:scale-95';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-indigo-600';
+      } else {
+        btn.className = 'inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200 active:scale-95';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-slate-400';
+      }
+    }
+
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById(`panel-${tabId}`).classList.add('active');
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const isActive = btn.dataset.tab === tabId;
+        btn.className = isActive
+          ? 'nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-slate-900 text-white shadow-sm'
+          : 'nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200';
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleAccordion(id) {
+      const el = document.getElementById(id);
+      const icon = document.getElementById(`icon-${id}`);
+      const isHidden = el.classList.toggle('hidden');
+      icon.textContent = isHidden ? '+' : '−';
+    }
+
+    function switchDeclensionTab(gender) {
+      ['masc', 'fem', 'neut'].forEach(g => {
+        document.getElementById(`decl-panel-${g}`).classList.toggle('hidden', g !== gender);
+        const btn = document.getElementById(`decl-btn-${g}`);
+        if (g === gender) {
+          const activeClass = g === 'masc' ? 'bg-masc text-white' : g === 'fem' ? 'bg-fem text-white' : 'bg-neut text-white';
+          btn.className = `px-3.5 py-2 rounded-xl text-sm font-bold shadow-sm transition-all ${activeClass}`;
+        } else {
+          const idleClass = g === 'masc' ? 'bg-masc-soft text-masc hover:bg-blue-200' : g === 'fem' ? 'bg-fem-soft text-fem hover:bg-pink-200' : 'bg-neut-soft text-neut hover:bg-green-200';
+          btn.className = `px-3.5 py-2 rounded-xl text-sm font-bold transition-all ${idleClass}`;
+        }
+      });
+    }
+
+    function updateScores() {
+      let totalCorrect = 0;
+      ['ex1', 'ex2', 'ex3', 'ex4', 'ex5'].forEach(exKey => {
+        const correctCount = Object.values(state[exKey]).filter(v => v && v.correct).length;
+        totalCorrect += correctCount;
+        const badge = document.getElementById(`nav-badge-${exKey}`);
+        if (badge) badge.textContent = `(${correctCount}/15)`;
+        const headerScore = document.getElementById(`score-${exKey}`);
+        if (headerScore) headerScore.textContent = `${correctCount} / 15`;
+      });
+
+      document.getElementById('global-score-text').textContent = `${totalCorrect} / 75`;
+      const pct = Math.round((totalCorrect / 75) * 100);
+      document.getElementById('global-progress-bar').style.width = `${pct}%`;
+    }
+
+    function buildExerciseHeader(exKey, titleGr, titleEn, instrGr, instrEn, extraBtnHtml = '') {
+      return `
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <h2 class="text-xl font-extrabold text-slate-900">${titleGr}</h2>
+              <span id="score-${exKey}" class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">0 / 15</span>
+            </div>
+            <p class="en-text text-sm font-semibold text-indigo-600 mt-0.5">${titleEn}</p>
+            <p class="text-sm text-slate-600 mt-2">${instrGr}</p>
+            <p class="en-text text-xs text-slate-500 mt-0.5">${instrEn}</p>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap shrink-0">
+            ${extraBtnHtml}
+            <button type="button" onclick="showAnswers('${exKey}')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 transition-all">
+              👁️ Λύσεις <span class="en-text font-normal">/ Show Answers</span>
+            </button>
+            <button type="button" onclick="resetExercise('${exKey}')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition-all">
+              ↺ Επαναφορά <span class="en-text font-normal">/ Reset</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 4. RENDER EXERCISES
+    // =========================================================================
+
+    // --- EXERCISE 1: Gender & Definite Article ---
+    function renderEx1() {
+      const container = document.getElementById('panel-ex1');
+      let html = buildExerciseHeader(
+        'ex1',
+        'Άσκηση 1: Γένος & Οριστικό Άρθρο',
+        'Exercise 1: Gender & Definite Article',
+        'Επίλεξε το σωστό άρθρο (ο, η, το) για κάθε ουσιαστικό.',
+        'Choose the correct definite article (ο, η, το) for each noun.'
+      );
+
+      html += `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">`;
+      EX1_DATA.forEach(item => {
+        const res = state.ex1[item.id];
+        const cardBorder = !res ? 'border-slate-200' : res.correct ? 'border-emerald-300 bg-emerald-50/30' : 'border-rose-300 bg-rose-50/30';
+
+        html += `
+          <div class="bg-white rounded-2xl border-2 ${cardBorder} p-4 shadow-sm flex flex-col justify-between gap-3 transition-all">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-lg bg-slate-900 text-white text-xs font-extrabold flex items-center justify-center shrink-0">${item.id}</span>
+                <div>
+                  <div class="text-lg font-extrabold text-slate-900">
+                    <span class="inline-block min-w-[2rem] text-center border-b-2 border-slate-300 mr-1 ${res ? (item.ans === 'ο' ? 'text-masc' : item.ans === 'η' ? 'text-fem' : 'text-neut') : 'text-slate-400'}">
+                      ${res ? res.selected : '___'}
+                    </span>
+                    ${item.word}
+                  </div>
+                  <div class="en-text text-xs text-slate-500 font-medium">${item.en}</div>
+                </div>
+              </div>
+              ${res ? `<span class="text-lg">${res.correct ? '✅' : '❌'}</span>` : ''}
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              ${['ο', 'η', 'το'].map(art => {
+                const isSelected = res && res.selected === art;
+                const isCorrectArt = art === item.ans;
+                let btnStyle = '';
+                if (art === 'ο') btnStyle = isSelected ? 'bg-masc text-white ring-2 ring-blue-300' : 'bg-masc-soft text-masc hover:bg-blue-200';
+                if (art === 'η') btnStyle = isSelected ? 'bg-fem text-white ring-2 ring-pink-300' : 'bg-fem-soft text-fem hover:bg-pink-200';
+                if (art === 'το') btnStyle = isSelected ? 'bg-neut text-white ring-2 ring-green-300' : 'bg-neut-soft text-neut hover:bg-green-200';
+                if (res && !res.correct && isCorrectArt) btnStyle += ' ring-2 ring-emerald-500';
+
+                return `
+                  <button type="button" onclick="answerEx1(${item.id}, '${art}')" class="py-2 rounded-xl font-extrabold text-base transition-all active:scale-95 ${btnStyle}">
+                    ${art}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            ${res ? `
+              <div class="text-xs rounded-xl p-2.5 ${res.correct ? 'bg-emerald-50 text-emerald-800' : 'bg-rose-50 text-rose-800'}">
+                <div class="font-bold">${res.correct ? 'Σωστό!' : `Σωστή απάντηση: ${item.ans} ${item.word}`}</div>
+                <div>${item.expGr}</div>
+                <div class="en-text opacity-80 mt-0.5">${item.expEn}</div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      });
+      html += `</div>`;
+      container.innerHTML = html;
+      updateScores();
+    }
+
+    function answerEx1(id, art) {
+      const item = EX1_DATA.find(x => x.id === id);
+      state.ex1[id] = { selected: art, correct: art === item.ans };
+      renderEx1();
+    }
+
+    // --- EXERCISE 2: Singular -> Plural ---
+    function renderEx2() {
+      const container = document.getElementById('panel-ex2');
+      let html = buildExerciseHeader(
+        'ex2',
+        'Άσκηση 2: Ενικός → Πληθυντικός',
+        'Exercise 2: Singular to Plural',
+        'Μετάτρεψε κάθε ουσιαστικό από τον ενικό στον πληθυντικό αριθμό.',
+        'Convert each noun + article from singular to plural.'
+      );
+
+      html += `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">`;
+      EX2_DATA.forEach(item => {
+        const res = state.ex2[item.id];
+        const cardBorder = !res ? 'border-slate-200' : res.correct ? 'border-emerald-300 bg-emerald-50/30' : 'border-rose-300 bg-rose-50/30';
+
+        html += `
+          <div class="bg-white rounded-2xl border-2 ${cardBorder} p-4 shadow-sm flex flex-col justify-between gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-lg bg-slate-900 text-white text-xs font-extrabold flex items-center justify-center shrink-0">${item.id}</span>
+                <div>
+                  <div class="text-lg font-extrabold text-slate-900">${item.prompt} <span class="text-slate-400">→</span></div>
+                  <div class="en-text text-xs text-slate-500 font-medium">${item.en}</div>
+                </div>
+              </div>
+              ${res ? `<span class="text-lg">${res.correct ? '✅' : '❌'}</span>` : ''}
+            </div>
+
+            <div class="space-y-2">
+              ${item.options.map(opt => {
+                const isSelected = res && res.selected === opt;
+                const isCorrect = opt === item.ans;
+                let cls = 'bg-slate-50 hover:bg-slate-100 text-slate-800 border-slate-200';
+                if (res) {
+                  if (isSelected && isCorrect) cls = 'bg-emerald-600 text-white border-emerald-600';
+                  else if (isSelected && !isCorrect) cls = 'bg-rose-600 text-white border-rose-600';
+                  else if (!isSelected && isCorrect) cls = 'bg-emerald-50 text-emerald-800 border-emerald-400';
+                }
+                return `
+                  <button type="button" onclick="answerMC('ex2', ${item.id}, '${opt.replace(/'/g, "\\'")}')" class="w-full text-left px-3.5 py-2.5 rounded-xl border font-bold text-sm transition-all ${cls}">
+                    ${opt}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            ${res ? `
+              <div class="text-xs rounded-xl p-2.5 ${res.correct ? 'bg-emerald-50 text-emerald-800' : 'bg-rose-50 text-rose-800'}">
+                <div class="font-bold">${item.expGr}</div>
+                <div class="en-text opacity-80 mt-0.5">${item.expEn}</div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      });
+      html += `</div>`;
+      container.innerHTML = html;
+      updateScores();
+    }
+
+    // --- EXERCISE 3: Cases in Context ---
+    function renderEx3() {
+      const container = document.getElementById('panel-ex3');
+      let html = buildExerciseHeader(
+        'ex3',
+        'Άσκηση 3: Οι Πτώσεις στην Πράξη',
+        'Exercise 3: Cases in Context',
+        'Συμπλήρωσε το κενό με τη σωστή πτώση (Ονομαστική, Γενική, Αιτιατική ή Κλητική).',
+        'Fill in the blank with the correct case (Nominative, Genitive, Accusative, or Vocative).'
+      );
+
+      html += `<div class="space-y-3.5">`;
+      EX3_DATA.forEach(item => {
+        const res = state.ex3[item.id];
+        const cardBorder = !res ? 'border-slate-200' : res.correct ? 'border-emerald-300 bg-emerald-50/20' : 'border-rose-300 bg-rose-50/20';
+        const displaySentence = res
+          ? item.sentence.replace('___', `<span class="px-2 py-0.5 rounded-lg ${res.correct ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'} font-extrabold">${res.selected}</span>`)
+          : item.sentence.replace('___', `<span class="inline-block w-24 border-b-2 border-indigo-400 mx-1"></span>`);
+
+        html += `
+          <div class="bg-white rounded-2xl border-2 ${cardBorder} p-4 sm:p-5 shadow-sm">
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div class="flex items-start gap-3">
+                <span class="w-7 h-7 rounded-lg bg-slate-900 text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">${item.id}</span>
+                <div>
+                  <div class="text-base sm:text-lg font-bold text-slate-900">${displaySentence}</div>
+                  <div class="en-text text-xs sm:text-sm text-slate-500 mt-0.5">${item.en}</div>
+                </div>
+              </div>
+              ${res ? `<span class="text-lg shrink-0">${res.correct ? '✅' : '❌'}</span>` : ''}
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:pl-10">
+              ${item.options.map(opt => {
+                const isSelected = res && res.selected === opt;
+                const isCorrect = opt === item.ans;
+                let cls = 'bg-slate-50 hover:bg-slate-100 text-slate-800 border-slate-200';
+                if (res) {
+                  if (isSelected && isCorrect) cls = 'bg-emerald-600 text-white border-emerald-600';
+                  else if (isSelected && !isCorrect) cls = 'bg-rose-600 text-white border-rose-600';
+                  else if (!isSelected && isCorrect) cls = 'bg-emerald-50 text-emerald-800 border-emerald-400';
+                }
+                return `
+                  <button type="button" onclick="answerMC('ex3', ${item.id}, '${opt.replace(/'/g, "\\'")}')" class="px-3.5 py-2.5 rounded-xl border font-bold text-sm transition-all ${cls}">
+                    ${opt}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            ${res ? `
+              <div class="mt-3 sm:ml-10 text-xs rounded-xl p-2.5 ${res.correct ? 'bg-emerald-50 text-emerald-800' : 'bg-rose-50 text-rose-800'}">
+                <span class="font-bold">${res.correct ? 'Μπράβο!' : `Σωστό: «${item.ans}».`}</span> ${item.expGr}
+                <div class="en-text opacity-80 mt-0.5">${item.expEn}</div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      });
+      html += `</div>`;
+      container.innerHTML = html;
+      updateScores();
+    }
+
+    // --- EXERCISE 4: Noun Types (1-6) & Declension Inputs (7-15) ---
+    function renderEx4() {
+      const container = document.getElementById('panel-ex4');
+      const checkAllBtn = `
+        <button type="button" onclick="checkAllEx4Inputs()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-700 transition-all shadow-sm">
+          ✓ Έλεγχος Κενών <span class="en-text font-normal">/ Check Inputs</span>
+        </button>
+      `;
+
+      let html = buildExerciseHeader(
+        'ex4',
+        'Άσκηση 4: Είδη Ουσιαστικών & Κλίσεις',
+        'Exercise 4: Noun Types & Declension Forms',
+        'Μέρος Α (1–6): Αναγνώρισε το είδος του ουσιαστικού. Μέρος Β (7–15): Γράψε τη σωστή πτώση/αριθμό (δέχεται και χωρίς τόνους).',
+        'Part A (1–6): Identify the noun category. Part B (7–15): Type the exact declined form (accent-forgiving).' ,
+        checkAllBtn
+      );
+
+      // Part A
+      html += `
+        <div class="mb-4">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 mb-3">Μέρος Α (1–6): Είδη Ουσιαστικών <span class="en-text font-normal">/ Noun Categories</span></h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      `;
+
+      EX4_DATA.filter(i => i.type === 'mc').forEach(item => {
+        const res = state.ex4[item.id];
+        const cardBorder = !res ? 'border-slate-200' : res.correct ? 'border-emerald-300 bg-emerald-50/20' : 'border-rose-300 bg-rose-50/20';
+
+        html += `
+          <div class="bg-white rounded-2xl border-2 ${cardBorder} p-4 shadow-sm flex flex-col justify-between gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-start gap-2.5">
+                <span class="w-7 h-7 rounded-lg bg-slate-900 text-white text-xs font-extrabold flex items-center justify-center shrink-0">${item.id}</span>
+                <div>
+                  <div class="font-extrabold text-slate-900">${item.prompt}</div>
+                  <div class="en-text text-xs text-slate-500 mt-0.5">${item.en}</div>
+                </div>
+              </div>
+              ${res ? `<span class="text-lg">${res.correct ? '✅' : '❌'}</span>` : ''}
+            </div>
+
+            <div class="space-y-2">
+              ${item.options.map(opt => {
+                const isSelected = res && res.selected === opt;
+                const isCorrect = opt === item.ans;
+                let cls = 'bg-slate-50 hover:bg-slate-100 text-slate-800 border-slate-200';
+                if (res) {
+                  if (isSelected && isCorrect) cls = 'bg-emerald-600 text-white border-emerald-600';
+                  else if (isSelected && !isCorrect) cls = 'bg-rose-600 text-white border-rose-600';
+                  else if (!isSelected && isCorrect) cls = 'bg-emerald-50 text-emerald-800 border-emerald-400';
+                }
+                return `
+                  <button type="button" onclick="answerMC('ex4', ${item.id}, '${opt.replace(/'/g, "\\'")}')" class="w-full text-left px-3.5 py-2 rounded-xl border font-bold text-sm transition-all ${cls}">
+                    ${opt}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            ${res ? `
+              <div class="text-xs rounded-xl p-2.5 ${res.correct ? 'bg-emerald-50 text-emerald-800' : 'bg-rose-50 text-rose-800'}">
+                <div class="font-bold">${item.expGr}</div>
+                <div class="en-text opacity-80 mt-0.5">${item.expEn}</div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      });
+      html += `</div></div>`;
+
+      // Part B
+      html += `
+        <div class="mt-7">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 mb-3">Μέρος Β (7–15): Κλίσεις Ουσιαστικών <span class="en-text font-normal">/ Type the Declined Form</span></h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      `;
+
+      EX4_DATA.filter(i => i.type === 'input').forEach(item => {
+        const res = state.ex4[item.id];
+        const cardBorder = !res ? 'border-slate-200' : res.correct ? 'border-emerald-300 bg-emerald-50/20' : 'border-rose-300 bg-rose-50/20';
+        const val = res ? res.selected : '';
+
+        html += `
+          <div class="bg-white rounded-2xl border-2 ${cardBorder} p-4 shadow-sm flex flex-col justify-between gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-start gap-2.5">
+                <span class="w-7 h-7 rounded-lg bg-slate-900 text-white text-xs font-extrabold flex items-center justify-center shrink-0">${item.id}</span>
+                <div>
+                  <div class="text-xs font-bold text-indigo-600">${item.labelGr}</div>
+                  <div class="en-text text-xs text-slate-400">${item.labelEn}</div>
+                </div>
+              </div>
+              ${res ? `<span class="text-lg">${res.correct ? '✅' : '❌'}</span>` : ''}
+            </div>
+
+            <div class="flex items-center gap-2 flex-wrap text-base font-bold text-slate-900">
+              <span>${item.prefix}</span>
+              <input
+                type="text"
+                id="ex4-input-${item.id}"
+                value="${val}"
+                placeholder="..."
+                onkeydown="if(event.key==='Enter'){ checkEx4Input(${item.id}); }"
+                class="w-32 px-3 py-1.5 rounded-xl border-2 border-slate-300 focus:border-indigo-500 focus:outline-none text-sm font-bold text-slate-900 bg-slate-50"
+              />
+              ${item.suffix ? `<span>${item.suffix}</span>` : ''}
+            </div>
+
+            <button type="button" onclick="checkEx4Input(${item.id})" class="w-full py-2 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 transition-all">
+              Έλεγχος <span class="en-text font-normal opacity-80">/ Check</span>
+            </button>
+
+            ${res ? `
+              <div class="text-xs rounded-xl p-2.5 ${res.correct ? 'bg-emerald-50 text-emerald-800' : 'bg-rose-50 text-rose-800'}">
+                <div class="font-bold">${res.correct ? `Σωστό! (${item.ans})` : `Σωστή απάντηση: ${item.ans}`}</div>
+                <div>${item.expGr}</div>
+                <div class="en-text opacity-80 mt-0.5">${item.expEn}</div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      });
+
+      html += `</div></div>`;
+      container.innerHTML = html;
+      updateScores();
+    }
+
+    function checkEx4Input(id) {
+      const item = EX4_DATA.find(x => x.id === id);
+      const inputEl = document.getElementById(`ex4-input-${id}`);
+      const rawVal = inputEl ? inputEl.value.trim() : '';
+      if (!rawVal) return;
+      const isCorrect = normalizeGreek(rawVal) === normalizeGreek(item.ans);
+      state.ex4[id] = { selected: rawVal, correct: isCorrect };
+      renderEx4();
+    }
+
+    function checkAllEx4Inputs() {
+      EX4_DATA.filter(i => i.type === 'input').forEach(item => {
+        const inputEl = document.getElementById(`ex4-input-${item.id}`);
+        if (inputEl && inputEl.value.trim() !== '') {
+          const rawVal = inputEl.value.trim();
+          state.ex4[item.id] = {
+            selected: rawVal,
+            correct: normalizeGreek(rawVal) === normalizeGreek(item.ans)
+          };
+        }
+      });
+      renderEx4();
+    }
+
+    // --- EXERCISE 5: Mixed Review ---
+    function renderEx5() {
+      const container = document.getElementById('panel-ex5');
+      let html = buildExerciseHeader(
+        'ex5',
+        'Άσκηση 5: Μεικτή Επανάληψη',
+        'Exercise 5: Mixed Review (Cases, Genders & Usage)',
+        'Δοκίμασε τις γνώσεις σου σε όλες τις ενότητες: πτώσεις, γένη, εξαιρέσεις και πληθυντικό.',
+        'Test your knowledge across all topics: cases, genders, exceptions, and plurals.'
+      );
+
+      html += `<div class="space-y-3.5">`;
+      EX5_DATA.forEach(item => {
+        const res = state.ex5[item.id];
+        const cardBorder = !res ? 'border-slate-200' : res.correct ? 'border-emerald-300 bg-emerald-50/20' : 'border-rose-300 bg-rose-50/20';
+
+        html += `
+          <div class="bg-white rounded-2xl border-2 ${cardBorder} p-4 sm:p-5 shadow-sm">
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div class="flex items-start gap-3">
+                <span class="w-7 h-7 rounded-lg bg-slate-900 text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">${item.id}</span>
+                <div>
+                  <div class="text-base font-bold text-slate-900">${item.q}</div>
+                  <div class="en-text text-xs sm:text-sm text-slate-500 mt-0.5">${item.en}</div>
+                </div>
+              </div>
+              ${res ? `<span class="text-lg shrink-0">${res.correct ? '✅' : '❌'}</span>` : ''}
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-${item.options.length === 4 ? '4' : '3'} gap-2.5 sm:pl-10">
+              ${item.options.map(opt => {
+                const isSelected = res && res.selected === opt;
+                const isCorrect = opt === item.ans;
+                let cls = 'bg-slate-50 hover:bg-slate-100 text-slate-800 border-slate-200';
+                if (res) {
+                  if (isSelected && isCorrect) cls = 'bg-emerald-600 text-white border-emerald-600';
+                  else if (isSelected && !isCorrect) cls = 'bg-rose-600 text-white border-rose-600';
+                  else if (!isSelected && isCorrect) cls = 'bg-emerald-50 text-emerald-800 border-emerald-400';
+                }
+                return `
+                  <button type="button" onclick="answerMC('ex5', ${item.id}, '${opt.replace(/'/g, "\\'")}')" class="px-3.5 py-2.5 rounded-xl border font-bold text-sm transition-all ${cls}">
+                    ${opt}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            ${res ? `
+              <div class="mt-3 sm:ml-10 text-xs rounded-xl p-2.5 ${res.correct ? 'bg-emerald-50 text-emerald-800' : 'bg-rose-50 text-rose-800'}">
+                <span class="font-bold">${res.correct ? 'Σωστό!' : `Σωστή απάντηση: ${item.ans}.`}</span> ${item.expGr}
+                <div class="en-text opacity-80 mt-0.5">${item.expEn}</div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      });
+      html += `</div>`;
+      container.innerHTML = html;
+      updateScores();
+    }
+
+    // =========================================================================
+    // 5. SHARED HANDLERS (ANSWER, SHOW ANSWERS, RESET)
+    // =========================================================================
+    const DATA_MAP = { ex1: EX1_DATA, ex2: EX2_DATA, ex3: EX3_DATA, ex4: EX4_DATA, ex5: EX5_DATA };
+    const RENDER_MAP = { ex1: renderEx1, ex2: renderEx2, ex3: renderEx3, ex4: renderEx4, ex5: renderEx5 };
+
+    function answerMC(exKey, id, selected) {
+      const item = DATA_MAP[exKey].find(x => x.id === id);
+      state[exKey][id] = { selected, correct: selected === item.ans };
+      RENDER_MAP[exKey]();
+    }
+
+    function showAnswers(exKey) {
+      DATA_MAP[exKey].forEach(item => {
+        state[exKey][item.id] = { selected: item.ans, correct: true };
+      });
+      RENDER_MAP[exKey]();
+    }
+
+    function resetExercise(exKey) {
+      state[exKey] = {};
+      RENDER_MAP[exKey]();
+    }
+
+    // =========================================================================
+    // 6. INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderEx1();
+      renderEx2();
+      renderEx3();
+      renderEx4();
+      renderEx5();
+      updateScores();
+    });
+  </script>
+</body>
+</html>
