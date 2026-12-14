@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Τα 3 Γένη & Πληθυντικός | 2 Ασκήσεις × 10</title>
+<style>
+  :root {
+    --navy: #1B365D;
+    --teal: #2A6F97;
+    --bg: #F4F7FA;
+    --card: #FFFFFF;
+    --border: #D0D7DE;
+    --ok: #1E7E34;
+    --ok-bg: #E6F4EA;
+    --err: #C62828;
+    --err-bg: #FDECEA;
+    --accent: #E8F4F8;
+    --masc-bg: #EBF5FF; --masc-bd: #90CAF9; --masc-txt: #1565C0;
+    --fem-bg:  #FFF0F6; --fem-bd:  #F48FB1; --fem-txt:  #C2185B;
+    --neut-bg: #EDFBF0; --neut-bd: #81C784; --neut-txt: #2E7D32;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg); color: #222; margin: 0; line-height: 1.55; }
+  header { background: linear-gradient(135deg, var(--navy), var(--teal)); color: #fff; padding: 22px 18px; text-align: center; }
+  header h1 { margin: 0 0 5px; font-size: 1.55rem; }
+  header p { margin: 0; opacity: 0.92; font-size: 0.95rem; }
+
+  .top-bar {
+    position: sticky; top: 0; z-index: 100; background: #fff;
+    border-bottom: 1px solid var(--border); padding: 10px 16px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tab-btn {
+    background: var(--bg); color: var(--navy); border: 1px solid var(--border);
+    padding: 7px 14px; border-radius: 18px; cursor: pointer; font-weight: 600; font-size: 0.88rem; transition: 0.2s;
+  }
+  .tab-btn.active, .tab-btn:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  .score-panel {
+    display: flex; align-items: center; gap: 10px; background: var(--accent);
+    border: 1px solid var(--teal); padding: 6px 12px; border-radius: 18px; font-weight: 700; color: var(--navy); font-size: 0.9rem;
+  }
+  .prog-wrap { width: 110px; height: 10px; background: #D0D7DE; border-radius: 8px; overflow: hidden; }
+  .prog-fill { height: 100%; width: 0%; background: var(--ok); transition: width 0.3s; }
+  .reset-btn { background: #6c757d; color: #fff; border: none; padding: 5px 10px; border-radius: 14px; cursor: pointer; font-size: 0.82rem; }
+  .reset-btn:hover { background: #495057; }
+
+  .container { max-width: 1000px; margin: 22px auto; padding: 0 14px 48px; }
+  .sec { display: none; }
+  .sec.active { display: block; }
+
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 18px; box-shadow: 0 2px 5px rgba(0,0,0,0.04); }
+  h2 { color: var(--navy); margin: 0 0 12px; border-bottom: 2px solid var(--accent); padding-bottom: 6px; font-size: 1.25rem; }
+
+  .gender-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 10px; }
+  .g-box { border-radius: 12px; padding: 14px; border: 2px solid; font-size: 0.92rem; }
+  .g-masc { background: var(--masc-bg); border-color: var(--masc-bd); }
+  .g-fem  { background: var(--fem-bg);  border-color: var(--fem-bd); }
+  .g-neut { background: var(--neut-bg); border-color: var(--neut-bd); }
+  .g-title { font-weight: 700; font-size: 1.05rem; margin-bottom: 8px; display: flex; justify-content: space-between; }
+  .g-masc .g-title { color: var(--masc-txt); }
+  .g-fem  .g-title { color: var(--fem-txt); }
+  .g-neut .g-title { color: var(--neut-txt); }
+  .g-box ul { margin: 0; padding-left: 18px; }
+  .g-box li { margin-bottom: 4px; }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.91rem; }
+  th, td { border: 1px solid var(--border); padding: 7px 10px; text-align: left; }
+  th { background: var(--navy); color: #fff; }
+  tr:nth-child(even) { background: #F8FAFC; }
+  .m-txt { color: var(--masc-txt); font-weight: 700; }
+  .f-txt { color: var(--fem-txt);  font-weight: 700; }
+  .n-txt { color: var(--neut-txt); font-weight: 700; }
+
+  .unit-pill {
+    float: right; background: var(--accent); color: var(--navy);
+    border: 1px solid var(--teal); padding: 2px 10px; border-radius: 14px; font-size: 0.85rem; font-weight: 700;
+  }
+
+  .q-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+  .q-title { font-weight: 700; color: var(--navy); margin-bottom: 9px; font-size: 1.02rem; }
+  .q-en { font-weight: 400; color: #555; font-size: 0.89rem; margin-left: 6px; }
+  .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 9px; }
+  .opt-btn {
+    text-align: left; background: #F8FAFC; border: 2px solid var(--border); border-radius: 8px;
+    padding: 9px 11px; font-size: 0.96rem; cursor: pointer; color: #222; font-weight: 500; transition: 0.15s;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--teal); background: var(--accent); }
+  .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 700; }
+  .opt-btn.wrong { background: var(--err-bg); border-color: var(--err); color: var(--err); }
+  .badge {
+    display: inline-block; width: 24px; height: 24px; line-height: 22px; text-align: center;
+    background: var(--navy); color: #fff; border-radius: 50%; font-size: 0.83rem; font-weight: 700; margin-right: 8px;
+  }
+  .fb { margin-top: 7px; font-weight: 600; font-size: 0.91rem; }
+  .fb-ok { color: var(--ok); }
+  .fb-err { color: var(--err); }
+  .speak-btn { background: var(--teal); color: #fff; border: none; border-radius: 6px; padding: 3px 8px; font-size: 0.8rem; cursor: pointer; margin-left: 5px; }
+  .speak-btn:hover { background: var(--navy); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Τα 3 Γένη, οι Καταλήξεις & ο Πληθυντικός</h1>
+  <p>2 Διαδραστικές Ασκήσεις × 10 Ερωτήσεις (1–10 & Α, Β, Γ, Δ για Screen Share)</p>
+</header>
+
+<div class="top-bar">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="openSec('ref', this)">📖 Θεωρία (Ανασκόπηση)</button>
+    <button class="tab-btn" onclick="openSec('ex1', this)">Άσκηση 1: Γένος & Άρθρο (×10)</button>
+    <button class="tab-btn" onclick="openSec('ex2', this)">Άσκηση 2: Ενικός → Πληθυντικός (×10)</button>
+  </div>
+  <div class="score-panel">
+    <span id="score-lbl">Βαθμολογία: 0 / 20</span>
+    <div class="prog-wrap"><div class="prog-fill" id="prog-fill"></div></div>
+    <button class="reset-btn" onclick="location.reload()">Επαναφορά</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- REFERENCE TAB -->
+  <div id="ref" class="sec active">
+    <div class="card">
+      <h2>1. Τα 3 Γένη & οι Καταλήξεις τους (The 3 Genders & Typical Endings)</h2>
+      <div class="gender-grid">
+        <div class="g-box g-masc">
+          <div class="g-title"><span>Αρσενικά (ο)</span><span>Masculine</span></div>
+          <ul>
+            <li><b>-ος:</b> ο φίλος (friend)</li>
+            <li><b>-ας:</b> ο άντρας (man)</li>
+            <li><b>-ης:</b> ο μαθητής (student)</li>
+            <li><b>-ες:</b> ο καφές (coffee)</li>
+            <li><b>-ους:</b> ο παππούς (grandpa)</li>
+          </ul>
+        </div>
+        <div class="g-box g-fem">
+          <div class="g-title"><span>Θηλυκά (η)</span><span>Feminine</span></div>
+          <ul>
+            <li><b>-α:</b> η μητέρα (mother)</li>
+            <li><b>-η:</b> η αδερφή (sister)</li>
+            <li><b>-η:</b> η πόλη (city)</li>
+            <li><b>-ος*:</b> η οδός <i>(εξαίρεση!)</i> (street)</li>
+            <li><b>-ου:</b> η αλεπού (fox)</li>
+          </ul>
+        </div>
+        <div class="g-box g-neut">
+          <div class="g-title"><span>Ουδέτερα (το)</span><span>Neuter</span></div>
+          <ul>
+            <li><b>-ο:</b> το βιβλίο (book)</li>
+            <li><b>-ι:</b> το παιδί (child)</li>
+            <li><b>-μα:</b> το όνομα (name)</li>
+            <li><b>-ος:</b> το δάσος (forest)</li>
+            <li><b>-ας/-ως:</b> το κρέας (meat), το φως (light)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. Ενικός → Πληθυντικός (Singular → Plural)</h2>
+      <table>
+        <tr><th>Γένος / Gender</th><th>Άρθρο / Article</th><th>Κατάληξη / Ending</th><th>Παράδειγμα / Example</th></tr>
+        <tr><td class="m-txt">Αρσενικό</td><td class="m-txt">ο → οι</td><td><b>-ος → -οι</b></td><td>ο φίλος → οι φίλοι (friends)</td></tr>
+        <tr><td class="m-txt">Αρσενικό</td><td class="m-txt">ο → οι</td><td><b>-ας / -ης → -ες</b></td><td>ο άντρας → οι άντρες, ο μαθητής → οι μαθητές</td></tr>
+        <tr><td class="m-txt">Αρσενικό</td><td class="m-txt">ο → οι</td><td><b>-ές → -έδες</b></td><td>ο καφές → οι καφέδες (coffees)</td></tr>
+        <tr><td class="f-txt">Θηλυκό</td><td class="f-txt">η → οι</td><td><b>-α / -η → -ες</b></td><td>η μέρα → οι μέρες, η αδερφή → οι αδερφές</td></tr>
+        <tr><td class="f-txt">Θηλυκό</td><td class="f-txt">η → οι</td><td><b>-η → -εις</b></td><td>η πόλη → οι πόλεις (cities)</td></tr>
+        <tr><td class="n-txt">Ουδέτερο</td><td class="n-txt">το → τα</td><td><b>-ο → -α</b></td><td>το βιβλίο → τα βιβλία (books)</td></tr>
+        <tr><td class="n-txt">Ουδέτερο</td><td class="n-txt">το → τα</td><td><b>-ι → -ια</b></td><td>το παιδί → τα παιδιά (children)</td></tr>
+        <tr><td class="n-txt">Ουδέτερο</td><td class="n-txt">το → τα</td><td><b>-μα → -ματα</b></td><td>το όνομα → τα ονόματα (names)</td></tr>
+        <tr><td class="n-txt">Ουδέτερο</td><td class="n-txt">το → τα</td><td><b>-ος → -η</b></td><td>το δάσος → τα δάση (forests)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- EXERCISE 1 -->
+  <div id="ex1" class="sec">
+    <div class="card">
+      <h2>Άσκηση 1: Διάλεξε το σωστό άρθρο & γένος (1–10 • Α, Β, Γ) <span class="unit-pill" id="sc-ex1">0 / 10</span></h2>
+      <div id="q-ex1"></div>
+    </div>
+  </div>
+
+  <!-- EXERCISE 2 -->
+  <div id="ex2" class="sec">
+    <div class="card">
+      <h2>Άσκηση 2: Μετάτρεψε στον Πληθυντικό (1–10 • Α, Β, Γ, Δ) <span class="unit-pill" id="sc-ex2">0 / 10</span></h2>
+      <div id="q-ex2"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const L = ["Α", "Β", "Γ", "Δ"];
+let total = 0;
+const scores = { ex1: 0, ex2: 0 };
+const solved = new Set();
+
+function speak(txt) {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(txt);
+    u.lang = 'el-GR';
+    u.rate = 0.9;
+    window.speechSynthesis.speak(u);
+  }
+}
+
+function openSec(id, btn) {
+  document.querySelectorAll('.sec').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateUI(key) {
+  document.getElementById('score-lbl').innerText = `Βαθμολογία: ${total} / 20`;
+  document.getElementById('prog-fill').style.width = Math.round((total / 20) * 100) + '%';
+  document.getElementById(`sc-${key}`).innerText = `${scores[key]} / 10`;
+}
+
+const data = {
+  ex1: [
+    { q: "___ μαθητής", en: "(the student)", opts: ["ο (αρσενικό)", "η (θηλυκό)", "το (ουδέτερο)"], ans: 0, speakTxt: "ο μαθητής" },
+    { q: "___ αδερφή", en: "(the sister)", opts: ["ο (αρσενικό)", "η (θηλυκό)", "το (ουδέτερο)"], ans: 1, speakTxt: "η αδερφή" },
+    { q: "___ όνομα", en: "(the name)", opts: ["ο (αρσενικό)", "η (θηλυκό)", "το (ουδέτερο)"], ans: 2, speakTxt: "το όνομα" },
+    { q: "___ παππούς", en: "(the grandpa)", opts: ["ο (αρσενικό)", "η (θηλυκό)", "το (ουδέτερο)"], ans: 0, speakTxt: "ο παππούς" },
+    { q: "___ οδός (προσοχή: εξαίρεση!)", en: "(the street)", opts: ["ο (αρσενικό)", "η (θηλυκό)", "το (ουδέτερο)"], ans: 1, speakTxt: "η οδός" },
+    { q: "___ δάσος", en: "(the forest)", opts: ["ο (αρσενικό)", "η (θηλυκό)", "το (ουδέτερο)"], ans: 2, speakTxt: "το δάσος" },
+    { q: "___ καφές", en: "(the coffee)", opts: ["ο (αρσενικό)", "η (θηλυκό)", "το (ουδέτερο)"], ans: 0, speakTxt: "ο καφές" },
+    { q: "___ αλεπού", en: "(the fox)", opts: ["ο (αρσενικό)", "η (θηλυκό)", "το (ουδέτερο)"], ans: 1, speakTxt: "η αλεπού" },
+    { q: "___ κρέας", en: "(the meat)", opts: ["ο (αρσενικό)", "η (θηλυκό)", "το (ουδέτερο)"], ans: 2, speakTxt: "το κρέας" },
+    { q: "___ φως", en: "(the light)", opts: ["ο (αρσενικό)", "η (θηλυκό)", "το (ουδέτερο)"], ans: 2, speakTxt: "το φως" }
+  ],
+  ex2: [
+    { q: "ο φίλος → ___", en: "(the friends)", opts: ["οι φίλοι", "οι φίλες", "τα φίλα", "οι φίλεδες"], ans: 0 },
+    { q: "ο άντρας → ___", en: "(the men)", opts: ["οι άντροι", "οι άντρες", "τα άντρα", "οι άντραδες"], ans: 1 },
+    { q: "ο μαθητής → ___", en: "(the students)", opts: ["οι μαθητοί", "τα μαθητά", "οι μαθητές", "οι μαθητήδες"], ans: 2 },
+    { q: "ο καφές → ___", en: "(the coffees)", opts: ["οι καφοί", "οι καφές", "τα καφέα", "οι καφέδες"], ans: 3 },
+    { q: "η μέρα → ___", en: "(the days)", opts: ["οι μέρες", "οι μέροι", "τα μέρα", "οι μέρεις"], ans: 0 },
+    { q: "η αδερφή → ___", en: "(the sisters)", opts: ["οι αδερφοί", "οι αδερφές", "οι αδερφείς", "τα αδερφά"], ans: 1 },
+    { q: "η πόλη → ___", en: "(the cities)", opts: ["οι πόλες", "τα πόλια", "οι πόλεις", "οι πόλοι"], ans: 2 },
+    { q: "το βιβλίο → ___", en: "(the books)", opts: ["οι βιβλίοι", "οι βιβλίες", "τα βιβλίδια", "τα βιβλία"], ans: 3 },
+    { q: "το παιδί → ___", en: "(the children)", opts: ["τα παιδιά", "οι παιδές", "τα παιδία", "οι παιδοί"], ans: 0 },
+    { q: "το δάσος → ___", en: "(the forests)", opts: ["οι δάσοι", "τα δάση", "τα δάσα", "τα δάσοματα"], ans: 1 }
+  ]
+};
+
+function renderEx(key) {
+  const wrap = document.getElementById(`q-${key}`);
+  data[key].forEach((item, idx) => {
+    const qId = `${key}-${idx}`;
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    let html = `<div class="q-title">${idx + 1}. ${item.q} <span class="q-en">${item.en}</span></div><div class="opts">`;
+    item.opts.forEach((opt, oIdx) => {
+      const spTxt = (item.speakTxt || opt).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+      html += `<button class="opt-btn" id="${qId}-o-${oIdx}" onclick="check('${key}', '${qId}', ${oIdx}, ${item.ans}, ${item.opts.length}, '${spTxt}')">
+        <span class="badge">${L[oIdx]}</span>${opt}
+      </button>`;
+    });
+    html += `</div><div class="fb" id="${qId}-fb"></div>`;
+    card.innerHTML = html;
+    wrap.appendChild(card);
+  });
+}
+
+function check(key, qId, chosen, ans, optCount, spTxt) {
+  if (solved.has(qId)) return;
+  const btn = document.getElementById(`${qId}-o-${chosen}`);
+  const fb = document.getElementById(`${qId}-fb`);
+  if (chosen === ans) {
+    btn.classList.add('correct');
+    const safeSp = spTxt.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    fb.innerHTML = `<span class="fb-ok">✔ Σωστά! Μπράβο!</span> <button class="speak-btn" onclick="speak('${safeSp}')">🔊</button>`;
+    solved.add(qId);
+    total++;
+    scores[key]++;
+    updateUI(key);
+    for (let i = 0; i < optCount; i++) document.getElementById(`${qId}-o-${i}`).disabled = true;
+  } else {
+    btn.classList.add('wrong');
+    btn.disabled = true;
+    fb.innerHTML = `<span class="fb-err">✘ Δοκίμασε ξανά! (Try again!)</span>`;
+  }
+}
+
+renderEx('ex1');
+renderEx('ex2');
+</script>
+</body>
+</html>
