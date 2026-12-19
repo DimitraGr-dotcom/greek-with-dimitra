@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ελληνικό Αλφάβητο — Νέο Διαδραστικό Μάθημα (6×20)</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap');
+
+    :root {
+        --primary: #0f4c5c;
+        --primary-light: #0284c7;
+        --teal: #0d9488;
+        --amber: #d97706;
+        --success: #15803d;
+        --danger: #dc2626;
+        --card: #ffffff;
+        --text: #0f172a;
+        --muted: #475569;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+        font-family: 'Nunito', sans-serif;
+        background: linear-gradient(155deg, #ecfeff 0%, #fefce8 55%, #fff1f2 100%);
+        color: var(--text);
+        margin: 0;
+        padding: 16px;
+        min-height: 100vh;
+    }
+
+    .app-wrap { max-width: 1140px; margin: 0 auto; }
+
+    header {
+        background: var(--card);
+        border-radius: 26px;
+        padding: 18px 24px;
+        box-shadow: 0 8px 24px rgba(15, 76, 92, 0.12);
+        border: 4px solid #bae6fd;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+
+    .brand h1 { font-family: 'Fredoka', sans-serif; font-size: 2rem; color: var(--primary); margin: 0; }
+    .brand p { margin: 4px 0 0; color: var(--muted); font-size: 1rem; font-weight: 700; }
+
+    .header-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .stat-badge {
+        background: #fef3c7;
+        border: 3px solid #f59e0b;
+        border-radius: 999px;
+        padding: 8px 18px;
+        font-family: 'Fredoka', sans-serif;
+        font-size: 1.25rem;
+        color: #b45309;
+    }
+
+    .tts-btn {
+        background: var(--primary-light);
+        color: #fff;
+        border: none;
+        border-radius: 999px;
+        padding: 8px 16px;
+        font-family: 'Nunito', sans-serif;
+        font-weight: 800;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+    .tts-btn:hover { background: var(--primary); transform: scale(1.04); }
+    .tts-btn.small { padding: 6px 12px; font-size: 0.95rem; }
+    .tts-btn.teal { background: var(--teal); }
+    .tts-btn.teal:hover { background: #115e59; }
+
+    .nav-tabs {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 8px;
+        margin-bottom: 16px;
+    }
+
+    .tab-btn {
+        background: #fff;
+        border: 3px solid #cbd5e1;
+        border-radius: 16px;
+        padding: 10px 12px;
+        font-family: 'Fredoka', sans-serif;
+        font-size: 1rem;
+        color: var(--text);
+        cursor: pointer;
+        transition: 0.2s;
+        text-align: left;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+    }
+    .tab-btn:hover { border-color: var(--primary-light); transform: translateY(-2px); }
+    .tab-btn.active {
+        background: var(--primary);
+        color: #fff;
+        border-color: #083344;
+        box-shadow: 0 6px 14px rgba(15, 76, 92, 0.25);
+    }
+    .tab-num {
+        background: #e2e8f0;
+        color: var(--primary);
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 900;
+        flex-shrink: 0;
+    }
+    .tab-btn.active .tab-num { background: #fff; }
+
+    .section {
+        display: none;
+        background: var(--card);
+        border-radius: 26px;
+        padding: 26px;
+        box-shadow: 0 10px 28px rgba(0,0,0,0.08);
+        border: 4px solid #e2e8f0;
+    }
+    .section.active { display: block; }
+
+    h2 { font-family: 'Fredoka', sans-serif; font-size: 1.85rem; color: var(--primary); margin: 0 0 6px; }
+    .sub-hint { color: var(--muted); font-size: 1.05rem; font-weight: 700; margin: 0 0 18px; }
+    h3 {
+        font-family: 'Fredoka', sans-serif;
+        font-size: 1.45rem;
+        color: var(--teal);
+        margin: 26px 0 12px;
+        padding-bottom: 6px;
+        border-bottom: 3px dashed #99f6e4;
+    }
+
+    .alpha-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 12px; }
+    .alpha-card {
+        background: #f8fafc;
+        border: 3px solid #cbd5e1;
+        border-radius: 20px;
+        padding: 12px 10px;
+        text-align: center;
+        cursor: pointer;
+        transition: 0.2s;
+        position: relative;
+    }
+    .alpha-card:hover { border-color: var(--primary-light); background: #f0f9ff; transform: translateY(-3px); }
+    .card-index {
+        position: absolute;
+        top: 8px; left: 10px;
+        background: #e0f2fe; color: #0369a1;
+        font-weight: 900; font-size: 0.9rem;
+        padding: 2px 8px; border-radius: 10px;
+    }
+    .alpha-big { font-family: 'Fredoka', sans-serif; font-size: 2.7rem; color: var(--primary); margin-top: 10px; line-height: 1.1; }
+    .alpha-name { font-weight: 900; font-size: 1.08rem; margin-top: 2px; }
+    .alpha-sound { color: #b45309; font-weight: 800; font-size: 0.92rem; }
+    .alpha-ex { margin-top: 6px; font-size: 1.02rem; font-weight: 800; }
+
+    .blend-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+    .blend-card {
+        background: #f0fdf4;
+        border: 3px solid #86efac;
+        border-radius: 18px;
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    .blend-eq { font-family: 'Fredoka', sans-serif; font-size: 1.65rem; color: #166534; }
+    .blend-word { font-family: 'Fredoka', sans-serif; font-size: 1.9rem; color: var(--primary); }
+
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+    .info-card {
+        background: #fffbeb;
+        border: 3px solid #fde68a;
+        border-radius: 18px;
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+    .info-card.blue { background: #f0f9ff; border-color: #bae6fd; }
+    .info-card.green { background: #f0fdf4; border-color: #bbf7d0; }
+    .info-top { display: flex; justify-content: space-between; align-items: center; }
+    .num-pill {
+        background: var(--primary);
+        color: #fff;
+        font-weight: 900;
+        font-size: 0.95rem;
+        padding: 3px 10px;
+        border-radius: 999px;
+    }
+    .big-pair { font-family: 'Fredoka', sans-serif; font-size: 2rem; color: #b45309; }
+    .info-card.blue .big-pair { color: #0369a1; }
+    .info-card.green .big-pair { color: #15803d; }
+
+    .theme-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .theme-pill {
+        background: #f1f5f9;
+        border: 2px solid #cbd5e1;
+        border-radius: 999px;
+        padding: 8px 16px;
+        font-weight: 800;
+        font-size: 1rem;
+        cursor: pointer;
+    }
+    .theme-pill.active, .theme-pill:hover { background: var(--teal); color: #fff; border-color: var(--teal); }
+
+    .story-box { background: #fffbeb; border: 4px solid #fcd34d; border-radius: 22px; padding: 18px; margin-top: 12px; }
+    .story-line {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 16px;
+        margin-bottom: 10px;
+        background: #fff;
+        border-radius: 14px;
+        border: 2px solid #fde68a;
+        flex-wrap: wrap;
+    }
+    .story-gr { font-size: 1.5rem; font-weight: 800; color: #0f172a; }
+    .story-en { font-size: 1.05rem; color: var(--muted); font-weight: 700; display: none; width: 100%; margin-top: 4px; }
+    .story-en.show { display: block; }
+
+    .quiz-topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
+    .progress-bar-wrap { flex: 1; min-width: 200px; height: 16px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .progress-bar-fill { height: 100%; background: linear-gradient(90deg, #16a34a, #0284c7); width: 0%; transition: width 0.3s; }
+
+    .q-card {
+        background: #f8fafc;
+        border: 4px solid #cbd5e1;
+        border-radius: 24px;
+        padding: 24px;
+        text-align: center;
+        max-width: 780px;
+        margin: 0 auto;
+    }
+    .q-title { font-family: 'Fredoka', sans-serif; font-size: 1.85rem; margin-bottom: 8px; }
+    .q-sub { color: var(--muted); font-size: 1.15rem; font-weight: 700; margin-bottom: 12px; }
+    .q-big-display { font-family: 'Fredoka', sans-serif; font-size: 3.1rem; color: var(--primary); margin: 10px 0 18px; letter-spacing: 3px; }
+
+    .options-2x2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 16px; }
+    @media (max-width: 600px) { .options-2x2 { grid-template-columns: 1fr; } }
+
+    .opt-btn {
+        background: #fff;
+        border: 4px solid #cbd5e1;
+        border-radius: 18px;
+        padding: 16px 20px;
+        font-family: 'Fredoka', sans-serif;
+        font-size: 1.75rem;
+        color: var(--text);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        transition: 0.2s;
+        text-align: left;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary-light); background: #f0f9ff; transform: translateY(-2px); }
+    .opt-btn:disabled { cursor: default; opacity: 0.92; }
+    .opt-btn.correct { background: #dcfce7; border-color: var(--success); color: #166534; }
+    .opt-btn.wrong { background: #fee2e2; border-color: var(--danger); color: #991b1b; }
+
+    .opt-letter {
+        background: var(--primary);
+        color: #fff;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.35rem;
+        flex-shrink: 0;
+    }
+
+    .feedback-msg { font-family: 'Fredoka', sans-serif; font-size: 1.55rem; margin-top: 16px; min-height: 38px; }
+    .action-btn {
+        margin-top: 14px;
+        background: #f59e0b;
+        color: #0f172a;
+        border: none;
+        border-radius: 999px;
+        padding: 12px 28px;
+        font-family: 'Fredoka', sans-serif;
+        font-size: 1.3rem;
+        cursor: pointer;
+    }
+    .action-btn:hover { background: #d97706; color: #fff; }
+
+    .match-board { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 700px; margin: 0 auto; }
+    .match-col { display: flex; flex-direction: column; gap: 12px; }
+    .match-col-title { font-family: 'Fredoka', sans-serif; font-size: 1.3rem; color: var(--primary); text-align: center; }
+    .match-tile {
+        background: #fff;
+        border: 4px solid #cbd5e1;
+        border-radius: 18px;
+        padding: 14px 18px;
+        font-family: 'Fredoka', sans-serif;
+        font-size: 2.2rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        transition: 0.2s;
+    }
+    .match-tile:hover:not(.matched) { border-color: var(--primary-light); background: #f0f9ff; }
+    .match-tile.selected { border-color: #f59e0b; background: #fef3c7; transform: scale(1.03); }
+    .match-tile.matched { border-color: var(--success); background: #dcfce7; color: #166534; pointer-events: none; opacity: 0.75; }
+    .tile-tag { background: #e0f2fe; color: #0369a1; font-size: 1.15rem; padding: 4px 12px; border-radius: 999px; }
+</style>
+</head>
+<body>
+<div class="app-wrap">
+    <header>
+        <div class="brand">
+            <h1>🇬🇷 Ελληνικό Αλφάβητο — Νέο Διαδραστικό Μάθημα (6×20)</h1>
+            <p>Fresh Examples • Syllable Blending • Stress • 5-Line Story • 120 Interactive Exercises</p>
+        </div>
+        <div class="header-controls">
+            <div class="stat-badge">⭐ Βαθμολογία: <span id="global-score">0</span> / 120</div>
+            <button type="button" class="tts-btn teal" id="speed-btn" onclick="toggleSpeed()">🐢 Ρυθμός: Αργός (0.72x)</button>
+            <button type="button" class="tts-btn" onclick="speakGreek('Καλώς ήρθες στο νέο μάθημα ελληνικών!')">🔊 Δοκιμή Ήχου</button>
+        </div>
+    </header>
+
+    <nav class="nav-tabs">
+        <button type="button" class="tab-btn active" onclick="openTab('tab-theory', this)"><span class="tab-num">Θ1</span> Αλφάβητο &amp; Συλλαβισμός</button>
+        <button type="button" class="tab-btn" onclick="openTab('tab-reading', this)"><span class="tab-num">Θ2</span> Λεξιλόγιο &amp; Κείμενο</button>
+        <button type="button" class="tab-btn" onclick="openTab('tab-ex1', this)"><span class="tab-num">1</span> Κεφαλαίο–Πεζό (20)</button>
+        <button type="button" class="tab-btn" onclick="openTab('tab-ex2', this)"><span class="tab-num">2</span> Ακουστικό (20)</button>
+        <button type="button" class="tab-btn" onclick="openTab('tab-ex3', this)"><span class="tab-num">3</span> Συλλαβισμός (20)</button>
+        <button type="button" class="tab-btn" onclick="openTab('tab-ex4', this)"><span class="tab-num">4</span> Συμπλήρωσε (20)</button>
+        <button type="button" class="tab-btn" onclick="openTab('tab-ex5', this)"><span class="tab-num">5</span> Δίψηφα &amp; Συμπλ. (20)</button>
+        <button type="button" class="tab-btn" onclick="openTab('tab-ex6', this)"><span class="tab-num">6</span> Τονισμός (20)</button>
+    </nav>
+
+    <section id="tab-theory" class="section active">
+        <h2>Θεωρία 1: Αλφάβητο, Συλλαβισμός, Δίφθογγοι, Συμπλέγματα &amp; Τονισμός</h2>
+        <p class="sub-hint">Κάνε κλικ σε κάθε κάρτα (1–24) για αργή, καθαρή ελληνική προφορά (el-GR).</p>
+        <div class="alpha-grid" id="alpha-grid"></div>
+
+        <h3>Πώς ενώνουμε γράμματα → Συλλαβές → Λέξεις (Syllable Blending)</h3>
+        <p class="sub-hint">Πάτησε 🔊 για να ακούσεις πώς ενώνονται τα γράμματα σε συλλαβές και λέξεις.</p>
+        <div class="blend-grid" id="blend-grid"></div>
+
+        <h3>Δίφθογγοι (αι, ει, οι, ου, αυ, ευ)</h3>
+        <div class="cards-grid" id="digraphs-grid"></div>
+
+        <h3>Συμπλέγματα Συμφώνων (μπ, ντ, γκ, τσ, τζ)</h3>
+        <div class="cards-grid" id="clusters-grid"></div>
+
+        <h3>Διδασκαλία Τονισμού (Word Stress — ´)</h3>
+        <p class="sub-hint">Ο τόνος (´) δείχνει ποια συλλαβή ακούγεται πιο δυνατά στη λέξη.</p>
+        <div class="cards-grid" id="stress-grid"></div>
+    </section>
+
+    <section id="tab-reading" class="section">
+        <h2>Θεωρία 2: Λεξιλόγιο (10 Θέματα) &amp; Παιδικό Κείμενο Ανάγνωσης (5 Γραμμές)</h2>
+        <p class="sub-hint">Διάλεξε θέμα (1–10) για ακρόαση λέξεων και διάβασε τη νέα ιστορία 5 γραμμών!</p>
+
+        <h3>Λεξιλόγιο ανά Θέμα (10 Themes)</h3>
+        <div class="theme-pills" id="theme-pills"></div>
+        <div class="cards-grid" id="vocab-grid"></div>
+
+        <h3>Παιδικό Κείμενο για Ανάγνωση (5 Γραμμές — Easy Reading Story)</h3>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+            <button type="button" class="tts-btn" onclick="readWholeStory()">🔊 Άκουσε όλο το κείμενο (αργά)</button>
+            <button type="button" class="tts-btn teal" onclick="toggleStoryTranslation()">🇬🇧 Εμφάνιση / Απόκρυψη Αγγλικών</button>
+        </div>
+        <div class="story-box" id="story-box"></div>
+    </section>
+
+    <section id="tab-ex1" class="section">
+        <h2>Άσκηση 1: Αντιστοίχιση Κεφαλαίο – Πεζό (20 Ζεύγη)</h2>
+        <p class="sub-hint">Ο μαθητής λέει αριθμό (1–5) και γράμμα (Α–Ε), π.χ. «1 με Γ»! (4 γύροι × 5 = 20 ζεύγη)</p>
+        <div class="quiz-topbar">
+            <strong id="ex1-label" style="font-size:1.2rem;">Γύρος 1 από 4</strong>
+            <div class="progress-bar-wrap"><div class="progress-bar-fill" id="ex1-bar"></div></div>
+        </div>
+        <div class="match-board">
+            <div class="match-col">
+                <div class="match-col-title">Κεφαλαία (1–5)</div>
+                <div id="ex1-left" class="match-col"></div>
+            </div>
+            <div class="match-col">
+                <div class="match-col-title">Πεζά (Α–Ε)</div>
+                <div id="ex1-right" class="match-col"></div>
+            </div>
+        </div>
+        <div id="ex1-fb" class="feedback-msg" style="text-align:center;"></div>
+        <div style="text-align:center;">
+            <button type="button" class="action-btn" id="ex1-next" style="display:none;" onclick="nextEx1Round()">Επόμενος Γύρος ➡️</button>
+        </div>
+    </section>
+
+    <section id="tab-ex2" class="section">
+        <h2>Άσκηση 2: Ακουστικό «Ποιο γράμμα ακούς;» (20 Ερωτήσεις)</h2>
+        <p class="sub-hint">Πάτησε 🔊 και διάλεξε Α, Β, Γ ή Δ.</p>
+        <div class="quiz-topbar">
+            <strong id="ex2-counter" style="font-size:1.2rem;">Ερώτηση 1 από 20</strong>
+            <div class="progress-bar-wrap"><div class="progress-bar-fill" id="ex2-bar"></div></div>
+        </div>
+        <div class="q-card">
+            <div class="q-title" id="ex2-title"></div>
+            <button type="button" class="tts-btn" style="font-size:1.35rem; padding:12px 26px; margin:10px 0;" onclick="playEx2()">🔊 Άκουσε το γράμμα</button>
+            <div class="options-2x2" id="ex2-opts"></div>
+            <div class="feedback-msg" id="ex2-fb"></div>
+            <button type="button" class="action-btn" id="ex2-next" style="display:none;" onclick="nextEx2()">Επόμενη Ερώτηση ➡️</button>
+        </div>
+    </section>
+
+    <section id="tab-ex3" class="section">
+        <h2>Άσκηση 3: Συλλαβισμός – Ένωσε τα γράμματα &amp; τις συλλαβές! (20 Ερωτήσεις)</h2>
+        <p class="sub-hint">Ερωτήσεις 1–10: σύμφωνο + φωνήεν. Ερωτήσεις 11–20: ένωσε τις συλλαβές σε λέξη! (Α, Β, Γ, Δ)</p>
+        <div class="quiz-topbar">
+            <strong id="ex3-counter" style="font-size:1.2rem;">Ερώτηση 1 από 20</strong>
+            <div class="progress-bar-wrap"><div class="progress-bar-fill" id="ex3-bar"></div></div>
+        </div>
+        <div class="q-card">
+            <div class="q-title" id="ex3-title"></div>
+            <div class="q-sub" id="ex3-hint"></div>
+            <div class="q-big-display" id="ex3-display"></div>
+            <button type="button" class="tts-btn small" onclick="playEx3()">🔊 Άκουσε τον ήχο</button>
+            <div class="options-2x2" id="ex3-opts"></div>
+            <div class="feedback-msg" id="ex3-fb"></div>
+            <button type="button" class="action-btn" id="ex3-next" style="display:none;" onclick="nextEx3()">Επόμενη Ερώτηση ➡️</button>
+        </div>
+    </section>
+
+    <section id="tab-ex4" class="section">
+        <h2>Άσκηση 4: Συμπλήρωσε το γράμμα &amp; Διάβασε τη λέξη (20 Ερωτήσεις)</h2>
+        <p class="sub-hint">Βρες το γράμμα που λείπει (Α, Β, Γ ή Δ) και διάβασε τη λέξη δυνατά!</p>
+        <div class="quiz-topbar">
+            <strong id="ex4-counter" style="font-size:1.2rem;">Ερώτηση 1 από 20</strong>
+            <div class="progress-bar-wrap"><div class="progress-bar-fill" id="ex4-bar"></div></div>
+        </div>
+        <div class="q-card">
+            <div class="q-title" id="ex4-title"></div>
+            <div class="q-sub" id="ex4-hint"></div>
+            <div class="q-big-display" id="ex4-display"></div>
+            <button type="button" class="tts-btn small" onclick="playEx4()">🔊 Άκουσε τη λέξη</button>
+            <div class="options-2x2" id="ex4-opts"></div>
+            <div class="feedback-msg" id="ex4-fb"></div>
+            <button type="button" class="action-btn" id="ex4-next" style="display:none;" onclick="nextEx4()">Επόμενη Ερώτηση ➡️</button>
+        </div>
+    </section>
+
+    <section id="tab-ex5" class="section">
+        <h2>Άσκηση 5: Δίφθογγοι &amp; Συμπλέγματα (20 Ερωτήσεις)</h2>
+        <p class="sub-hint">Εξάσκηση σε αι, ει, οι, ου, αυ, ευ και μπ, ντ, γκ, τσ, τζ. Διάλεξε Α, Β, Γ ή Δ.</p>
+        <div class="quiz-topbar">
+            <strong id="ex5-counter" style="font-size:1.2rem;">Ερώτηση 1 από 20</strong>
+            <div class="progress-bar-wrap"><div class="progress-bar-fill" id="ex5-bar"></div></div>
+        </div>
+        <div class="q-card">
+            <div class="q-title" id="ex5-title"></div>
+            <div class="q-sub" id="ex5-hint"></div>
+            <div class="q-big-display" id="ex5-display"></div>
+            <button type="button" class="tts-btn small" onclick="playEx5()">🔊 Άκουσε τη λέξη</button>
+            <div class="options-2x2" id="ex5-opts"></div>
+            <div class="feedback-msg" id="ex5-fb"></div>
+            <button type="button" class="action-btn" id="ex5-next" style="display:none;" onclick="nextEx5()">Επόμενη Ερώτηση ➡️</button>
+        </div>
+    </section>
+
+    <section id="tab-ex6" class="section">
+        <h2>Άσκηση 6: Τονισμός – Βρες τη σωστά τονισμένη λέξη! (20 Ερωτήσεις)</h2>
+        <p class="sub-hint">Πάτησε 🔊 για να ακούσεις πού πέφτει ο τόνος και διάλεξε Α, Β, Γ ή Δ.</p>
+        <div class="quiz-topbar">
+            <strong id="ex6-counter" style="font-size:1.2rem;">Ερώτηση 1 από 20</strong>
+            <div class="progress-bar-wrap"><div class="progress-bar-fill" id="ex6-bar"></div></div>
+        </div>
+        <div class="q-card">
+            <div class="q-title" id="ex6-title"></div>
+            <div class="q-sub" id="ex6-hint"></div>
+            <button type="button" class="tts-btn" style="font-size:1.35rem; padding:12px 26px; margin:10px 0;" onclick="playEx6()">🔊 Άκουσε τη λέξη</button>
+            <div class="options-2x2" id="ex6-opts"></div>
+            <div class="feedback-msg" id="ex6-fb"></div>
+            <button type="button" class="action-btn" id="ex6-next" style="display:none;" onclick="nextEx6()">Επόμενη Ερώτηση ➡️</button>
+        </div>
+    </section>
+</div>
+
+<script>
+let globalScore = 0;
+let ttsRate = 0.72;
+const synth = window.speechSynthesis;
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+
+function ensureAudio() {
+    try {
+        if (!AudioCtx) return;
+        if (!audioCtx) audioCtx = new AudioCtx();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+    } catch (e) {}
+}
+function playBeep(freq, type, dur) {
+    try {
+        ensureAudio();
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        g.gain.setValueAtTime(0.28, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + dur);
+        osc.connect(g);
+        g.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+    } catch (e) {}
+}
+function playDing() { playBeep(587, "sine", 0.12); setTimeout(() => playBeep(880, "sine", 0.24), 110); }
+function playBuzz() { playBeep(185, "sawtooth", 0.24); }
+
+function getGreekVoice() {
+    try {
+        if (!synth) return null;
+        const voices = synth.getVoices();
+        return voices.find(v => v.lang && v.lang.toLowerCase() === "el-gr") ||
+               voices.find(v => v.lang && v.lang.toLowerCase().startsWith("el")) || null;
+    } catch (e) { return null; }
+}
+if (synth && synth.onvoiceschanged !== undefined) {
+    synth.onvoiceschanged = getGreekVoice;
+}
+
+function speakGreek(text) {
+    try {
+        if (!synth) return;
+        synth.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "el-GR";
+        u.rate = ttsRate;
+        u.pitch = 1.0;
+        const v = getGreekVoice();
+        if (v) u.voice = v;
+        synth.speak(u);
+    } catch (e) {}
+}
+
+function toggleSpeed() {
+    const btn = document.getElementById("speed-btn");
+    if (ttsRate < 0.8) {
+        ttsRate = 0.88;
+        btn.textContent = "🐇 Ρυθμός: Κανονικός (0.88x)";
+    } else {
+        ttsRate = 0.72;
+        btn.textContent = "🐢 Ρυθμός: Αργός (0.72x)";
+    }
+}
+
+function addPoint() {
+    globalScore++;
+    document.getElementById("global-score").textContent = globalScore;
+}
+
+function openTab(id, btn) {
+    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+    btn.classList.add("active");
+    try { if (synth) synth.cancel(); } catch (e) {}
+}
+
+const optLabels = ["Α", "Β", "Γ", "Δ"];
+
+// DATA INJECTED FROM PYTHON
+const alphabet = [{"u": "Α", "l": "α", "name": "Άλφα", "sound": "a (car)", "ex": "αστέρι ⭐", "speak": "Άλφα. αστέρι"}, {"u": "Β", "l": "β", "name": "Βήτα", "sound": "v (van)", "ex": "βιβλίο 📖", "speak": "Βήτα. βιβλίο"}, {"u": "Γ", "l": "γ", "name": "Γάμα", "sound": "y / gh", "ex": "γέφυρα 🌉", "speak": "Γάμα. γέφυρα"}, {"u": "Δ", "l": "δ", "name": "Δέλτα", "sound": "th (this)", "ex": "δάσος 🌲", "speak": "Δέλτα. δάσος"}, {"u": "Ε", "l": "ε", "name": "Έψιλον", "sound": "e (pet)", "ex": "ελικόπτερο 🚁", "speak": "Έψιλον. ελικόπτερο"}, {"u": "Ζ", "l": "ζ", "name": "Ζήτα", "sound": "z (zoo)", "ex": "ζάρι 🎲", "speak": "Ζήτα. ζάρι"}, {"u": "Η", "l": "η", "name": "Ήτα", "sound": "i (see)", "ex": "ηφαίστειο 🌋", "speak": "Ήτα. ηφαίστειο"}, {"u": "Θ", "l": "θ", "name": "Θήτα", "sound": "th (think)", "ex": "θέατρο 🎭", "speak": "Θήτα. θέατρο"}, {"u": "Ι", "l": "ι", "name": "Γιώτα", "sound": "i (see)", "ex": "ιππότης 🛡️", "speak": "Γιώτα. ιππότης"}, {"u": "Κ", "l": "κ", "name": "Κάπα", "sound": "k (kite)", "ex": "κάστρο 🏰", "speak": "Κάπα. κάστρο"}, {"u": "Λ", "l": "λ", "name": "Λάμδα", "sound": "l (lamp)", "ex": "λίμνη 🏞️", "speak": "Λάμδα. λίμνη"}, {"u": "Μ", "l": "μ", "name": "Μι", "sound": "m (moon)", "ex": "μάγος 🧙", "speak": "Μι. μάγος"}, {"u": "Ν", "l": "ν", "name": "Νι", "sound": "n (net)", "ex": "νησί 🏝️", "speak": "Νι. νησί"}, {"u": "Ξ", "l": "ξ", "name": "Ξι", "sound": "ks (box)", "ex": "ξύλο 🪵", "speak": "Ξι. ξύλο"}, {"u": "Ο", "l": "ο", "name": "Όμικρον", "sound": "o (top)", "ex": "όνομα 🏷️", "speak": "Όμικρον. όνομα"}, {"u": "Π", "l": "π", "name": "Πι", "sound": "p (pen)", "ex": "πύργος 🗼", "speak": "Πι. πύργος"}, {"u": "Ρ", "l": "ρ", "name": "Ρο", "sound": "r (red)", "ex": "ρόδο 🌹", "speak": "Ρο. ρόδο"}, {"u": "Σ", "l": "σ / ς", "name": "Σίγμα", "sound": "s (sun)", "ex": "σύννεφο ☁️", "speak": "Σίγμα. σύννεφο"}, {"u": "Τ", "l": "τ", "name": "Ταυ", "sound": "t (top)", "ex": "τύμπανο 🥁", "speak": "Ταυ. τύμπανο"}, {"u": "Υ", "l": "υ", "name": "Ύψιλον", "sound": "i (see)", "ex": "υπολογιστής 💻", "speak": "Ύψιλον. υπολογιστής"}, {"u": "Φ", "l": "φ", "name": "Φι", "sound": "f (fish)", "ex": "φύλλο 🍃", "speak": "Φι. φύλλο"}, {"u": "Χ", "l": "χ", "name": "Χι", "sound": "h (hat)", "ex": "χάρτης 🗺️", "speak": "Χι. χάρτης"}, {"u": "Ψ", "l": "ψ", "name": "Ψι", "sound": "ps (lips)", "ex": "ψαλίδι ✂️", "speak": "Ψι. ψαλίδι"}, {"u": "Ω", "l": "ω", "name": "Ωμέγα", "sound": "o (top)", "ex": "ωκεανός 🌊", "speak": "Ωμέγα. ωκεανός"}];
+const blendingExamples = [{"eq": "φ + ί = φί  •  λ + ο + ς = λος", "word": "φίλος (friend)", "speak": "φί, λός. φίλος"}, {"eq": "μ + έ = μέ  •  ρ + α = ρα", "word": "μέρα (day)", "speak": "μέ, ρά. μέρα"}, {"eq": "π + ό = πό  •  λ + η = λη", "word": "πόλη (city)", "speak": "πό, λή. πόλη"}, {"eq": "ν + η = νη  •  σ + ί = σί", "word": "νησί (island)", "speak": "νή, σί. νησί"}, {"eq": "μ + ά = μά  •  γ + ο + ς = γος", "word": "μάγος (wizard)", "speak": "μά, γός. μάγος"}, {"eq": "χ + ά = χά  •  ρ + α = ρα", "word": "χαρά (joy)", "speak": "χά, ρά. χαρά"}];
+const digraphs = [{"pair": "αι", "sound": "e (pet)", "ex": "σφαίρα (sphere)", "speak": "σφαίρα"}, {"pair": "ει", "sound": "i (see)", "ex": "σειρά (row / turn)", "speak": "σειρά"}, {"pair": "οι", "sound": "i (see)", "ex": "τοίχος (wall)", "speak": "τοίχος"}, {"pair": "ου", "sound": "u (moon)", "ex": "βουνό (mountain)", "speak": "βουνό"}, {"pair": "αυ", "sound": "av / af", "ex": "θαύμα (miracle) • αυγό (egg)", "speak": "θαύμα. αυγό"}, {"pair": "ευ", "sound": "ev / ef", "ex": "ευγενικός (polite)", "speak": "ευγενικός"}];
+const clusters = [{"pair": "μπ", "sound": "b (ball)", "ex": "μπαλόνι (balloon)", "speak": "μπαλόνι"}, {"pair": "ντ", "sound": "d (door)", "ex": "ντομάτα (tomato)", "speak": "ντομάτα"}, {"pair": "γκ", "sound": "g (go)", "ex": "γκολ (goal)", "speak": "γκολ"}, {"pair": "τσ", "sound": "ts (cats)", "ex": "τσάντα (schoolbag)", "speak": "τσάντα"}, {"pair": "τζ", "sound": "dz (kids)", "ex": "τζάκι (fireplace)", "speak": "τζάκι"}];
+const stressTheory = [{"word": "φί-λος", "en": "Stress on 1st syllable (FI-los)", "speak": "φίλος"}, {"word": "βου-νό", "en": "Stress on last syllable (vou-NO)", "speak": "βουνό"}, {"word": "σύν-νε-φο", "en": "Stress on 1st syllable (SI-ne-fo)", "speak": "σύννεφο"}, {"word": "μπα-λό-νι", "en": "Stress on 2nd syllable (ba-LO-ni)", "speak": "μπαλόνι"}];
+const vocabThemes = {"1. Σχολείο 🎒": [{"gr": "το τετράδιο", "en": "notebook", "e": "📓"}, {"gr": "ο πίνακας", "en": "board", "e": "🧑‍🏫"}, {"gr": "το μολύβι", "en": "pencil", "e": "✏️"}, {"gr": "η γόμα", "en": "eraser", "e": "🧼"}], "2. Χρώματα 🎨": [{"gr": "το κίτρινο", "en": "yellow", "e": "💛"}, {"gr": "το κόκκινο", "en": "red", "e": "❤️"}, {"gr": "το γαλάζιο", "en": "light blue", "e": "🩵"}, {"gr": "το μαύρο", "en": "black", "e": "🖤"}], "3. Ζώα 🐾": [{"gr": "ο ελέφαντας", "en": "elephant", "e": "🐘"}, {"gr": "η πεταλούδα", "en": "butterfly", "e": "🦋"}, {"gr": "το άλογο", "en": "horse", "e": "🐴"}, {"gr": "ο σκύλος", "en": "dog", "e": "🐶"}], "4. Παιχνίδια 🧸": [{"gr": "η κούκλα", "en": "doll", "e": "🪆"}, {"gr": "το τρένο", "en": "toy train", "e": "🚂"}, {"gr": "η κούνια", "en": "swing", "e": "🛝"}, {"gr": "το ζάρι", "en": "dice", "e": "🎲"}], "5. Αθλήματα ⚽": [{"gr": "το ποδόσφαιρο", "en": "football", "e": "⚽"}, {"gr": "το μπάσκετ", "en": "basketball", "e": "🏀"}, {"gr": "το τένις", "en": "tennis", "e": "🎾"}, {"gr": "ο χορός", "en": "dance", "e": "💃"}], "6. Οικογένεια 👨‍👩‍👧‍👦": [{"gr": "η γιαγιά", "en": "grandmother", "e": "👵"}, {"gr": "ο παππούς", "en": "grandfather", "e": "👴"}, {"gr": "ο αδερφός", "en": "brother", "e": "👦"}, {"gr": "η αδερφή", "en": "sister", "e": "👧"}], "7. Χριστούγεννα 🎄": [{"gr": "το έλατο", "en": "fir tree", "e": "🎄"}, {"gr": "το δώρο", "en": "gift", "e": "🎁"}, {"gr": "το αστέρι", "en": "star", "e": "⭐"}, {"gr": "το χιόνι", "en": "snow", "e": "❄️"}], "8. Χώρες 🌍": [{"gr": "η Ιταλία", "en": "Italy", "e": "🇮🇹"}, {"gr": "η Γαλλία", "en": "France", "e": "🇫🇷"}, {"gr": "η Αγγλία", "en": "England", "e": "🏴󠁧󠁢󠁥󠁮󠁧󠁿"}, {"gr": "η Κύπρος", "en": "Cyprus", "e": "🇨🇾"}], "9. Φαγητά 🍽️": [{"gr": "τα μακαρόνια", "en": "pasta", "e": "🍝"}, {"gr": "το σουβλάκι", "en": "souvlaki", "e": "🥙"}, {"gr": "το ψωμί", "en": "bread", "e": "🍞"}, {"gr": "το τυρί", "en": "cheese", "e": "🧀"}], "10. Φρούτα 🍓": [{"gr": "το καρπούζι", "en": "watermelon", "e": "🍉"}, {"gr": "η φράουλα", "en": "strawberry", "e": "🍓"}, {"gr": "το κεράσι", "en": "cherry", "e": "🍒"}, {"gr": "το πεπόνι", "en": "melon", "e": "🍈"}]};
+const storyLines = [{"gr": "Ένας μικρός ιππότης ζει σε ένα κίτρινο κάστρο δίπλα στη λίμνη.", "en": "A little knight lives in a yellow castle next to the lake."}, {"gr": "Κάθε μέρα παίρνει τον χάρτη του και πηγαίνει βόλτα στο δάσος με το άλογό του.", "en": "Every day he takes his map and goes for a ride in the forest with his horse."}, {"gr": "Εκεί συναντάει τον φίλο του, τον μάγο, που κρατάει ένα κόκκινο μπαλόνι.", "en": "There he meets his friend, the wizard, who holds a red balloon."}, {"gr": "Μαζί τρώνε φρέσκο ψωμί, τυρί και γλυκά κεράσια κάτω από ένα μεγάλο δέντρο.", "en": "Together they eat fresh bread, cheese, and sweet cherries under a big tree."}, {"gr": "Το βράδυ κοιτάζουν τα αστέρια στον ουρανό με πολλή χαρά!", "en": "In the evening they look at the stars in the sky with great joy!"}];
+const ex1Rounds = [[{"u": "Ι", "l": "ι", "name": "Γιώτα"}, {"u": "Ο", "l": "ο", "name": "Όμικρον"}, {"u": "Υ", "l": "υ", "name": "Ύψιλον"}, {"u": "Χ", "l": "χ", "name": "Χι"}, {"u": "Δ", "l": "δ", "name": "Δέλτα"}], [{"u": "Θ", "l": "θ", "name": "Θήτα"}, {"u": "Λ", "l": "λ", "name": "Λάμδα"}, {"u": "Ξ", "l": "ξ", "name": "Ξι"}, {"u": "Π", "l": "π", "name": "Πι"}, {"u": "Ψ", "l": "ψ", "name": "Ψι"}], [{"u": "Γ", "l": "γ", "name": "Γάμα"}, {"u": "Ζ", "l": "ζ", "name": "Ζήτα"}, {"u": "Η", "l": "η", "name": "Ήτα"}, {"u": "Ρ", "l": "ρ", "name": "Ρο"}, {"u": "Σ", "l": "σ", "name": "Σίγμα"}], [{"u": "Β", "l": "β", "name": "Βήτα"}, {"u": "Ε", "l": "ε", "name": "Έψιλον"}, {"u": "Μ", "l": "μ", "name": "Μι"}, {"u": "Φ", "l": "φ", "name": "Φι"}, {"u": "Ω", "l": "ω", "name": "Ωμέγα"}]];
+const ex2Data = [{"speak": "Γιώτα", "options": ["Ι ι", "Τ τ", "Λ λ", "Ε ε"], "ans": 0}, {"speak": "Όμικρον", "options": ["Θ θ", "Ο ο", "Ω ω", "Α α"], "ans": 1}, {"speak": "Ύψιλον", "options": ["Η η", "Ι ι", "Υ υ", "Ψ ψ"], "ans": 2}, {"speak": "Ψι", "options": ["Ξ ξ", "Φ φ", "Χ χ", "Ψ ψ"], "ans": 3}, {"speak": "Δέλτα", "options": ["Δ δ", "Θ θ", "Λ λ", "Ζ ζ"], "ans": 0}, {"speak": "Ξι", "options": ["Σ σ", "Ξ ξ", "Ζ ζ", "Ψ ψ"], "ans": 1}, {"speak": "Θήτα", "options": ["Ο ο", "Δ δ", "Θ θ", "Τ τ"], "ans": 2}, {"speak": "Ρο", "options": ["Π π", "Β β", "Λ λ", "Ρ ρ"], "ans": 3}, {"speak": "Βήτα", "options": ["Β β", "Μ μ", "Π π", "Φ φ"], "ans": 0}, {"speak": "Γάμα", "options": ["Κ κ", "Γ γ", "Τ τ", "Ρ ρ"], "ans": 1}, {"speak": "Ζήτα", "options": ["Σ σ", "Ξ ξ", "Ζ ζ", "Δ δ"], "ans": 2}, {"speak": "Ήτα", "options": ["Ν ν", "Ε ε", "Υ υ", "Η η"], "ans": 3}, {"speak": "Λάμδα", "options": ["Λ λ", "Α α", "Δ δ", "Μ μ"], "ans": 0}, {"speak": "Σίγμα", "options": ["Ζ ζ", "Σ σ", "Ξ ξ", "Θ θ"], "ans": 1}, {"speak": "Φι", "options": ["Ψ ψ", "Β β", "Φ φ", "Θ θ"], "ans": 2}, {"speak": "Χι", "options": ["Κ κ", "Γ γ", "Ξ ξ", "Χ χ"], "ans": 3}, {"speak": "Ωμέγα", "options": ["Ω ω", "Ο ο", "Υ υ", "Θ θ"], "ans": 0}, {"speak": "Έψιλον", "options": ["Α α", "Ε ε", "Η η", "Ο ο"], "ans": 1}, {"speak": "Πι", "options": ["Τ τ", "Β β", "Π π", "Ρ ρ"], "ans": 2}, {"speak": "Ταυ", "options": ["Π π", "Δ δ", "Γ γ", "Τ τ"], "ans": 3}];
+const ex3Data = [{"prompt": "δ + α =", "speak": "δά", "hint": "th(this) + a", "options": ["δα", "δε", "δι", "δο"], "ans": 0}, {"prompt": "θ + ε =", "speak": "θέ", "hint": "th(think) + e", "options": ["θα", "θε", "θι", "θο"], "ans": 1}, {"prompt": "ζ + ο =", "speak": "ζό", "hint": "z + o", "options": ["ζα", "ζε", "ζο", "ζι"], "ans": 2}, {"prompt": "χ + α =", "speak": "χά", "hint": "h + a", "options": ["χε", "χι", "χο", "χα"], "ans": 3}, {"prompt": "γ + ο =", "speak": "γό", "hint": "gh + o", "options": ["γο", "γα", "γε", "γι"], "ans": 0}, {"prompt": "ξ + ι =", "speak": "ξί", "hint": "ks + i", "options": ["ξα", "ξι", "ξε", "ξο"], "ans": 1}, {"prompt": "ψ + α =", "speak": "ψά", "hint": "ps + a", "options": ["ψε", "ψι", "ψα", "ψο"], "ans": 2}, {"prompt": "μ + ου =", "speak": "μού", "hint": "m + u", "options": ["μα", "με", "μο", "μου"], "ans": 3}, {"prompt": "σ + ου =", "speak": "σού", "hint": "s + u", "options": ["σου", "σα", "σε", "σο"], "ans": 0}, {"prompt": "λ + ου =", "speak": "λού", "hint": "l + u", "options": ["λα", "λου", "λε", "λο"], "ans": 1}, {"prompt": "φί + λος =", "speak": "φίλος", "hint": "🤝 friend", "options": ["φίλος", "λόφις", "φάλος", "φέλος"], "ans": 0}, {"prompt": "μέ + ρα =", "speak": "μέρα", "hint": "☀️ day", "options": ["ράμε", "μέρα", "μόρα", "μήρα"], "ans": 1}, {"prompt": "πό + λη =", "speak": "πόλη", "hint": "🏙️ city", "options": ["λήπο", "πάλη", "πόλη", "πέλη"], "ans": 2}, {"prompt": "νη + σί =", "speak": "νησί", "hint": "🏝️ island", "options": ["σήνι", "νασί", "νοσί", "νησί"], "ans": 3}, {"prompt": "μά + γος =", "speak": "μάγος", "hint": "🧙 wizard", "options": ["μάγος", "γόμας", "μέγος", "μίγος"], "ans": 0}, {"prompt": "χα + ρά =", "speak": "χαρά", "hint": "😊 joy", "options": ["ράχα", "χαρά", "χορά", "χερά"], "ans": 1}, {"prompt": "λί + μνη =", "speak": "λίμνη", "hint": "🏞️ lake", "options": ["μνήλι", "λάμνη", "λίμνη", "λόμνη"], "ans": 2}, {"prompt": "φύλ + λο =", "speak": "φύλλο", "hint": "🍃 leaf", "options": ["λοφύλ", "φάλλο", "φέλλο", "φύλλο"], "ans": 3}, {"prompt": "πόρ + τα =", "speak": "πόρτα", "hint": "🚪 door", "options": ["πόρτα", "ταπόρ", "πάρτα", "πέρτα"], "ans": 0}, {"prompt": "κύ + μα =", "speak": "κύμα", "hint": "🌊 wave", "options": ["μάκυ", "κύμα", "κάμα", "κόμα"], "ans": 1}];
+const ex4Data = [{"masked": "_ ι β λ ί ο", "full": "βιβλίο", "hint": "📖 book", "options": ["β", "π", "μ", "φ"], "ans": 0}, {"masked": "γ έ _ υ ρ α", "full": "γέφυρα", "hint": "🌉 bridge", "options": ["β", "φ", "θ", "π"], "ans": 1}, {"masked": "δ ά _ ο ς", "full": "δάσος", "hint": "🌲 forest", "options": ["ζ", "ξ", "σ", "τ"], "ans": 2}, {"masked": "κ ά σ _ ρ ο", "full": "κάστρο", "hint": "🏰 castle", "options": ["δ", "θ", "π", "τ"], "ans": 3}, {"masked": "_ ύ ρ γ ο ς", "full": "πύργος", "hint": "🗼 tower", "options": ["π", "β", "μ", "ρ"], "ans": 0}, {"masked": "σ ύ ν _ ε φ ο", "full": "σύννεφο", "hint": "☁️ cloud", "options": ["μ", "ν", "λ", "ρ"], "ans": 1}, {"masked": "χ ά _ τ η ς", "full": "χάρτης", "hint": "🗺️ map", "options": ["λ", "ν", "ρ", "μ"], "ans": 2}, {"masked": "ψ α _ ί δ ι", "full": "ψαλίδι", "hint": "✂️ scissors", "options": ["ρ", "ν", "δ", "λ"], "ans": 3}, {"masked": "_ έ α τ ρ ο", "full": "θέατρο", "hint": "🎭 theater", "options": ["θ", "δ", "τ", "σ"], "ans": 0}, {"masked": "ι π _ ό τ η ς", "full": "ιππότης", "hint": "🛡️ knight", "options": ["β", "π", "τ", "κ"], "ans": 1}, {"masked": "μ ο _ ύ β ι", "full": "μολύβι", "hint": "✏️ pencil", "options": ["ρ", "ν", "λ", "μ"], "ans": 2}, {"masked": "γ ό _ α", "full": "γόμα", "hint": "🧼 eraser", "options": ["ν", "λ", "π", "μ"], "ans": 3}, {"masked": "_ λ ο γ ο", "full": "άλογο", "hint": "🐴 horse", "options": ["ά", "έ", "ό", "ί"], "ans": 0}, {"masked": "κ α _ έ κ λ α", "full": "καρέκλα", "hint": "🪑 chair", "options": ["λ", "ρ", "ν", "τ"], "ans": 1}, {"masked": "τ ρ α _ έ ζ ι", "full": "τραπέζι", "hint": "🪑 table", "options": ["β", "φ", "π", "μ"], "ans": 2}, {"masked": "π α _ ά θ υ ρ ο", "full": "παράθυρο", "hint": "🪟 window", "options": ["λ", "ν", "μ", "ρ"], "ans": 3}, {"masked": "_ έ ν τ ρ ο", "full": "δέντρο", "hint": "🌳 tree", "options": ["δ", "θ", "τ", "λ"], "ans": 0}, {"masked": "κ ό _ ι ν ο", "full": "κόκκινο", "hint": "🔴 red", "options": ["γ", "κκ", "χ", "π"], "ans": 1}, {"masked": "λ ε _ ό ν ι", "full": "λεμόνι", "hint": "🍋 lemon", "options": ["ν", "λ", "μ", "ρ"], "ans": 2}, {"masked": "κ ε _ ά σ ι", "full": "κεράσι", "hint": "🍒 cherry", "options": ["λ", "ν", "μ", "ρ"], "ans": 3}];
+const ex5Data = [{"display": "σ φ _ _ ρ α", "speak": "σφαίρα", "hint": "⚪ sphere (sound: e)", "options": ["αί", "ού", "εί", "οί"], "ans": 0}, {"display": "σ _ _ ρ ά", "speak": "σειρά", "hint": "➡️ row/turn (sound: i)", "options": ["αι", "ει", "ου", "αυ"], "ans": 1}, {"display": "τ _ _ χ ο ς", "speak": "τοίχος", "hint": "🧱 wall (sound: i)", "options": ["αί", "ού", "οί", "εύ"], "ans": 2}, {"display": "β _ _ ν ό", "speak": "βουνό", "hint": "⛰️ mountain (sound: u)", "options": ["αι", "ει", "οι", "ου"], "ans": 3}, {"display": "_ _ γ ό", "speak": "αυγό", "hint": "🥚 egg (sound: av)", "options": ["αυ", "ευ", "ου", "αι"], "ans": 0}, {"display": "θ _ _ μ α", "speak": "θαύμα", "hint": "✨ miracle (sound: av)", "options": ["εύ", "αύ", "ού", "αί"], "ans": 1}, {"display": "_ _ γ ε ν ι κ ό ς", "speak": "ευγενικός", "hint": "😊 polite (sound: ev)", "options": ["αυ", "ου", "ευ", "ει"], "ans": 2}, {"display": "_ _ α λ ό ν ι", "speak": "μπαλόνι", "hint": "🎈 balloon (sound: b)", "options": ["ντ", "γκ", "τσ", "μπ"], "ans": 3}, {"display": "_ _ ο μ ά τ α", "speak": "ντομάτα", "hint": "🍅 tomato (sound: d)", "options": ["ντ", "μπ", "γκ", "τσ"], "ans": 0}, {"display": "_ _ ο λ", "speak": "γκολ", "hint": "⚽ goal (sound: g)", "options": ["ντ", "γκ", "τσ", "τζ"], "ans": 1}, {"display": "_ _ ά ν τ α", "speak": "τσάντα", "hint": "🎒 schoolbag (sound: ts)", "options": ["τζ", "μπ", "τσ", "ντ"], "ans": 2}, {"display": "_ _ ά κ ι", "speak": "τζάκι", "hint": "🔥 fireplace (sound: dz)", "options": ["τσ", "μπ", "ντ", "τζ"], "ans": 3}, {"display": "_ _ ρ α ν ό ς", "speak": "ουρανός", "hint": "☁️ sky (sound: u)", "options": ["ου", "αι", "ει", "οι"], "ans": 0}, {"display": "π ε τ α λ _ _ δ α", "speak": "πεταλούδα", "hint": "🦋 butterfly (sound: u)", "options": ["αί", "ού", "εί", "οί"], "ans": 1}, {"display": "κ _ _ κ λ α", "speak": "κούκλα", "hint": "🪆 doll (sound: u)", "options": ["αί", "εί", "ού", "αύ"], "ans": 2}, {"display": "_ _ ά σ κ ε τ", "speak": "μπάσκετ", "hint": "🏀 basketball (sound: b)", "options": ["ντ", "γκ", "τσ", "μπ"], "ans": 3}, {"display": "_ _ ο υ λ ά π α", "speak": "ντουλάπα", "hint": "🚪 wardrobe (sound: d)", "options": ["ντ", "μπ", "τσ", "τζ"], "ans": 0}, {"display": "_ _ ο υ λ ή θ ρ α", "speak": "τσουλήθρα", "hint": "🛝 slide (sound: ts)", "options": ["τζ", "τσ", "ντ", "μπ"], "ans": 1}, {"display": "_ _ ά μ ι", "speak": "τζάμι", "hint": "🪟 glass pane (sound: dz)", "options": ["τσ", "ντ", "τζ", "μπ"], "ans": 2}, {"display": "π ο δ ό σ φ _ _ ρ ο", "speak": "ποδόσφαιρο", "hint": "⚽ football (sound: e)", "options": ["ει", "οι", "ου", "αι"], "ans": 3}];
+const ex6Data = [{"speak": "αστέρι", "hint": "⭐ star (a-STE-ri)", "options": ["αστέρι", "άστερι", "αστερί", "αστερι"], "ans": 0}, {"speak": "όνομα", "hint": "🏷️ name (O-no-ma)", "options": ["ονόμα", "όνομα", "ονομά", "ονομα"], "ans": 1}, {"speak": "τύμπανο", "hint": "🥁 drum (TI-ba-no)", "options": ["τυμπάνο", "τυμπανό", "τύμπανο", "τυμπανο"], "ans": 2}, {"speak": "ωκεανός", "hint": "🌊 ocean (o-ke-a-NOS)", "options": ["ωκέανος", "ωκεάνος", "ωκεανος", "ωκεανός"], "ans": 3}, {"speak": "τετράδιο", "hint": "📓 notebook (te-TRA-dhi-o)", "options": ["τετράδιο", "τέτραδιο", "τετραδίο", "τετραδιο"], "ans": 0}, {"speak": "πίνακας", "hint": "🧑‍🏫 board (PI-na-kas)", "options": ["πινάκας", "πίνακας", "πινακάς", "πινακας"], "ans": 1}, {"speak": "κίτρινο", "hint": "💛 yellow (KI-tri-no)", "options": ["κιτρίνο", "κιτρινό", "κίτρινο", "κιτρινο"], "ans": 2}, {"speak": "ελέφαντας", "hint": "🐘 elephant (e-LE-fan-das)", "options": ["έλεφαντας", "ελεφάντας", "ελεφαντάς", "ελέφαντας"], "ans": 3}, {"speak": "γιαγιά", "hint": "👵 grandma (ya-YA)", "options": ["γιαγιά", "γιάγια", "γιαγια", "γιάγιά"], "ans": 0}, {"speak": "παππούς", "hint": "👴 grandpa (pa-POUS)", "options": ["πάππους", "παππούς", "παππους", "παππύς"], "ans": 1}, {"speak": "έλατο", "hint": "🎄 fir tree (E-la-to)", "options": ["ελάτο", "ελατό", "έλατο", "ελατο"], "ans": 2}, {"speak": "Αγγλία", "hint": "🏴󠁧󠁢󠁥󠁮󠁧󠁿 England (an-GLI-a)", "options": ["Άγγλια", "Αγγλιά", "Αγγλια", "Αγγλία"], "ans": 3}, {"speak": "μακαρόνια", "hint": "🍝 pasta (ma-ka-RO-nya)", "options": ["μακαρόνια", "μακάρονια", "μακαρονιά", "μακαρονια"], "ans": 0}, {"speak": "σουβλάκι", "hint": "🥙 souvlaki (sou-VLA-ki)", "options": ["σούβλακι", "σουβλάκι", "σουβλακί", "σουβλακι"], "ans": 1}, {"speak": "καρπούζι", "hint": "🍉 watermelon (kar-POU-zi)", "options": ["κάρπουζι", "καρπουζί", "καρπούζι", "καρπουζι"], "ans": 2}, {"speak": "φράουλα", "hint": "🍓 strawberry (FRA-ou-la)", "options": ["φραούλα", "φραουλά", "φραουλα", "φράουλα"], "ans": 3}, {"speak": "πεπόνι", "hint": "🍈 melon (pe-PO-ni)", "options": ["πεπόνι", "πέπονι", "πεπονί", "πεπονι"], "ans": 0}, {"speak": "σταφύλι", "hint": "🍇 grape (sta-FI-li)", "options": ["στάφυλι", "σταφύλι", "σταφυλί", "σταφυλι"], "ans": 1}, {"speak": "αδερφός", "hint": "👦 brother (a-dher-FOS)", "options": ["άδερφος", "αδέρφος", "αδερφός", "αδερφος"], "ans": 2}, {"speak": "Ιταλία", "hint": "🇮🇹 Italy (i-ta-LI-a)", "options": ["Ιτάλια", "Ιταλιά", "Ιταλια", "Ιταλία"], "ans": 3}];
+
+// RENDER THEORY 1
+const alphaGrid = document.getElementById("alpha-grid");
+alphabet.forEach((a, i) => {
+    const d = document.createElement("div");
+    d.className = "alpha-card";
+    d.addEventListener("click", () => speakGreek(a.speak));
+    d.innerHTML = `<span class="card-index">${i+1}</span>
+        <div class="alpha-big">${a.u} ${a.l}</div>
+        <div class="alpha-name">${a.name}</div>
+        <div class="alpha-sound">🔊 ${a.sound}</div>
+        <div class="alpha-ex">${a.ex}</div>`;
+    alphaGrid.appendChild(d);
+});
+
+const blendGrid = document.getElementById("blend-grid");
+blendingExamples.forEach((b, i) => {
+    const c = document.createElement("div");
+    c.className = "blend-card";
+    const top = document.createElement("div");
+    top.className = "info-top";
+    top.innerHTML = `<span class="num-pill">${i+1}</span>`;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "tts-btn small";
+    btn.textContent = "🔊 Άκουσε";
+    btn.addEventListener("click", () => speakGreek(b.speak));
+    top.appendChild(btn);
+    c.appendChild(top);
+    const eq = document.createElement("div");
+    eq.className = "blend-eq";
+    eq.textContent = b.eq;
+    const wd = document.createElement("div");
+    wd.className = "blend-word";
+    wd.textContent = "👉 " + b.word;
+    c.appendChild(eq);
+    c.appendChild(wd);
+    blendGrid.appendChild(c);
+});
+
+function renderInfoGrid(elId, arr, colorClass, isStress) {
+    const wrap = document.getElementById(elId);
+    arr.forEach((item, i) => {
+        const c = document.createElement("div");
+        c.className = "info-card " + colorClass;
+        const top = document.createElement("div");
+        top.className = "info-top";
+        top.innerHTML = `<span class="num-pill">${i+1}</span>`;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tts-btn small";
+        btn.textContent = "🔊";
+        btn.addEventListener("click", () => speakGreek(item.speak));
+        top.appendChild(btn);
+        c.appendChild(top);
+
+        if (isStress) {
+            const p = document.createElement("div");
+            p.className = "big-pair";
+            p.style.fontSize = "1.75rem";
+            p.textContent = item.word;
+            const sub = document.createElement("div");
+            sub.style.cssText = "color:var(--muted); font-weight:700;";
+            sub.textContent = item.en;
+            c.appendChild(p);
+            c.appendChild(sub);
+        } else {
+            const p = document.createElement("div");
+            p.className = "big-pair";
+            p.textContent = item.pair;
+            const snd = document.createElement("div");
+            snd.style.fontWeight = "900";
+            snd.textContent = "Ήχος: " + item.sound;
+            const ex = document.createElement("div");
+            ex.style.cssText = "color:var(--muted); font-weight:700;";
+            ex.textContent = item.ex;
+            c.appendChild(p);
+            c.appendChild(snd);
+            c.appendChild(ex);
+        }
+        wrap.appendChild(c);
+    });
+}
+renderInfoGrid("digraphs-grid", digraphs, "", false);
+renderInfoGrid("clusters-grid", clusters, "blue", false);
+renderInfoGrid("stress-grid", stressTheory, "green", true);
+
+// RENDER THEORY 2
+const themePillsWrap = document.getElementById("theme-pills");
+const vocabGrid = document.getElementById("vocab-grid");
+
+function renderVocabTheme(themeName, btnEl) {
+    document.querySelectorAll(".theme-pill").forEach(b => b.classList.remove("active"));
+    if (btnEl) btnEl.classList.add("active");
+    vocabGrid.innerHTML = "";
+    vocabThemes[themeName].forEach((item, idx) => {
+        const c = document.createElement("div");
+        c.className = "info-card blue";
+        const top = document.createElement("div");
+        top.className = "info-top";
+        top.innerHTML = `<span class="num-pill">${idx+1}</span>`;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tts-btn small";
+        btn.textContent = "🔊";
+        btn.addEventListener("click", () => speakGreek(item.gr));
+        top.appendChild(btn);
+        c.appendChild(top);
+
+        const em = document.createElement("div");
+        em.style.fontSize = "2.2rem";
+        em.textContent = item.e;
+        const gr = document.createElement("div");
+        gr.className = "big-pair";
+        gr.style.fontSize = "1.55rem";
+        gr.textContent = item.gr;
+        const en = document.createElement("div");
+        en.style.cssText = "color:var(--muted); font-weight:700;";
+        en.textContent = item.en;
+        c.appendChild(em);
+        c.appendChild(gr);
+        c.appendChild(en);
+        vocabGrid.appendChild(c);
+    });
+}
+Object.keys(vocabThemes).forEach((t, idx) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "theme-pill" + (idx === 0 ? " active" : "");
+    b.textContent = t;
+    b.addEventListener("click", () => renderVocabTheme(t, b));
+    themePillsWrap.appendChild(b);
+});
+renderVocabTheme(Object.keys(vocabThemes)[0], null);
+
+const storyBox = document.getElementById("story-box");
+storyLines.forEach((s, i) => {
+    const line = document.createElement("div");
+    line.className = "story-line";
+    const leftDiv = document.createElement("div");
+    leftDiv.style.cssText = "display:flex; align-items:center; gap:10px;";
+    leftDiv.innerHTML = `<span class="num-pill">${i+1}</span><span class="story-gr">${s.gr}</span>`;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "tts-btn small";
+    btn.textContent = "🔊 Άκουσε";
+    btn.addEventListener("click", () => speakGreek(s.gr));
+    const enDiv = document.createElement("div");
+    enDiv.className = "story-en";
+    enDiv.textContent = s.en;
+    line.appendChild(leftDiv);
+    line.appendChild(btn);
+    line.appendChild(enDiv);
+    storyBox.appendChild(line);
+});
+function readWholeStory() { speakGreek(storyLines.map(s => s.gr).join(" ")); }
+function toggleStoryTranslation() { document.querySelectorAll(".story-en").forEach(el => el.classList.toggle("show")); }
+
+// EX 1: MATCHING (4x5 = 20)
+const rightOrders = [
+    [2, 4, 0, 3, 1],
+    [3, 0, 4, 1, 2],
+    [1, 3, 0, 4, 2],
+    [4, 2, 1, 0, 3]
+];
+const rightTags = ["Α", "Β", "Γ", "Δ", "Ε"];
+let ex1Round = 0, ex1SelL = null, ex1SelR = null, ex1Matched = 0;
+
+function loadEx1() {
+    ex1SelL = null; ex1SelR = null; ex1Matched = 0;
+    document.getElementById("ex1-label").textContent = `Γύρος ${ex1Round+1} από ${ex1Rounds.length} (Σύνολο: 20 ζεύγη)`;
+    document.getElementById("ex1-bar").style.width = `${(ex1Round / ex1Rounds.length) * 100}%`;
+    document.getElementById("ex1-fb").textContent = "";
+    document.getElementById("ex1-next").style.display = "none";
+
+    const leftEl = document.getElementById("ex1-left");
+    const rightEl = document.getElementById("ex1-right");
+    leftEl.innerHTML = ""; rightEl.innerHTML = "";
+
+    const pairs = ex1Rounds[ex1Round];
+    pairs.forEach((p, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "match-tile";
+        b.id = "e1l-" + idx;
+        b.innerHTML = `<span class="tile-tag">${idx+1}</span><span>${p.u}</span>`;
+        b.addEventListener("click", () => pickEx1("L", idx));
+        leftEl.appendChild(b);
+    });
+    rightOrders[ex1Round].forEach((origIdx, dispIdx) => {
+        const p = pairs[origIdx];
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "match-tile";
+        b.id = "e1r-" + origIdx;
+        b.innerHTML = `<span class="tile-tag">${rightTags[dispIdx]}</span><span>${p.l}</span>`;
+        b.addEventListener("click", () => pickEx1("R", origIdx));
+        rightEl.appendChild(b);
+    });
+}
+function pickEx1(side, idx) {
+    if (side === "L") {
+        document.querySelectorAll("#ex1-left .match-tile").forEach(t => t.classList.remove("selected"));
+        document.getElementById("e1l-" + idx).classList.add("selected");
+        ex1SelL = idx;
+    } else {
+        document.querySelectorAll("#ex1-right .match-tile").forEach(t => t.classList.remove("selected"));
+        document.getElementById("e1r-" + idx).classList.add("selected");
+        ex1SelR = idx;
+    }
+    if (ex1SelL !== null && ex1SelR !== null) {
+        const fb = document.getElementById("ex1-fb");
+        if (ex1SelL === ex1SelR) {
+            const p = ex1Rounds[ex1Round][ex1SelL];
+            document.getElementById("e1l-" + ex1SelL).classList.remove("selected");
+            document.getElementById("e1r-" + ex1SelR).classList.remove("selected");
+            document.getElementById("e1l-" + ex1SelL).classList.add("matched");
+            document.getElementById("e1r-" + ex1SelR).classList.add("matched");
+            playDing(); addPoint(); speakGreek(p.name);
+            fb.style.color = "var(--success)";
+            fb.textContent = `🎉 Μπράβο! ${p.u} – ${p.l} (${p.name})`;
+            ex1Matched++;
+            if (ex1Matched === 5) {
+                document.getElementById("ex1-bar").style.width = `${((ex1Round+1) / ex1Rounds.length) * 100}%`;
+                if (ex1Round + 1 < ex1Rounds.length) {
+                    document.getElementById("ex1-next").style.display = "inline-block";
+                } else {
+                    fb.textContent = "🏆 Τέλεια! Αντιστοίχισες και τα 20 ζεύγη!";
+                }
+            }
+        } else {
+            playBuzz();
+            fb.style.color = "var(--danger)";
+            fb.textContent = "❌ Δοκίμασε ξανά!";
+            document.getElementById("e1l-" + ex1SelL).classList.remove("selected");
+            document.getElementById("e1r-" + ex1SelR).classList.remove("selected");
+        }
+        ex1SelL = null; ex1SelR = null;
+    }
+}
+function nextEx1Round() { ex1Round++; loadEx1(); }
+loadEx1();
+
+// EX 2: LISTENING (20)
+let ex2Idx = 0;
+function loadEx2() {
+    const q = ex2Data[ex2Idx];
+    document.getElementById("ex2-counter").textContent = `Ερώτηση ${ex2Idx+1} από ${ex2Data.length}`;
+    document.getElementById("ex2-bar").style.width = `${(ex2Idx / ex2Data.length) * 100}%`;
+    document.getElementById("ex2-title").textContent = `${ex2Idx+1}. Ποιο γράμμα ακούς;`;
+    document.getElementById("ex2-fb").textContent = "";
+    document.getElementById("ex2-next").style.display = "none";
+    const box = document.getElementById("ex2-opts");
+    box.innerHTML = "";
+    q.options.forEach((opt, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "opt-btn";
+        b.innerHTML = `<span class="opt-letter">${optLabels[i]}</span><span>${opt}</span>`;
+        b.addEventListener("click", () => checkEx2(i, b));
+        box.appendChild(b);
+    });
+}
+function playEx2() { speakGreek(ex2Data[ex2Idx].speak); }
+function checkEx2(choice, btn) {
+    const q = ex2Data[ex2Idx];
+    const btns = document.querySelectorAll("#ex2-opts .opt-btn");
+    btns.forEach(b => b.disabled = true);
+    const fb = document.getElementById("ex2-fb");
+    if (choice === q.ans) {
+        btn.classList.add("correct"); playDing(); addPoint();
+        fb.style.color = "var(--success)";
+        fb.textContent = `🎉 Σωστά! ${q.options[q.ans]} (${q.speak})`;
+    } else {
+        btn.classList.add("wrong"); btns[q.ans].classList.add("correct"); playBuzz();
+        fb.style.color = "var(--danger)";
+        fb.textContent = `❌ Σωστό: ${optLabels[q.ans]} — ${q.options[q.ans]} (${q.speak})`;
+    }
+    document.getElementById("ex2-bar").style.width = `${((ex2Idx+1) / ex2Data.length) * 100}%`;
+    document.getElementById("ex2-next").style.display = "inline-block";
+}
+function nextEx2() {
+    ex2Idx++;
+    if (ex2Idx < ex2Data.length) loadEx2();
+    else {
+        document.getElementById("ex2-title").textContent = "🏆 Μπράβο! Ολοκλήρωσες και τις 20 ερωτήσεις!";
+        document.getElementById("ex2-opts").innerHTML = "";
+        document.getElementById("ex2-fb").textContent = "";
+        document.getElementById("ex2-next").style.display = "none";
+    }
+}
+loadEx2();
+
+// EX 3: SYLLABLES (20)
+let ex3Idx = 0;
+function loadEx3() {
+    const q = ex3Data[ex3Idx];
+    document.getElementById("ex3-counter").textContent = `Ερώτηση ${ex3Idx+1} από ${ex3Data.length}`;
+    document.getElementById("ex3-bar").style.width = `${(ex3Idx / ex3Data.length) * 100}%`;
+    document.getElementById("ex3-title").textContent = `${ex3Idx+1}. Ένωσε και διάβασε!`;
+    document.getElementById("ex3-hint").textContent = q.hint;
+    document.getElementById("ex3-display").textContent = q.prompt;
+    document.getElementById("ex3-fb").textContent = "";
+    document.getElementById("ex3-next").style.display = "none";
+    const box = document.getElementById("ex3-opts");
+    box.innerHTML = "";
+    q.options.forEach((opt, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "opt-btn";
+        b.innerHTML = `<span class="opt-letter">${optLabels[i]}</span><span>${opt}</span>`;
+        b.addEventListener("click", () => checkEx3(i, b));
+        box.appendChild(b);
+    });
+}
+function playEx3() { speakGreek(ex3Data[ex3Idx].speak); }
+function checkEx3(choice, btn) {
+    const q = ex3Data[ex3Idx];
+    const btns = document.querySelectorAll("#ex3-opts .opt-btn");
+    btns.forEach(b => b.disabled = true);
+    const fb = document.getElementById("ex3-fb");
+    speakGreek(q.speak);
+    if (choice === q.ans) {
+        btn.classList.add("correct"); playDing(); addPoint();
+        fb.style.color = "var(--success)";
+        fb.textContent = `🎉 Τέλεια! ${q.prompt} ${q.options[q.ans]}`;
+    } else {
+        btn.classList.add("wrong"); btns[q.ans].classList.add("correct"); playBuzz();
+        fb.style.color = "var(--danger)";
+        fb.textContent = `❌ Σωστό: ${optLabels[q.ans]} (${q.options[q.ans]})`;
+    }
+    document.getElementById("ex3-bar").style.width = `${((ex3Idx+1) / ex3Data.length) * 100}%`;
+    document.getElementById("ex3-next").style.display = "inline-block";
+}
+function nextEx3() {
+    ex3Idx++;
+    if (ex3Idx < ex3Data.length) loadEx3();
+    else {
+        document.getElementById("ex3-title").textContent = "🏆 Φανταστικά! Τέλος Συλλαβισμού!";
+        document.getElementById("ex3-display").textContent = "⭐⭐⭐";
+        document.getElementById("ex3-opts").innerHTML = "";
+        document.getElementById("ex3-fb").textContent = "";
+        document.getElementById("ex3-next").style.display = "none";
+    }
+}
+loadEx3();
+
+// EX 4: FILL LETTER & READ (20)
+let ex4Idx = 0;
+function loadEx4() {
+    const q = ex4Data[ex4Idx];
+    document.getElementById("ex4-counter").textContent = `Ερώτηση ${ex4Idx+1} από ${ex4Data.length}`;
+    document.getElementById("ex4-bar").style.width = `${(ex4Idx / ex4Data.length) * 100}%`;
+    document.getElementById("ex4-title").textContent = `${ex4Idx+1}. Ποιο γράμμα λείπει; Διάβασε τη λέξη!`;
+    document.getElementById("ex4-hint").textContent = q.hint;
+    document.getElementById("ex4-display").textContent = q.masked;
+    document.getElementById("ex4-fb").textContent = "";
+    document.getElementById("ex4-next").style.display = "none";
+    const box = document.getElementById("ex4-opts");
+    box.innerHTML = "";
+    q.options.forEach((opt, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "opt-btn";
+        b.innerHTML = `<span class="opt-letter">${optLabels[i]}</span><span>${opt}</span>`;
+        b.addEventListener("click", () => checkEx4(i, b));
+        box.appendChild(b);
+    });
+}
+function playEx4() { speakGreek(ex4Data[ex4Idx].full); }
+function checkEx4(choice, btn) {
+    const q = ex4Data[ex4Idx];
+    const btns = document.querySelectorAll("#ex4-opts .opt-btn");
+    btns.forEach(b => b.disabled = true);
+    const fb = document.getElementById("ex4-fb");
+    document.getElementById("ex4-display").textContent = q.full;
+    speakGreek(q.full);
+    if (choice === q.ans) {
+        btn.classList.add("correct"); playDing(); addPoint();
+        fb.style.color = "var(--success)";
+        fb.textContent = `🎉 Μπράβο! «${q.full}»`;
+    } else {
+        btn.classList.add("wrong"); btns[q.ans].classList.add("correct"); playBuzz();
+        fb.style.color = "var(--danger)";
+        fb.textContent = `❌ Σωστό: ${optLabels[q.ans]} (${q.options[q.ans]}) → «${q.full}»`;
+    }
+    document.getElementById("ex4-bar").style.width = `${((ex4Idx+1) / ex4Data.length) * 100}%`;
+    document.getElementById("ex4-next").style.display = "inline-block";
+}
+function nextEx4() {
+    ex4Idx++;
+    if (ex4Idx < ex4Data.length) loadEx4();
+    else {
+        document.getElementById("ex4-title").textContent = "🏆 Υπέροχα! Διάβασες και τις 20 λέξεις!";
+        document.getElementById("ex4-display").textContent = "⭐⭐⭐";
+        document.getElementById("ex4-opts").innerHTML = "";
+        document.getElementById("ex4-fb").textContent = "";
+        document.getElementById("ex4-next").style.display = "none";
+    }
+}
+loadEx4();
+
+// EX 5: DIGRAPHS & CLUSTERS (20)
+let ex5Idx = 0;
+function loadEx5() {
+    const q = ex5Data[ex5Idx];
+    document.getElementById("ex5-counter").textContent = `Ερώτηση ${ex5Idx+1} από ${ex5Data.length}`;
+    document.getElementById("ex5-bar").style.width = `${(ex5Idx / ex5Data.length) * 100}%`;
+    document.getElementById("ex5-title").textContent = `${ex5Idx+1}. Ποιος δίφθογγος ή σύμπλεγμα λείπει;`;
+    document.getElementById("ex5-hint").textContent = q.hint;
+    document.getElementById("ex5-display").textContent = q.display;
+    document.getElementById("ex5-fb").textContent = "";
+    document.getElementById("ex5-next").style.display = "none";
+    const box = document.getElementById("ex5-opts");
+    box.innerHTML = "";
+    q.options.forEach((opt, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "opt-btn";
+        b.innerHTML = `<span class="opt-letter">${optLabels[i]}</span><span>${opt}</span>`;
+        b.addEventListener("click", () => checkEx5(i, b));
+        box.appendChild(b);
+    });
+}
+function playEx5() { speakGreek(ex5Data[ex5Idx].speak); }
+function checkEx5(choice, btn) {
+    const q = ex5Data[ex5Idx];
+    const btns = document.querySelectorAll("#ex5-opts .opt-btn");
+    btns.forEach(b => b.disabled = true);
+    const fb = document.getElementById("ex5-fb");
+    document.getElementById("ex5-display").textContent = q.speak;
+    speakGreek(q.speak);
+    if (choice === q.ans) {
+        btn.classList.add("correct"); playDing(); addPoint();
+        fb.style.color = "var(--success)";
+        fb.textContent = `🎉 Σωστά! «${q.speak}»`;
+    } else {
+        btn.classList.add("wrong"); btns[q.ans].classList.add("correct"); playBuzz();
+        fb.style.color = "var(--danger)";
+        fb.textContent = `❌ Σωστό: ${optLabels[q.ans]} (${q.options[q.ans]}) → «${q.speak}»`;
+    }
+    document.getElementById("ex5-bar").style.width = `${((ex5Idx+1) / ex5Data.length) * 100}%`;
+    document.getElementById("ex5-next").style.display = "inline-block";
+}
+function nextEx5() {
+    ex5Idx++;
+    if (ex5Idx < ex5Data.length) loadEx5();
+    else {
+        document.getElementById("ex5-title").textContent = "🏆 Μπράβο! Τέλος Διφθόγγων & Συμπλεγμάτων!";
+        document.getElementById("ex5-display").textContent = "⭐⭐⭐";
+        document.getElementById("ex5-opts").innerHTML = "";
+        document.getElementById("ex5-fb").textContent = "";
+        document.getElementById("ex5-next").style.display = "none";
+    }
+}
+loadEx5();
+
+// EX 6: WORD STRESS (20)
+let ex6Idx = 0;
+function loadEx6() {
+    const q = ex6Data[ex6Idx];
+    document.getElementById("ex6-counter").textContent = `Ερώτηση ${ex6Idx+1} από ${ex6Data.length}`;
+    document.getElementById("ex6-bar").style.width = `${(ex6Idx / ex6Data.length) * 100}%`;
+    document.getElementById("ex6-title").textContent = `${ex6Idx+1}. Ποια λέξη έχει ΣΩΣΤΟ τόνο;`;
+    document.getElementById("ex6-hint").textContent = q.hint;
+    document.getElementById("ex6-fb").textContent = "";
+    document.getElementById("ex6-next").style.display = "none";
+    const box = document.getElementById("ex6-opts");
+    box.innerHTML = "";
+    q.options.forEach((opt, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "opt-btn";
+        b.innerHTML = `<span class="opt-letter">${optLabels[i]}</span><span>${opt}</span>`;
+        b.addEventListener("click", () => checkEx6(i, b));
+        box.appendChild(b);
+    });
+}
+function playEx6() { speakGreek(ex6Data[ex6Idx].speak); }
+function checkEx6(choice, btn) {
+    const q = ex6Data[ex6Idx];
+    const btns = document.querySelectorAll("#ex6-opts .opt-btn");
+    btns.forEach(b => b.disabled = true);
+    const fb = document.getElementById("ex6-fb");
+    speakGreek(q.speak);
+    if (choice === q.ans) {
+        btn.classList.add("correct"); playDing(); addPoint();
+        fb.style.color = "var(--success)";
+        fb.textContent = `🎉 Σωστά! «${q.speak}»`;
+    } else {
+        btn.classList.add("wrong"); btns[q.ans].classList.add("correct"); playBuzz();
+        fb.style.color = "var(--danger)";
+        fb.textContent = `❌ Σωστό: ${optLabels[q.ans]} — «${q.speak}»`;
+    }
+    document.getElementById("ex6-bar").style.width = `${((ex6Idx+1) / ex6Data.length) * 100}%`;
+    document.getElementById("ex6-next").style.display = "inline-block";
+}
+function nextEx6() {
+    ex6Idx++;
+    if (ex6Idx < ex6Data.length) loadEx6();
+    else {
+        document.getElementById("ex6-title").textContent = "🏆 Φανταστικά! Ολοκλήρωσες και τις 20 ερωτήσεις τονισμού!";
+        document.getElementById("ex6-opts").innerHTML = "";
+        document.getElementById("ex6-fb").textContent = "";
+        document.getElementById("ex6-next").style.display = "none";
+    }
+}
+loadEx6();
+</script>
+</body>
+</html>
