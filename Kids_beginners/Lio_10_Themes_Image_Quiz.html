@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ο Lio &amp; Ο Lemon — 10 Θεματικά Image Quiz (Screen Share)</title>
+<style>
+  :root {
+    --bg: #fffbf2;
+    --card: #ffffff;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --accent: #ff6b35;
+    --teal: #0d9488;
+    --yellow: #fde047;
+    --good: #16a34a;
+    --bad: #dc2626;
+  }
+  * { box-sizing: border-box; user-select: none; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", "Trebuchet MS", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    padding: 14px;
+    min-height: 100vh;
+  }
+  header {
+    max-width: 1040px;
+    margin: 0 auto 14px;
+    background: var(--card);
+    border-radius: 22px;
+    padding: 12px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  }
+  .brand { font-size: 1.3rem; font-weight: 900; color: var(--accent); }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  button {
+    font-family: inherit;
+    border: none;
+    border-radius: 14px;
+    padding: 10px 14px;
+    font-size: 0.96rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.12s ease, opacity 0.15s ease;
+  }
+  button:hover { opacity: 0.94; }
+  button:active { transform: scale(0.95); }
+  .btn-home { background: #eef2ff; color: #1e3a8a; }
+  .btn-voice { background: #fef3c7; color: #92400e; }
+  .btn-badge { background: #e0f2fe; color: #075985; }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-teal { background: var(--teal); color: #fff; }
+
+  main {
+    max-width: 1040px;
+    margin: 0 auto;
+    background: var(--card);
+    border-radius: 26px;
+    padding: 22px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.07);
+  }
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .topic-card {
+    position: relative;
+    border: 4px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 16px 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.14s ease, box-shadow 0.14s ease;
+  }
+  .topic-card:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0,0,0,0.08); }
+  .topic-emo { font-size: 2.7rem; display: block; margin-bottom: 6px; line-height: 1.1; }
+  .topic-name { font-size: 1.05rem; font-weight: 900; color: #0f172a; }
+  .topic-desc { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+  .topic-count {
+    display: inline-block;
+    margin-top: 8px;
+    background: #ffffff;
+    border: 2px solid #cbd5e1;
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #334155;
+  }
+
+  .stage-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+    border-bottom: 2px dashed #e2e8f0;
+  }
+  .stage-title { font-size: 1.35rem; font-weight: 900; }
+  .hud { font-size: 1.2rem; font-weight: 900; color: #d97706; }
+
+  .prompt-bar {
+    text-align: center;
+    background: #f0fdfa;
+    border: 3px solid #99f6e4;
+    border-radius: 22px;
+    padding: 16px;
+    margin-bottom: 22px;
+  }
+  .q-text { font-size: 2.05rem; font-weight: 900; color: #0f766e; line-height: 1.2; }
+  .q-sub { font-size: 0.98rem; color: var(--muted); margin-top: 6px; }
+
+  .choices-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(175px, 240px));
+    justify-content: center;
+    gap: 24px;
+    margin: 14px auto;
+  }
+  .choice-wrap { position: relative; }
+  .badge {
+    position: absolute;
+    top: -13px;
+    left: -13px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--yellow);
+    color: #991b1b;
+    border: 4px solid #dc2626;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    font-weight: 900;
+    z-index: 2;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+  }
+  .choice-btn {
+    width: 100%;
+    height: 185px;
+    border-radius: 24px;
+    background: #ffffff;
+    border: 6px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.06);
+  }
+  .choice-btn:hover { border-color: var(--accent); transform: scale(1.02); }
+  .choice-btn.correct { border-color: var(--good); background: #dcfce7; }
+  .choice-btn.wrong { border-color: var(--bad); background: #fee2e2; }
+  .big-emo { font-size: 5rem; line-height: 1.05; }
+  .big-text { font-size: 3.8rem; font-weight: 900; color: #0f766e; line-height: 1; }
+  .swatch {
+    width: 102px;
+    height: 102px;
+    border-radius: 50%;
+    border: 5px solid #1e293b;
+    box-shadow: inset 0 0 0 4px #ffffff;
+  }
+  .cap { font-size: 1.15rem; font-weight: 900; color: #1e293b; }
+
+  .feedback {
+    text-align: center;
+    min-height: 46px;
+    font-size: 1.55rem;
+    font-weight: 900;
+    margin-top: 16px;
+  }
+  .good { color: var(--good); }
+  .bad { color: var(--bad); }
+  .hidden { display: none !important; }
+
+  @media (max-width: 560px) {
+    .choices-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .choice-btn { height: 155px; }
+    .big-emo { font-size: 3.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">🐶 Ο Lio &amp; Ο Lemon — 10 Θεματικά Image Quiz</div>
+  <div class="controls">
+    <button class="btn-badge" id="btn-badge">🏷️ Ετικέτες: 1–2–3–4</button>
+    <button class="btn-voice" id="btn-voice">🗣️ Φωνή: ON</button>
+    <button class="btn-home" id="btn-home">🏠 Όλα τα Θέματα</button>
+  </div>
+</header>
+
+<main>
+  <section id="menu-view">
+    <h2 style="margin:0 0 6px;">Διάλεξε θέμα (1–10) για τον Lio</h2>
+    <p style="margin:0;color:var(--muted);">
+      Σχεδιασμένο για <strong>screen share</strong> (25' μάθημα): όλα έχουν αρίθμηση <strong>1, 2, 3, 4</strong> (ή <strong>Α, Β, Γ, Δ</strong>) και <strong>καμία σπασμένη εικόνα/τετράγωνο</strong>!
+    </p>
+    <div class="menu-grid" id="menu-grid"></div>
+  </section>
+
+  <section id="stage-view" class="hidden">
+    <div class="stage-top">
+      <div><strong id="stage-title"></strong> <span id="stage-step" style="color:var(--muted);"></span></div>
+      <div class="hud">⭐ <span id="star-count">0</span></div>
+    </div>
+    <div class="prompt-bar">
+      <div class="q-text" id="q-text"></div>
+      <div class="q-sub" id="q-sub"></div>
+      <button class="btn-primary" id="btn-speak" style="margin-top:10px;">🔊 Άκου ξανά</button>
+    </div>
+    <div class="choices-grid" id="choices"></div>
+    <div class="feedback" id="feedback"></div>
+    <div style="text-align:center;margin-top:14px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+      <button class="btn-teal hidden" id="btn-next">Επόμενο ➡️</button>
+      <button class="btn-primary hidden" id="btn-restart">🔄 Παίξε Ξανά</button>
+    </div>
+  </section>
+</main>
+
+<script>
+const TOPICS = [{"id": "colors", "title": "1. Χρώματα", "icon": "🎨", "desc": "Κόκκινο, μπλε, κίτρινο, πράσινο, ροζ...", "color": "#ef4444", "bg": "#fef2f2", "questions": [{"q": "Πού είναι το κόκκινο;", "speak": "Πού είναι το κόκκινο;", "a": {"type": "color", "val": "#ef4444", "label": "κόκκινο"}, "d": [{"type": "color", "val": "#3b82f6", "label": "μπλε"}, {"type": "color", "val": "#eab308", "label": "κίτρινο"}, {"type": "color", "val": "#22c55e", "label": "πράσινο"}]}, {"q": "Πού είναι το μπλε;", "speak": "Πού είναι το μπλε;", "a": {"type": "color", "val": "#3b82f6", "label": "μπλε"}, "d": [{"type": "color", "val": "#ef4444", "label": "κόκκινο"}, {"type": "color", "val": "#f97316", "label": "πορτοκαλί"}, {"type": "color", "val": "#22c55e", "label": "πράσινο"}]}, {"q": "Πού είναι το κίτρινο;", "speak": "Πού είναι το κίτρινο;", "a": {"type": "color", "val": "#eab308", "label": "κίτρινο"}, "d": [{"type": "color", "val": "#a855f7", "label": "μωβ"}, {"type": "color", "val": "#3b82f6", "label": "μπλε"}, {"type": "color", "val": "#ef4444", "label": "κόκκινο"}]}, {"q": "Πού είναι το πράσινο;", "speak": "Πού είναι το πράσινο;", "a": {"type": "color", "val": "#22c55e", "label": "πράσινο"}, "d": [{"type": "color", "val": "#eab308", "label": "κίτρινο"}, {"type": "color", "val": "#ec4899", "label": "ροζ"}, {"type": "color", "val": "#111827", "label": "μαύρο"}]}, {"q": "Πού είναι το πορτοκαλί;", "speak": "Πού είναι το πορτοκαλί;", "a": {"type": "color", "val": "#f97316", "label": "πορτοκαλί"}, "d": [{"type": "color", "val": "#3b82f6", "label": "μπλε"}, {"type": "color", "val": "#22c55e", "label": "πράσινο"}, {"type": "color", "val": "#92400e", "label": "καφέ"}]}, {"q": "Πού είναι το ροζ;", "speak": "Πού είναι το ροζ;", "a": {"type": "color", "val": "#ec4899", "label": "ροζ"}, "d": [{"type": "color", "val": "#111827", "label": "μαύρο"}, {"type": "color", "val": "#3b82f6", "label": "μπλε"}, {"type": "color", "val": "#22c55e", "label": "πράσινο"}]}, {"q": "Πού είναι το μωβ;", "speak": "Πού είναι το μωβ;", "a": {"type": "color", "val": "#a855f7", "label": "μωβ"}, "d": [{"type": "color", "val": "#eab308", "label": "κίτρινο"}, {"type": "color", "val": "#f97316", "label": "πορτοκαλί"}, {"type": "color", "val": "#ef4444", "label": "κόκκινο"}]}, {"q": "Πού είναι το καφέ;", "speak": "Πού είναι το καφέ;", "a": {"type": "color", "val": "#92400e", "label": "καφέ"}, "d": [{"type": "color", "val": "#f8fafc", "label": "λευκό"}, {"type": "color", "val": "#3b82f6", "label": "μπλε"}, {"type": "color", "val": "#ec4899", "label": "ροζ"}]}, {"q": "Πού είναι το μαύρο;", "speak": "Πού είναι το μαύρο;", "a": {"type": "color", "val": "#111827", "label": "μαύρο"}, "d": [{"type": "color", "val": "#eab308", "label": "κίτρινο"}, {"type": "color", "val": "#f8fafc", "label": "λευκό"}, {"type": "color", "val": "#22c55e", "label": "πράσινο"}]}, {"q": "Πού είναι το λευκό;", "speak": "Πού είναι το λευκό;", "a": {"type": "color", "val": "#f8fafc", "label": "λευκό"}, "d": [{"type": "color", "val": "#111827", "label": "μαύρο"}, {"type": "color", "val": "#ef4444", "label": "κόκκινο"}, {"type": "color", "val": "#3b82f6", "label": "μπλε"}]}]}, {"id": "animals", "title": "2. Ζώα & Ήχοι", "icon": "🐶", "desc": "Ο σκύλος Lemon, γάτα, λιοντάρι...", "color": "#f59e0b", "bg": "#fffbeb", "questions": [{"q": "Ποιος κάνει ΓΑΒ ΓΑΒ; (Σαν τον Lemon!)", "speak": "Ποιος κάνει γαβ γαβ;", "a": {"type": "emo", "val": "🐶", "label": "σκύλος"}, "d": [{"type": "emo", "val": "🐱", "label": "γάτα"}, {"type": "emo", "val": "🐟", "label": "ψάρι"}, {"type": "emo", "val": "🐸", "label": "βάτραχος"}]}, {"q": "Ποιος κάνει ΝΙΑΟΥ;", "speak": "Ποιος κάνει νιάου;", "a": {"type": "emo", "val": "🐱", "label": "γάτα"}, "d": [{"type": "emo", "val": "🐶", "label": "σκύλος"}, {"type": "emo", "val": "🐮", "label": "αγελάδα"}, {"type": "emo", "val": "🐦", "label": "πουλί"}]}, {"q": "Ποια κάνει ΜΟΥ;", "speak": "Ποια κάνει μου;", "a": {"type": "emo", "val": "🐮", "label": "αγελάδα"}, "d": [{"type": "emo", "val": "🐷", "label": "γουρούνι"}, {"type": "emo", "val": "🐸", "label": "βάτραχος"}, {"type": "emo", "val": "🐴", "label": "άλογο"}]}, {"q": "Ποιος κάνει ΚΟΥΑΞ;", "speak": "Ποιος κάνει κουάξ;", "a": {"type": "emo", "val": "🐸", "label": "βάτραχος"}, "d": [{"type": "emo", "val": "🦁", "label": "λιοντάρι"}, {"type": "emo", "val": "🐱", "label": "γάτα"}, {"type": "emo", "val": "🐟", "label": "ψάρι"}]}, {"q": "Πού είναι το ψάρι;", "speak": "Πού είναι το ψάρι;", "a": {"type": "emo", "val": "🐟", "label": "ψάρι"}, "d": [{"type": "emo", "val": "🐶", "label": "σκύλος"}, {"type": "emo", "val": "🐻", "label": "αρκούδα"}, {"type": "emo", "val": "🐮", "label": "αγελάδα"}]}, {"q": "Πού είναι το λιοντάρι;", "speak": "Πού είναι το λιοντάρι;", "a": {"type": "emo", "val": "🦁", "label": "λιοντάρι"}, "d": [{"type": "emo", "val": "🐰", "label": "κουνέλι"}, {"type": "emo", "val": "🐟", "label": "ψάρι"}, {"type": "emo", "val": "🐢", "label": "χελώνα"}]}, {"q": "Πού είναι ο ελέφαντας;", "speak": "Πού είναι ο ελέφαντας;", "a": {"type": "emo", "val": "🐘", "label": "ελέφαντας"}, "d": [{"type": "emo", "val": "🐭", "label": "ποντίκι"}, {"type": "emo", "val": "🐱", "label": "γάτα"}, {"type": "emo", "val": "🐦", "label": "πουλί"}]}, {"q": "Πού είναι η χελώνα;", "speak": "Πού είναι η χελώνα;", "a": {"type": "emo", "val": "🐢", "label": "χελώνα"}, "d": [{"type": "emo", "val": "🐴", "label": "άλογο"}, {"type": "emo", "val": "🐷", "label": "γουρούνι"}, {"type": "emo", "val": "🐶", "label": "σκύλος"}]}, {"q": "Πού είναι το πουλί;", "speak": "Πού είναι το πουλί;", "a": {"type": "emo", "val": "🐦", "label": "πουλί"}, "d": [{"type": "emo", "val": "🐮", "label": "αγελάδα"}, {"type": "emo", "val": "🐘", "label": "ελέφαντας"}, {"type": "emo", "val": "🐻", "label": "αρκούδα"}]}, {"q": "Πού είναι το κουνέλι;", "speak": "Πού είναι το κουνέλι;", "a": {"type": "emo", "val": "🐰", "label": "κουνέλι"}, "d": [{"type": "emo", "val": "🦁", "label": "λιοντάρι"}, {"type": "emo", "val": "🐟", "label": "ψάρι"}, {"type": "emo", "val": "🐮", "label": "αγελάδα"}]}]}, {"id": "sports", "title": "3. Αθλήματα & Κίνηση", "icon": "⚽", "desc": "Μπάλα, μπάσκετ, τένις, κολύμπι...", "color": "#10b981", "bg": "#ecfdf5", "questions": [{"q": "Πού είναι το ποδόσφαιρο (μπάλα);", "speak": "Πού είναι το ποδόσφαιρο;", "a": {"type": "emo", "val": "⚽", "label": "ποδόσφαιρο"}, "d": [{"type": "emo", "val": "🏊", "label": "κολύμπι"}, {"type": "emo", "val": "🚴", "label": "ποδήλατο"}, {"type": "emo", "val": "🎾", "label": "τένις"}]}, {"q": "Πού είναι το μπάσκετ;", "speak": "Πού είναι το μπάσκετ;", "a": {"type": "emo", "val": "🏀", "label": "μπάσκετ"}, "d": [{"type": "emo", "val": "⚽", "label": "ποδόσφαιρο"}, {"type": "emo", "val": "🏊", "label": "κολύμπι"}, {"type": "emo", "val": "🎾", "label": "τένις"}]}, {"q": "Πού είναι το τένις;", "speak": "Πού είναι το τένις;", "a": {"type": "emo", "val": "🎾", "label": "τένις"}, "d": [{"type": "emo", "val": "🏀", "label": "μπάσκετ"}, {"type": "emo", "val": "🚴", "label": "ποδήλατο"}, {"type": "emo", "val": "⚽", "label": "ποδόσφαιρο"}]}, {"q": "Πού είναι το κολύμπι;", "speak": "Πού είναι το κολύμπι;", "a": {"type": "emo", "val": "🏊", "label": "κολύμπι"}, "d": [{"type": "emo", "val": "🏃", "label": "τρέξιμο"}, {"type": "emo", "val": "🏀", "label": "μπάσκετ"}, {"type": "emo", "val": "🚴", "label": "ποδήλατο"}]}, {"q": "Πού είναι το ποδήλατο;", "speak": "Πού είναι το ποδήλατο;", "a": {"type": "emo", "val": "🚴", "label": "ποδήλατο"}, "d": [{"type": "emo", "val": "⚽", "label": "ποδόσφαιρο"}, {"type": "emo", "val": "🏊", "label": "κολύμπι"}, {"type": "emo", "val": "🎾", "label": "τένις"}]}, {"q": "Πού είναι το τρέξιμο;", "speak": "Πού είναι το τρέξιμο;", "a": {"type": "emo", "val": "🏃", "label": "τρέξιμο"}, "d": [{"type": "emo", "val": "😴", "label": "ύπνος"}, {"type": "emo", "val": "📖", "label": "βιβλίο"}, {"type": "emo", "val": "🍎", "label": "μήλο"}]}, {"q": "Πού είναι τα παλαμάκια;", "speak": "Πού είναι τα παλαμάκια;", "a": {"type": "emo", "val": "👏", "label": "παλαμάκια"}, "d": [{"type": "emo", "val": "⚽", "label": "μπάλα"}, {"type": "emo", "val": "🏊", "label": "κολύμπι"}, {"type": "emo", "val": "😴", "label": "ύπνος"}]}, {"q": "Πού είναι το βόλεϊ;", "speak": "Πού είναι το βόλεϊ;", "a": {"type": "emo", "val": "🏐", "label": "βόλεϊ"}, "d": [{"type": "emo", "val": "🚴", "label": "ποδήλατο"}, {"type": "emo", "val": "🏊", "label": "κολύμπι"}, {"type": "emo", "val": "🏃", "label": "τρέξιμο"}]}]}, {"id": "christmas", "title": "4. Χριστούγεννα", "icon": "🎄", "desc": "Άγιος Βασίλης, δέντρο, χιονάνθρωπος...", "color": "#dc2626", "bg": "#fef2f2", "questions": [{"q": "Πού είναι το χριστουγεννιάτικο δέντρο;", "speak": "Πού είναι το χριστουγεννιάτικο δέντρο;", "a": {"type": "emo", "val": "🎄", "label": "δέντρο"}, "d": [{"type": "emo", "val": "🎅", "label": "Άγιος Βασίλης"}, {"type": "emo", "val": "⛄", "label": "χιονάνθρωπος"}, {"type": "emo", "val": "🎁", "label": "δώρο"}]}, {"q": "Πού είναι ο Άγιος Βασίλης;", "speak": "Πού είναι ο Άγιος Βασίλης;", "a": {"type": "emo", "val": "🎅", "label": "Άγιος Βασίλης"}, "d": [{"type": "emo", "val": "🎄", "label": "δέντρο"}, {"type": "emo", "val": "🔔", "label": "καμπάνα"}, {"type": "emo", "val": "⭐", "label": "αστέρι"}]}, {"q": "Πού είναι ο χιονάνθρωπος;", "speak": "Πού είναι ο χιονάνθρωπος;", "a": {"type": "emo", "val": "⛄", "label": "χιονάνθρωπος"}, "d": [{"type": "emo", "val": "🎅", "label": "Άγιος Βασίλης"}, {"type": "emo", "val": "🎄", "label": "δέντρο"}, {"type": "emo", "val": "🎁", "label": "δώρο"}]}, {"q": "Πού είναι η καμπάνα;", "speak": "Πού είναι η καμπάνα;", "a": {"type": "emo", "val": "🔔", "label": "καμπάνα"}, "d": [{"type": "emo", "val": "⛄", "label": "χιονάνθρωπος"}, {"type": "emo", "val": "❄️", "label": "χιόνι"}, {"type": "emo", "val": "🎄", "label": "δέντρο"}]}, {"q": "Πού είναι το χιόνι (χιονονιφάδα);", "speak": "Πού είναι το χιόνι;", "a": {"type": "emo", "val": "❄️", "label": "χιόνι"}, "d": [{"type": "emo", "val": "☀️", "label": "ήλιος"}, {"type": "emo", "val": "🎅", "label": "Άγιος Βασίλης"}, {"type": "emo", "val": "🔔", "label": "καμπάνα"}]}, {"q": "Πού είναι το αστέρι;", "speak": "Πού είναι το αστέρι;", "a": {"type": "emo", "val": "⭐", "label": "αστέρι"}, "d": [{"type": "emo", "val": "⛄", "label": "χιονάνθρωπος"}, {"type": "emo", "val": "🎁", "label": "δώρο"}, {"type": "emo", "val": "🔔", "label": "καμπάνα"}]}, {"q": "Πού είναι το ελαφάκι;", "speak": "Πού είναι το ελαφάκι;", "a": {"type": "emo", "val": "🦌", "label": "ελαφάκι"}, "d": [{"type": "emo", "val": "🎄", "label": "δέντρο"}, {"type": "emo", "val": "🎅", "label": "Άγιος Βασίλης"}, {"type": "emo", "val": "❄️", "label": "χιόνι"}]}, {"q": "Πού είναι το κεράκι;", "speak": "Πού είναι το κεράκι;", "a": {"type": "emo", "val": "🕯️", "label": "κεράκι"}, "d": [{"type": "emo", "val": "🎁", "label": "δώρο"}, {"type": "emo", "val": "⛄", "label": "χιονάνθρωπος"}, {"type": "emo", "val": "🦌", "label": "ελαφάκι"}]}]}, {"id": "clothes", "title": "5. Ρούχα", "icon": "👕", "desc": "Μπλούζα, παντελόνι, καπέλο, παπούτσια...", "color": "#3b82f6", "bg": "#eff6ff", "questions": [{"q": "Πού είναι η μπλούζα;", "speak": "Πού είναι η μπλούζα;", "a": {"type": "emo", "val": "👕", "label": "μπλούζα"}, "d": [{"type": "emo", "val": "👖", "label": "παντελόνι"}, {"type": "emo", "val": "🧢", "label": "καπέλο"}, {"type": "emo", "val": "👟", "label": "παπούτσι"}]}, {"q": "Πού είναι το παντελόνι;", "speak": "Πού είναι το παντελόνι;", "a": {"type": "emo", "val": "👖", "label": "παντελόνι"}, "d": [{"type": "emo", "val": "👕", "label": "μπλούζα"}, {"type": "emo", "val": "🧣", "label": "κασκόλ"}, {"type": "emo", "val": "🧥", "label": "μπουφάν"}]}, {"q": "Πού είναι το καπέλο;", "speak": "Πού είναι το καπέλο;", "a": {"type": "emo", "val": "🧢", "label": "καπέλο"}, "d": [{"type": "emo", "val": "👟", "label": "παπούτσι"}, {"type": "emo", "val": "👕", "label": "μπλούζα"}, {"type": "emo", "val": "👗", "label": "φόρεμα"}]}, {"q": "Πού είναι το παπούτσι;", "speak": "Πού είναι το παπούτσι;", "a": {"type": "emo", "val": "👟", "label": "παπούτσι"}, "d": [{"type": "emo", "val": "🧢", "label": "καπέλο"}, {"type": "emo", "val": "🧥", "label": "μπουφάν"}, {"type": "emo", "val": "👖", "label": "παντελόνι"}]}, {"q": "Πού είναι το μπουφάν;", "speak": "Πού είναι το μπουφάν;", "a": {"type": "emo", "val": "🧥", "label": "μπουφάν"}, "d": [{"type": "emo", "val": "🧦", "label": "κάλτσα"}, {"type": "emo", "val": "🧢", "label": "καπέλο"}, {"type": "emo", "val": "👟", "label": "παπούτσι"}]}, {"q": "Πού είναι οι κάλτσες;", "speak": "Πού είναι οι κάλτσες;", "a": {"type": "emo", "val": "🧦", "label": "κάλτσες"}, "d": [{"type": "emo", "val": "👗", "label": "φόρεμα"}, {"type": "emo", "val": "👕", "label": "μπλούζα"}, {"type": "emo", "val": "🧣", "label": "κασκόλ"}]}, {"q": "Πού είναι το κασκόλ;", "speak": "Πού είναι το κασκόλ;", "a": {"type": "emo", "val": "🧣", "label": "κασκόλ"}, "d": [{"type": "emo", "val": "👖", "label": "παντελόνι"}, {"type": "emo", "val": "👟", "label": "παπούτσι"}, {"type": "emo", "val": "👕", "label": "μπλούζα"}]}, {"q": "Πού είναι το φόρεμα;", "speak": "Πού είναι το φόρεμα;", "a": {"type": "emo", "val": "👗", "label": "φόρεμα"}, "d": [{"type": "emo", "val": "🧢", "label": "καπέλο"}, {"type": "emo", "val": "🧥", "label": "μπουφάν"}, {"type": "emo", "val": "🧦", "label": "κάλτσες"}]}]}, {"id": "gifts", "title": "6. Δώρα & Παιχνίδια", "icon": "🎁", "desc": "Δώρο, αρκουδάκι, τρένο, ρομπότ...", "color": "#a855f7", "bg": "#faf5ff", "questions": [{"q": "Πού είναι το δώρο;", "speak": "Πού είναι το δώρο;", "a": {"type": "emo", "val": "🎁", "label": "δώρο"}, "d": [{"type": "emo", "val": "🧸", "label": "αρκουδάκι"}, {"type": "emo", "val": "🚂", "label": "τρένο"}, {"type": "emo", "val": "🚗", "label": "αυτοκίνητο"}]}, {"q": "Πού είναι το αρκουδάκι;", "speak": "Πού είναι το αρκουδάκι;", "a": {"type": "emo", "val": "🧸", "label": "αρκουδάκι"}, "d": [{"type": "emo", "val": "🤖", "label": "ρομπότ"}, {"type": "emo", "val": "🎁", "label": "δώρο"}, {"type": "emo", "val": "🚂", "label": "τρένο"}]}, {"q": "Πού είναι το τρένο; (Τσου τσου!)", "speak": "Πού είναι το τρένο;", "a": {"type": "emo", "val": "🚂", "label": "τρένο"}, "d": [{"type": "emo", "val": "🚗", "label": "αυτοκίνητο"}, {"type": "emo", "val": "🧸", "label": "αρκουδάκι"}, {"type": "emo", "val": "🎈", "label": "μπαλόνι"}]}, {"q": "Πού είναι το αυτοκίνητο;", "speak": "Πού είναι το αυτοκίνητο;", "a": {"type": "emo", "val": "🚗", "label": "αυτοκίνητο"}, "d": [{"type": "emo", "val": "🚂", "label": "τρένο"}, {"type": "emo", "val": "🤖", "label": "ρομπότ"}, {"type": "emo", "val": "🎁", "label": "δώρο"}]}, {"q": "Πού είναι το ρομπότ;", "speak": "Πού είναι το ρομπότ;", "a": {"type": "emo", "val": "🤖", "label": "ρομπότ"}, "d": [{"type": "emo", "val": "🧸", "label": "αρκουδάκι"}, {"type": "emo", "val": "🎈", "label": "μπαλόνι"}, {"type": "emo", "val": "🚗", "label": "αυτοκίνητο"}]}, {"q": "Πού είναι το μπαλόνι;", "speak": "Πού είναι το μπαλόνι;", "a": {"type": "emo", "val": "🎈", "label": "μπαλόνι"}, "d": [{"type": "emo", "val": "🎁", "label": "δώρο"}, {"type": "emo", "val": "🚂", "label": "τρένο"}, {"type": "emo", "val": "🤖", "label": "ρομπότ"}]}, {"q": "Πού είναι το βιβλίο;", "speak": "Πού είναι το βιβλίο;", "a": {"type": "emo", "val": "📖", "label": "βιβλίο"}, "d": [{"type": "emo", "val": "🚗", "label": "αυτοκίνητο"}, {"type": "emo", "val": "🎈", "label": "μπαλόνι"}, {"type": "emo", "val": "🧸", "label": "αρκουδάκι"}]}, {"q": "Πού είναι το αεροπλάνο;", "speak": "Πού είναι το αεροπλάνο;", "a": {"type": "emo", "val": "✈️", "label": "αεροπλάνο"}, "d": [{"type": "emo", "val": "🚂", "label": "τρένο"}, {"type": "emo", "val": "🎁", "label": "δώρο"}, {"type": "emo", "val": "📖", "label": "βιβλίο"}]}]}, {"id": "furniture", "title": "7. Έπιπλα & Σπίτι", "icon": "🛋️", "desc": "Κρεβάτι, καναπές, καρέκλα, πόρτα...", "color": "#8b5cf6", "bg": "#f5f3ff", "questions": [{"q": "Πού είναι το κρεβάτι; (Νάνι!)", "speak": "Πού είναι το κρεβάτι;", "a": {"type": "emo", "val": "🛏️", "label": "κρεβάτι"}, "d": [{"type": "emo", "val": "🛋️", "label": "καναπές"}, {"type": "emo", "val": "🚪", "label": "πόρτα"}, {"type": "emo", "val": "🛁", "label": "μπανιέρα"}]}, {"q": "Πού είναι ο καναπές;", "speak": "Πού είναι ο καναπές;", "a": {"type": "emo", "val": "🛋️", "label": "καναπές"}, "d": [{"type": "emo", "val": "🛏️", "label": "κρεβάτι"}, {"type": "emo", "val": "🚽", "label": "τουαλέτα"}, {"type": "emo", "val": "💡", "label": "λάμπα"}]}, {"q": "Πού είναι η πόρτα;", "speak": "Πού είναι η πόρτα;", "a": {"type": "emo", "val": "🚪", "label": "πόρτα"}, "d": [{"type": "emo", "val": "🛋️", "label": "καναπές"}, {"type": "emo", "val": "🛏️", "label": "κρεβάτι"}, {"type": "emo", "val": "🛁", "label": "μπανιέρα"}]}, {"q": "Πού είναι η μπανιέρα;", "speak": "Πού είναι η μπανιέρα;", "a": {"type": "emo", "val": "🛁", "label": "μπανιέρα"}, "d": [{"type": "emo", "val": "🚪", "label": "πόρτα"}, {"type": "emo", "val": "💡", "label": "λάμπα"}, {"type": "emo", "val": "🛋️", "label": "καναπές"}]}, {"q": "Πού είναι η λάμπα;", "speak": "Πού είναι η λάμπα;", "a": {"type": "emo", "val": "💡", "label": "λάμπα"}, "d": [{"type": "emo", "val": "🛏️", "label": "κρεβάτι"}, {"type": "emo", "val": "🚪", "label": "πόρτα"}, {"type": "emo", "val": "🚽", "label": "τουαλέτα"}]}, {"q": "Πού είναι η τηλεόραση;", "speak": "Πού είναι η τηλεόραση;", "a": {"type": "emo", "val": "📺", "label": "τηλεόραση"}, "d": [{"type": "emo", "val": "🛁", "label": "μπανιέρα"}, {"type": "emo", "val": "🚪", "label": "πόρτα"}, {"type": "emo", "val": "🛏️", "label": "κρεβάτι"}]}, {"q": "Πού είναι η τουαλέτα;", "speak": "Πού είναι η τουαλέτα;", "a": {"type": "emo", "val": "🚽", "label": "τουαλέτα"}, "d": [{"type": "emo", "val": "📺", "label": "τηλεόραση"}, {"type": "emo", "val": "💡", "label": "λάμπα"}, {"type": "emo", "val": "🛋️", "label": "καναπές"}]}, {"q": "Πού είναι το σπίτι;", "speak": "Πού είναι το σπίτι;", "a": {"type": "emo", "val": "🏠", "label": "σπίτι"}, "d": [{"type": "emo", "val": "🚗", "label": "αυτοκίνητο"}, {"type": "emo", "val": "🎄", "label": "δέντρο"}, {"type": "emo", "val": "🎈", "label": "μπαλόνι"}]}]}, {"id": "days", "title": "8. Μέρες της Εβδομάδας", "icon": "📅", "desc": "Δευτέρα έως Κυριακή (με απλή σειρά)", "color": "#0284c7", "bg": "#f0f9ff", "questions": [{"q": "Ποια είναι η 1η μέρα της εβδομάδας;", "speak": "Ποια είναι η πρώτη μέρα της εβδομάδας;", "a": {"type": "text", "val": "1", "label": "Δευτέρα"}, "d": [{"type": "text", "val": "5", "label": "Παρασκευή"}, {"type": "text", "val": "7", "label": "Κυριακή"}, {"type": "text", "val": "3", "label": "Τετάρτη"}]}, {"q": "Μετά τη Δευτέρα, ποια μέρα έρχεται;", "speak": "Μετά τη Δευτέρα, ποια μέρα έρχεται;", "a": {"type": "text", "val": "2", "label": "Τρίτη"}, "d": [{"type": "text", "val": "6", "label": "Σάββατο"}, {"type": "text", "val": "4", "label": "Πέμπτη"}, {"type": "text", "val": "7", "label": "Κυριακή"}]}, {"q": "Μετά την Τρίτη, ποια μέρα έρχεται;", "speak": "Μετά την Τρίτη, ποια μέρα έρχεται;", "a": {"type": "text", "val": "3", "label": "Τετάρτη"}, "d": [{"type": "text", "val": "1", "label": "Δευτέρα"}, {"type": "text", "val": "5", "label": "Παρασκευή"}, {"type": "text", "val": "6", "label": "Σάββατο"}]}, {"q": "Μετά την Τετάρτη, ποια μέρα έρχεται;", "speak": "Μετά την Τετάρτη, ποια μέρα έρχεται;", "a": {"type": "text", "val": "4", "label": "Πέμπτη"}, "d": [{"type": "text", "val": "1", "label": "Δευτέρα"}, {"type": "text", "val": "2", "label": "Τρίτη"}, {"type": "text", "val": "7", "label": "Κυριακή"}]}, {"q": "Μετά την Πέμπτη, ποια μέρα έρχεται;", "speak": "Μετά την Πέμπτη, ποια μέρα έρχεται;", "a": {"type": "text", "val": "5", "label": "Παρασκευή"}, "d": [{"type": "text", "val": "2", "label": "Τρίτη"}, {"type": "text", "val": "3", "label": "Τετάρτη"}, {"type": "text", "val": "1", "label": "Δευτέρα"}]}, {"q": "Ποια είναι η 6η μέρα (Σαββατοκύριακο);", "speak": "Ποια είναι η έκτη μέρα;", "a": {"type": "text", "val": "6", "label": "Σάββατο"}, "d": [{"type": "text", "val": "1", "label": "Δευτέρα"}, {"type": "text", "val": "3", "label": "Τετάρτη"}, {"type": "text", "val": "4", "label": "Πέμπτη"}]}, {"q": "Ποια είναι η τελευταία μέρα (7η);", "speak": "Ποια είναι η τελευταία μέρα;", "a": {"type": "text", "val": "7", "label": "Κυριακή"}, "d": [{"type": "text", "val": "2", "label": "Τρίτη"}, {"type": "text", "val": "4", "label": "Πέμπτη"}, {"type": "text", "val": "5", "label": "Παρασκευή"}]}]}, {"id": "numbers", "title": "9. Αριθμοί 1–10", "icon": "🔢", "desc": "Μετράμε αστέρια & μήλα 1 έως 10", "color": "#0d9488", "bg": "#f0fdfa", "questions": [{"q": "Πού είναι το ΕΝΑ (1);", "speak": "Πού είναι το ένα;", "a": {"type": "text", "val": "1", "label": "ένα"}, "d": [{"type": "text", "val": "3", "label": "τρία"}, {"type": "text", "val": "5", "label": "πέντε"}, {"type": "text", "val": "8", "label": "οκτώ"}]}, {"q": "Πού είναι το ΔΥΟ (2);", "speak": "Πού είναι το δύο;", "a": {"type": "text", "val": "2", "label": "δύο"}, "d": [{"type": "text", "val": "1", "label": "ένα"}, {"type": "text", "val": "4", "label": "τέσσερα"}, {"type": "text", "val": "7", "label": "επτά"}]}, {"q": "Πού είναι το ΤΡΙΑ (3);", "speak": "Πού είναι το τρία;", "a": {"type": "text", "val": "3", "label": "τρία"}, "d": [{"type": "text", "val": "2", "label": "δύο"}, {"type": "text", "val": "6", "label": "έξι"}, {"type": "text", "val": "9", "label": "εννέα"}]}, {"q": "Πού είναι το ΤΕΣΣΕΡΑ (4);", "speak": "Πού είναι το τέσσερα;", "a": {"type": "text", "val": "4", "label": "τέσσερα"}, "d": [{"type": "text", "val": "1", "label": "ένα"}, {"type": "text", "val": "5", "label": "πέντε"}, {"type": "text", "val": "10", "label": "δέκα"}]}, {"q": "Πού είναι το ΠΕΝΤΕ (5);", "speak": "Πού είναι το πέντε;", "a": {"type": "text", "val": "5", "label": "πέντε"}, "d": [{"type": "text", "val": "2", "label": "δύο"}, {"type": "text", "val": "7", "label": "επτά"}, {"type": "text", "val": "8", "label": "οκτώ"}]}, {"q": "Πού είναι το ΕΞΙ (6);", "speak": "Πού είναι το έξι;", "a": {"type": "text", "val": "6", "label": "έξι"}, "d": [{"type": "text", "val": "3", "label": "τρία"}, {"type": "text", "val": "4", "label": "τέσσερα"}, {"type": "text", "val": "9", "label": "εννέα"}]}, {"q": "Πού είναι το ΕΠΤΑ (7);", "speak": "Πού είναι το επτά;", "a": {"type": "text", "val": "7", "label": "επτά"}, "d": [{"type": "text", "val": "1", "label": "ένα"}, {"type": "text", "val": "5", "label": "πέντε"}, {"type": "text", "val": "10", "label": "δέκα"}]}, {"q": "Πού είναι το ΟΚΤΩ (8);", "speak": "Πού είναι το οκτώ;", "a": {"type": "text", "val": "8", "label": "οκτώ"}, "d": [{"type": "text", "val": "2", "label": "δύο"}, {"type": "text", "val": "6", "label": "έξι"}, {"type": "text", "val": "9", "label": "εννέα"}]}, {"q": "Πού είναι το ΕΝΝΕΑ (9);", "speak": "Πού είναι το εννέα;", "a": {"type": "text", "val": "9", "label": "εννέα"}, "d": [{"type": "text", "val": "4", "label": "τέσσερα"}, {"type": "text", "val": "7", "label": "επτά"}, {"type": "text", "val": "10", "label": "δέκα"}]}, {"q": "Πού είναι το ΔΕΚΑ (10);", "speak": "Πού είναι το δέκα;", "a": {"type": "text", "val": "10", "label": "δέκα"}, "d": [{"type": "text", "val": "1", "label": "ένα"}, {"type": "text", "val": "5", "label": "πέντε"}, {"type": "text", "val": "8", "label": "οκτώ"}]}]}, {"id": "favorites", "title": "10. Αγαπημένα του Lio", "icon": "⭐", "desc": "Πίτσα, παγωτό, δεινόσαυρος, πύραυλος...", "color": "#ea580c", "bg": "#fff7ed", "questions": [{"q": "Πού είναι ο δεινόσαυρος;", "speak": "Πού είναι ο δεινόσαυρος;", "a": {"type": "emo", "val": "🦕", "label": "δεινόσαυρος"}, "d": [{"type": "emo", "val": "🐶", "label": "σκύλος"}, {"type": "emo", "val": "🐱", "label": "γάτα"}, {"type": "emo", "val": "🐟", "label": "ψάρι"}]}, {"q": "Πού είναι ο πύραυλος;", "speak": "Πού είναι ο πύραυλος;", "a": {"type": "emo", "val": "🚀", "label": "πύραυλος"}, "d": [{"type": "emo", "val": "🚗", "label": "αυτοκίνητο"}, {"type": "emo", "val": "🚂", "label": "τρένο"}, {"type": "emo", "val": "🚲", "label": "ποδήλατο"}]}, {"q": "Πού είναι η πίτσα;", "speak": "Πού είναι η πίτσα;", "a": {"type": "emo", "val": "🍕", "label": "πίτσα"}, "d": [{"type": "emo", "val": "🍎", "label": "μήλο"}, {"type": "emo", "val": "🍌", "label": "μπανάνα"}, {"type": "emo", "val": "🍦", "label": "παγωτό"}]}, {"q": "Πού είναι το παγωτό;", "speak": "Πού είναι το παγωτό;", "a": {"type": "emo", "val": "🍦", "label": "παγωτό"}, "d": [{"type": "emo", "val": "🍕", "label": "πίτσα"}, {"type": "emo", "val": "🍓", "label": "φράουλα"}, {"type": "emo", "val": "🍎", "label": "μήλο"}]}, {"q": "Πού είναι ο ήλιος;", "speak": "Πού είναι ο ήλιος;", "a": {"type": "emo", "val": "☀️", "label": "ήλιος"}, "d": [{"type": "emo", "val": "🌙", "label": "φεγγάρι"}, {"type": "emo", "val": "❄️", "label": "χιόνι"}, {"type": "emo", "val": "⭐", "label": "αστέρι"}]}, {"q": "Πού είναι το φεγγάρι;", "speak": "Πού είναι το φεγγάρι;", "a": {"type": "emo", "val": "🌙", "label": "φεγγάρι"}, "d": [{"type": "emo", "val": "☀️", "label": "ήλιος"}, {"type": "emo", "val": "🌈", "label": "ουράνιο τόξο"}, {"type": "emo", "val": "🔥", "label": "φωτιά"}]}, {"q": "Πού είναι το ουράνιο τόξο;", "speak": "Πού είναι το ουράνιο τόξο;", "a": {"type": "emo", "val": "🌈", "label": "ουράνιο τόξο"}, "d": [{"type": "emo", "val": "🌙", "label": "φεγγάρι"}, {"type": "emo", "val": "❄️", "label": "χιόνι"}, {"type": "emo", "val": "☀️", "label": "ήλιος"}]}, {"q": "Πού είναι η τούρτα;", "speak": "Πού είναι η τούρτα;", "a": {"type": "emo", "val": "🎂", "label": "τούρτα"}, "d": [{"type": "emo", "val": "🍕", "label": "πίτσα"}, {"type": "emo", "val": "🍎", "label": "μήλο"}, {"type": "emo", "val": "🍌", "label": "μπανάνα"}]}]}];
+const BADGE_NUMS = ["1", "2", "3", "4"];
+const BADGE_ABC = ["Α", "Β", "Γ", "Δ"];
+
+let badgeMode = "num";
+let voiceOn = true;
+let stars = 0;
+let currentTopic = null;
+let qIdx = 0;
+let currentSpeak = "";
+
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let ctx = null;
+function ensureAudio() {
+  if (!ctx) ctx = new AudioCtx();
+  if (ctx.state === "suspended") ctx.resume();
+}
+function playTone(freqs, dur = 0.14, type = "triangle") {
+  ensureAudio();
+  freqs.forEach((f, i) => {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.type = type;
+    const t = ctx.currentTime + i * (dur * 0.85);
+    osc.frequency.setValueAtTime(f, t);
+    gain.gain.setValueAtTime(0.22, t);
+    gain.gain.exponentialRampToValueAtTime(0.005, t + dur);
+    osc.start(t); osc.stop(t + dur);
+  });
+}
+function playGood() { playTone([523.25, 659.25, 783.99], 0.16, "triangle"); }
+function playBad() { playTone([210, 155], 0.18, "sawtooth"); }
+
+function speak(text) {
+  if (!voiceOn || !("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "el-GR";
+  u.rate = 0.86;
+  u.pitch = 1.15;
+  window.speechSynthesis.speak(u);
+}
+
+document.getElementById("btn-voice").addEventListener("click", (e) => {
+  voiceOn = !voiceOn;
+  e.target.textContent = voiceOn ? "🗣️ Φωνή: ON" : "🗣️ Φωνή: OFF";
+  if (!voiceOn && "speechSynthesis" in window) window.speechSynthesis.cancel();
+});
+
+document.getElementById("btn-badge").addEventListener("click", (e) => {
+  badgeMode = badgeMode === "num" ? "abc" : "num";
+  e.target.textContent = badgeMode === "num" ? "🏷️ Ετικέτες: 1–2–3–4" : "🏷️ Ετικέτες: Α–Β–Γ–Δ";
+  if (currentTopic && !document.getElementById("stage-view").classList.contains("hidden")) {
+    document.querySelectorAll(".badge").forEach((el, i) => {
+      el.textContent = badgeMode === "num" ? BADGE_NUMS[i] : BADGE_ABC[i];
+    });
+  }
+});
+
+document.getElementById("btn-home").addEventListener("click", () => {
+  document.getElementById("stage-view").classList.add("hidden");
+  document.getElementById("menu-view").classList.remove("hidden");
+  document.getElementById("feedback").textContent = "";
+});
+
+function renderMenu() {
+  const grid = document.getElementById("menu-grid");
+  grid.innerHTML = "";
+  TOPICS.forEach(t => {
+    const card = document.createElement("div");
+    card.className = "topic-card";
+    card.style.background = t.bg;
+    card.style.borderColor = t.color;
+    card.innerHTML = `
+      <span class="topic-emo">${t.icon}</span>
+      <div class="topic-name">${t.title}</div>
+      <div class="topic-desc">${t.desc}</div>
+      <span class="topic-count">${t.questions.length} ερωτήσεις</span>
+    `;
+    card.addEventListener("click", () => startTopic(t));
+    grid.appendChild(card);
+  });
+}
+
+function startTopic(topic) {
+  ensureAudio();
+  currentTopic = topic;
+  qIdx = 0;
+  document.getElementById("menu-view").classList.add("hidden");
+  document.getElementById("stage-view").classList.remove("hidden");
+  document.getElementById("stage-title").textContent = `${topic.icon} ${topic.title}`;
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const qObj = currentTopic.questions[qIdx];
+  currentSpeak = qObj.speak;
+  document.getElementById("stage-step").textContent = `• Ερώτηση ${qIdx + 1} / ${currentTopic.questions.length}`;
+  document.getElementById("q-text").textContent = qObj.q;
+  document.getElementById("q-sub").textContent = badgeMode === "num"
+    ? "Ο Lio λέει 1, 2, 3 ή 4"
+    : "Ο Lio λέει Α, Β, Γ ή Δ";
+  document.getElementById("feedback").textContent = "";
+  document.getElementById("btn-next").classList.add("hidden");
+  document.getElementById("btn-restart").classList.add("hidden");
+  speak(qObj.speak);
+
+  const opts = [
+    { ...qObj.a, ok: true },
+    ...qObj.d.map(x => ({ ...x, ok: false }))
+  ].sort(() => Math.random() - 0.5);
+
+  const box = document.getElementById("choices");
+  box.innerHTML = "";
+  let solved = false;
+
+  opts.forEach((opt, i) => {
+    const wrap = document.createElement("div");
+    wrap.className = "choice-wrap";
+
+    const badge = document.createElement("div");
+    badge.className = "badge";
+    badge.textContent = badgeMode === "num" ? BADGE_NUMS[i] : BADGE_ABC[i];
+
+    const btn = document.createElement("button");
+    btn.className = "choice-btn";
+
+    if (opt.type === "color") {
+      const sw = document.createElement("div");
+      sw.className = "swatch";
+      sw.style.backgroundColor = opt.val;
+      btn.appendChild(sw);
+    } else if (opt.type === "text") {
+      const tx = document.createElement("div");
+      tx.className = "big-text";
+      tx.textContent = opt.val;
+      btn.appendChild(tx);
+    } else {
+      const em = document.createElement("div");
+      em.className = "big-emo";
+      em.textContent = opt.val;
+      btn.appendChild(em);
+    }
+
+    const cap = document.createElement("div");
+    cap.className = "cap";
+    cap.textContent = opt.label;
+    btn.appendChild(cap);
+
+    btn.addEventListener("click", () => {
+      if (solved) return;
+      if (opt.ok) {
+        solved = true;
+        btn.classList.add("correct");
+        stars++;
+        document.getElementById("star-count").textContent = stars;
+        playGood();
+        speak(`Μπράβο, Λίο! ${opt.label}!`);
+        document.getElementById("feedback").innerHTML = `<span class="good">Μπράβο, Lio! ${opt.label}! ⭐</span>`;
+
+        if (qIdx < currentTopic.questions.length - 1) {
+          const nextBtn = document.getElementById("btn-next");
+          nextBtn.classList.remove("hidden");
+          nextBtn.onclick = () => { qIdx++; renderQuestion(); };
+        } else {
+          const restartBtn = document.getElementById("btn-restart");
+          restartBtn.classList.remove("hidden");
+          restartBtn.onclick = () => { qIdx = 0; renderQuestion(); };
+        }
+      } else {
+        btn.classList.add("wrong");
+        playBad();
+        speak("Ξαναδοκίμασε!");
+        document.getElementById("feedback").innerHTML = `<span class="bad">Ξαναδοκίμασε! 🔄</span>`;
+        setTimeout(() => btn.classList.remove("wrong"), 650);
+      }
+    });
+
+    wrap.appendChild(badge);
+    wrap.appendChild(btn);
+    box.appendChild(wrap);
+  });
+}
+
+document.getElementById("btn-speak").addEventListener("click", () => speak(currentSpeak));
+renderMenu();
+</script>
+</body>
+</html>
