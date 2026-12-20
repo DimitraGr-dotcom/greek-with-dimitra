@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ο Lio & Ο Lemon — Image Quiz Ελληνικών (25')</title>
+<style>
+  :root {
+    --bg: #fffbf2;
+    --card: #ffffff;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --primary: #ff6b35;
+    --teal: #0d9488;
+    --purple: #7c3aed;
+    --blue: #2563eb;
+    --yellow: #fde047;
+    --good: #16a34a;
+    --bad: #dc2626;
+  }
+  * { box-sizing: border-box; user-select: none; }
+  body {
+    margin: 0;
+    font-family: "Trebuchet MS", "Comic Sans MS", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    padding: 14px;
+  }
+  header {
+    max-width: 980px;
+    margin: 0 auto 14px;
+    background: var(--card);
+    border-radius: 22px;
+    padding: 12px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  }
+  .brand { font-size: 1.3rem; font-weight: 900; color: var(--primary); }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  button {
+    font-family: inherit;
+    border: none;
+    border-radius: 14px;
+    padding: 10px 14px;
+    font-size: 0.98rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.12s ease, opacity 0.15s ease;
+  }
+  button:hover { opacity: 0.94; }
+  button:active { transform: scale(0.95); }
+  .btn-home { background: #eef2ff; color: #1e3a8a; }
+  .btn-voice { background: #fef3c7; color: #92400e; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-teal { background: var(--teal); color: #fff; }
+  .btn-purple { background: var(--purple); color: #fff; }
+
+  main {
+    max-width: 980px;
+    margin: 0 auto;
+    background: var(--card);
+    border-radius: 26px;
+    padding: 22px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.07);
+  }
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+    gap: 14px;
+    margin-top: 12px;
+  }
+  .topic-card {
+    background: #fff8eb;
+    border: 4px solid #fde68a;
+    border-radius: 22px;
+    padding: 16px 12px;
+    text-align: center;
+    cursor: pointer;
+  }
+  .topic-card:hover { border-color: var(--primary); transform: translateY(-3px); }
+  .topic-emo { font-size: 2.8rem; display: block; margin-bottom: 6px; }
+  .topic-name { font-size: 1.15rem; font-weight: 900; color: #0f172a; }
+  .topic-sub { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+
+  .stage-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    border-bottom: 2px dashed #e2e8f0;
+  }
+  .stage-title { font-size: 1.35rem; font-weight: 900; }
+  .hud { font-size: 1.2rem; font-weight: 900; color: #d97706; }
+
+  .question-bar {
+    text-align: center;
+    background: #f0fdfa;
+    border: 3px solid #99f6e4;
+    border-radius: 22px;
+    padding: 16px;
+    margin-bottom: 20px;
+  }
+  .q-word { font-size: 2.6rem; font-weight: 900; color: #0f766e; line-height: 1.15; }
+  .q-hint { font-size: 1rem; color: var(--muted); margin-top: 6px; }
+
+  .img-choices {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 28px;
+    margin: 14px 0;
+  }
+  .img-wrap { position: relative; }
+  .badge {
+    position: absolute;
+    top: -14px;
+    left: -14px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--yellow);
+    color: #991b1b;
+    border: 4px solid #dc2626;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    font-weight: 900;
+    z-index: 2;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+  }
+  .img-btn {
+    width: 215px;
+    height: 205px;
+    border-radius: 26px;
+    background: #ffffff;
+    border: 6px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.06);
+  }
+  .img-btn:hover { border-color: var(--primary); transform: scale(1.03); }
+  .img-btn.correct-pick { border-color: var(--good); background: #dcfce7; }
+  .img-btn.wrong-pick { border-color: var(--bad); background: #fee2e2; }
+  .big-pic { font-size: 6.2rem; line-height: 1; }
+  .letter-pic { font-size: 5.2rem; font-weight: 900; color: var(--purple); line-height: 1; }
+  .color-swatch {
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    border: 5px solid #1e293b;
+    box-shadow: inset 0 0 0 4px #ffffff;
+  }
+  .pic-caption { font-size: 1.15rem; font-weight: 900; color: #1e293b; }
+
+  .feedback {
+    text-align: center;
+    min-height: 48px;
+    font-size: 1.6rem;
+    font-weight: 900;
+    margin-top: 16px;
+  }
+  .good { color: var(--good); }
+  .bad { color: var(--bad); }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">🐶 Ο Lio &amp; Ο Lemon — Image Quiz (25')</div>
+  <div class="controls">
+    <button class="btn-voice" id="btn-voice">🗣️ Φωνή: ON</button>
+    <button class="btn-home" id="btn-home">🏠 Παιχνίδια</button>
+  </div>
+</header>
+
+<main>
+  <section id="menu-view">
+    <h2 style="margin:0 0 6px;">Διάλεξε Image Quiz για τον Lio</h2>
+    <p style="margin:0 0 12px;color:var(--muted);">
+      Πολύ απλό για 4χρονο (χωρίς δύσκολα αγγλικά): ο Lio λέει <strong>1, 2, 3</strong> ή <strong>Α, Β, Γ</strong> και εσύ πατάς την εικόνα!
+    </p>
+    <div class="menu-grid" id="menu-grid"></div>
+  </section>
+
+  <section id="stage-view" class="hidden">
+    <div class="stage-top">
+      <div><strong id="stage-title"></strong> <span id="stage-progress" style="color:var(--muted);"></span></div>
+      <div class="hud">⭐ <span id="star-count">0</span></div>
+    </div>
+    <div class="question-bar">
+      <div class="q-word" id="q-word"></div>
+      <div class="q-hint" id="q-hint"></div>
+      <button class="btn-primary" id="btn-speak" style="margin-top:10px;">🔊 Άκου ξανά</button>
+    </div>
+    <div class="img-choices" id="choices"></div>
+    <div class="feedback" id="feedback"></div>
+    <div style="text-align:center;margin-top:14px;">
+      <button class="btn-teal hidden" id="btn-next">Επόμενο ➡️</button>
+      <button class="btn-purple hidden" id="btn-again">🔄 Παίξε Ξανά</button>
+    </div>
+  </section>
+</main>
+
+<script>
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let ctx = null;
+let voiceOn = true;
+let stars = 0;
+
+function ensureAudio() {
+  if (!ctx) ctx = new AudioCtx();
+  if (ctx.state === "suspended") ctx.resume();
+}
+function playTone(freqs, dur = 0.14, type = "triangle") {
+  ensureAudio();
+  freqs.forEach((f, i) => {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.type = type;
+    const t = ctx.currentTime + i * (dur * 0.85);
+    osc.frequency.setValueAtTime(f, t);
+    gain.gain.setValueAtTime(0.22, t);
+    gain.gain.exponentialRampToValueAtTime(0.005, t + dur);
+    osc.start(t); osc.stop(t + dur);
+  });
+}
+function playGood() { playTone([523.25, 659.25, 783.99], 0.16, "triangle"); }
+function playBad() { playTone([210, 155], 0.18, "sawtooth"); }
+
+function speak(text) {
+  if (!voiceOn || !("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "el-GR";
+  u.rate = 0.84;
+  u.pitch = 1.18;
+  window.speechSynthesis.speak(u);
+}
+
+document.getElementById("btn-voice").addEventListener("click", (e) => {
+  voiceOn = !voiceOn;
+  e.target.textContent = voiceOn ? "🗣️ Φωνή: ON" : "🗣️ Φωνή: OFF";
+  if (!voiceOn && "speechSynthesis" in window) window.speechSynthesis.cancel();
+});
+
+const QUIZZES = [
+  {
+    id: "letters", icon: "🔤", title: "1. Πρώτα Γράμματα (Α–Δ)", sub: "Επιλογές Α, Β, Γ", badgeMode: "abc",
+    rounds: [
+      { prompt: "Α", speak: "Α", hint: "Δείξε το Α", opts: [
+        { kind: "letter", val: "Α α", label: "Α αγελάδα 🐮", ok: true },
+        { kind: "letter", val: "Β β", label: "Β βάτραχος 🐸", ok: false },
+        { kind: "letter", val: "Γ γ", label: "Γ γάτα 🐱", ok: false }
+      ]},
+      { prompt: "Β", speak: "Β", hint: "Δείξε το Β", opts: [
+        { kind: "letter", val: "Γ γ", label: "Γ γάτα 🐱", ok: false },
+        { kind: "letter", val: "Β β", label: "Β βάτραχος 🐸", ok: true },
+        { kind: "letter", val: "Δ δ", label: "Δ δέντρο 🌳", ok: false }
+      ]},
+      { prompt: "Γ", speak: "Γ", hint: "Δείξε το Γ", opts: [
+        { kind: "letter", val: "Δ δ", label: "Δ δέντρο 🌳", ok: false },
+        { kind: "letter", val: "Α α", label: "Α αγελάδα 🐮", ok: false },
+        { kind: "letter", val: "Γ γ", label: "Γ γάτα 🐱", ok: true }
+      ]},
+      { prompt: "Δ", speak: "Δ", hint: "Δείξε το Δ", opts: [
+        { kind: "letter", val: "Δ δ", label: "Δ δέντρο 🌳", ok: true },
+        { kind: "letter", val: "Β β", label: "Β βάτραχος 🐸", ok: false },
+        { kind: "letter", val: "Α α", label: "Α αγελάδα 🐮", ok: false }
+      ]}
+    ]
+  },
+  {
+    id: "animals", icon: "🐶", title: "2. Ζώα & Ήχοι", sub: "1, 2, 3 — Σαν τον Lemon", badgeMode: "num",
+    rounds: [
+      { prompt: "Σκύλος — Γαβ γαβ!", speak: "Πού είναι ο σκύλος; Γαβ γαβ!", hint: "Σαν τον Lemon!", opts: [
+        { kind: "pic", val: "🐱", label: "Γάτα", ok: false },
+        { kind: "pic", val: "🐶", label: "Σκύλος", ok: true },
+        { kind: "pic", val: "🐟", label: "Ψάρι", ok: false }
+      ]},
+      { prompt: "Γάτα — Νιάου!", speak: "Πού είναι η γάτα; Νιάου!", hint: "Κάνει νιάου", opts: [
+        { kind: "pic", val: "🐶", label: "Σκύλος", ok: false },
+        { kind: "pic", val: "🐸", label: "Βάτραχος", ok: false },
+        { kind: "pic", val: "🐱", label: "Γάτα", ok: true }
+      ]},
+      { prompt: "Αγελάδα — Μου!", speak: "Πού είναι η αγελάδα; Μου!", hint: "Αρχίζει από Α", opts: [
+        { kind: "pic", val: "🐮", label: "Αγελάδα", ok: true },
+        { kind: "pic", val: "🐦", label: "Πουλί", ok: false },
+        { kind: "pic", val: "🐷", label: "Γουρούνι", ok: false }
+      ]}
+    ]
+  },
+  {
+    id: "colors", icon: "🎨", title: "3. Χρώματα", sub: "1, 2, 3 — Μεγάλες μπάλες", badgeMode: "num",
+    rounds: [
+      { prompt: "Κόκκινο", speak: "Πού είναι το κόκκινο;", hint: "Σαν το μήλο", opts: [
+        { kind: "color", val: "#ef4444", label: "Κόκκινο", ok: true },
+        { kind: "color", val: "#3b82f6", label: "Μπλε", ok: false },
+        { kind: "color", val: "#eab308", label: "Κίτρινο", ok: false }
+      ]},
+      { prompt: "Κίτρινο", speak: "Πού είναι το κίτρινο;", hint: "Σαν τον ήλιο", opts: [
+        { kind: "color", val: "#22c55e", label: "Πράσινο", ok: false },
+        { kind: "color", val: "#eab308", label: "Κίτρινο", ok: true },
+        { kind: "color", val: "#ef4444", label: "Κόκκινο", ok: false }
+      ]},
+      { prompt: "Μπλε", speak: "Πού είναι το μπλε;", hint: "Σαν τον ουρανό", opts: [
+        { kind: "color", val: "#22c55e", label: "Πράσινο", ok: false },
+        { kind: "color", val: "#ef4444", label: "Κόκκινο", ok: false },
+        { kind: "color", val: "#3b82f6", label: "Μπλε", ok: true }
+      ]},
+      { prompt: "Πράσινο", speak: "Πού είναι το πράσινο;", hint: "Σαν το δέντρο", opts: [
+        { kind: "color", val: "#22c55e", label: "Πράσινο", ok: true },
+        { kind: "color", val: "#eab308", label: "Κίτρινο", ok: false },
+        { kind: "color", val: "#3b82f6", label: "Μπλε", ok: false }
+      ]}
+    ]
+  },
+  {
+    id: "food", icon: "🍎", title: "4. Φρούτα & Φαγητό", sub: "1, 2, 3 — Σνακ", badgeMode: "num",
+    rounds: [
+      { prompt: "Μήλο", speak: "Διάλεξε το μήλο!", hint: "Κόκκινο φρούτο", opts: [
+        { kind: "pic", val: "🍌", label: "Μπανάνα", ok: false },
+        { kind: "pic", val: "🍎", label: "Μήλο", ok: true },
+        { kind: "pic", val: "🧀", label: "Τυρί", ok: false }
+      ]},
+      { prompt: "Μπανάνα", speak: "Διάλεξε την μπανάνα!", hint: "Κίτρινο φρούτο", opts: [
+        { kind: "pic", val: "🧀", label: "Τυρί", ok: false },
+        { kind: "pic", val: "🍎", label: "Μήλο", ok: false },
+        { kind: "pic", val: "🍌", label: "Μπανάνα", ok: true }
+      ]}
+    ]
+  },
+  {
+    id: "toys", icon: "⚽", title: "5. Παιχνίδια", sub: "1, 2, 3 — Παίζουμε!", badgeMode: "num",
+    rounds: [
+      { prompt: "Μπάλα", speak: "Πού είναι η μπάλα;", hint: "Κλωτσάμε!", opts: [
+        { kind: "pic", val: "⚽", label: "Μπάλα", ok: true },
+        { kind: "pic", val: "🧸", label: "Αρκουδάκι", ok: false },
+        { kind: "pic", val: "🚂", label: "Τρένο", ok: false }
+      ]},
+      { prompt: "Τρένο", speak: "Πού είναι το τρένο; Τσου τσου!", hint: "Τσου τσου!", opts: [
+        { kind: "pic", val: "🧸", label: "Αρκουδάκι", ok: false },
+        { kind: "pic", val: "🚂", label: "Τρένο", ok: true },
+        { kind: "pic", val: "⚽", label: "Μπάλα", ok: false }
+      ]}
+    ]
+  },
+  {
+    id: "numbers", icon: "🔢", title: "6. Αριθμοί 1–4", sub: "1, 2, 3 — Μέτρα", badgeMode: "num",
+    rounds: [
+      { prompt: "Ένα (1)", speak: "Πού είναι το ένα;", hint: "Ένα αστεράκι", opts: [
+        { kind: "pic", val: "⭐", label: "1", ok: true },
+        { kind: "pic", val: "⭐⭐", label: "2", ok: false },
+        { kind: "pic", val: "⭐⭐⭐", label: "3", ok: false }
+      ]},
+      { prompt: "Δύο (2)", speak: "Πού είναι τα δύο;", hint: "Δύο καρδιές", opts: [
+        { kind: "pic", val: "❤️", label: "1", ok: false },
+        { kind: "pic", val: "❤️❤️", label: "2", ok: true },
+        { kind: "pic", val: "❤️❤️❤️", label: "3", ok: false }
+      ]},
+      { prompt: "Τρία (3)", speak: "Πού είναι τα τρία;", hint: "Τρία μπαλόνια", opts: [
+        { kind: "pic", val: "🎈", label: "1", ok: false },
+        { kind: "pic", val: "🎈🎈", label: "2", ok: false },
+        { kind: "pic", val: "🎈🎈🎈", label: "3", ok: true }
+      ]}
+    ]
+  }
+];
+
+const ABC = ["Α", "Β", "Γ"];
+
+function showMenu() {
+  document.getElementById("stage-view").classList.add("hidden");
+  document.getElementById("menu-view").classList.remove("hidden");
+}
+document.getElementById("btn-home").addEventListener("click", showMenu);
+
+function startQuiz(quiz) {
+  ensureAudio();
+  document.getElementById("menu-view").classList.add("hidden");
+  document.getElementById("stage-view").classList.remove("hidden");
+  document.getElementById("stage-title").textContent = `${quiz.icon} ${quiz.title}`;
+
+  let step = 0;
+  let currentSpeak = "";
+
+  function renderRound() {
+    const r = quiz.rounds[step];
+    currentSpeak = r.speak;
+    document.getElementById("stage-progress").textContent = `• ${step + 1}/${quiz.rounds.length}`;
+    document.getElementById("q-word").textContent = r.prompt;
+    document.getElementById("q-hint").textContent = r.hint;
+    document.getElementById("feedback").textContent = "";
+    document.getElementById("btn-next").classList.add("hidden");
+    document.getElementById("btn-again").classList.add("hidden");
+    speak(r.speak);
+
+    const box = document.getElementById("choices");
+    box.innerHTML = "";
+    let answered = false;
+
+    r.opts.forEach((opt, i) => {
+      const wrap = document.createElement("div");
+      wrap.className = "img-wrap";
+
+      const badge = document.createElement("div");
+      badge.className = "badge";
+      badge.textContent = quiz.badgeMode === "abc" ? ABC[i] : String(i + 1);
+
+      const btn = document.createElement("button");
+      btn.className = "img-btn";
+
+      if (opt.kind === "color") {
+        const sw = document.createElement("div");
+        sw.className = "color-swatch";
+        sw.style.backgroundColor = opt.val;
+        btn.appendChild(sw);
+      } else if (opt.kind === "letter") {
+        const lt = document.createElement("div");
+        lt.className = "letter-pic";
+        lt.textContent = opt.val;
+        btn.appendChild(lt);
+      } else {
+        const pic = document.createElement("div");
+        pic.className = "big-pic";
+        pic.textContent = opt.val;
+        btn.appendChild(pic);
+      }
+
+      const cap = document.createElement("div");
+      cap.className = "pic-caption";
+      cap.textContent = opt.label;
+      btn.appendChild(cap);
+
+      btn.addEventListener("click", () => {
+        if (answered) return;
+        if (opt.ok) {
+          answered = true;
+          btn.classList.add("correct-pick");
+          stars++;
+          document.getElementById("star-count").textContent = stars;
+          playGood();
+          const cleanLabel = opt.label.replace(/[^Α-Ωα-ωάέήίόύώϊϋΐΰ\s]/g, "").replace(/\s+/g, " ").trim(); speak(`Μπράβο, Λίο! ${cleanLabel}!`);
+          document.getElementById("feedback").innerHTML = `<span class="good">Μπράβο, Λίο! ⭐</span>`;
+
+          if (step < quiz.rounds.length - 1) {
+            const nextBtn = document.getElementById("btn-next");
+            nextBtn.classList.remove("hidden");
+            nextBtn.onclick = () => { step++; renderRound(); };
+          } else {
+            const againBtn = document.getElementById("btn-again");
+            againBtn.classList.remove("hidden");
+            againBtn.onclick = () => { step = 0; renderRound(); };
+          }
+        } else {
+          btn.classList.add("wrong-pick");
+          playBad();
+          speak("Ξαναδοκίμασε!");
+          document.getElementById("feedback").innerHTML = `<span class="bad">Ξαναδοκίμασε! 🔄</span>`;
+          setTimeout(() => { btn.classList.remove("wrong-pick"); }, 650);
+        }
+      });
+
+      wrap.appendChild(badge);
+      wrap.appendChild(btn);
+      box.appendChild(wrap);
+    });
+  }
+
+  document.getElementById("btn-speak").onclick = () => speak(currentSpeak);
+  renderRound();
+}
+
+const menuGrid = document.getElementById("menu-grid");
+QUIZZES.forEach(q => {
+  const card = document.createElement("div");
+  card.className = "topic-card";
+  card.innerHTML = `<span class="topic-emo">${q.icon}</span><div class="topic-name">${q.title}</div><div class="topic-sub">${q.sub}</div>`;
+  card.addEventListener("click", () => startQuiz(q));
+  menuGrid.appendChild(card);
+});
+</script>
+</body>
+</html>
