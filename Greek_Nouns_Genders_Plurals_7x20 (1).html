@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Τα 3 Γένη, Εξαιρέσεις & Πληθυντικός | 7 × 20 Ασκήσεις Εμπέδωσης</title>
+<style>
+  :root {
+    --navy: #1B365D;
+    --teal: #2A6F97;
+    --bg: #F4F7FA;
+    --card: #FFFFFF;
+    --border: #D0D7DE;
+    --ok: #1E7E34;
+    --ok-bg: #E6F4EA;
+    --err: #C62828;
+    --err-bg: #FDECEA;
+    --accent: #E8F4F8;
+    --warn-bg: #FFF8E1;
+    --warn-bd: #F59E0B;
+    --warn-txt: #92400E;
+    --m-bg: #EBF5FF; --m-bd: #90CAF9; --m-txt: #1565C0;
+    --f-bg: #FFF0F6; --f-bd: #F48FB1; --f-txt: #C2185B;
+    --n-bg: #EDFBF0; --n-bd: #81C784; --n-txt: #2E7D32;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: #222;
+    margin: 0;
+    line-height: 1.56;
+  }
+  header {
+    background: linear-gradient(135deg, var(--navy), var(--teal));
+    color: #fff;
+    padding: 22px 18px;
+    text-align: center;
+  }
+  header h1 { margin: 0 0 6px; font-size: 1.6rem; }
+  header p { margin: 0; opacity: 0.92; font-size: 0.96rem; }
+
+  .top-bar {
+    position: sticky; top: 0; z-index: 100; background: #fff;
+    border-bottom: 1px solid var(--border); padding: 10px 16px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tab-btn {
+    background: var(--bg); color: var(--navy); border: 1px solid var(--border);
+    padding: 6px 12px; border-radius: 18px; cursor: pointer; font-weight: 600; font-size: 0.84rem; transition: 0.2s;
+  }
+  .tab-btn.active, .tab-btn:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  .score-panel {
+    display: flex; align-items: center; gap: 10px; background: var(--accent);
+    border: 1px solid var(--teal); padding: 6px 12px; border-radius: 18px; font-weight: 700; color: var(--navy); font-size: 0.88rem;
+  }
+  .prog-wrap { width: 110px; height: 10px; background: #D0D7DE; border-radius: 8px; overflow: hidden; }
+  .prog-fill { height: 100%; width: 0%; background: var(--ok); transition: width 0.3s; }
+  .reset-btn { background: #6c757d; color: #fff; border: none; padding: 5px 10px; border-radius: 14px; cursor: pointer; font-size: 0.8rem; }
+  .reset-btn:hover { background: #495057; }
+
+  .container { max-width: 1060px; margin: 20px auto; padding: 0 14px 48px; }
+  .sec { display: none; }
+  .sec.active { display: block; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 20px; margin-bottom: 18px; box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+  }
+  h2 { color: var(--navy); margin: 0 0 12px; border-bottom: 2px solid var(--accent); padding-bottom: 7px; font-size: 1.25rem; }
+
+  .bi { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 10px 0 14px; }
+  .box-gr, .box-en { padding: 12px 14px; border-radius: 8px; border: 1px solid var(--border); font-size: 0.93rem; }
+  .box-gr { background: #F8FBFF; border-left: 4px solid var(--navy); }
+  .box-en { background: #FAFAFA; border-left: 4px solid var(--teal); color: #333; }
+  .tag { display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; padding: 2px 7px; border-radius: 10px; margin-bottom: 5px; }
+  .tag-gr { background: var(--navy); color: #fff; }
+  .tag-en { background: var(--teal); color: #fff; }
+
+  .exc-box {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    background: var(--warn-bg); border: 1px solid #F3D18A; border-left: 5px solid var(--warn-bd);
+    border-radius: 8px; padding: 13px 15px; margin: 14px 0; font-size: 0.91rem;
+  }
+  .exc-title { font-weight: 700; color: var(--warn-txt); margin-bottom: 5px; }
+
+  @media (max-width: 760px) { .bi, .exc-box { grid-template-columns: 1fr; } }
+
+  .g-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 12px 0; }
+  .g-card { border-radius: 12px; padding: 14px; border: 2px solid; font-size: 0.92rem; }
+  .g-m { background: var(--m-bg); border-color: var(--m-bd); }
+  .g-f { background: var(--f-bg); border-color: var(--f-bd); }
+  .g-n { background: var(--n-bg); border-color: var(--n-bd); }
+  .g-head { font-weight: 700; font-size: 1.04rem; margin-bottom: 8px; display: flex; justify-content: space-between; }
+  .g-m .g-head, .m-t { color: var(--m-txt); font-weight: 700; }
+  .g-f .g-head, .f-t { color: var(--f-txt); font-weight: 700; }
+  .g-n .g-head, .n-t { color: var(--n-txt); font-weight: 700; }
+  .g-card ul { margin: 0; padding-left: 18px; }
+  .g-card li { margin-bottom: 4px; }
+
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 12px; font-size: 0.91rem; }
+  th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+  th { background: var(--navy); color: #fff; }
+  tr:nth-child(even) { background: #F8FAFC; }
+
+  .speak-btn { background: var(--teal); color: #fff; border: none; border-radius: 6px; padding: 3px 8px; font-size: 0.8rem; cursor: pointer; margin-left: 4px; }
+  .speak-btn:hover { background: var(--navy); }
+
+  .unit-pill {
+    float: right; background: var(--accent); color: var(--navy);
+    border: 1px solid var(--teal); padding: 2px 10px; border-radius: 14px; font-size: 0.85rem; font-weight: 700;
+  }
+  .q-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+  .q-title { font-weight: 700; color: var(--navy); margin-bottom: 9px; font-size: 1.01rem; }
+  .q-hint { font-weight: 400; color: #555; font-size: 0.88rem; margin-left: 6px; }
+  .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 9px; }
+  .opt-btn {
+    text-align: left; background: #F8FAFC; border: 2px solid var(--border); border-radius: 8px;
+    padding: 9px 11px; font-size: 0.95rem; cursor: pointer; color: #222; font-weight: 500; transition: 0.15s;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--teal); background: var(--accent); }
+  .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 700; }
+  .opt-btn.wrong { background: var(--err-bg); border-color: var(--err); color: var(--err); }
+  .badge {
+    display: inline-block; width: 24px; height: 24px; line-height: 22px; text-align: center;
+    background: var(--navy); color: #fff; border-radius: 50%; font-size: 0.83rem; font-weight: 700; margin-right: 8px;
+  }
+  .fb { margin-top: 7px; font-weight: 600; font-size: 0.9rem; }
+  .fb-ok { color: var(--ok); }
+  .fb-err { color: var(--err); }
+
+  .next-btn {
+    background: var(--navy); color: #fff; border: none; padding: 10px 18px;
+    border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.94rem; margin-top: 8px;
+  }
+  .next-btn:hover { background: var(--teal); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Τα 3 Γένη, Βασικές Εξαιρέσεις & Πληθυντικός</h1>
+  <p>Δίγλωσση Θεωρία (GR | EN) • 140 Διαδραστικές Ασκήσεις Εμπέδωσης (7 × 20) • Αρίθμηση 1–20 & Α, Β, Γ, Δ</p>
+</header>
+
+<div class="top-bar">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="openSec('theory', this)">📖 Θεωρία</button>
+    <button class="tab-btn" onclick="openSec('ex1', this)">1. ο/η/το (0/20)</button>
+    <button class="tab-btn" onclick="openSec('ex2', this)">2. ένας/μία/ένα (0/20)</button>
+    <button class="tab-btn" onclick="openSec('ex3', this)">3. Πληθ. Τακτικά (0/20)</button>
+    <button class="tab-btn" onclick="openSec('ex4', this)">4. Πληθ. Εξαιρέσεις (0/20)</button>
+    <button class="tab-btn" onclick="openSec('ex5', this)">5. Πληθ. → Ενικός (0/20)</button>
+    <button class="tab-btn" onclick="openSec('ex6', this)">6. Εντοπισμός (0/20)</button>
+    <button class="tab-btn" onclick="openSec('ex7', this)">7. Προτάσεις (0/20)</button>
+  </div>
+  <div class="score-panel">
+    <span id="score-lbl">Βαθμολογία: 0 / 140</span>
+    <div class="prog-wrap"><div class="prog-fill" id="prog-fill"></div></div>
+    <button class="reset-btn" onclick="location.reload()">Επαναφορά</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ==================== THEORY ==================== -->
+  <div id="theory" class="sec active">
+    <div class="card">
+      <h2>1. Τα 3 Γένη & οι Βασικές Εξαιρέσεις (The 3 Genders & Key Exceptions)</h2>
+      <div class="bi">
+        <div class="box-gr">
+          <span class="tag tag-gr">Ελληνικά</span><br>
+          Κάθε ουσιαστικό στα ελληνικά έχει ένα από τα 3 γένη: <span class="m-t">Αρσενικό (ο)</span>, <span class="f-t">Θηλυκό (η)</span> ή <span class="n-t">Ουδέτερο (το)</span>. Το γένος φαίνεται συνήθως από την κατάληξη της λέξης. Πάντα μαθαίνουμε κάθε νέα λέξη μαζί με το άρθρο της!
+        </div>
+        <div class="box-en">
+          <span class="tag tag-en">English</span><br>
+          Every Greek noun has one of 3 grammatical genders: <span class="m-t">Masculine (ο)</span>, <span class="f-t">Feminine (η)</span>, or <span class="n-t">Neuter (το)</span>. You can usually recognize the gender by the word's ending. Always learn every new noun together with its article!
+        </div>
+      </div>
+
+      <div class="g-grid">
+        <div class="g-card g-m">
+          <div class="g-head"><span>Αρσενικά (ο / ένας)</span><span>Masculine</span></div>
+          <ul>
+            <li><b>-ος:</b> ο φίλος (friend), ο δρόμος (street) <button class="speak-btn" onclick="speak('ο φίλος, ο δρόμος')">🔊</button></li>
+            <li><b>-ας:</b> ο άντρας (man), ο πατέρας (father)</li>
+            <li><b>-ης:</b> ο μαθητής (student), ο καλλιτέχνης (artist)</li>
+            <li><b>-ές / -ούς:</b> ο καφές (coffee), ο παππούς (grandpa)</li>
+          </ul>
+        </div>
+        <div class="g-card g-f">
+          <div class="g-head"><span>Θηλυκά (η / μία)</span><span>Feminine</span></div>
+          <ul>
+            <li><b>-α:</b> η χώρα (country), η μητέρα (mother) <button class="speak-btn" onclick="speak('η χώρα, η μητέρα')">🔊</button></li>
+            <li><b>-η:</b> η αδερφή (sister), η πόλη (city)</li>
+            <li><b>-ού:</b> η αλεπού (fox)</li>
+          </ul>
+        </div>
+        <div class="g-card g-n">
+          <div class="g-head"><span>Ουδέτερα (το / ένα)</span><span>Neuter</span></div>
+          <ul>
+            <li><b>-ο:</b> το βιβλίο (book), το ξενοδοχείο (hotel) <button class="speak-btn" onclick="speak('το βιβλίο, το ξενοδοχείο')">🔊</button></li>
+            <li><b>-ι:</b> το παιδί (child), το σπίτι (house)</li>
+            <li><b>-μα:</b> το όνομα (name), το μάθημα (lesson)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exc-box">
+        <div>
+          <div class="exc-title">⚠ 4 Βασικές Εξαιρέσεις που ΠΡΕΠΕΙ να ξέρεις!</div>
+          <b>1. Θηλυκά σε -ος (όχι αρσενικά!):</b> <span class="f-t">η οδός</span> (street), <span class="f-t">η είσοδος</span> (entrance), <span class="f-t">η έξοδος</span> (exit), <span class="f-t">η μέθοδος</span> (method).<br>
+          <b>2. Ουδέτερα σε -ος (όχι αρσενικά!):</b> <span class="n-t">το λάθος</span> (mistake), <span class="n-t">το δάσος</span> (forest), <span class="n-t">το μέρος</span> (place), <span class="n-t">το κράτος</span> (state).<br>
+          <b>3. Ουδέτερα σε -μα (όχι θηλυκά!):</b> <span class="n-t">το όνομα, το πρόβλημα, το μάθημα</span> (τελειώνουν σε -α αλλά είναι ΟΥΔΕΤΕΡΑ!).<br>
+          <b>4. Άκλιτα ουσιαστικά (δεν αλλάζουν ΠΟΤΕ):</b> <span class="n-t">το σινεμά, το ταξί, το μετρό, το πάρτι, το ραντεβού</span>.
+        </div>
+        <div>
+          <div class="exc-title">⚠ 4 Essential Exceptions You MUST Know!</div>
+          <b>1. Feminine nouns ending in -ος:</b> <span class="f-t">η οδός</span> (street), <span class="f-t">η είσοδος</span> (entrance), <span class="f-t">η έξοδος</span> (exit), <span class="f-t">η μέθοδος</span> (method).<br>
+          <b>2. Neuter nouns ending in -ος:</b> <span class="n-t">το λάθος</span> (mistake), <span class="n-t">το δάσος</span> (forest), <span class="n-t">το μέρος</span> (place), <span class="n-t">το κράτος</span> (state).<br>
+          <b>3. Neuter nouns ending in -μα:</b> <span class="n-t">το όνομα, το πρόβλημα, το μάθημα</span> — they end in -α, but are NEUTER!<br>
+          <b>4. Indeclinable nouns (NEVER change form):</b> <span class="n-t">το σινεμά, το ταξί, το μετρό, το πάρτι, το ραντεβού</span> (even in plural: <i>τα ταξί, τα πάρτι</i>!).
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. Ενικός → Πληθυντικός (Singular → Plural)</h2>
+      <div class="bi">
+        <div class="box-gr">
+          <span class="tag tag-gr">Ελληνικά</span><br>
+          Στον πληθυντικό αλλάζει και το άρθρο και η κατάληξη: <span class="m-t">ο → οι</span> • <span class="f-t">η → οι</span> • <span class="n-t">το → τα</span>. Μερικές λέξεις κερδίζουν +1 συλλαβή στον πληθυντικό (π.χ. <i>ο καφές → οι καφέδες, το όνομα → τα ονόματα</i>).
+        </div>
+        <div class="box-en">
+          <span class="tag tag-en">English</span><br>
+          In the plural, both the article and the ending change: <span class="m-t">ο → οι</span> • <span class="f-t">η → οι</span> • <span class="n-t">το → τα</span>. A few common nouns add +1 extra syllable in the plural (e.g., <i>ο καφές → οι καφέδες, το όνομα → τα ονόματα</i>).
+        </div>
+      </div>
+      <table>
+        <tr><th>Γένος / Gender</th><th>Κανόνας / Rule</th><th>Παράδειγμα (GR)</th><th>English</th></tr>
+        <tr><td class="m-t">Αρσενικό (ο → οι)</td><td><b>-ος → -οι</b></td><td>ο φίλος → οι φίλοι <button class="speak-btn" onclick="speak('ο φίλος, οι φίλοι')">🔊</button></td><td>friend → friends</td></tr>
+        <tr><td class="m-t">Αρσενικό (ο → οι)</td><td><b>-ας / -ης → -ες</b></td><td>ο άντρας → οι άντρες • ο μαθητής → οι μαθητές</td><td>man → men • student → students</td></tr>
+        <tr><td class="m-t">Αρσενικό (ο → οι)</td><td><b>-ές / -άς / -ούς → -έδες / -άδες / -ούδες</b></td><td>ο καφές → οι καφέδες • ο μπαμπάς → οι μπαμπάδες</td><td>coffee → coffees • dad → dads</td></tr>
+        <tr><td class="f-t">Θηλυκό (η → οι)</td><td><b>-α / -η → -ες</b></td><td>η χώρα → οι χώρες • η αδερφή → οι αδερφές</td><td>country → countries • sister → sisters</td></tr>
+        <tr><td class="f-t">Θηλυκό (η → οι)</td><td><b>-η → -εις</b> <i>(βασική εξαίρεση!)</i></td><td>η πόλη → οι πόλεις • η λέξη → οι λέξεις</td><td>city → cities • word → words</td></tr>
+        <tr><td class="n-t">Ουδέτερο (το → τα)</td><td><b>-ο → -α</b></td><td>το βιβλίο → τα βιβλία</td><td>book → books</td></tr>
+        <tr><td class="n-t">Ουδέτερο (το → τα)</td><td><b>-ι → -ια</b></td><td>το παιδί → τα παιδιά • το σπίτι → τα σπίτια</td><td>child → children • house → houses</td></tr>
+        <tr><td class="n-t">Ουδέτερο (το → τα)</td><td><b>-μα → -ματα</b></td><td>το όνομα → τα ονόματα • το πρόβλημα → τα προβλήματα</td><td>name → names • problem → problems</td></tr>
+        <tr><td class="n-t">Ουδέτερο (το → τα)</td><td><b>-ος → -η</b> <i>(βασική εξαίρεση!)</i></td><td>το λάθος → τα λάθη • το δάσος → τα δάση</td><td>mistake → mistakes • forest → forests</td></tr>
+        <tr><td class="n-t">Άκλιτα (το → τα)</td><td><b>Καμία αλλαγή!</b></td><td>το ταξί → τα ταξί • το πάρτι → τα πάρτι</td><td>taxi → taxis • party → parties</td></tr>
+      </table>
+      <button class="next-btn" onclick="openSec('ex1', document.querySelectorAll('.tab-btn')[1])">Ξεκίνα την Άσκηση 1 →</button>
+    </div>
+  </div>
+
+  <!-- ==================== 7 EXERCISES x 20 ==================== -->
+  <div id="ex1" class="sec"><div class="card">
+    <h2>Άσκηση 1: Διάλεξε το σωστό οριστικό άρθρο (ο / η / το) <span class="unit-pill" id="sc-ex1">0 / 20</span></h2>
+    <p>Αρίθμηση 1–20 • Επιλογές Α, Β, Γ. Προσοχή στις 4 βασικές εξαιρέσεις!</p>
+    <div id="q-ex1"></div>
+    <button class="next-btn" onclick="openSec('ex2', document.querySelectorAll('.tab-btn')[2])">Επόμενη Άσκηση (2) →</button>
+  </div></div>
+
+  <div id="ex2" class="sec"><div class="card">
+    <h2>Άσκηση 2: Διάλεξε το σωστό αόριστο άρθρο (ένας / μία / ένα) <span class="unit-pill" id="sc-ex2">0 / 20</span></h2>
+    <p>Αρίθμηση 1–20 • Επιλογές Α, Β, Γ.</p>
+    <div id="q-ex2"></div>
+    <button class="next-btn" onclick="openSec('ex3', document.querySelectorAll('.tab-btn')[3])">Επόμενη Άσκηση (3) →</button>
+  </div></div>
+
+  <div id="ex3" class="sec"><div class="card">
+    <h2>Άσκηση 3: Ενικός → Πληθυντικός (Τακτικά Ουσιαστικά) <span class="unit-pill" id="sc-ex3">0 / 20</span></h2>
+    <p>Μετάτρεψε σωστά το άρθρο και την κατάληξη στον πληθυντικό (1–20 • Α, Β, Γ, Δ).</p>
+    <div id="q-ex3"></div>
+    <button class="next-btn" onclick="openSec('ex4', document.querySelectorAll('.tab-btn')[4])">Επόμενη Άσκηση (4) →</button>
+  </div></div>
+
+  <div id="ex4" class="sec"><div class="card">
+    <h2>Άσκηση 4: Ενικός → Πληθυντικός (Εξαιρέσεις & +1 Συλλαβή) <span class="unit-pill" id="sc-ex4">0 / 20</span></h2>
+    <p>Εξάσκηση σε -έδες/-άδες/-ούδες, -η→-εις, -μα→-ματα, ουδέτερα -ος→-η, θηλυκά -ος και άκλιτα.</p>
+    <div id="q-ex4"></div>
+    <button class="next-btn" onclick="openSec('ex5', document.querySelectorAll('.tab-btn')[5])">Επόμενη Άσκηση (5) →</button>
+  </div></div>
+
+  <div id="ex5" class="sec"><div class="card">
+    <h2>Άσκηση 5: Πληθυντικός → Ενικός (Αντίστροφη Μετατροπή) <span class="unit-pill" id="sc-ex5">0 / 20</span></h2>
+    <p>Βρες τον σωστό ενικό (άρθρο + λέξη) για κάθε πληθυντικό!</p>
+    <div id="q-ex5"></div>
+    <button class="next-btn" onclick="openSec('ex6', document.querySelectorAll('.tab-btn')[6])">Επόμενη Άσκηση (6) →</button>
+  </div></div>
+
+  <div id="ex6" class="sec"><div class="card">
+    <h2>Άσκηση 6: Εντοπισμός Εξαιρέσεων & Κανόνων (Detective Mode) <span class="unit-pill" id="sc-ex6">0 / 20</span></h2>
+    <p>Βρες την εξαίρεση, τον παρείσακτο ή το λάθος!</p>
+    <div id="q-ex6"></div>
+    <button class="next-btn" onclick="openSec('ex7', document.querySelectorAll('.tab-btn')[7])">Επόμενη Άσκηση (7) →</button>
+  </div></div>
+
+  <div id="ex7" class="sec"><div class="card">
+    <h2>Άσκηση 7: Εφαρμογή σε Προτάσεις Καθημερινότητας <span class="unit-pill" id="sc-ex7">0 / 20</span></h2>
+    <p>Συμπλήρωσε το σωστό άρθρο ή τον σωστό πληθυντικό μέσα στην πρόταση.</p>
+    <div id="q-ex7"></div>
+  </div></div>
+
+</div>
+
+<script>
+const L = ["Α", "Β", "Γ", "Δ"];
+const data = {"ex1": [{"q": "___ φίλος", "hint": "", "opts": ["ο", "η", "το"], "ans": 0, "sp": "ο φίλος"}, {"q": "___ χώρα", "hint": "", "opts": ["ο", "η", "το"], "ans": 1, "sp": "η χώρα"}, {"q": "___ βιβλίο", "hint": "", "opts": ["ο", "η", "το"], "ans": 2, "sp": "το βιβλίο"}, {"q": "___ πατέρας", "hint": "", "opts": ["ο", "η", "το"], "ans": 0, "sp": "ο πατέρας"}, {"q": "___ αδερφή", "hint": "", "opts": ["ο", "η", "το"], "ans": 1, "sp": "η αδερφή"}, {"q": "___ παιδί", "hint": "", "opts": ["ο", "η", "το"], "ans": 2, "sp": "το παιδί"}, {"q": "___ καλλιτέχνης", "hint": "(artist)", "opts": ["ο", "η", "το"], "ans": 0, "sp": "ο καλλιτέχνης"}, {"q": "___ αλεπού", "hint": "(fox)", "opts": ["ο", "η", "το"], "ans": 1, "sp": "η αλεπού"}, {"q": "___ όνομα", "hint": "(-μα)", "opts": ["ο", "η", "το"], "ans": 2, "sp": "το όνομα"}, {"q": "___ παππούς", "hint": "", "opts": ["ο", "η", "το"], "ans": 0, "sp": "ο παππούς"}, {"q": "___ οδός", "hint": "(street – εξαίρεση!)", "opts": ["ο", "η", "το"], "ans": 1, "sp": "η οδός"}, {"q": "___ λάθος", "hint": "(mistake – εξαίρεση!)", "opts": ["ο", "η", "το"], "ans": 2, "sp": "το λάθος"}, {"q": "___ καφές", "hint": "", "opts": ["ο", "η", "το"], "ans": 0, "sp": "ο καφές"}, {"q": "___ είσοδος", "hint": "(entrance – εξαίρεση!)", "opts": ["ο", "η", "το"], "ans": 1, "sp": "η είσοδος"}, {"q": "___ δάσος", "hint": "(forest – εξαίρεση!)", "opts": ["ο", "η", "το"], "ans": 2, "sp": "το δάσος"}, {"q": "___ έξοδος", "hint": "(exit – εξαίρεση!)", "opts": ["ο", "η", "το"], "ans": 1, "sp": "η έξοδος"}, {"q": "___ πρόβλημα", "hint": "(-μα)", "opts": ["ο", "η", "το"], "ans": 2, "sp": "το πρόβλημα"}, {"q": "___ μέθοδος", "hint": "(method – εξαίρεση!)", "opts": ["ο", "η", "το"], "ans": 1, "sp": "η μέθοδος"}, {"q": "___ κράτος", "hint": "(state – εξαίρεση!)", "opts": ["ο", "η", "το"], "ans": 2, "sp": "το κράτος"}, {"q": "___ μετρό", "hint": "(άκλιτο)", "opts": ["ο", "η", "το"], "ans": 2, "sp": "το μετρό"}], "ex2": [{"q": "___ δρόμος", "hint": "", "opts": ["ένας", "μία", "ένα"], "ans": 0, "sp": "ένας δρόμος"}, {"q": "___ μητέρα", "hint": "", "opts": ["ένας", "μία", "ένα"], "ans": 1, "sp": "μία μητέρα"}, {"q": "___ ξενοδοχείο", "hint": "", "opts": ["ένας", "μία", "ένα"], "ans": 2, "sp": "ένα ξενοδοχείο"}, {"q": "___ άντρας", "hint": "", "opts": ["ένας", "μία", "ένα"], "ans": 0, "sp": "ένας άντρας"}, {"q": "___ πόλη", "hint": "", "opts": ["ένας", "μία", "ένα"], "ans": 1, "sp": "μία πόλη"}, {"q": "___ σπίτι", "hint": "", "opts": ["ένας", "μία", "ένα"], "ans": 2, "sp": "ένα σπίτι"}, {"q": "___ μαθητής", "hint": "", "opts": ["ένας", "μία", "ένα"], "ans": 0, "sp": "ένας μαθητής"}, {"q": "___ λέξη", "hint": "(word)", "opts": ["ένας", "μία", "ένα"], "ans": 1, "sp": "μία λέξη"}, {"q": "___ μάθημα", "hint": "(-μα)", "opts": ["ένας", "μία", "ένα"], "ans": 2, "sp": "ένα μάθημα"}, {"q": "___ μπαμπάς", "hint": "", "opts": ["ένας", "μία", "ένα"], "ans": 0, "sp": "ένας μπαμπάς"}, {"q": "___ οδός", "hint": "(street)", "opts": ["ένας", "μία", "ένα"], "ans": 1, "sp": "μία οδός"}, {"q": "___ μέρος", "hint": "(place)", "opts": ["ένας", "μία", "ένα"], "ans": 2, "sp": "ένα μέρος"}, {"q": "___ κήπος", "hint": "(garden)", "opts": ["ένας", "μία", "ένα"], "ans": 0, "sp": "ένας κήπος"}, {"q": "___ μέθοδος", "hint": "(method)", "opts": ["ένας", "μία", "ένα"], "ans": 1, "sp": "μία μέθοδος"}, {"q": "___ ταξί", "hint": "(άκλιτο)", "opts": ["ένας", "μία", "ένα"], "ans": 2, "sp": "ένα ταξί"}, {"q": "___ πάρτι", "hint": "(άκλιτο)", "opts": ["ένας", "μία", "ένα"], "ans": 2, "sp": "ένα πάρτι"}, {"q": "___ ραντεβού", "hint": "(appointment – άκλιτο)", "opts": ["ένας", "μία", "ένα"], "ans": 2, "sp": "ένα ραντεβού"}, {"q": "___ έξοδος", "hint": "(exit)", "opts": ["ένας", "μία", "ένα"], "ans": 1, "sp": "μία έξοδος"}, {"q": "___ δάσος", "hint": "(forest)", "opts": ["ένας", "μία", "ένα"], "ans": 2, "sp": "ένα δάσος"}, {"q": "___ σινεμά", "hint": "(άκλιτο)", "opts": ["ένας", "μία", "ένα"], "ans": 2, "sp": "ένα σινεμά"}], "ex3": [{"q": "ο φίλος → ___", "hint": "", "opts": ["οι φίλοι", "οι φίλες", "τα φίλα", "οι φίλοδες"], "ans": 0}, {"q": "ο δρόμος → ___", "hint": "", "opts": ["οι δρόμες", "οι δρόμοι", "τα δρόμα", "οι δρόμεις"], "ans": 1}, {"q": "ο άντρας → ___", "hint": "", "opts": ["οι άντροι", "τα άντρα", "οι άντρες", "οι άντραδες"], "ans": 2}, {"q": "ο πατέρας → ___", "hint": "", "opts": ["οι πατέροι", "τα πατέρα", "οι πατεράδες", "οι πατέρες"], "ans": 3}, {"q": "ο μαθητής → ___", "hint": "", "opts": ["οι μαθητές", "οι μαθητοί", "τα μαθητά", "οι μαθητήδες"], "ans": 0}, {"q": "ο καλλιτέχνης → ___", "hint": "(artist)", "opts": ["οι καλλιτέχνοι", "οι καλλιτέχνες", "τα καλλιτέχνα", "οι καλλιτεχνήδες"], "ans": 1}, {"q": "η χώρα → ___", "hint": "", "opts": ["οι χώροι", "τα χώρα", "οι χώρες", "οι χώρεις"], "ans": 2}, {"q": "η μητέρα → ___", "hint": "", "opts": ["οι μητέροι", "τα μητέρα", "οι μητέρεις", "οι μητέρες"], "ans": 3}, {"q": "η αδερφή → ___", "hint": "", "opts": ["οι αδερφές", "οι αδερφοί", "οι αδερφείς", "τα αδερφά"], "ans": 0}, {"q": "η μέρα → ___", "hint": "", "opts": ["οι μέροι", "οι μέρες", "τα μέρα", "οι μέρεις"], "ans": 1}, {"q": "το βιβλίο → ___", "hint": "", "opts": ["οι βιβλίοι", "οι βιβλίες", "τα βιβλία", "τα βιβλίδια"], "ans": 2}, {"q": "το ξενοδοχείο → ___", "hint": "", "opts": ["οι ξενοδοχείοι", "τα ξενοδοχείη", "οι ξενοδοχείες", "τα ξενοδοχεία"], "ans": 3}, {"q": "το παιδί → ___", "hint": "", "opts": ["τα παιδιά", "οι παιδές", "τα παιδία", "οι παιδοί"], "ans": 0}, {"q": "το σπίτι → ___", "hint": "", "opts": ["οι σπίτες", "τα σπίτια", "οι σπίτοι", "τα σπίδια"], "ans": 1}, {"q": "ο δάσκαλος → ___", "hint": "(teacher)", "opts": ["οι δάσκαλες", "τα δάσκαλα", "οι δάσκαλοι", "οι δασκάλεδες"], "ans": 2}, {"q": "η ταινία → ___", "hint": "(movie)", "opts": ["οι ταινίοι", "τα ταινία", "οι ταινίεις", "οι ταινίες"], "ans": 3}, {"q": "το τραπέζι → ___", "hint": "(table)", "opts": ["τα τραπέζια", "οι τραπέζες", "τα τραπέζα", "οι τραπέζοι"], "ans": 0}, {"q": "το γραφείο → ___", "hint": "(office)", "opts": ["οι γραφείοι", "τα γραφεία", "οι γραφείες", "τα γραφείη"], "ans": 1}, {"q": "η καρέκλα → ___", "hint": "(chair)", "opts": ["οι καρέκλοι", "τα καρέκλα", "οι καρέκλες", "οι καρέκλεις"], "ans": 2}, {"q": "το νησί → ___", "hint": "(island)", "opts": ["οι νησοί", "τα νησή", "οι νησές", "τα νησιά"], "ans": 3}], "ex4": [{"q": "ο καφές → ___", "hint": "(-ές → -έδες)", "opts": ["οι καφέδες", "οι καφοί", "οι καφές", "τα καφέ"], "ans": 0}, {"q": "ο μπαμπάς → ___", "hint": "(-άς → -άδες)", "opts": ["οι μπαμποί", "οι μπαμπάδες", "οι μπαμπές", "τα μπαμπά"], "ans": 1}, {"q": "ο παππούς → ___", "hint": "(-ούς → -ούδες)", "opts": ["οι παπποί", "οι παππούς", "οι παππούδες", "τα παππούα"], "ans": 2}, {"q": "η πόλη → ___", "hint": "(-η → -εις)", "opts": ["οι πόλες", "οι πόλοι", "τα πόλια", "οι πόλεις"], "ans": 3}, {"q": "η λέξη → ___", "hint": "(word: -η → -εις)", "opts": ["οι λέξεις", "οι λέξες", "τα λέξια", "οι λέξοι"], "ans": 0}, {"q": "το όνομα → ___", "hint": "(-μα → -ματα)", "opts": ["τα όνομα", "τα ονόματα", "οι ονόμες", "τα ονόμη"], "ans": 1}, {"q": "το πρόβλημα → ___", "hint": "(-μα → -ματα)", "opts": ["τα πρόβλημα", "οι προβλήμες", "τα προβλήματα", "τα προβλήμη"], "ans": 2}, {"q": "το μάθημα → ___", "hint": "(-μα → -ματα)", "opts": ["οι μαθήμες", "τα μάθημα", "τα μαθήμη", "τα μαθήματα"], "ans": 3}, {"q": "το λάθος → ___", "hint": "(ουδέτερο -ος → -η)", "opts": ["τα λάθη", "οι λάθοι", "τα λάθα", "οι λάθες"], "ans": 0}, {"q": "το δάσος → ___", "hint": "(ουδέτερο -ος → -η)", "opts": ["οι δάσοι", "τα δάση", "τα δάσα", "τα δάσοματα"], "ans": 1}, {"q": "το μέρος → ___", "hint": "(place: ουδέτερο -ος → -η)", "opts": ["οι μέροι", "τα μέρα", "τα μέρη", "οι μέρες"], "ans": 2}, {"q": "το κράτος → ___", "hint": "(state: ουδέτερο -ος → -η)", "opts": ["οι κράτοι", "τα κράτα", "οι κράτες", "τα κράτη"], "ans": 3}, {"q": "το ταξί → ___", "hint": "(άκλιτο)", "opts": ["τα ταξί", "τα ταξία", "οι ταξίδες", "τα τάξη"], "ans": 0}, {"q": "το πάρτι → ___", "hint": "(άκλιτο)", "opts": ["τα πάρτια", "τα πάρτι", "οι πάρτες", "τα πάρτιδες"], "ans": 1}, {"q": "το σινεμά → ___", "hint": "(άκλιτο)", "opts": ["τα σινεμάτα", "οι σινεμάδες", "τα σινεμά", "τα σινεμία"], "ans": 2}, {"q": "το ραντεβού → ___", "hint": "(άκλιτο)", "opts": ["τα ραντεβούα", "οι ραντεβούδες", "τα ραντεβούματα", "τα ραντεβού"], "ans": 3}, {"q": "το μετρό → ___", "hint": "(άκλιτο)", "opts": ["τα μετρό", "τα μετρά", "οι μετροί", "τα μετρόματα"], "ans": 0}, {"q": "η οδός → ___", "hint": "(θηλυκό -ος → οι -οί)", "opts": ["οι οδές", "οι οδοί", "τα οδή", "οι οδείς"], "ans": 1}, {"q": "η είσοδος → ___", "hint": "(θηλυκό -ος → οι -οι)", "opts": ["οι είσοδες", "τα εισόδη", "οι είσοδοι", "οι εισόδεις"], "ans": 2}, {"q": "η μέθοδος → ___", "hint": "(θηλυκό -ος → οι -οι)", "opts": ["οι μέθοδες", "τα μεθόδη", "οι μεθόδεις", "οι μέθοδοι"], "ans": 3}], "ex5": [{"q": "οι φίλοι → ___", "hint": "", "opts": ["ο φίλος", "η φίλος", "το φίλο", "ο φίλης"], "ans": 0}, {"q": "οι άντρες → ___", "hint": "", "opts": ["ο άντρος", "ο άντρας", "η άντρα", "το άντρο"], "ans": 1}, {"q": "οι μαθητές → ___", "hint": "", "opts": ["ο μαθητός", "η μαθητή", "ο μαθητής", "το μαθητί"], "ans": 2}, {"q": "οι καφέδες → ___", "hint": "", "opts": ["ο καφός", "το καφέ", "η καφέ", "ο καφές"], "ans": 3}, {"q": "οι μπαμπάδες → ___", "hint": "", "opts": ["ο μπαμπάς", "ο μπαμπός", "η μπαμπά", "το μπαμπά"], "ans": 0}, {"q": "οι παππούδες → ___", "hint": "", "opts": ["ο παππός", "ο παππούς", "η παππού", "το παππού"], "ans": 1}, {"q": "οι χώρες → ___", "hint": "", "opts": ["ο χώρος", "το χώρα", "η χώρα", "η χώρη"], "ans": 2}, {"q": "οι αδερφές → ___", "hint": "", "opts": ["η αδερφά", "ο αδερφής", "το αδερφί", "η αδερφή"], "ans": 3}, {"q": "οι πόλεις → ___", "hint": "", "opts": ["η πόλη", "η πόλα", "ο πόλης", "το πόλι"], "ans": 0}, {"q": "οι λέξεις → ___", "hint": "", "opts": ["η λέξα", "η λέξη", "ο λέξης", "το λέξι"], "ans": 1}, {"q": "τα βιβλία → ___", "hint": "", "opts": ["το βιβλί", "η βιβλία", "το βιβλίο", "ο βιβλίος"], "ans": 2}, {"q": "τα παιδιά → ___", "hint": "", "opts": ["το παιδίο", "ο παιδής", "η παιδία", "το παιδί"], "ans": 3}, {"q": "τα σπίτια → ___", "hint": "", "opts": ["το σπίτι", "το σπίτο", "η σπίτα", "ο σπίτος"], "ans": 0}, {"q": "τα ονόματα → ___", "hint": "", "opts": ["η όνομα", "το όνομα", "το ονόματο", "ο όνομας"], "ans": 1}, {"q": "τα προβλήματα → ___", "hint": "", "opts": ["η πρόβλημα", "το προβλήματο", "το πρόβλημα", "ο πρόβλημας"], "ans": 2}, {"q": "τα μαθήματα → ___", "hint": "", "opts": ["η μάθημα", "το μαθήματο", "ο μάθημας", "το μάθημα"], "ans": 3}, {"q": "τα λάθη → ___", "hint": "", "opts": ["το λάθος", "η λάθη", "ο λάθος", "το λάθι"], "ans": 0}, {"q": "τα δάση → ___", "hint": "", "opts": ["η δάση", "το δάσος", "ο δάσος", "το δάσι"], "ans": 1}, {"q": "τα μέρη → ___", "hint": "", "opts": ["η μέρη", "ο μέρος", "το μέρος", "το μέρι"], "ans": 2}, {"q": "τα ραντεβού → ___", "hint": "", "opts": ["ο ραντεβούς", "η ραντεβού", "το ραντεβούο", "το ραντεβού"], "ans": 3}], "ex6": [{"q": "Ποια λέξη σε -ος είναι ΘΗΛΥΚΗ (η);", "hint": "", "opts": ["οδός", "φίλος", "δρόμος", "λάθος"], "ans": 0}, {"q": "Ποια λέξη σε -ος είναι ΟΥΔΕΤΕΡΗ (το);", "hint": "", "opts": ["δρόμος", "δάσος", "είσοδος", "φίλος"], "ans": 1}, {"q": "Ποια λέξη σε -α είναι ΟΥΔΕΤΕΡΗ (το) και ΟΧΙ θηλυκή;", "hint": "", "opts": ["χώρα", "μητέρα", "όνομα", "μέρα"], "ans": 2}, {"q": "Ποια λέξη είναι ΑΚΛΙΤΗ (δεν αλλάζει ποτέ στον πληθυντικό);", "hint": "", "opts": ["παιδί", "σπίτι", "βιβλίο", "ταξί"], "ans": 3}, {"q": "Ποια λέξη κερδίζει +1 συλλαβή στον πληθυντικό;", "hint": "", "opts": ["ο καφές (οι καφέδες)", "ο φίλος (οι φίλοι)", "η χώρα (οι χώρες)", "το βιβλίο (τα βιβλία)"], "ans": 0}, {"q": "Ποια λέξη σε -η κάνει πληθυντικό σε -εις;", "hint": "", "opts": ["η αδερφή", "η πόλη", "η αυλή", "η φωνή"], "ans": 1}, {"q": "Βρες τον παρείσακτο (ποια λέξη ΔΕΝ είναι αρσενική;):", "hint": "(odd one out)", "opts": ["φίλος", "άντρας", "έξοδος", "μαθητής"], "ans": 2}, {"q": "Βρες τον παρείσακτο (ποια λέξη ΔΕΝ είναι θηλυκή;):", "hint": "(odd one out)", "opts": ["χώρα", "μητέρα", "αλεπού", "πρόβλημα"], "ans": 3}, {"q": "Βρες τον παρείσακτο (ποια λέξη ΔΕΝ είναι ουδέτερη;):", "hint": "(odd one out)", "opts": ["μέθοδος", "κράτος", "μάθημα", "σινεμά"], "ans": 0}, {"q": "Ποια ομάδα περιέχει ΜΟΝΟ άκλιτα ουσιαστικά;", "hint": "", "opts": ["το σπίτι, το παιδί, το ταξί", "το σινεμά, το μετρό, το πάρτι", "το όνομα, το λάθος, το ραντεβού", "ο καφές, ο παππούς, το ταξί"], "ans": 1}, {"q": "Ποια ομάδα περιέχει ΜΟΝΟ ουδέτερα σε -ος;", "hint": "", "opts": ["οδός, είσοδος, έξοδος", "φίλος, δρόμος, δάσος", "λάθος, δάσος, μέρος, κράτος", "μέθοδος, κράτος, φίλος"], "ans": 2}, {"q": "Ποια ομάδα περιέχει ΜΟΝΟ θηλυκά σε -ος;", "hint": "", "opts": ["λάθος, μέρος, δάσος", "φίλος, δρόμος, οδός", "κράτος, είσοδος, έξοδος", "οδός, είσοδος, έξοδος, μέθοδος"], "ans": 3}, {"q": "Ποιος πληθυντικός είναι ΛΑΘΟΣ;", "hint": "(Find the mistake!)", "opts": ["οι πόλες", "οι φίλοι", "τα βιβλία", "οι καφέδες"], "ans": 0}, {"q": "Ποιος πληθυντικός είναι ΛΑΘΟΣ;", "hint": "(Find the mistake!)", "opts": ["τα παιδιά", "τα λάθα", "τα ονόματα", "τα πάρτι"], "ans": 1}, {"q": "Ποιος πληθυντικός είναι ΛΑΘΟΣ;", "hint": "(Find the mistake!)", "opts": ["οι άντρες", "οι μαθητές", "τα ταξία", "οι αδερφές"], "ans": 2}, {"q": "Ποιος πληθυντικός είναι ΛΑΘΟΣ;", "hint": "(Find the mistake!)", "opts": ["οι χώρες", "τα δάση", "οι παππούδες", "οι προβλήμες"], "ans": 3}, {"q": "Στον πληθυντικό, το άρθρο «η» γίνεται πάντα:", "hint": "", "opts": ["οι", "τα", "τις", "ο"], "ans": 0}, {"q": "Στον πληθυντικό, το άρθρο «το» γίνεται πάντα:", "hint": "", "opts": ["οι", "τα", "τους", "το"], "ans": 1}, {"q": "Γιατί το «το μάθημα» είναι ουδέτερο κι όχι θηλυκό;", "hint": "", "opts": ["Είναι άκλιτο.", "Τελειώνει σε -ος.", "Όλα τα ουσιαστικά σε -μα είναι ουδέτερα.", "Είναι πληθυντικός."], "ans": 2}, {"q": "Ποιο ζευγάρι (ενικός → πληθυντικός) είναι 100% ΣΩΣΤΟ;", "hint": "", "opts": ["η λέξη → οι λέξες", "το μέρος → τα μέρα", "ο καφές → οι καφοί", "το δάσος → τα δάση"], "ans": 3}], "ex7": [{"q": "___ φίλοι μου μένουν στην Αθήνα.", "hint": "(My friends)", "opts": ["Οι", "Τα", "Ο", "Η"], "ans": 0}, {"q": "Πού είναι ___ είσοδος του μουσείου;", "hint": "(the entrance)", "opts": ["ο", "η", "το", "τα"], "ans": 1}, {"q": "Στην αρχή κάνουμε όλοι ___ στα ελληνικά.", "hint": "(mistakes – το λάθος)", "opts": ["λάθοι", "λάθα", "λάθη", "λάθες"], "ans": 2}, {"q": "Πήραμε δύο ___ για το αεροδρόμιο.", "hint": "(taxis – άκλιτο)", "opts": ["ταξία", "ταξίδες", "τάξη", "ταξί"], "ans": 3}, {"q": "___ μαθήματα ελληνικών είναι πολύ ωραία!", "hint": "(The lessons)", "opts": ["Τα", "Οι", "Η", "Ο"], "ans": 0}, {"q": "Πίνουμε δύο ___ κάθε πρωί.", "hint": "(coffees – ο καφές)", "opts": ["καφοί", "καφέδες", "καφέ", "καφές"], "ans": 1}, {"q": "Η Ελλάδα έχει πολλές όμορφες ___.", "hint": "(cities – η πόλη)", "opts": ["πόλες", "πόλια", "πόλεις", "πόλοι"], "ans": 2}, {"q": "Έχω τρία ___ αυτή την εβδομάδα.", "hint": "(appointments – άκλιτο)", "opts": ["ραντεβούα", "ραντεβούδες", "ραντεβούματα", "ραντεβού"], "ans": 3}, {"q": "___ έξοδος είναι δεξιά.", "hint": "(The exit)", "opts": ["Η", "Ο", "Το", "Οι"], "ans": 0}, {"q": "Αυτό το βιβλίο έχει εύκολες ___.", "hint": "(words – η λέξη)", "opts": ["λέξες", "λέξεις", "λέξια", "λέξοι"], "ans": 1}, {"q": "Θέλουμε να δούμε πολλά νέα ___.", "hint": "(places – το μέρος)", "opts": ["μέρα", "μέροι", "μέρη", "μέρες"], "ans": 2}, {"q": "Δεν έχω ___ με τα ελληνικά!", "hint": "(a problem – το πρόβλημα)", "opts": ["μία πρόβλημα", "ένας πρόβλημα", "ο πρόβλημα", "ένα πρόβλημα"], "ans": 3}, {"q": "___ οδός Ερμού είναι στο κέντρο.", "hint": "(Ermou Street)", "opts": ["Η", "Ο", "Το", "Τα"], "ans": 0}, {"q": "___ παιδιά παίζουν στον κήπο.", "hint": "(The children)", "opts": ["Οι", "Τα", "Το", "Η"], "ans": 1}, {"q": "Είναι ___ πολύ καλή μέθοδος!", "hint": "(a very good method)", "opts": ["ένας", "ένα", "μία", "τα"], "ans": 2}, {"q": "Πάμε σε δύο ___ αυτό το Σάββατο!", "hint": "(parties – άκλιτο)", "opts": ["πάρτια", "πάρτες", "πάρτιδες", "πάρτι"], "ans": 3}, {"q": "___ δάση της Ελλάδας είναι όμορφα.", "hint": "(The forests)", "opts": ["Τα", "Οι", "Το", "Η"], "ans": 0}, {"q": "___ αδερφές μου μένουν στην Ισπανία.", "hint": "(My sisters)", "opts": ["Τα", "Οι", "Η", "Τις"], "ans": 1}, {"q": "Ποια είναι ___ ονόματα των φίλων σου;", "hint": "(the names)", "opts": ["οι", "το", "τα", "η"], "ans": 2}, {"q": "Ποια πρόταση είναι 100% ΣΩΣΤΗ;", "hint": "", "opts": ["Ο είσοδος είναι ανοιχτή.", "Το χώρα είναι μεγάλη.", "Οι λάθη είναι μικρά.", "Τα προβλήματα είναι μικρά."], "ans": 3}]};
+let totalScore = 0;
+const totalQs = 140;
+const scores = { ex1: 0, ex2: 0, ex3: 0, ex4: 0, ex5: 0, ex6: 0, ex7: 0 };
+const tabMap = { ex1: 1, ex2: 2, ex3: 3, ex4: 4, ex5: 5, ex6: 6, ex7: 7 };
+const tabTitles = {
+  ex1: "1. ο/η/το",
+  ex2: "2. ένας/μία/ένα",
+  ex3: "3. Πληθ. Τακτικά",
+  ex4: "4. Πληθ. Εξαιρέσεις",
+  ex5: "5. Πληθ. → Ενικός",
+  ex6: "6. Εντοπισμός",
+  ex7: "7. Προτάσεις"
+};
+const solved = new Set();
+
+function speak(txt) {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(txt);
+    u.lang = 'el-GR';
+    u.rate = 0.85;
+    window.speechSynthesis.speak(u);
+  }
+}
+
+function openSec(id, btn) {
+  document.querySelectorAll('.sec').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateUI(key) {
+  document.getElementById('score-lbl').innerText = `Βαθμολογία: ${totalScore} / ${totalQs}`;
+  document.getElementById('prog-fill').style.width = Math.round((totalScore / totalQs) * 100) + '%';
+  document.getElementById(`sc-${key}`).innerText = `${scores[key]} / 20`;
+  const btn = document.querySelectorAll('.tab-btn')[tabMap[key]];
+  if (btn) btn.innerText = `${tabTitles[key]} (${scores[key]}/20)`;
+}
+
+function renderEx(key) {
+  const wrap = document.getElementById(`q-${key}`);
+  data[key].forEach((item, idx) => {
+    const qId = `${key}-${idx}`;
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    const hintHtml = item.hint ? `<span class="q-hint">${item.hint}</span>` : '';
+    let html = `<div class="q-title">${idx + 1}. ${item.q} ${hintHtml}</div><div class="opts">`;
+    item.opts.forEach((opt, oIdx) => {
+      const spTxt = (item.sp || opt).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+      html += `<button class="opt-btn" id="${qId}-o-${oIdx}" onclick="check('${key}', '${qId}', ${oIdx}, ${item.ans}, ${item.opts.length}, '${spTxt}')">
+        <span class="badge">${L[oIdx]}</span>${opt}
+      </button>`;
+    });
+    html += `</div><div class="fb" id="${qId}-fb"></div>`;
+    card.innerHTML = html;
+    wrap.appendChild(card);
+  });
+}
+
+function check(key, qId, chosen, ans, optCount, spTxt) {
+  if (solved.has(qId)) return;
+  const btn = document.getElementById(`${qId}-o-${chosen}`);
+  const fb = document.getElementById(`${qId}-fb`);
+  if (chosen === ans) {
+    btn.classList.add('correct');
+    const safeSp = spTxt.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    fb.innerHTML = `<span class="fb-ok">✔ Σωστά! Μπράβο!</span> <button class="speak-btn" onclick="speak('${safeSp}')">🔊</button>`;
+    solved.add(qId);
+    totalScore++;
+    scores[key]++;
+    updateUI(key);
+    for (let i = 0; i < optCount; i++) document.getElementById(`${qId}-o-${i}`).disabled = true;
+  } else {
+    btn.classList.add('wrong');
+    btn.disabled = true;
+    fb.innerHTML = `<span class="fb-err">✘ Δοκίμασε ξανά!</span>`;
+  }
+}
+
+Object.keys(data).forEach(renderEx);
+</script>
+</body>
+</html>
