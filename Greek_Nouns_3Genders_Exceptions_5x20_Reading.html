@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Τα 3 Γένη & Βασικές Εξαιρέσεις | 5 × 20 Ασκήσεις + Κείμενο Ανάγνωσης</title>
+<style>
+  :root {
+    --navy: #1B365D;
+    --teal: #2A6F97;
+    --bg: #F4F7FA;
+    --card: #FFFFFF;
+    --border: #D0D7DE;
+    --ok: #1E7E34;
+    --ok-bg: #E6F4EA;
+    --err: #C62828;
+    --err-bg: #FDECEA;
+    --accent: #E8F4F8;
+    --warn-bg: #FFF8E1;
+    --warn-bd: #F59E0B;
+    --warn-txt: #92400E;
+    --m-bg: #EBF5FF; --m-bd: #90CAF9; --m-txt: #1565C0;
+    --f-bg: #FFF0F6; --f-bd: #F48FB1; --f-txt: #C2185B;
+    --n-bg: #EDFBF0; --n-bd: #81C784; --n-txt: #2E7D32;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: #222;
+    margin: 0;
+    line-height: 1.58;
+  }
+  header {
+    background: linear-gradient(135deg, var(--navy), var(--teal));
+    color: #fff;
+    padding: 22px 18px;
+    text-align: center;
+  }
+  header h1 { margin: 0 0 6px; font-size: 1.6rem; }
+  header p { margin: 0; opacity: 0.92; font-size: 0.96rem; }
+
+  .top-bar {
+    position: sticky; top: 0; z-index: 100; background: #fff;
+    border-bottom: 1px solid var(--border); padding: 10px 16px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tab-btn {
+    background: var(--bg); color: var(--navy); border: 1px solid var(--border);
+    padding: 6px 12px; border-radius: 18px; cursor: pointer; font-weight: 600; font-size: 0.84rem; transition: 0.2s;
+  }
+  .tab-btn.active, .tab-btn:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  .score-panel {
+    display: flex; align-items: center; gap: 10px; background: var(--accent);
+    border: 1px solid var(--teal); padding: 6px 12px; border-radius: 18px; font-weight: 700; color: var(--navy); font-size: 0.88rem;
+  }
+  .prog-wrap { width: 110px; height: 10px; background: #D0D7DE; border-radius: 8px; overflow: hidden; }
+  .prog-fill { height: 100%; width: 0%; background: var(--ok); transition: width 0.3s; }
+  .reset-btn { background: #6c757d; color: #fff; border: none; padding: 5px 10px; border-radius: 14px; cursor: pointer; font-size: 0.8rem; }
+  .reset-btn:hover { background: #495057; }
+
+  .container { max-width: 1060px; margin: 20px auto; padding: 0 14px 48px; }
+  .sec { display: none; }
+  .sec.active { display: block; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 20px; margin-bottom: 18px; box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+  }
+  h2 { color: var(--navy); margin: 0 0 12px; border-bottom: 2px solid var(--accent); padding-bottom: 7px; font-size: 1.26rem; }
+  h3 { color: var(--teal); margin: 18px 0 8px; font-size: 1.06rem; }
+
+  .bi { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 10px 0 14px; }
+  .box-gr, .box-en { padding: 12px 14px; border-radius: 8px; border: 1px solid var(--border); font-size: 0.93rem; }
+  .box-gr { background: #F8FBFF; border-left: 4px solid var(--navy); }
+  .box-en { background: #FAFAFA; border-left: 4px solid var(--teal); color: #333; }
+  .tag { display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; padding: 2px 7px; border-radius: 10px; margin-bottom: 5px; }
+  .tag-gr { background: var(--navy); color: #fff; }
+  .tag-en { background: var(--teal); color: #fff; }
+
+  .exc-box {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    background: var(--warn-bg); border: 1px solid #F3D18A; border-left: 5px solid var(--warn-bd);
+    border-radius: 8px; padding: 13px 15px; margin: 14px 0; font-size: 0.91rem;
+  }
+  .exc-title { font-weight: 700; color: var(--warn-txt); margin-bottom: 5px; }
+
+  @media (max-width: 760px) { .bi, .exc-box { grid-template-columns: 1fr; } }
+
+  .g-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 12px 0; }
+  .g-card { border-radius: 12px; padding: 14px; border: 2px solid; font-size: 0.92rem; }
+  .g-m { background: var(--m-bg); border-color: var(--m-bd); }
+  .g-f { background: var(--f-bg); border-color: var(--f-bd); }
+  .g-n { background: var(--n-bg); border-color: var(--n-bd); }
+  .g-head { font-weight: 700; font-size: 1.04rem; margin-bottom: 8px; display: flex; justify-content: space-between; }
+  .g-m .g-head, .m-t { color: var(--m-txt); font-weight: 700; }
+  .g-f .g-head, .f-t { color: var(--f-txt); font-weight: 700; }
+  .g-n .g-head, .n-t { color: var(--n-txt); font-weight: 700; }
+  .g-card ul { margin: 0; padding-left: 18px; }
+  .g-card li { margin-bottom: 4px; }
+
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 12px; font-size: 0.91rem; }
+  th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+  th { background: var(--navy); color: #fff; }
+  tr:nth-child(even) { background: #F8FAFC; }
+
+  .speak-btn { background: var(--teal); color: #fff; border: none; border-radius: 6px; padding: 3px 8px; font-size: 0.8rem; cursor: pointer; margin-left: 4px; }
+  .speak-btn:hover { background: var(--navy); }
+
+  .unit-pill {
+    float: right; background: var(--accent); color: var(--navy);
+    border: 1px solid var(--teal); padding: 2px 10px; border-radius: 14px; font-size: 0.85rem; font-weight: 700;
+  }
+  .q-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+  .q-title { font-weight: 700; color: var(--navy); margin-bottom: 9px; font-size: 1.01rem; }
+  .q-hint { font-weight: 400; color: #555; font-size: 0.88rem; margin-left: 6px; }
+  .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 9px; }
+  .opt-btn {
+    text-align: left; background: #F8FAFC; border: 2px solid var(--border); border-radius: 8px;
+    padding: 9px 11px; font-size: 0.95rem; cursor: pointer; color: #222; font-weight: 500; transition: 0.15s;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--teal); background: var(--accent); }
+  .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 700; }
+  .opt-btn.wrong { background: var(--err-bg); border-color: var(--err); color: var(--err); }
+  .badge {
+    display: inline-block; width: 24px; height: 24px; line-height: 22px; text-align: center;
+    background: var(--navy); color: #fff; border-radius: 50%; font-size: 0.83rem; font-weight: 700; margin-right: 8px;
+  }
+  .fb { margin-top: 7px; font-weight: 600; font-size: 0.9rem; }
+  .fb-ok { color: var(--ok); }
+  .fb-err { color: var(--err); }
+
+  .next-btn {
+    background: var(--navy); color: #fff; border: none; padding: 10px 18px;
+    border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.94rem; margin-top: 8px;
+  }
+  .next-btn:hover { background: var(--teal); }
+
+  /* Reading Section */
+  .read-controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .ctrl-btn {
+    background: var(--teal); color: #fff; border: none; padding: 8px 14px;
+    border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.88rem;
+  }
+  .ctrl-btn:hover { background: var(--navy); }
+  .read-line {
+    display: flex; flex-direction: column; padding: 10px 12px;
+    border-bottom: 1px solid #E5E9F0; background: #fff;
+  }
+  .read-line:nth-child(even) { background: #F9FBFD; }
+  .read-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .line-num {
+    display: inline-block; min-width: 28px; height: 24px; line-height: 24px; text-align: center;
+    background: var(--navy); color: #fff; border-radius: 6px; font-size: 0.8rem; font-weight: 700; margin-right: 10px;
+  }
+  .line-gr { font-size: 1.03rem; color: #1A1A1A; flex: 1; }
+  .line-en {
+    display: none; margin-top: 5px; margin-left: 38px;
+    color: #2A6F97; font-size: 0.92rem; font-style: italic;
+  }
+  .line-en.show { display: block; }
+  .tr-btn {
+    background: #EEF2F6; color: var(--navy); border: 1px solid var(--border);
+    border-radius: 6px; padding: 3px 8px; font-size: 0.78rem; cursor: pointer; font-weight: 600;
+  }
+  .tr-btn:hover { background: var(--accent); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Τα 3 Γένη & οι Βασικές Εξαιρέσεις</h1>
+  <p>100 Μοναδικές Ασκήσεις Εμπέδωσης (5 × 20 • Χωρίς Επαναλήψεις) + Κείμενο Ανάγνωσης 20 Σειρών & Λεξιλόγιο</p>
+</header>
+
+<div class="top-bar">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="openSec('theory', this)">📖 Θεωρία</button>
+    <button class="tab-btn" onclick="openSec('ex1', this)">1. ο/η/το (0/20)</button>
+    <button class="tab-btn" onclick="openSec('ex2', this)">2. ένας/μία/ένα (0/20)</button>
+    <button class="tab-btn" onclick="openSec('ex3', this)">3. Γένος (0/20)</button>
+    <button class="tab-btn" onclick="openSec('ex4', this)">4. Εξαιρέσεις (0/20)</button>
+    <button class="tab-btn" onclick="openSec('ex5', this)">5. Προτάσεις (0/20)</button>
+    <button class="tab-btn" onclick="openSec('reading', this)">📚 Κείμενο (20 σειρές)</button>
+  </div>
+  <div class="score-panel">
+    <span id="score-lbl">Βαθμολογία: 0 / 100</span>
+    <div class="prog-wrap"><div class="prog-fill" id="prog-fill"></div></div>
+    <button class="reset-btn" onclick="location.reload()">Επαναφορά</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ==================== THEORY ==================== -->
+  <div id="theory" class="sec active">
+    <div class="card">
+      <h2>1. Τα 3 Γένη & οι Βασικές Εξαιρέσεις (The 3 Genders & Key Exceptions)</h2>
+      <div class="bi">
+        <div class="box-gr">
+          <span class="tag tag-gr">Ελληνικά</span><br>
+          Κάθε ουσιαστικό στα ελληνικά έχει ένα από τα 3 γένη: <span class="m-t">Αρσενικό (ο)</span>, <span class="f-t">Θηλυκό (η)</span> ή <span class="n-t">Ουδέτερο (το)</span>. Το γένος φαίνεται συνήθως από την κατάληξη της λέξης. Πάντα μαθαίνουμε κάθε νέα λέξη μαζί με το άρθρο της!
+        </div>
+        <div class="box-en">
+          <span class="tag tag-en">English</span><br>
+          Every Greek noun has one of 3 grammatical genders: <span class="m-t">Masculine (ο)</span>, <span class="f-t">Feminine (η)</span>, or <span class="n-t">Neuter (το)</span>. You can usually recognize the gender by the word's ending. Always learn every new noun together with its article!
+        </div>
+      </div>
+
+      <div class="g-grid">
+        <div class="g-card g-m">
+          <div class="g-head"><span>Αρσενικά (ο / ένας)</span><span>Masculine</span></div>
+          <ul>
+            <li><b>-ος:</b> ο φίλος (friend), ο δρόμος (street) <button class="speak-btn" onclick="speak('ο φίλος, ο δρόμος')">🔊</button></li>
+            <li><b>-ας:</b> ο άντρας (man), ο πατέρας (father)</li>
+            <li><b>-ης:</b> ο μαθητής (student), ο καλλιτέχνης (artist)</li>
+            <li><b>-ές / -ούς:</b> ο καφές (coffee), ο παππούς (grandpa)</li>
+          </ul>
+        </div>
+        <div class="g-card g-f">
+          <div class="g-head"><span>Θηλυκά (η / μία)</span><span>Feminine</span></div>
+          <ul>
+            <li><b>-α:</b> η χώρα (country), η μητέρα (mother) <button class="speak-btn" onclick="speak('η χώρα, η μητέρα')">🔊</button></li>
+            <li><b>-η:</b> η αδερφή (sister), η πόλη (city)</li>
+            <li><b>-ού:</b> η αλεπού (fox)</li>
+          </ul>
+        </div>
+        <div class="g-card g-n">
+          <div class="g-head"><span>Ουδέτερα (το / ένα)</span><span>Neuter</span></div>
+          <ul>
+            <li><b>-ο:</b> το βιβλίο (book), το ξενοδοχείο (hotel) <button class="speak-btn" onclick="speak('το βιβλίο, το ξενοδοχείο')">🔊</button></li>
+            <li><b>-ι:</b> το παιδί (child), το σπίτι (house)</li>
+            <li><b>-μα:</b> το όνομα (name), το μάθημα (lesson)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exc-box">
+        <div>
+          <div class="exc-title">⚠ 4 Βασικές Εξαιρέσεις που ΠΡΕΠΕΙ να ξέρεις!</div>
+          <b>1. Θηλυκά σε -ος (όχι αρσενικά!):</b> <span class="f-t">η οδός</span> (street), <span class="f-t">η είσοδος</span> (entrance), <span class="f-t">η έξοδος</span> (exit), <span class="f-t">η μέθοδος</span> (method).<br>
+          <b>2. Ουδέτερα σε -ος (όχι αρσενικά!):</b> <span class="n-t">το λάθος</span> (mistake), <span class="n-t">το δάσος</span> (forest), <span class="n-t">το μέρος</span> (place), <span class="n-t">το κράτος</span> (state).<br>
+          <b>3. Ουδέτερα σε -μα (όχι θηλυκά!):</b> <span class="n-t">το όνομα, το πρόβλημα, το μάθημα</span> (τελειώνουν σε -α αλλά είναι ΟΥΔΕΤΕΡΑ!).<br>
+          <b>4. Άκλιτα ουσιαστικά (δεν αλλάζουν ΠΟΤΕ):</b> <span class="n-t">το σινεμά, το ταξί, το μετρό, το πάρτι, το ραντεβού</span>.
+        </div>
+        <div>
+          <div class="exc-title">⚠ 4 Essential Exceptions You MUST Know!</div>
+          <b>1. Feminine nouns ending in -ος:</b> <span class="f-t">η οδός</span> (street), <span class="f-t">η είσοδος</span> (entrance), <span class="f-t">η έξοδος</span> (exit), <span class="f-t">η μέθοδος</span> (method).<br>
+          <b>2. Neuter nouns ending in -ος:</b> <span class="n-t">το λάθος</span> (mistake), <span class="n-t">το δάσος</span> (forest), <span class="n-t">το μέρος</span> (place), <span class="n-t">το κράτος</span> (state).<br>
+          <b>3. Neuter nouns ending in -μα:</b> <span class="n-t">το όνομα, το πρόβλημα, το μάθημα</span> — they end in -α, but are NEUTER!<br>
+          <b>4. Indeclinable nouns (NEVER change form):</b> <span class="n-t">το σινεμά, το ταξί, το μετρό, το πάρτι, το ραντεβού</span> (even in plural: <i>τα ταξί, τα πάρτι</i>!).
+        </div>
+      </div>
+
+      <button class="next-btn" onclick="openSec('ex1', document.querySelectorAll('.tab-btn')[1])">Ξεκίνα την Άσκηση 1 →</button>
+    </div>
+  </div>
+
+  <!-- ==================== 5 EXERCISES x 20 ==================== -->
+  <div id="ex1" class="sec"><div class="card">
+    <h2>Άσκηση 1: Διάλεξε το σωστό οριστικό άρθρο (ο / η / το) <span class="unit-pill" id="sc-ex1">0 / 20</span></h2>
+    <p>20 νέες λέξεις (1–20 • Α, Β, Γ). Προσοχή στις 4 βασικές εξαιρέσεις!</p>
+    <div id="q-ex1"></div>
+    <button class="next-btn" onclick="openSec('ex2', document.querySelectorAll('.tab-btn')[2])">Επόμενη Άσκηση (2) →</button>
+  </div></div>
+
+  <div id="ex2" class="sec"><div class="card">
+    <h2>Άσκηση 2: Διάλεξε το σωστό αόριστο άρθρο (ένας / μία / ένα) <span class="unit-pill" id="sc-ex2">0 / 20</span></h2>
+    <p>20 νέες λέξεις (1–20 • Α, Β, Γ).</p>
+    <div id="q-ex2"></div>
+    <button class="next-btn" onclick="openSec('ex3', document.querySelectorAll('.tab-btn')[3])">Επόμενη Άσκηση (3) →</button>
+  </div></div>
+
+  <div id="ex3" class="sec"><div class="card">
+    <h2>Άσκηση 3: Αναγνώριση Γένους (Αρσενικό / Θηλυκό / Ουδέτερο) <span class="unit-pill" id="sc-ex3">0 / 20</span></h2>
+    <p>20 νέες λέξεις — μην ξεγελαστείς από την κατάληξη!</p>
+    <div id="q-ex3"></div>
+    <button class="next-btn" onclick="openSec('ex4', document.querySelectorAll('.tab-btn')[4])">Επόμενη Άσκηση (4) →</button>
+  </div></div>
+
+  <div id="ex4" class="sec"><div class="card">
+    <h2>Άσκηση 4: Κυνήγι Εξαιρέσεων & Κανόνων (1–20 • Α, Β, Γ, Δ) <span class="unit-pill" id="sc-ex4">0 / 20</span></h2>
+    <p>Βρες την εξαίρεση, τον παρείσακτο ή το σωστό ουσιαστικό για κάθε κανόνα.</p>
+    <div id="q-ex4"></div>
+    <button class="next-btn" onclick="openSec('ex5', document.querySelectorAll('.tab-btn')[5])">Επόμενη Άσκηση (5) →</button>
+  </div></div>
+
+  <div id="ex5" class="sec"><div class="card">
+    <h2>Άσκηση 5: Εφαρμογή σε Προτάσεις Καθημερινότητας (1–20 • Α, Β, Γ, Δ) <span class="unit-pill" id="sc-ex5">0 / 20</span></h2>
+    <p>Συμπλήρωσε το σωστό άρθρο μέσα σε πραγματικές προτάσεις.</p>
+    <div id="q-ex5"></div>
+    <button class="next-btn" onclick="openSec('reading', document.querySelectorAll('.tab-btn')[6])">Πάμε στο Κείμενο Ανάγνωσης (20 σειρές) →</button>
+  </div></div>
+
+  <!-- ==================== READING TEXT (20 LINES) ==================== -->
+  <div id="reading" class="sec">
+    <div class="card">
+      <h2>📚 Κείμενο Ανάγνωσης (20 σειρές): «Μια Κυριακή στην πόλη»</h2>
+      <p>Διάβασε κάθε σειρά δυνατά (1–20), δοκίμασε να τη μεταφράσεις και πάτησε <b>EN</b> για έλεγχο ή <b>🔊</b> για ακρόαση!</p>
+      <div class="read-controls">
+        <button class="ctrl-btn" onclick="toggleAllTrans()">👁 Εμφάνιση / Απόκρυψη όλων των μεταφράσεων</button>
+        <button class="ctrl-btn" onclick="speakFullText()">🔊 Άκουσε όλο το κείμενο</button>
+        <button class="ctrl-btn" style="background:#6c757d;" onclick="stopSpeech()">⏹ Σταμάτημα ήχου</button>
+      </div>
+      <div id="reading-list"></div>
+    </div>
+
+    <div class="card">
+      <h2>📝 Λεξιλόγιο Κειμένου (Vocabulary & Gender Practice)</h2>
+      <table>
+        <tr><th>Ελληνικά (με άρθρο)</th><th>Γένος / Κατηγορία</th><th>English Translation</th><th>Ήχος</th></tr>
+        <tbody id="vocab-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const L = ["Α", "Β", "Γ", "Δ"];
+const data = {"ex1": [{"q": "___ κήπος", "hint": "(garden)", "opts": ["ο", "η", "το"], "ans": 0, "sp": "ο κήπος"}, {"q": "___ θάλασσα", "hint": "(sea)", "opts": ["ο", "η", "το"], "ans": 1, "sp": "η θάλασσα"}, {"q": "___ παράθυρο", "hint": "(window)", "opts": ["ο", "η", "το"], "ans": 2, "sp": "το παράθυρο"}, {"q": "___ γείτονας", "hint": "(neighbor)", "opts": ["ο", "η", "το"], "ans": 0, "sp": "ο γείτονας"}, {"q": "___ βροχή", "hint": "(rain)", "opts": ["ο", "η", "το"], "ans": 1, "sp": "η βροχή"}, {"q": "___ κλειδί", "hint": "(key)", "opts": ["ο", "η", "το"], "ans": 2, "sp": "το κλειδί"}, {"q": "___ πελάτης", "hint": "(customer)", "opts": ["ο", "η", "το"], "ans": 0, "sp": "ο πελάτης"}, {"q": "___ λεωφόρος", "hint": "(avenue – εξαίρεση!)", "opts": ["ο", "η", "το"], "ans": 1, "sp": "η λεωφόρος"}, {"q": "___ γράμμα", "hint": "(letter – -μα)", "opts": ["ο", "η", "το"], "ans": 2, "sp": "το γράμμα"}, {"q": "___ καναπές", "hint": "(sofa)", "opts": ["ο", "η", "το"], "ans": 0, "sp": "ο καναπές"}, {"q": "___ περίοδος", "hint": "(period – εξαίρεση!)", "opts": ["ο", "η", "το"], "ans": 1, "sp": "η περίοδος"}, {"q": "___ βάρος", "hint": "(weight – εξαίρεση!)", "opts": ["ο", "η", "το"], "ans": 2, "sp": "το βάρος"}, {"q": "___ ψαράς", "hint": "(fisherman)", "opts": ["ο", "η", "το"], "ans": 0, "sp": "ο ψαράς"}, {"q": "___ μαϊμού", "hint": "(monkey)", "opts": ["ο", "η", "το"], "ans": 1, "sp": "η μαϊμού"}, {"q": "___ κύμα", "hint": "(wave – -μα)", "opts": ["ο", "η", "το"], "ans": 2, "sp": "το κύμα"}, {"q": "___ ήλιος", "hint": "(sun)", "opts": ["ο", "η", "το"], "ans": 0, "sp": "ο ήλιος"}, {"q": "___ έρημος", "hint": "(desert – εξαίρεση!)", "opts": ["ο", "η", "το"], "ans": 1, "sp": "η έρημος"}, {"q": "___ ύψος", "hint": "(height – εξαίρεση!)", "opts": ["ο", "η", "το"], "ans": 2, "sp": "το ύψος"}, {"q": "___ ασανσέρ", "hint": "(elevator – άκλιτο)", "opts": ["ο", "η", "το"], "ans": 2, "sp": "το ασανσέρ"}, {"q": "___ βίντεο", "hint": "(video – άκλιτο)", "opts": ["ο", "η", "το"], "ans": 2, "sp": "το βίντεο"}], "ex2": [{"q": "___ ποταμός", "hint": "(river)", "opts": ["ένας", "μία", "ένα"], "ans": 0, "sp": "ένας ποταμός"}, {"q": "___ πλατεία", "hint": "(square)", "opts": ["ένας", "μία", "ένα"], "ans": 1, "sp": "μία πλατεία"}, {"q": "___ μήλο", "hint": "(apple)", "opts": ["ένας", "μία", "ένα"], "ans": 2, "sp": "ένα μήλο"}, {"q": "___ πίνακας", "hint": "(painting / board)", "opts": ["ένας", "μία", "ένα"], "ans": 0, "sp": "ένας πίνακας"}, {"q": "___ στιγμή", "hint": "(moment)", "opts": ["ένας", "μία", "ένα"], "ans": 1, "sp": "μία στιγμή"}, {"q": "___ ποτήρι", "hint": "(glass)", "opts": ["ένας", "μία", "ένα"], "ans": 2, "sp": "ένα ποτήρι"}, {"q": "___ χάρτης", "hint": "(map)", "opts": ["ένας", "μία", "ένα"], "ans": 0, "sp": "ένας χάρτης"}, {"q": "___ παράγραφος", "hint": "(paragraph – εξαίρεση!)", "opts": ["ένας", "μία", "ένα"], "ans": 1, "sp": "μία παράγραφος"}, {"q": "___ χρώμα", "hint": "(color – -μα)", "opts": ["ένας", "μία", "ένα"], "ans": 2, "sp": "ένα χρώμα"}, {"q": "___ γιατρός", "hint": "(doctor – άντρας)", "opts": ["ένας", "μία", "ένα"], "ans": 0, "sp": "ένας γιατρός"}, {"q": "___ ήπειρος", "hint": "(continent – εξαίρεση!)", "opts": ["ένας", "μία", "ένα"], "ans": 1, "sp": "μία ήπειρος"}, {"q": "___ έθνος", "hint": "(nation – εξαίρεση!)", "opts": ["ένας", "μία", "ένα"], "ans": 2, "sp": "ένα έθνος"}, {"q": "___ εργάτης", "hint": "(worker)", "opts": ["ένας", "μία", "ένα"], "ans": 0, "sp": "ένας εργάτης"}, {"q": "___ ομπρέλα", "hint": "(umbrella)", "opts": ["ένας", "μία", "ένα"], "ans": 1, "sp": "μία ομπρέλα"}, {"q": "___ ποίημα", "hint": "(poem – -μα)", "opts": ["ένας", "μία", "ένα"], "ans": 2, "sp": "ένα ποίημα"}, {"q": "___ σάντουιτς", "hint": "(sandwich – άκλιτο)", "opts": ["ένας", "μία", "ένα"], "ans": 2, "sp": "ένα σάντουιτς"}, {"q": "___ φεστιβάλ", "hint": "(festival – άκλιτο)", "opts": ["ένας", "μία", "ένα"], "ans": 2, "sp": "ένα φεστιβάλ"}, {"q": "___ διάλεκτος", "hint": "(dialect – εξαίρεση!)", "opts": ["ένας", "μία", "ένα"], "ans": 1, "sp": "μία διάλεκτος"}, {"q": "___ είδος", "hint": "(kind/type – εξαίρεση!)", "opts": ["ένας", "μία", "ένα"], "ans": 2, "sp": "ένα είδος"}, {"q": "___ πιάνο", "hint": "(piano – άκλιτο)", "opts": ["ένας", "μία", "ένα"], "ans": 2, "sp": "ένα πιάνο"}], "ex3": [{"q": "ουρανός", "hint": "(sky)", "opts": ["Αρσενικό (ο)", "Θηλυκό (η)", "Ουδέτερο (το)"], "ans": 0, "sp": "ο ουρανός"}, {"q": "κουζίνα", "hint": "(kitchen)", "opts": ["Αρσενικό (ο)", "Θηλυκό (η)", "Ουδέτερο (το)"], "ans": 1, "sp": "η κουζίνα"}, {"q": "πρόγραμμα", "hint": "(schedule)", "opts": ["Αρσενικό (ο)", "Θηλυκό (η)", "Ουδέτερο (το)"], "ans": 2, "sp": "το πρόγραμμα"}, {"q": "ποιητής", "hint": "(poet)", "opts": ["Αρσενικό (ο)", "Θηλυκό (η)", "Ουδέτερο (το)"], "ans": 0, "sp": "ο ποιητής"}, {"q": "άμμος", "hint": "(sand – εξαίρεση!)", "opts": ["Αρσενικό (ο)", "Θηλυκό (η)", "Ουδέτερο (το)"], "ans": 1, "sp": "η άμμος"}, {"q": "κόστος", "hint": "(cost – εξαίρεση!)", "opts": ["Αρσενικό (ο)", "Θηλυκό (η)", "Ουδέτερο (το)"], "ans": 2, "sp": "το κόστος"}, {"q": "χειμώνας", "hint": "(winter)", "opts": ["Αρσενικό (ο)", "Θηλυκό (η)", "Ουδέτερο (το)"], "ans": 0, "sp": "ο χειμώνας"}, {"q": "πρόοδος", "hint": "(progress – εξαίρεση!)", "opts": ["Αρσενικό (ο)", "Θηλυκό (η)", "Ουδέτερο (το)"], "ans": 1, "sp": "η πρόοδος"}, {"q": "σώμα", "hint": "(body)", "opts": ["Αρσενικό (ο)", "Θηλυκό (η)", "Ουδέτερο (το)"], "ans": 2, "sp": "το σώμα"}, {"q": "κεφτές", "hint": "(meatball)", "opts": ["Αρσενικό (ο)", "Θηλυκό (η)", "Ουδέτερο (το)"], "ans": 0, "sp": "ο κεφτές"}, {"q": "εποχή", "hint": "(season)", "opts": ["Αρσενικό (ο)", "Θηλυκό (η)", "Ουδέτερο (το)"], "ans": 1, "sp": "η εποχή"}, {"q": "πέλαγος", "hint": "(open sea – εξαίρεση!)", "opts": ["Αρσενικό (ο)", "Θηλυκό (η)", "Ουδέτερο (το)"], "ans": 2, "sp": "το πέλαγος"}, {"q": "ήρωας", "hint": "(hero)", "opts": ["Αρσενικό (ο)", "Θηλυκό (η)", "Ουδέτερο (το)"], "ans": 0, "sp": "ο ήρωας"}, {"q": "ψήφος", "hint": "(vote – εξαίρεση!)", "opts": ["Αρσενικό (ο)", "Θηλυκό (η)", "Ουδέτερο (το)"], "ans": 1, "sp": "η ψήφος"}, {"q": "αβοκάντο", "hint": "(άκλιτο)", "opts": ["Αρσενικό (ο)", "Θηλυκό (η)", "Ουδέτερο (το)"], "ans": 2, "sp": "το αβοκάντο"}, {"q": "μπαρ", "hint": "(bar – άκλιτο)", "opts": ["Αρσενικό (ο)", "Θηλυκό (η)", "Ουδέτερο (το)"], "ans": 2, "sp": "το μπαρ"}, {"q": "ναύτης", "hint": "(sailor)", "opts": ["Αρσενικό (ο)", "Θηλυκό (η)", "Ουδέτερο (το)"], "ans": 0, "sp": "ο ναύτης"}, {"q": "βαλίτσα", "hint": "(suitcase)", "opts": ["Αρσενικό (ο)", "Θηλυκό (η)", "Ουδέτερο (το)"], "ans": 1, "sp": "η βαλίτσα"}, {"q": "μέγεθος", "hint": "(size – εξαίρεση!)", "opts": ["Αρσενικό (ο)", "Θηλυκό (η)", "Ουδέτερο (το)"], "ans": 2, "sp": "το μέγεθος"}, {"q": "θέμα", "hint": "(topic)", "opts": ["Αρσενικό (ο)", "Θηλυκό (η)", "Ουδέτερο (το)"], "ans": 2, "sp": "το θέμα"}], "ex4": [{"q": "Ποια λέξη σε -ος είναι ΘΗΛΥΚΗ (η);", "hint": "(rise)", "opts": ["άνοδος", "λόφος", "νόμος", "πάθος"], "ans": 0}, {"q": "Ποια λέξη σε -ος είναι ΟΥΔΕΤΕΡΗ (το);", "hint": "(courage)", "opts": ["σκύλος", "θάρρος", "κάθοδος", "χρόνος"], "ans": 1}, {"q": "Ποια λέξη σε -α είναι ΟΥΔΕΤΕΡΗ (το) και ΟΧΙ θηλυκή;", "hint": "(perfume)", "opts": ["τσάντα", "πόρτα", "άρωμα", "γάτα"], "ans": 2}, {"q": "Ποια λέξη είναι ΑΚΛΙΤΗ (δεν αλλάζει ποτέ);", "hint": "(menu)", "opts": ["χωριό", "βουνό", "πιάτο", "μενού"], "ans": 3}, {"q": "Ποια λέξη είναι ΑΚΛΙΤΗ (δεν αλλάζει ούτε στον πληθυντικό);", "hint": "(garage)", "opts": ["γκαράζ", "λουλούδι", "δέντρο", "φύλλο"], "ans": 0}, {"q": "Ποιο ουσιαστικό είναι ΟΥΔΕΤΕΡΟ (εξαίρεση -μα);", "hint": "(climate)", "opts": ["κιθάρα", "κλίμα", "πετσέτα", "λίμνη"], "ans": 1}, {"q": "Ποιο ουσιαστικό σε -ος είναι ΟΥΔΕΤΕΡΟ;", "hint": "(profit)", "opts": ["φούρνος", "οδηγός", "κέρδος", "σύνοδος"], "ans": 2}, {"q": "Ποιο ουσιαστικό σε -ος είναι ΘΗΛΥΚΟ;", "hint": "(diameter)", "opts": ["ζωγράφος", "ταχυδρόμος", "έδαφος", "διάμετρος"], "ans": 3}, {"q": "Βρες τον παρείσακτο (ποια λέξη ΔΕΝ είναι θηλυκή;):", "hint": "(system)", "opts": ["σύστημα", "καρέκλα", "γέφυρα", "εκκλησία"], "ans": 0}, {"q": "Βρες τον παρείσακτο (ποια λέξη ΔΕΝ είναι αρσενική;):", "hint": "(descent)", "opts": ["αθλητής", "κάθοδος", "αγώνας", "δικαστής"], "ans": 1}, {"q": "Ποια λέξη είναι ΑΚΛΙΤΟ ουδέτερο ουσιαστικό;", "hint": "(tennis)", "opts": ["νησί", "ψωμί", "τένις", "νερό"], "ans": 2}, {"q": "Ποια λέξη παίρνει το άρθρο «το»;", "hint": "(meal)", "opts": ["εφημερίδα", "φωτογραφία", "παραλία", "γεύμα"], "ans": 3}, {"q": "Ποια λέξη σε -ος παίρνει το άρθρο «το»;", "hint": "(crowd)", "opts": ["πλήθος", "ταμίας", "στρατιώτης", "επιβάτης"], "ans": 0}, {"q": "Ποια λέξη ΔΕΝ αλλάζει κατάληξη στον πληθυντικό (τα ___);", "hint": "(sport)", "opts": ["μουσείο", "σπορ", "θέατρο", "γραφείο"], "ans": 1}, {"q": "Ποια λέξη είναι ουδέτερη αν και τελειώνει σε -α;", "hint": "(lie)", "opts": ["ιστορία", "συνταγή", "ψέμα", "φασαρία"], "ans": 2}, {"q": "Ποιο ουσιαστικό σε -ος είναι ουδέτερο (το ___);", "hint": "(year)", "opts": ["διευθυντής", "τουρίστας", "κλέφτης", "έτος"], "ans": 3}, {"q": "Ποια λέξη είναι άκλιτη ξένη λέξη (το / τα ___);", "hint": "(computer)", "opts": ["κομπιούτερ", "τηλέφωνο", "ποδήλατο", "αεροπλάνο"], "ans": 0}, {"q": "Ποιο ουσιαστικό παίρνει το άρθρο «ένα»;", "hint": "(result)", "opts": ["βιβλιοθήκη", "αποτέλεσμα", "διαδρομή", "γιορτή"], "ans": 1}, {"q": "Ποια λέξη σε -ος είναι ουδέτερη;", "hint": "(chest)", "opts": ["μάγειρας", "μπακάλης", "στήθος", "λεκές"], "ans": 2}, {"q": "Ποιο από τα παρακάτω είναι άκλιτο ουσιαστικό;", "hint": "(pen)", "opts": ["τραπέζι", "μαχαίρι", "πιρούνι", "στυλό"], "ans": 3}], "ex5": [{"q": "Έχω ___ νέο μήνυμα στο κινητό μου.", "hint": "(message – -μα)", "opts": ["ένα", "μία", "ένας", "οι"], "ans": 0, "sp": "Έχω ένα νέο μήνυμα"}, {"q": "___ σύνοδος στην Αθήνα ξεκινάει αύριο.", "hint": "(summit – θηλυκό σε -ος!)", "opts": ["Ο", "Η", "Το", "Ένας"], "ans": 1, "sp": "Η σύνοδος"}, {"q": "___ τέλος της ταινίας ήταν πολύ ωραίο!", "hint": "(end – ουδέτερο σε -ος!)", "opts": ["Ο", "Η", "Το", "Μία"], "ans": 2, "sp": "Το τέλος"}, {"q": "Τον χειμώνα ανάβουμε ___ καλοριφέρ.", "hint": "(heater – άκλιτο)", "opts": ["ο", "η", "ένας", "το"], "ans": 3, "sp": "το καλοριφέρ"}, {"q": "Αυτό το νησί είναι ___ αληθινό θαύμα!", "hint": "(miracle – -μα)", "opts": ["ένα", "μία", "ένας", "η"], "ans": 0, "sp": "ένα αληθινό θαύμα"}, {"q": "___ νύχτα στην Κρήτη είναι ήσυχη.", "hint": "(night)", "opts": ["Ο", "Η", "Το", "Ένα"], "ans": 1, "sp": "Η νύχτα"}, {"q": "Πού είναι ___ άλλο μου παπούτσι;", "hint": "(shoe)", "opts": ["ο", "η", "το", "μία"], "ans": 2, "sp": "το άλλο μου παπούτσι"}, {"q": "___ ζωγράφος μένει στο κέντρο της πόλης.", "hint": "(painter – άντρας)", "opts": ["Το", "Ένα", "Μία", "Ο"], "ans": 3, "sp": "Ο ζωγράφος"}, {"q": "Θέλω να σου πω ___ σημαντικό πράγμα.", "hint": "(thing – -μα)", "opts": ["ένα", "μία", "ένας", "ο"], "ans": 0, "sp": "ένα σημαντικό πράγμα"}, {"q": "___ ζωή στην Ελλάδα έχει πολύ ήλιο.", "hint": "(life)", "opts": ["Ο", "Η", "Το", "Ένα"], "ans": 1, "sp": "Η ζωή"}, {"q": "Ο αθλητής έκανε ___ νέο ρεκόρ!", "hint": "(record – άκλιτο)", "opts": ["ένας", "μία", "ένα", "η"], "ans": 2, "sp": "ένα νέο ρεκόρ"}, {"q": "Έχει μεγάλο ___ πάθος για τη μουσική (άρθρο: ___ πάθος).", "hint": "(passion – ουδέτερο σε -ος!)", "opts": ["ο", "η", "ένας", "το"], "ans": 3, "sp": "το πάθος"}, {"q": "Δεν έχουμε καλό ___ σήμα στο βουνό (άρθρο: ___ σήμα).", "hint": "(signal – -μα)", "opts": ["το", "η", "ο", "μία"], "ans": 0, "sp": "το σήμα"}, {"q": "Ποια είναι ___ τιμή για αυτό το εισιτήριο;", "hint": "(price)", "opts": ["ο", "η", "το", "ένα"], "ans": 1, "sp": "η τιμή"}, {"q": "___ τρένο φεύγει στις εννέα ακριβώς.", "hint": "(train)", "opts": ["Ο", "Η", "Το", "Ένας"], "ans": 2, "sp": "Το τρένο"}, {"q": "Χάλασε ___ φερμουάρ της τσάντας μου.", "hint": "(zipper – άκλιτο)", "opts": ["ο", "η", "ένας", "το"], "ans": 3, "sp": "το φερμουάρ"}, {"q": "Κάνουμε ___ βήμα κάθε μέρα στα ελληνικά!", "hint": "(step – -μα)", "opts": ["ένα", "μία", "ένας", "η"], "ans": 0, "sp": "ένα βήμα"}, {"q": "___ αρχή είναι πάντα λίγο δύσκολη.", "hint": "(beginning)", "opts": ["Ο", "Η", "Το", "Ένα"], "ans": 1, "sp": "Η αρχή"}, {"q": "___ έδαφος είναι βρεγμένο από τη βροχή.", "hint": "(ground – ουδέτερο σε -ος!)", "opts": ["Ο", "Η", "Το", "Μία"], "ans": 2, "sp": "Το έδαφος"}, {"q": "Τον χειμώνα κάνουμε ___ σκι στο βουνό (άρθρο: ___ σκι).", "hint": "(skiing – άκλιτο)", "opts": ["ο", "η", "μία", "το"], "ans": 3, "sp": "το σκι"}]};
+const readingLines = [{"gr": "Την Κυριακή το πρωί ξυπνάω νωρίς και ανοίγω το παράθυρο.", "en": "On Sunday morning I wake up early and open the window."}, {"gr": "Ο ήλιος λάμπει στον γαλάζιο ουρανό και η μέρα είναι υπέροχη.", "en": "The sun is shining in the blue sky and the day is wonderful."}, {"gr": "Μπαίνω στην κουζίνα, πίνω ένα ποτήρι νερό και ετοιμάζω ένα μικρό γεύμα.", "en": "I go into the kitchen, drink a glass of water, and prepare a small meal."}, {"gr": "Παίρνω την τσάντα μου, ένα στυλό και το κλειδί του διαμερίσματος.", "en": "I take my bag, a pen, and the apartment key."}, {"gr": "Κατεβαίνω με το ασανσέρ και βγαίνω στη μεγάλη λεωφόρο.", "en": "I go down with the elevator and step out onto the big avenue."}, {"gr": "Στη γωνία βλέπω τον γείτονά μου με τον μικρό του σκύλο.", "en": "On the corner I see my neighbor with his little dog."}, {"gr": "Τον χαιρετάω με χαμόγελο και περπατάω προς την κεντρική πλατεία.", "en": "I greet him with a smile and walk toward the central square."}, {"gr": "Εκεί υπάρχει ένας παλιός φούρνος με φανταστικό άρωμα φρέσκου ψωμιού.", "en": "There is an old bakery there with a fantastic aroma of fresh bread."}, {"gr": "Αγοράζω ένα σάντουιτς και προχωράω δίπλα στον καταπράσινο κήπο.", "en": "I buy a sandwich and walk past the lush green garden."}, {"gr": "Το κινητό μου χτυπάει: έχω ένα μήνυμα από την παρέα μου.", "en": "My mobile rings: I have a message from my group of friends."}, {"gr": "Θέλουν να πάμε στο μουσείο και μετά σε ένα φεστιβάλ μουσικής.", "en": "They want us to go to the museum and then to a music festival."}, {"gr": "Δεν έχουμε κανένα θέμα με το πρόγραμμα, γιατί το κόστος του εισιτηρίου είναι χαμηλό.", "en": "We have no issue with the schedule, because the cost of the ticket is low."}, {"gr": "Στην αίθουσα του μουσείου βλέπουμε έναν διάσημο πίνακα και ένα αρχαίο άγαλμα.", "en": "In the museum hall we see a famous painting and an ancient statue."}, {"gr": "Ένας ευγενικός οδηγός μάς εξηγεί την ιστορία κάθε έργου με μεγάλο πάθος.", "en": "A polite guide explains the history of each work to us with great passion."}, {"gr": "Το απόγευμα πηγαίνουμε στην παραλία για να δούμε το πέλαγος.", "en": "In the afternoon we go to the beach to see the open sea."}, {"gr": "Η χρυσή άμμος είναι ακόμα ζεστή και κάθε κύμα κάνει έναν ήρεμο ήχο.", "en": "The golden sand is still warm and every wave makes a calm sound."}, {"gr": "Καθόμαστε σε ένα όμορφο μπαρ δίπλα στη θάλασσα και κοιτάμε το μενού.", "en": "We sit at a lovely bar by the sea and look at the menu."}, {"gr": "Μιλάμε για ταξίδια, για την πρόοδο στα ελληνικά μας και για το κλίμα της Ελλάδας.", "en": "We talk about travels, about the progress in our Greek, and about the climate of Greece."}, {"gr": "Όταν έρχεται η νύχτα, επιστρέφω ήρεμη και γράφω μια παράγραφο στο ημερολόγιό μου.", "en": "When night comes, I return calm and write a paragraph in my journal."}, {"gr": "Στο τέλος της μέρας νιώθω ευγνωμοσύνη για κάθε απλή και όμορφη στιγμή της ζωής.", "en": "At the end of the day I feel gratitude for every simple and beautiful moment of life."}];
+const readingVocab = [["ο ουρανός", "Αρσενικό (-ος)", "the sky"], ["ο γείτονας", "Αρσενικό (-ας)", "the neighbor"], ["ο φούρνος", "Αρσενικό (-ος)", "the bakery"], ["ο πίνακας", "Αρσενικό (-ας)", "the painting"], ["η λεωφόρος", "Θηλυκό σε -ος (εξαίρεση!)", "the avenue"], ["η άμμος", "Θηλυκό σε -ος (εξαίρεση!)", "the sand"], ["η πρόοδος", "Θηλυκό σε -ος (εξαίρεση!)", "the progress"], ["η παράγραφος", "Θηλυκό σε -ος (εξαίρεση!)", "the paragraph"], ["το γεύμα", "Ουδέτερο (-μα)", "the meal"], ["το άρωμα", "Ουδέτερο (-μα)", "the aroma / scent"], ["το μήνυμα", "Ουδέτερο (-μα)", "the message"], ["το πρόγραμμα", "Ουδέτερο (-μα)", "the schedule / program"], ["το κύμα", "Ουδέτερο (-μα)", "the wave"], ["το κλίμα", "Ουδέτερο (-μα)", "the climate"], ["το κόστος", "Ουδέτερο σε -ος (εξαίρεση!)", "the cost"], ["το πάθος", "Ουδέτερο σε -ος (εξαίρεση!)", "the passion"], ["το πέλαγος", "Ουδέτερο σε -ος (εξαίρεση!)", "the open sea"], ["το τέλος", "Ουδέτερο σε -ος (εξαίρεση!)", "the end"], ["το ασανσέρ / το στυλό", "Άκλιτα", "the elevator / the pen"], ["το σάντουιτς / το μπαρ / το μενού", "Άκλιτα", "the sandwich / the bar / the menu"]];
+
+let totalScore = 0;
+const totalQs = 100;
+const scores = { ex1: 0, ex2: 0, ex3: 0, ex4: 0, ex5: 0 };
+const tabMap = { ex1: 1, ex2: 2, ex3: 3, ex4: 4, ex5: 5 };
+const tabTitles = {
+  ex1: "1. ο/η/το",
+  ex2: "2. ένας/μία/ένα",
+  ex3: "3. Γένος",
+  ex4: "4. Εξαιρέσεις",
+  ex5: "5. Προτάσεις"
+};
+const solved = new Set();
+
+function speak(txt) {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(txt);
+    u.lang = 'el-GR';
+    u.rate = 0.85;
+    window.speechSynthesis.speak(u);
+  }
+}
+
+function stopSpeech() {
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+}
+
+function speakFullText() {
+  const full = readingLines.map(r => r.gr).join(' ');
+  speak(full);
+}
+
+function openSec(id, btn) {
+  document.querySelectorAll('.sec').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateUI(key) {
+  document.getElementById('score-lbl').innerText = `Βαθμολογία: ${totalScore} / ${totalQs}`;
+  document.getElementById('prog-fill').style.width = Math.round((totalScore / totalQs) * 100) + '%';
+  document.getElementById(`sc-${key}`).innerText = `${scores[key]} / 20`;
+  const btn = document.querySelectorAll('.tab-btn')[tabMap[key]];
+  if (btn) btn.innerText = `${tabTitles[key]} (${scores[key]}/20)`;
+}
+
+function renderEx(key) {
+  const wrap = document.getElementById(`q-${key}`);
+  data[key].forEach((item, idx) => {
+    const qId = `${key}-${idx}`;
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    const hintHtml = item.hint ? `<span class="q-hint">${item.hint}</span>` : '';
+    let html = `<div class="q-title">${idx + 1}. ${item.q} ${hintHtml}</div><div class="opts">`;
+    item.opts.forEach((opt, oIdx) => {
+      const spTxt = (item.sp || opt).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+      html += `<button class="opt-btn" id="${qId}-o-${oIdx}" onclick="check('${key}', '${qId}', ${oIdx}, ${item.ans}, ${item.opts.length}, '${spTxt}')">
+        <span class="badge">${L[oIdx]}</span>${opt}
+      </button>`;
+    });
+    html += `</div><div class="fb" id="${qId}-fb"></div>`;
+    card.innerHTML = html;
+    wrap.appendChild(card);
+  });
+}
+
+function check(key, qId, chosen, ans, optCount, spTxt) {
+  if (solved.has(qId)) return;
+  const btn = document.getElementById(`${qId}-o-${chosen}`);
+  const fb = document.getElementById(`${qId}-fb`);
+  if (chosen === ans) {
+    btn.classList.add('correct');
+    const safeSp = spTxt.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    fb.innerHTML = `<span class="fb-ok">✔ Σωστά! Μπράβο!</span> <button class="speak-btn" onclick="speak('${safeSp}')">🔊</button>`;
+    solved.add(qId);
+    totalScore++;
+    scores[key]++;
+    updateUI(key);
+    for (let i = 0; i < optCount; i++) document.getElementById(`${qId}-o-${i}`).disabled = true;
+  } else {
+    btn.classList.add('wrong');
+    btn.disabled = true;
+    fb.innerHTML = `<span class="fb-err">✘ Δοκίμασε ξανά!</span>`;
+  }
+}
+
+// Render 20-line Reading Text
+const rList = document.getElementById('reading-list');
+readingLines.forEach((line, i) => {
+  const div = document.createElement('div');
+  div.className = 'read-line';
+  const safeGr = line.gr.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+  div.innerHTML = `
+    <div class="read-top">
+      <div><span class="line-num">${i + 1}</span><span class="line-gr">${line.gr}</span></div>
+      <div style="white-space:nowrap;">
+        <button class="tr-btn" onclick="document.getElementById('tr-${i}').classList.toggle('show')">EN</button>
+        <button class="speak-btn" onclick="speak('${safeGr}')">🔊</button>
+      </div>
+    </div>
+    <div class="line-en" id="tr-${i}">${line.en}</div>
+  `;
+  rList.appendChild(div);
+});
+
+let allShown = false;
+function toggleAllTrans() {
+  allShown = !allShown;
+  document.querySelectorAll('.line-en').forEach(el => {
+    if (allShown) el.classList.add('show');
+    else el.classList.remove('show');
+  });
+}
+
+// Render Vocab Table
+const vBody = document.getElementById('vocab-tbody');
+readingVocab.forEach(row => {
+  const tr = document.createElement('tr');
+  const safeW = row[0].replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+  tr.innerHTML = `<td><b>${row[0]}</b></td><td>${row[1]}</td><td>${row[2]}</td><td><button class="speak-btn" onclick="speak('${safeW}')">🔊</button></td>`;
+  vBody.appendChild(tr);
+});
+
+Object.keys(data).forEach(renderEx);
+</script>
+</body>
+</html>
