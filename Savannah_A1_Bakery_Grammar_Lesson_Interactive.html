@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ελληνικά A1 — Savannah | Άρθρα, Ουσιαστικά, Ρήματα & Στον Φούρνο</title>
+<style>
+  :root {
+    --primary: #1E3A5F;
+    --primary-light: #2E5A88;
+    --warm: #C26D2D;
+    --warm-soft: #FEF3E2;
+    --masc: #1D4ED8;
+    --masc-bg: #EFF6FF;
+    --fem: #BE185D;
+    --fem-bg: #FDF2F8;
+    --neut: #0F766E;
+    --neut-bg: #F0FDFA;
+    --bg: #F7F5F2;
+    --card: #FFFFFF;
+    --text: #1E293B;
+    --muted: #475569;
+    --border: #CBD5E1;
+    --ok: #15803D;
+    --ok-bg: #DCFCE7;
+    --err: #B91C1C;
+    --err-bg: #FEE2E2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary) 0%, #3B2F2F 100%);
+    color: #fff;
+    padding: 24px 20px;
+    box-shadow: 0 4px 16px rgba(30,58,95,0.18);
+  }
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  header h1 { margin: 0 0 4px; font-size: 1.6rem; }
+  header p { margin: 0; opacity: 0.92; font-size: 0.96rem; }
+  .score-box {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 12px;
+    padding: 10px 18px;
+    text-align: center;
+    min-width: 185px;
+  }
+  .score-label { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.9; }
+  .score-val { font-size: 1.35rem; font-weight: 800; }
+
+  .container {
+    max-width: 1100px;
+    margin: 22px auto 60px;
+    padding: 0 18px;
+  }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+  .tab-btn {
+    background: var(--card);
+    border: 2px solid var(--border);
+    color: var(--primary);
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .tab-btn:hover { border-color: var(--primary-light); background: #EDF4FA; }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 3px 10px rgba(30,58,95,0.22);
+  }
+  .badge {
+    background: rgba(0,0,0,0.12);
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+  }
+  .tab-btn.active .badge { background: rgba(255,255,255,0.25); }
+
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeIn 0.25s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Cards */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+  }
+  .card h2 {
+    margin: 0 0 12px;
+    color: var(--primary);
+    font-size: 1.25rem;
+    border-bottom: 2px solid #E2E8F0;
+    padding-bottom: 8px;
+  }
+  .card h3 { margin: 14px 0 8px; color: var(--warm); font-size: 1.05rem; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+
+  .gender-box { border-radius: 12px; padding: 14px 16px; border: 2px solid; }
+  .gender-box.masc { background: var(--masc-bg); border-color: #93C5FD; }
+  .gender-box.fem { background: var(--fem-bg); border-color: #F9A8D4; }
+  .gender-box.neut { background: var(--neut-bg); border-color: #5EEAD4; }
+  .gender-title { font-weight: 800; font-size: 1.08rem; margin-bottom: 6px; }
+  .masc .gender-title { color: var(--masc); }
+  .fem .gender-title { color: var(--fem); }
+  .neut .gender-title { color: var(--neut); }
+
+  .tip-box {
+    background: var(--neut-bg);
+    border-left: 5px solid var(--neut);
+    padding: 13px 16px;
+    border-radius: 8px;
+    margin: 12px 0;
+  }
+  .warn-box {
+    background: var(--warm-soft);
+    border-left: 5px solid var(--warm);
+    padding: 13px 16px;
+    border-radius: 8px;
+    margin: 12px 0;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 0.94rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 9px 11px;
+    text-align: left;
+  }
+  th { background: var(--primary); color: #fff; }
+  tr:nth-child(even) td { background: #F8FAFC; }
+
+  /* Vocab Cards */
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px;
+  }
+  .vocab-card {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+  }
+  .vocab-card:hover { border-color: var(--warm); transform: translateY(-2px); }
+  .vocab-num {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--primary);
+    color: #fff;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-size: 0.78rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .vocab-gr { font-size: 1.18rem; font-weight: 800; color: var(--primary); padding-right: 28px; }
+  .vocab-pron { font-size: 0.85rem; color: var(--warm); font-weight: 600; margin: 3px 0; }
+  .vocab-en { font-size: 0.94rem; color: var(--muted); }
+  .vocab-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 5px;
+    margin-top: 6px;
+  }
+  .tag-m { background: var(--masc-bg); color: var(--masc); }
+  .tag-f { background: var(--fem-bg); color: var(--fem); }
+  .tag-n { background: var(--neut-bg); color: var(--neut); }
+  .tag-v { background: var(--warm-soft); color: var(--warm); }
+
+  /* Reading & Dialogue */
+  .reading-box {
+    background: #FFFDF9;
+    border: 2px solid #E5C185;
+    border-radius: 12px;
+    padding: 18px 20px;
+    font-size: 1.08rem;
+    line-height: 1.8;
+  }
+  .trans-box {
+    display: none;
+    margin-top: 12px;
+    padding: 14px 16px;
+    background: #F1F5F9;
+    border-radius: 10px;
+    border-left: 4px solid var(--primary);
+    font-size: 0.96rem;
+    color: var(--muted);
+  }
+  .trans-box.show { display: block; }
+  .toggle-btn {
+    background: var(--warm);
+    color: #fff;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 10px;
+    font-size: 0.9rem;
+  }
+  .toggle-btn:hover { opacity: 0.92; }
+
+  .dialogue-line { margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px dashed #E2E8F0; }
+  .dialogue-line:last-child { border-bottom: none; margin-bottom: 0; }
+  .speaker { font-weight: 800; color: var(--primary); }
+  .en-sub { display: block; font-size: 0.88rem; color: var(--muted); font-style: italic; }
+
+  /* Speaking Cards */
+  .speak-card {
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .speak-q { font-weight: 700; color: var(--primary); font-size: 1.04rem; }
+  .speak-a {
+    margin-top: 8px;
+    padding: 8px 12px;
+    background: var(--ok-bg);
+    border-radius: 8px;
+    color: var(--ok);
+    font-size: 0.93rem;
+    display: none;
+  }
+  .speak-a.show { display: block; }
+
+  /* Interactive Quizzes */
+  .num-pill {
+    background: var(--primary);
+    color: #fff;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.88rem;
+    flex-shrink: 0;
+  }
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+  }
+  .q-title { font-size: 1.04rem; font-weight: 700; display: flex; align-items: flex-start; gap: 10px; }
+  .q-en { font-size: 0.89rem; color: var(--muted); margin: 4px 0 12px 38px; font-style: italic; }
+  .options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 10px;
+    margin-left: 38px;
+  }
+  .opt-btn {
+    text-align: left;
+    background: #F8FAFC;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 13px;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary-light); background: #EDF4FA; }
+  .opt-letter {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.84rem;
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+  .opt-btn.correct .opt-letter { background: var(--ok); }
+  .opt-btn.wrong { background: var(--err-bg); border-color: var(--err); color: var(--err); }
+  .opt-btn.wrong .opt-letter { background: var(--err); }
+  .opt-btn:disabled { cursor: default; opacity: 0.94; }
+
+  .feedback {
+    margin: 10px 0 0 38px;
+    padding: 9px 13px;
+    border-radius: 8px;
+    font-size: 0.91rem;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--ok-bg); color: var(--ok); border-left: 4px solid var(--ok); }
+  .feedback.no { background: var(--err-bg); color: var(--err); border-left: 4px solid var(--err); }
+
+  /* Matching Game */
+  .match-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  .match-col-title { font-weight: 800; color: var(--primary); margin-bottom: 10px; font-size: 1rem; }
+  .match-item {
+    width: 100%;
+    text-align: left;
+    background: #F8FAFC;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 14px;
+    margin-bottom: 9px;
+    font-size: 0.98rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.15s ease;
+  }
+  .match-item:hover:not(:disabled) { border-color: var(--warm); background: var(--warm-soft); }
+  .match-item.selected { border-color: var(--warm); background: var(--warm-soft); box-shadow: 0 0 0 2px rgba(194,109,45,0.25); }
+  .match-item.matched { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); cursor: default; }
+  .match-item.shake { background: var(--err-bg); border-color: var(--err); }
+
+  .reset-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+    background: #EDF4FA;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1px solid #BFDBFE;
+  }
+  .reset-btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.88rem;
+  }
+  .reset-btn:hover { background: var(--primary-light); }
+
+  @media (max-width: 680px) {
+    .options, .q-en, .feedback { margin-left: 0; }
+    .match-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <h1>Ελληνικά A1 — Savannah 🥐</h1>
+      <p>Articles, Nouns &amp; Cases • Verbs &amp; Tenses • Theme: Στον Φούρνο (At the Bakery)</p>
+    </div>
+    <div class="score-box">
+      <div class="score-label">Live Lesson Score</div>
+      <div class="score-val"><span id="totalScore">0</span> / <span id="totalMax">32</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <!-- NAVIGATION TABS -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('tab1', this)"><span class="badge">1</span> Nouns &amp; Articles</button>
+    <button class="tab-btn" onclick="showTab('tab2', this)"><span class="badge">2</span> Verbs &amp; Tenses</button>
+    <button class="tab-btn" onclick="showTab('tab3', this)"><span class="badge">3</span> Bakery Vocabulary (18)</button>
+    <button class="tab-btn" onclick="showTab('tab4', this)"><span class="badge">4</span> Reading &amp; Dialogues</button>
+    <button class="tab-btn" onclick="showTab('tab5', this)"><span class="badge">5</span> Matching Game (8)</button>
+    <button class="tab-btn" onclick="showTab('tab6', this)"><span class="badge">6</span> Grammar Quizzes (20)</button>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- TAB 1: ARTICLES, NOUNS, ENDINGS & CASES -->
+  <!-- ========================================================= -->
+  <div id="tab1" class="panel active">
+    <div class="card">
+      <h2>1. Articles &amp; Noun Genders (Τα Άρθρα &amp; τα Γένη)</h2>
+      <p>Every Greek noun has a grammatical gender: <strong>Masculine (Αρσενικό)</strong>, <strong>Feminine (Θηλυκό)</strong>, or <strong>Neuter (Ουδέτερο)</strong>. The article and the noun's ending always work as a team!</p>
+      <div class="grid-3">
+        <div class="gender-box masc">
+          <div class="gender-title">Masculine (Αρσενικό)</div>
+          <p><strong>Articles:</strong> ο (the) / ένας (a)<br>
+          <strong>Endings:</strong> <strong>-ος, -ας, -ης, -ές</strong><br>
+          <em>ο φούρνος</em> (the bakery/oven)<br>
+          <em>ο πελάτης</em> (the customer)<br>
+          <em>ο καφές</em> (the coffee)</p>
+        </div>
+        <div class="gender-box fem">
+          <div class="gender-title">Feminine (Θηλυκό)</div>
+          <p><strong>Articles:</strong> η (the) / μία (a)<br>
+          <strong>Endings:</strong> <strong>-α, -η</strong><br>
+          <em>η ζάχαρη</em> (the sugar)<br>
+          <em>η τυρόπιτα</em> (the cheese pie)<br>
+          <em>η φουρνάρισσα</em> (the baker, f.)</p>
+        </div>
+        <div class="gender-box neut">
+          <div class="gender-title">Neuter (Ουδέτερο)</div>
+          <p><strong>Articles:</strong> το (the) / ένα (a)<br>
+          <strong>Endings:</strong> <strong>-ο, -ι, -μα</strong><br>
+          <em>το ψωμί</em> (the bread)<br>
+          <em>το βούτυρο</em> (the butter)<br>
+          <em>το κουλούρι</em> (the sesame ring)</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. Singular vs. Plural &amp; Cases (Ενικός – Πληθυντικός &amp; Κλίση)</h2>
+      <p>In Greek, nouns change form depending on their job in the sentence (<strong>Cases / Πτώσεις</strong>). For A1 fluency, master the two most frequent cases first:</p>
+      <ul>
+        <li><strong>Nominative (Ονομαστική):</strong> The <strong>Subject</strong> (who does the action, or after <em>είμαι</em>). Example: <em><strong>Ο φούρνος</strong> είναι ανοιχτός.</em> (The bakery is open.)</li>
+        <li><strong>Accusative (Αιτιατική):</strong> The <strong>Object</strong> (after verbs like <em>έχω, θέλω, ψήνω, φτιάχνω, αγοράζω</em>, or after <em>σε/στον/στην/στο</em>). Example: <em>Αγαπάω <strong>τον φούρνο</strong>.</em> (I love the bakery.)</li>
+      </ul>
+      <table>
+        <thead>
+          <tr>
+            <th>Gender</th>
+            <th>Nominative Singular<br>(Subject)</th>
+            <th>Accusative Singular<br>(Object)</th>
+            <th>Nominative Plural<br>(Subjects)</th>
+            <th>Accusative Plural<br>(Objects)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Masculine (-ος)</strong></td>
+            <td><strong>ο</strong> φούρν<strong>ος</strong></td>
+            <td><strong>τον</strong> φούρν<strong>ο</strong> <em>(drops -ς!)</em></td>
+            <td><strong>οι</strong> φούρν<strong>οι</strong></td>
+            <td><strong>τους</strong> φούρν<strong>ους</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Masculine (-ης/-ας)</strong></td>
+            <td><strong>ο</strong> πελάτ<strong>ης</strong></td>
+            <td><strong>τον</strong> πελάτ<strong>η</strong> <em>(drops -ς!)</em></td>
+            <td><strong>οι</strong> πελάτ<strong>ες</strong></td>
+            <td><strong>τους</strong> πελάτ<strong>ες</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Feminine (-α / -η)</strong></td>
+            <td><strong>η</strong> πίτ<strong>α</strong> / <strong>η</strong> ζύμ<strong>η</strong></td>
+            <td><strong>την</strong> πίτ<strong>α</strong> / <strong>τη</strong> ζύμ<strong>η</strong></td>
+            <td><strong>οι</strong> πίτ<strong>ες</strong> / <strong>οι</strong> ζύμ<strong>ες</strong></td>
+            <td><strong>τις</strong> πίτ<strong>ες</strong> / <strong>τις</strong> ζύμ<strong>ες</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Neuter (-ο / -ι)</strong></td>
+            <td><strong>το</strong> αυγ<strong>ό</strong> / <strong>το</strong> ψωμ<strong>ί</strong></td>
+            <td><strong>το</strong> αυγ<strong>ό</strong> / <strong>το</strong> ψωμ<strong>ί</strong></td>
+            <td><strong>τα</strong> αυγ<strong>ά</strong> / <strong>τα</strong> ψωμ<strong>ιά</strong></td>
+            <td><strong>τα</strong> αυγ<strong>ά</strong> / <strong>τα</strong> ψωμ<strong>ιά</strong></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="tip-box">
+        <strong>Golden A1 Shortcut:</strong> In the <strong>Accusative Singular</strong>, <strong>ONLY Masculine nouns change their ending</strong> (they drop the final <strong>-ς</strong>: <em>ο φούρνος → τον φούρνο</em>, <em>ένας καφές → έναν καφέ</em>). Feminine and Neuter nouns keep the exact same ending!
+      </div>
+      <div class="warn-box">
+        <strong>Common Mistakes (Συχνά Λάθη):</strong><br>
+        ❌ <em>Θέλω έναν καφές.</em> → ✅ <strong>Θέλω έναν καφέ.</strong> (Drop the final <strong>-ς</strong> in Accusative!)<br>
+        ❌ <em>Οι ψωμιά είναι ζεστά.</em> → ✅ <strong>Τα ψωμιά είναι ζεστά.</strong> (Neuter plural article is always <strong>τα</strong>, while <strong>οι</strong> is for Masculine &amp; Feminine!)
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- TAB 2: VERBS, CONJUGATION & TENSES -->
+  <!-- ========================================================= -->
+  <div id="tab2" class="panel">
+    <div class="card">
+      <h2>1. Present Tense — Two Main Families (Ενεστώτας: Ομάδα Α &amp; Β1)</h2>
+      <p>Greek verbs tell you <strong>who</strong> is doing the action through their ending, so you can often drop the pronoun (<em>Εγώ, Εσύ…</em>). Notice how the endings follow a clean pattern:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Pronoun</th>
+            <th>Group A (-ω)<br>ψήνω (I bake)</th>
+            <th>Group A (-ω)<br>φτιάχνω (I make)</th>
+            <th>Group B1 (-άω)<br>πουλάω (I sell)</th>
+            <th>Group B1 (-άω)<br>ξυπνάω (I wake up)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Εγώ</strong> (I)</td><td>ψήν<strong>ω</strong></td><td>φτιάχν<strong>ω</strong></td><td>πουλ<strong>άω</strong></td><td>ξυπν<strong>άω</strong></td></tr>
+          <tr><td><strong>Εσύ</strong> (You sg.)</td><td>ψήν<strong>εις</strong></td><td>φτιάχν<strong>εις</strong></td><td>πουλ<strong>άς</strong></td><td>ξυπν<strong>άς</strong></td></tr>
+          <tr><td><strong>Αυτός/ή/ό</strong> (He/She/It)</td><td>ψήν<strong>ει</strong></td><td>φτιάχν<strong>ει</strong></td><td>πουλ<strong>άει</strong></td><td>ξυπν<strong>άει</strong></td></tr>
+          <tr><td><strong>Εμείς</strong> (We)</td><td>ψήν<strong>ουμε</strong></td><td>φτιάχν<strong>ουμε</strong></td><td>πουλ<strong>άμε</strong></td><td>ξυπν<strong>άμε</strong></td></tr>
+          <tr><td><strong>Εσείς</strong> (You pl.)</td><td>ψήν<strong>ετε</strong></td><td>φτιάχν<strong>ετε</strong></td><td>πουλ<strong>άτε</strong></td><td>ξυπν<strong>άτε</strong></td></tr>
+          <tr><td><strong>Αυτοί/ές/ά</strong> (They)</td><td>ψήν<strong>ουν</strong></td><td>φτιάχν<strong>ουν</strong></td><td>πουλ<strong>άνε</strong></td><td>ξυπν<strong>άνε</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>2. Your A1 Roadmap to Greek Tenses (Οι Χρόνοι των Ρημάτων)</h2>
+      <p>To build real fluency, here is how Greek expresses <strong>Now (Present)</strong>, <strong>Later (Future)</strong>, and <strong>Before (Past)</strong> using everyday baking verbs:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Tense (Χρόνος)</th>
+            <th>How to Form It</th>
+            <th>Bakery Examples (Greek &amp; English)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Present (Ενεστώτας)</strong><br><em>Now / Every day</em></td>
+            <td>Verb stem + <strong>-ω / -άω</strong></td>
+            <td><strong>Ψήνω</strong> ψωμί κάθε πρωί. (<em>I bake bread every morning.</em>)<br><strong>Φτιάχνω</strong> ένα κέικ τώρα. (<em>I am making a cake now.</em>)</td>
+          </tr>
+          <tr>
+            <td><strong>2. Future (Μέλλοντας)</strong><br><em>Will do (tomorrow / later)</em></td>
+            <td>Add <strong>θα</strong> before the verb!<br>• Ongoing/habit: <strong>θα</strong> + Present<br>• One-time action: <strong>θα</strong> + <strong>-σω / -ξω</strong> stem</td>
+            <td>Αύριο <strong>θα ψήσω</strong> μπισκότα. (<em>Tomorrow I will bake cookies.</em>)<br>Κάθε μέρα <strong>θα φτιάχνω</strong> φρέσκο ψωμί. (<em>Every day I will make fresh bread.</em>)</td>
+          </tr>
+          <tr>
+            <td><strong>3. Simple Past (Αόριστος)</strong><br><em>Did (yesterday / finished)</em></td>
+            <td>Past stem (often <strong>-σα / -ξα</strong>) + endings <strong>-α, -ες, -ε, -αμε, -ατε, -αν</strong>.<br>Stress moves to <strong>3rd syllable from end</strong>!</td>
+            <td>Χθες <strong>έψησα</strong> τρία ψωμιά. (<em>Yesterday I baked three loaves of bread.</em>)<br><strong>Έφτιαξα</strong> μια τυρόπιτα. (<em>I made a cheese pie.</em>)<br><strong>Αγόρασα</strong> αλεύρι. (<em>I bought flour.</em>)</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="tip-box">
+        <strong>Two Super-Useful Irregular Past Forms (from verbs you already know!):</strong><br>
+        • <strong>είμαι</strong> (I am) → <strong>ήμουν</strong> (I was): <em>Χθες ήμουν στον φούρνο.</em> (Yesterday I was at the bakery.)<br>
+        • <strong>έχω</strong> (I have) → <strong>είχα</strong> (I had): <em>Είχα πολλούς πελάτες!</em> (I had many customers!)
+      </div>
+      <div class="warn-box">
+        <strong>Common Mistakes (Συχνά Λάθη):</strong><br>
+        ❌ <em>Δεν θα ψήνω</em> when you mean "I won't bake (one time today)". → ✅ <strong>Δεν θα ψήσω σήμερα.</strong><br>
+        ❌ Placing <em>δεν</em> after <em>θα</em> (<em>θα δεν πάω</em>). → ✅ <strong>δεν</strong> ALWAYS comes first: <strong>Δεν θα πάω.</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- TAB 3: BAKERY VOCABULARY (18 WORDS) -->
+  <!-- ========================================================= -->
+  <div id="tab3" class="panel">
+    <div class="card">
+      <h2>Θεματική Ενότητα Λεξιλογίου: Στον Φούρνο (At the Bakery) 🥖</h2>
+      <p>18 essential words tailored to baking and Greek bakeries — with article/gender, American English pronunciation, and meaning. (All numbered 1–18 for screen sharing!)</p>
+      <div class="vocab-grid" id="vocab-grid"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- TAB 4: READING TEXT, DIALOGUES & SPEAKING -->
+  <!-- ========================================================= -->
+  <div id="tab4" class="panel">
+    <div class="card">
+      <h2>1. Κείμενο για Ανάγνωση &amp; Μετάφραση (Reading Text — 5 Lines)</h2>
+      <div class="reading-box">
+        Η Savannah είναι φουρνάρισσα και αγαπάει πολύ τη δουλειά της. Κάθε πρωί ξυπνάει νωρίς και πηγαίνει στον φούρνο. Φτιάχνει ζύμη με αλεύρι, νερό, βούτυρο και αυγά, και ψήνει φρέσκο ψωμί και ζεστά κουλούρια. Χθες έφτιαξε ένα γλυκό κέικ με ζάχαρη και οι πελάτες αγόρασαν όλα τα μπισκότα. Αύριο θα ψήσει νόστιμες τυρόπιτες για όλους!
+      </div>
+      <button class="toggle-btn" onclick="toggleEl('reading-trans')">Show / Hide English Translation</button>
+      <div class="trans-box" id="reading-trans">
+        <strong>English Translation:</strong><br>
+        Savannah is a baker and she loves her job very much. Every morning she wakes up early and goes to the bakery. She makes dough with flour, water, butter, and eggs, and bakes fresh bread and warm sesame rings. Yesterday she made a sweet cake with sugar and the customers bought all the cookies. Tomorrow she will bake delicious cheese pies for everyone!
+      </div>
+      <h3>Reading Comprehension (Α, Β, Γ, Δ)</h3>
+      <div id="reading-quiz"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>2. Διάλογος Α: Στον Φούρνο (At the Bakery)</h2>
+        <div class="dialogue-line">
+          <span class="speaker">Πελάτης (Customer):</span> Καλημέρα! Έχετε φρέσκο ψωμί;
+          <span class="en-sub">Good morning! Do you have fresh bread?</span>
+        </div>
+        <div class="dialogue-line">
+          <span class="speaker">Savannah (Baker):</span> Καλημέρα! Ναι, το ψωμί είναι ακόμα ζεστό. Θέλετε ένα καρβέλι;
+          <span class="en-sub">Good morning! Yes, the bread is still warm. Would you like a loaf?</span>
+        </div>
+        <div class="dialogue-line">
+          <span class="speaker">Πελάτης:</span> Ναι, παρακαλώ! Και θέλω δύο τυρόπιτες και έναν καφέ.
+          <span class="en-sub">Yes, please! And I want two cheese pies and a coffee.</span>
+        </div>
+        <div class="dialogue-line">
+          <span class="speaker">Savannah:</span> Αμέσως! Ορίστε το ψωμί και οι τυρόπιτες. Καλή όρεξη!
+          <span class="en-sub">Right away! Here is the bread and the cheese pies. Enjoy your meal!</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>3. Διάλογος Β: Τι ψήνεις σήμερα; (What are you baking today?)</h2>
+        <div class="dialogue-line">
+          <span class="speaker">Δήμητρα:</span> Γεια σου Savannah! Τι έφτιαξες χθες στη δουλειά;
+          <span class="en-sub">Hi Savannah! What did you make yesterday at work?</span>
+        </div>
+        <div class="dialogue-line">
+          <span class="speaker">Savannah:</span> Χθες έψησα πολλά μπισκότα και ένα μεγάλο κέικ!
+          <span class="en-sub">Yesterday I baked many cookies and a big cake!</span>
+        </div>
+        <div class="dialogue-line">
+          <span class="speaker">Δήμητρα:</span> Τέλεια! Και τι θα ψήσεις αύριο;
+          <span class="en-sub">Awesome! And what will you bake tomorrow?</span>
+        </div>
+        <div class="dialogue-line">
+          <span class="speaker">Savannah:</span> Αύριο θα φτιάξω κουλούρια και φρέσκο ψωμί.
+          <span class="en-sub">Tomorrow I will make sesame rings and fresh bread.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>4. Καθοδηγούμενη Συνομιλία (Guided Speaking — Cards 1–6)</h2>
+      <p>Read each question aloud and answer in Greek! Click any card's button to reveal a sample answer.</p>
+      <div id="speaking-container"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- TAB 5: MATCHING GAME (1-8 / Α-Θ) -->
+  <!-- ========================================================= -->
+  <div id="tab5" class="panel">
+    <div class="reset-bar">
+      <div><strong>Matching Game (1–8 ↔ Α–Θ):</strong> Click a numbered Greek box (<strong>1–8</strong>), then tell Dimitra the matching Greek letter (<strong>Α–Θ</strong>)!</div>
+      <button class="reset-btn" onclick="initMatchGame()">Reset Game</button>
+    </div>
+    <div class="card">
+      <div class="match-grid">
+        <div>
+          <div class="match-col-title">Greek (1–8)</div>
+          <div id="match-left"></div>
+        </div>
+        <div>
+          <div class="match-col-title">English Meaning / Form (Α–Θ)</div>
+          <div id="match-right"></div>
+        </div>
+      </div>
+      <div id="match-status" class="tip-box" style="margin-top:14px;">Select a numbered item on the left (1–8) to start!</div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- TAB 6: GRAMMAR QUIZZES (20 QUESTIONS, Α-Β-Γ-Δ) -->
+  <!-- ========================================================= -->
+  <div id="tab6" class="panel">
+    <div class="reset-bar">
+      <div><strong>Part A — Articles, Nouns &amp; Cases (Questions 1–10):</strong> Choose <strong>Α, Β, Γ, or Δ</strong>!</div>
+      <button class="reset-btn" onclick="resetQuiz('nouns')">Reset Part A</button>
+    </div>
+    <div id="quiz-nouns"></div>
+
+    <div class="reset-bar" style="margin-top:26px;">
+      <div><strong>Part B — Verbs &amp; Tenses (Questions 11–20):</strong> Present, Future (<em>θα</em>) &amp; Past (<em>Αόριστος</em>). Choose <strong>Α, Β, Γ, or Δ</strong>!</div>
+      <button class="reset-btn" onclick="resetQuiz('verbs')">Reset Part B</button>
+    </div>
+    <div id="quiz-verbs"></div>
+  </div>
+</div>
+
+<script>
+const grLetters = ["Α", "Β", "Γ", "Δ"];
+const matchLetters = ["Α", "Β", "Γ", "Δ", "Ε", "Ζ", "Η", "Θ"];
+
+// 18 Bakery Vocabulary Words
+const vocabData = [
+  { gr: "ο φούρνος", pron: "o FOOR-nos", en: "bakery / oven", tag: "Masculine", cls: "tag-m" },
+  { gr: "ο φούρναρης / η φουρνάρισσα", pron: "o FOOR-nah-rees / ee foor-NAH-ree-sah", en: "baker (m. / f.)", tag: "Masc / Fem", cls: "tag-m" },
+  { gr: "το ψωμί", pron: "to pso-MEE", en: "bread", tag: "Neuter", cls: "tag-n" },
+  { gr: "το αλεύρι", pron: "to ah-LEV-ree", en: "flour", tag: "Neuter", cls: "tag-n" },
+  { gr: "η ζάχαρη", pron: "ee ZAH-ha-ree", en: "sugar", tag: "Feminine", cls: "tag-f" },
+  { gr: "το βούτυρο", pron: "to VOO-tee-ro", en: "butter", tag: "Neuter", cls: "tag-n" },
+  { gr: "το αυγό", pron: "to av-GHO", en: "egg", tag: "Neuter", cls: "tag-n" },
+  { gr: "η ζύμη", pron: "ee ZEE-mee", en: "dough", tag: "Feminine", cls: "tag-f" },
+  { gr: "το κέικ", pron: "to keik", en: "cake", tag: "Neuter (indecl.)", cls: "tag-n" },
+  { gr: "το μπισκότο", pron: "to bees-KO-to", en: "cookie / biscuit", tag: "Neuter", cls: "tag-n" },
+  { gr: "η τυρόπιτα", pron: "ee tee-RO-pee-tah", en: "cheese pie", tag: "Feminine", cls: "tag-f" },
+  { gr: "το κουλούρι", pron: "to koo-LOO-ree", en: "sesame bread ring", tag: "Neuter", cls: "tag-n" },
+  { gr: "ο πελάτης / η πελάτισσα", pron: "o peh-LAH-tees / ee peh-LAH-tee-sah", en: "customer (m. / f.)", tag: "Masc / Fem", cls: "tag-m" },
+  { gr: "φρέσκος, -ια, -ο", pron: "FRES-kos", en: "fresh", tag: "Adjective", cls: "tag-v" },
+  { gr: "ζεστός, -ή, -ό", pron: "zes-TOS", en: "warm / hot", tag: "Adjective", cls: "tag-v" },
+  { gr: "γλυκός, -ιά, -ό", pron: "ghlee-KOS", en: "sweet", tag: "Adjective", cls: "tag-v" },
+  { gr: "ψήνω", pron: "PSEE-no", en: "I bake / roast", tag: "Verb (Group A)", cls: "tag-v" },
+  { gr: "φτιάχνω", pron: "FTYAH-hno", en: "I make / prepare", tag: "Verb (Group A)", cls: "tag-v" }
+];
+
+// Reading Comprehension (4 questions)
+const readingQuestions = [
+  { q: "Τι δουλειά κάνει η Savannah;", en: "What is Savannah's job?", opts: ["Είναι δασκάλα", "Είναι φουρνάρισσα", "Είναι πελάτισσα", "Είναι γιατρός"], ans: 1, exp: "Σωστά! Η Savannah είναι φουρνάρισσα (baker)." },
+  { q: "Τι χρησιμοποιεί για να φτιάξει ζύμη;", en: "What does she use to make dough?", opts: ["Καφέ και τσάι", "Αλεύρι, νερό, βούτυρο και αυγά", "Μόνο ζάχαρη", "Τυρόπιτα και ψωμί"], ans: 1, exp: "Σωστά! Αλεύρι (flour), νερό (water), βούτυρο (butter) και αυγά (eggs)." },
+  { q: "Τι έφτιαξε χθες η Savannah;", en: "What did Savannah make yesterday?", opts: ["Ένα γλυκό κέικ", "Μία σαλάτα", "Μόνο καφέ", "Ένα βιβλίο"], ans: 0, exp: "Σωστά! Χθες έφτιαξε ένα γλυκό κέικ (Yesterday she made a sweet cake)." },
+  { q: "Τι θα ψήσει αύριο;", en: "What will she bake tomorrow?", opts: ["Μπισκότα", "Νόστιμες τυρόπιτες", "Κέικ", "Ψάρι"], ans: 1, exp: "Σωστά! Αύριο θα ψήσει νόστιμες τυρόπιτες (Tomorrow she will bake delicious cheese pies)." }
+];
+
+// Guided Speaking (6 cards)
+const speakingData = [
+  { q: "1. Τι ώρα ξυπνάς συνήθως το πρωί;", en: "What time do you usually wake up in the morning?", a: "Ξυπνάω στις πέντε / στις έξι το πρωί." },
+  { q: "2. Τι σου αρέσει να ψήνεις περισσότερο; Ψωμί, κέικ ή μπισκότα;", en: "What do you like baking the most? Bread, cake, or cookies?", a: "Μου αρέσει να ψήνω φρέσκο ψωμί και μπισκότα!" },
+  { q: "3. Έχεις φούρνο ή δουλεύεις σε έναν φούρνο;", en: "Do you own a bakery or do you work in a bakery?", a: "Δουλεύω σε έναν φούρνο / Φτιάχνω γλυκά στο σπίτι." },
+  { q: "4. Τι έφτιαξες χθες στην κουζίνα;", en: "What did you make yesterday in the kitchen?", a: "Χθες έφτιαξα ένα κέικ / έψησα ψωμί." },
+  { q: "5. Τι θα ψήσεις αύριο ή το Σαββατοκύριακο;", en: "What will you bake tomorrow or on the weekend?", a: "Αύριο θα ψήσω ζεστά κουλούρια!" },
+  { q: "6. Προτιμάς τα γλυκά ή τα αλμυρά (όπως η τυρόπιτα);", en: "Do you prefer sweet or savory things (like cheese pie)?", a: "Προτιμάω τα γλυκά, αλλά αγαπάω και την τυρόπιτα!" }
+];
+
+// Matching Game (8 pairs)
+const matchPairs = [
+  { id: 1, gr: "τον φούρνο", en: "the bakery (Accusative Singular)" },
+  { id: 2, gr: "τα αυγά", en: "the eggs (Neuter Plural)" },
+  { id: 3, gr: "οι πελάτες", en: "the customers (Masculine Plural)" },
+  { id: 4, gr: "τις τυρόπιτες", en: "the cheese pies (Fem. Accusative Plural)" },
+  { id: 5, gr: "ψήνουμε", en: "we bake (Present Tense)" },
+  { id: 6, gr: "πουλάνε", en: "they sell (Present — Group B1)" },
+  { id: 7, gr: "θα φτιάξω", en: "I will make (Future Tense)" },
+  { id: 8, gr: "έψησα", en: "I baked (Simple Past — Αόριστος)" }
+];
+
+// Grammar Quiz Part A: Articles, Nouns & Cases (10 questions)
+const nounsQuestions = [
+  { q: "___ ψωμί είναι ζεστό.", en: "The bread is warm. (Neuter singular)", opts: ["Ο", "Η", "Το", "Τα"], ans: 2, exp: "ψωμί ends in -ί → Neuter singular: Το ψωμί." },
+  { q: "___ ζάχαρη είναι γλυκιά.", en: "The sugar is sweet. (Feminine singular)", opts: ["Ο", "Η", "Το", "Οι"], ans: 1, exp: "ζάχαρη ends in -η → Feminine singular: Η ζάχαρη." },
+  { q: "Θέλω ___ καφέ, παρακαλώ.", en: "I want a coffee, please. (Masculine Accusative)", opts: ["ένας", "έναν", "ένα", "μία"], ans: 1, exp: "After θέλω (Accusative), masculine drops -ς: έναν καφέ!" },
+  { q: "Αγαπάω ___ φούρνο της γειτονιάς μου.", en: "I love the bakery of my neighborhood. (Masculine Accusative)", opts: ["ο", "τον", "το", "τους"], ans: 1, exp: "ο φούρνος (Subject) → τον φούρνο (Object / Accusative)." },
+  { q: "Ποιος είναι ο πληθυντικός του «το μπισκότο»;", en: "What is the plural of 'the cookie'?", opts: ["οι μπισκότοι", "οι μπισκότες", "τα μπισκότα", "τα μπισκότια"], ans: 2, exp: "Neuter nouns in -ο become -α in plural: το μπισκότο → τα μπισκότα." },
+  { q: "Ποιος είναι ο πληθυντικός του «η τυρόπιτα»;", en: "What is the plural of 'the cheese pie'?", opts: ["οι τυρόπιτες", "τα τυρόπιτα", "οι τυρόπιτοι", "τις τυρόπιτα"], ans: 0, exp: "Feminine nouns in -α become -ες in plural: η τυρόπιτα → οι τυρόπιτες." },
+  { q: "Ποιος είναι ο πληθυντικός του «ο πελάτης»;", en: "What is the plural of 'the customer'?", opts: ["οι πελάτοι", "οι πελάτες", "τα πελάτες", "ο πελάτες"], ans: 1, exp: "Masculine nouns in -ης become -ες in plural: ο πελάτης → οι πελάτες." },
+  { q: "Αγοράζω ___ αυγά από το σούπερ μάρκετ.", en: "I buy the eggs from the supermarket. (Neuter plural)", opts: ["οι", "τους", "τις", "τα"], ans: 3, exp: "Neuter plural is always τα (both Nominative & Accusative): τα αυγά." },
+  { q: "Βλέπω ___ φούρνους στον δρόμο.", en: "I see the bakeries on the street. (Masculine Accusative Plural)", opts: ["οι", "τους", "τις", "τα"], ans: 1, exp: "Masculine Accusative plural uses τους + -ους: τους φούρνους." },
+  { q: "Η Savannah φτιάχνει ___ τυρόπιτες κάθε πρωί.", en: "Savannah makes the cheese pies every morning. (Fem. Accusative Plural)", opts: ["οι", "τους", "τις", "τα"], ans: 2, exp: "Feminine Accusative plural article is τις: τις τυρόπιτες." }
+];
+
+// Grammar Quiz Part B: Verbs & Tenses (10 questions)
+const verbsQuestions = [
+  { q: "Εγώ ___ φρέσκο ψωμί κάθε πρωί.", en: "I bake fresh bread every morning. (Present, Group A)", opts: ["ψήνω", "ψήνεις", "ψήνει", "ψήνουμε"], ans: 0, exp: "Εγώ + Group A (-ω) → ψήνω." },
+  { q: "Εσύ ___ νωρίς για τη δουλειά;", en: "Do you wake up early for work? (Present, Group B1)", opts: ["ξυπνάω", "ξυπνάς", "ξυπνάει", "ξυπνάμε"], ans: 1, exp: "Εσύ + Group B1 (-άω) → ξυπνάς." },
+  { q: "Εμείς ___ κέικ και μπισκότα στον φούρνο.", en: "We make cakes and cookies at the bakery. (Present, Group A)", opts: ["φτιάχνω", "φτιάχνει", "φτιάχνουμε", "φτιάχνετε"], ans: 2, exp: "Εμείς + Group A → φτιάχνουμε." },
+  { q: "Αυτοί ___ πολύ νόστιμα κουλούρια!", en: "They sell very delicious sesame rings! (Present, Group B1)", opts: ["πουλάω", "πουλάει", "πουλάμε", "πουλάνε"], ans: 3, exp: "Αυτοί + Group B1 → πουλάνε." },
+  { q: "Αύριο ___ ένα μεγάλο κέικ σοκολάτας.", en: "Tomorrow I will make a big chocolate cake. (Future)", opts: ["φτιάχνω", "θα φτιάξω", "έφτιαξα", "θα έφτιαξα"], ans: 1, exp: "Future (one-time action tomorrow) uses θα + -ξω: θα φτιάξω." },
+  { q: "Χθες ___ τρία ζεστά ψωμιά!", en: "Yesterday I baked three warm loaves of bread! (Simple Past)", opts: ["ψήνω", "θα ψήσω", "έψησα", "ψήνουμε"], ans: 2, exp: "Simple Past (Αόριστος) of ψήνω is έψησα (stress moves 3rd from end)." },
+  { q: "Πώς λέμε «I won't work tomorrow»;", en: "Careful with the word order of δεν + θα!", opts: ["Θα δεν δουλέψω αύριο.", "Δεν θα δουλέψω αύριο.", "Όχι θα δουλέψω αύριο.", "Δεν δουλεύω θα αύριο."], ans: 1, exp: "δεν ALWAYS comes before θα: Δεν θα δουλέψω αύριο." },
+  { q: "Χθες ___ στον φούρνο από τις έξι το πρωί.", en: "Yesterday I was at the bakery from 6 AM. (Past of είμαι)", opts: ["είμαι", "θα είμαι", "ήμουν", "είχα"], ans: 2, exp: "Past tense of είμαι (I am) is ήμουν (I was)." },
+  { q: "Χθες ___ πολλούς πελάτες!", en: "Yesterday I had many customers! (Past of έχω)", opts: ["έχω", "ήμουν", "είχα", "θα έχω"], ans: 2, exp: "Past tense of έχω (I have) is είχα (I had)." },
+  { q: "Χθες η Savannah ___ αλεύρι, βούτυρο και αυγά.", en: "Yesterday Savannah bought flour, butter, and eggs. (Past of αγοράζω)", opts: ["αγοράζει", "θα αγοράσει", "αγόρασε", "αγοράζουν"], ans: 2, exp: "Simple Past (3rd person singular) of αγοράζω is αγόρασε (she bought)." }
+];
+
+// State
+const scores = { reading: 0, match: 0, nouns: 0, verbs: 0 };
+function updateScore() {
+  document.getElementById("totalScore").textContent = scores.reading + scores.match + scores.nouns + scores.verbs;
+}
+
+// Render Vocab
+function renderVocab() {
+  const g = document.getElementById("vocab-grid");
+  g.innerHTML = vocabData.map((v, i) => `
+    <div class="vocab-card">
+      <div class="vocab-num">${i + 1}</div>
+      <div class="vocab-gr">${v.gr}</div>
+      <div class="vocab-pron">🔊 ${v.pron}</div>
+      <div class="vocab-en">${v.en}</div>
+      <span class="vocab-tag ${v.cls}">${v.tag}</span>
+    </div>
+  `).join("");
+}
+
+// Render Speaking
+function renderSpeaking() {
+  const c = document.getElementById("speaking-container");
+  c.innerHTML = speakingData.map((s, i) => `
+    <div class="speak-card">
+      <div class="speak-q">${s.q}</div>
+      <div style="font-size:0.89rem; color:var(--muted); font-style:italic;">${s.en}</div>
+      <button class="toggle-btn" style="padding:6px 12px; font-size:0.82rem; margin-top:8px;" onclick="toggleEl('sp-a-${i}')">Show Sample Answer</button>
+      <div class="speak-a" id="sp-a-${i}">💬 <strong>Sample Answer:</strong> ${s.a}</div>
+    </div>
+  `).join("");
+}
+
+// Generic Quiz Renderer
+function renderQuiz(containerId, data, key, startNum = 1) {
+  const c = document.getElementById(containerId);
+  c.innerHTML = "";
+  data.forEach((item, idx) => {
+    const card = document.createElement("div");
+    card.className = "q-card";
+    card.innerHTML = `
+      <div class="q-title"><span class="num-pill">${startNum + idx}</span><span>${item.q}</span></div>
+      <div class="q-en">${item.en}</div>
+      <div class="options" id="${key}-opts-${idx}">
+        ${item.opts.map((opt, oIdx) => `
+          <button class="opt-btn" onclick="answerQuiz('${key}', ${idx}, ${oIdx})">
+            <span class="opt-letter">${grLetters[oIdx]}</span>
+            <span>${opt}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="feedback" id="${key}-fb-${idx}"></div>
+    `;
+    c.appendChild(card);
+  });
+}
+
+function answerQuiz(key, qIdx, chosen) {
+  const data = key === "reading" ? readingQuestions : (key === "nouns" ? nounsQuestions : verbsQuestions);
+  const item = data[qIdx];
+  const btns = document.getElementById(`${key}-opts-${qIdx}`).querySelectorAll("button");
+  const fb = document.getElementById(`${key}-fb-${qIdx}`);
+
+  btns.forEach((b, i) => {
+    b.disabled = true;
+    if (i === item.ans) b.classList.add("correct");
+    if (i === chosen && chosen !== item.ans) b.classList.add("wrong");
+  });
+
+  if (chosen === item.ans) {
+    scores[key]++;
+    updateScore();
+    fb.className = "feedback show ok";
+    fb.innerHTML = `✅ ${item.exp}`;
+  } else {
+    fb.className = "feedback show no";
+    fb.innerHTML = `❌ Not quite! Correct answer: <strong>${grLetters[item.ans]} (${item.opts[item.ans]})</strong>. ${item.exp}`;
+  }
+}
+
+function resetQuiz(key) {
+  scores[key] = 0;
+  updateScore();
+  if (key === "nouns") renderQuiz("quiz-nouns", nounsQuestions, "nouns", 1);
+  if (key === "verbs") renderQuiz("quiz-verbs", verbsQuestions, "verbs", 11);
+}
+
+// Matching Game Logic
+let selectedLeft = null;
+let shuffledRight = [];
+
+function initMatchGame() {
+  scores.match = 0;
+  updateScore();
+  selectedLeft = null;
+  shuffledRight = [...matchPairs].sort(() => Math.random() - 0.5);
+
+  const leftDiv = document.getElementById("match-left");
+  const rightDiv = document.getElementById("match-right");
+
+  leftDiv.innerHTML = matchPairs.map((p, idx) => `
+    <button class="match-item" id="ml-${p.id}" onclick="selectLeft(${p.id})">
+      <span class="num-pill">${idx + 1}</span>
+      <span>${p.gr}</span>
+    </button>
+  `).join("");
+
+  rightDiv.innerHTML = shuffledRight.map((p, idx) => `
+    <button class="match-item" id="mr-${p.id}" onclick="selectRight(${p.id})">
+      <span class="opt-letter">${matchLetters[idx]}</span>
+      <span>${p.en}</span>
+    </button>
+  `).join("");
+
+  document.getElementById("match-status").innerHTML = "Select a numbered Greek item on the left (<strong>1–8</strong>), then its matching letter on the right (<strong>Α–Θ</strong>)!";
+}
+
+function selectLeft(id) {
+  const btn = document.getElementById(`ml-${id}`);
+  if (btn.classList.contains("matched")) return;
+  document.querySelectorAll("#match-left .match-item").forEach(b => b.classList.remove("selected"));
+  btn.classList.add("selected");
+  selectedLeft = id;
+  document.getElementById("match-status").innerHTML = `Selected <strong>#${id}</strong>. Now choose the matching letter (<strong>Α–Θ</strong>) on the right!`;
+}
+
+function selectRight(id) {
+  const rBtn = document.getElementById(`mr-${id}`);
+  if (rBtn.classList.contains("matched")) return;
+  if (!selectedLeft) {
+    document.getElementById("match-status").innerHTML = "First pick a numbered Greek item on the left (<strong>1–8</strong>)!";
+    return;
+  }
+  const lBtn = document.getElementById(`ml-${selectedLeft}`);
+  if (selectedLeft === id) {
+    lBtn.classList.remove("selected");
+    lBtn.classList.add("matched");
+    lBtn.disabled = true;
+    rBtn.classList.add("matched");
+    rBtn.disabled = true;
+    scores.match++;
+    updateScore();
+    selectedLeft = null;
+    if (scores.match === matchPairs.length) {
+      document.getElementById("match-status").innerHTML = "🎉 <strong>Μπράβο Savannah!</strong> You matched all 8 pairs perfectly!";
+    } else {
+      document.getElementById("match-status").innerHTML = `✅ Great match! (${scores.match} / ${matchPairs.length} matched)`;
+    }
+  } else {
+    rBtn.classList.add("shake");
+    document.getElementById("match-status").innerHTML = "❌ Try another letter! Look closely at the article or verb ending.";
+    setTimeout(() => rBtn.classList.remove("shake"), 500);
+  }
+}
+
+function toggleEl(id) {
+  document.getElementById(id).classList.toggle("show");
+}
+
+function showTab(tabId, btn) {
+  document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById(tabId).classList.add("active");
+  btn.classList.add("active");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// Init
+renderVocab();
+renderSpeaking();
+renderQuiz("reading-quiz", readingQuestions, "reading", 1);
+renderQuiz("quiz-nouns", nounsQuestions, "nouns", 1);
+renderQuiz("quiz-verbs", verbsQuestions, "verbs", 11);
+initMatchGame();
+document.getElementById("totalMax").textContent = readingQuestions.length + matchPairs.length + nounsQuestions.length + verbsQuestions.length;
+</script>
+</body>
+</html>
