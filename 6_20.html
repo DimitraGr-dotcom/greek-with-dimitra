@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Άρθρα και γένη ουσιαστικών — 6 ασκήσεις × 20 ερωτήματα</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter (supports Greek) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 50%, #f0fdf4 100%);
+      min-height: 100vh;
+    }
+
+    /* Smooth accordion transition */
+    .theory-content {
+      transition: max-height 0.3s ease-out, opacity 0.25s ease-out, padding 0.3s ease-out;
+      overflow: hidden;
+    }
+
+    /* Drag & drop highlight */
+    .drop-zone-active {
+      ring: 3px;
+      border-color: #6366f1 !important;
+      background-color: #eef2ff !important;
+      transform: scale(1.01);
+    }
+
+    /* Custom scrollbar for tabs on small screens */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Print styling */
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .exercise-panel {
+        display: block !important;
+        break-inside: avoid;
+        page-break-after: always;
+        box-shadow: none !important;
+        border: 1px solid #e2e8f0 !important;
+        margin-bottom: 1.5rem !important;
+      }
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-2 opacity-0 no-print">
+    <div id="toast-inner" class="flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg text-sm font-medium text-white bg-indigo-600">
+      <span id="toast-icon">ℹ️</span>
+      <span id="toast-message">Μήνυμα</span>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="max-w-5xl mx-auto px-3 sm:px-6 py-5 sm:py-8">
+
+    <!-- Top Header & Dashboard Card -->
+    <header class="bg-white/90 backdrop-blur-md rounded-2xl shadow-sm border border-indigo-100/80 p-5 sm:p-6 mb-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold mb-2">
+            <span>📚</span>
+            <span>Διαδραστικό Φύλλο Εργασίας</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+            Άρθρα και γένη ουσιαστικών
+          </h1>
+          <p class="text-sm sm:text-base text-slate-500 mt-1">
+            6 ασκήσεις × 20 ερωτήματα — Εξάσκηση σε οριστικά και αόριστα άρθρα
+          </p>
+        </div>
+
+        <!-- Global Actions -->
+        <div class="flex flex-wrap items-center gap-2.5 no-print">
+          <button
+            type="button"
+            onclick="checkAllExercises()"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white text-sm font-semibold shadow-sm transition cursor-pointer"
+          >
+            <span>✓</span>
+            <span>Συνολικός Έλεγχος</span>
+          </button>
+          <button
+            type="button"
+            onclick="window.print()"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 active:scale-[0.98] text-slate-700 border border-slate-200 text-sm font-semibold shadow-sm transition cursor-pointer"
+          >
+            <span>🖨️</span>
+            <span>Εκτύπωση</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Student Info & Global Progress -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 mt-5 pt-5 border-t border-slate-100">
+        <!-- Name -->
+        <div class="md:col-span-4">
+          <label for="student-name" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">
+            Όνομα (προαιρετικό)
+          </label>
+          <input
+            id="student-name"
+            type="text"
+            placeholder="Πληκτρολόγησε το όνομά σου..."
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400 text-sm transition"
+          />
+        </div>
+
+        <!-- Date -->
+        <div class="md:col-span-3">
+          <label for="student-date" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">
+            Ημερομηνία
+          </label>
+          <input
+            id="student-date"
+            type="date"
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400 text-sm transition"
+          />
+        </div>
+
+        <!-- Global Score & Progress Bar -->
+        <div class="md:col-span-5 flex flex-col justify-center">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Συνολική Βαθμολογία</span>
+            <span id="global-score-text" class="text-sm font-extrabold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-lg">
+              0 / 120
+            </span>
+          </div>
+          <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200/70">
+            <div
+              id="global-progress-bar"
+              class="h-full bg-gradient-to-r from-indigo-500 via-blue-500 to-emerald-500 rounded-full transition-all duration-500"
+              style="width: 0%"
+            ></div>
+          </div>
+          <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+            <span id="global-percent-text">0% σωστές απαντήσεις</span>
+            <span>6 ασκήσεις × 20</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Collapsible Theory Reminder -->
+    <section class="bg-amber-50/80 border border-amber-200/80 rounded-2xl mb-5 overflow-hidden shadow-sm">
+      <button
+        type="button"
+        id="theory-toggle-btn"
+        onclick="toggleTheory()"
+        aria-expanded="true"
+        class="w-full flex items-center justify-between px-5 py-3.5 text-left hover:bg-amber-100/50 transition cursor-pointer"
+      >
+        <div class="flex items-center gap-2.5">
+          <span class="text-lg">💡</span>
+          <span class="font-bold text-amber-900 text-sm sm:text-base">Υπενθύμιση θεωρίας</span>
+        </div>
+        <span id="theory-chevron" class="text-amber-700 font-bold text-sm transition-transform duration-200 rotate-180">▼</span>
+      </button>
+
+      <div id="theory-body" class="px-5 pb-4 pt-1 text-sm text-amber-950/90 leading-relaxed">
+        <p class="mb-3">
+          Το άρθρο συμφωνεί με το γένος του ουσιαστικού:
+          <strong class="text-blue-700">ο / ένας</strong> για το αρσενικό,
+          <strong class="text-rose-700">η / μία</strong> για το θηλυκό και
+          <strong class="text-emerald-700">το / ένα</strong> για το ουδέτερο.
+          Συνήθεις καταλήξεις: αρσενικά <strong>-ος, -ας, -ης, -ές</strong> · θηλυκά <strong>-α, -η</strong> · ουδέτερα <strong>-ο, -ι, -μα</strong>.
+          Οι καταλήξεις βοηθούν, αλλά μαθαίνουμε κάθε ουσιαστικό μαζί με το άρθρο του.
+        </p>
+        <div class="flex flex-wrap gap-2 text-xs font-semibold">
+          <span class="px-3 py-1 rounded-full bg-blue-100 text-blue-800 border border-blue-200">Αρσενικό: ο / ένας (-ος, -ας, -ης, -ές)</span>
+          <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 border border-rose-200">Θηλυκό: η / μία (-α, -η)</span>
+          <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">Ουδέτερο: το / ένα (-ο, -ι, -μα)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="mb-5 no-print" aria-label="Πλοήγηση ασκήσεων">
+      <div id="tabs-container" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+        <!-- Tabs rendered by JS -->
+      </div>
+    </nav>
+
+    <!-- Exercises Container -->
+    <main id="exercises-root">
+      <!-- Panels rendered by JS -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center text-xs text-slate-400 mt-8 pb-6 no-print">
+      Άρθρα και γένη ουσιαστικών • 6 ασκήσεις × 20 ερωτήματα (120 ερωτήματα συνολικά)
+    </footer>
+  </div>
+
+  <!-- Application Logic -->
+  <script>
+    // =========================================================================
+    // DATA: All 6 Exercises (120 exact questions)
+    // =========================================================================
+
+    const EXERCISES_META = [
+      { id: 1, shortTitle: 'Άσκηση 1', title: 'ΑΣΚΗΣΗ 1 — Πολλαπλής επιλογής', instruction: 'Επίλεξε τη σωστή επιλογή.' },
+      { id: 2, shortTitle: 'Άσκηση 2', title: 'ΑΣΚΗΣΗ 2 — Συμπλήρωσε το σωστό αόριστο άρθρο', instruction: 'Γράψε ένας, μία ή ένα.' },
+      { id: 3, shortTitle: 'Άσκηση 3', title: 'ΑΣΚΗΣΗ 3 — Match up: ταίριαξε λέξη και άρθρο', instruction: 'Επίλεξε δίπλα σε κάθε λέξη το γράμμα Α (ο), Β (η) ή Γ (το).' },
+      { id: 4, shortTitle: 'Άσκηση 4', title: 'ΑΣΚΗΣΗ 4 — Ταξινόμησε τα ουσιαστικά', instruction: 'Τοποθέτησε κάθε λέξη στη σωστή στήλη (Αρσενικά, Θηλυκά, Ουδέτερα) με το οριστικό άρθρο της. Μπορείς να σύρεις τη λέξη, να κάνεις κλικ στη λέξη και μετά στη στήλη, ή να πατήσεις τα κουμπάκια ο / η / το.' },
+      { id: 5, shortTitle: 'Άσκηση 5', title: 'ΑΣΚΗΣΗ 5 — Βρες και διόρθωσε το λάθος', instruction: 'Κάθε φράση έχει λάθος άρθρο. Γράψε τη φράση σωστά.' },
+      { id: 6, shortTitle: 'Άσκηση 6', title: 'ΑΣΚΗΣΗ 6 — Συμπλήρωσε το οριστικό άρθρο', instruction: 'Γράψε ο, η ή το.' }
+    ];
+
+    const EX1_DATA = [
+      { id: 1, options: ['ο', 'η', 'το'], noun: 'χάρτης', answer: 'ο' },
+      { id: 2, options: ['ο', 'η', 'το'], noun: 'ημέρα', answer: 'η' },
+      { id: 3, options: ['ο', 'η', 'το'], noun: 'βουνό', answer: 'το' },
+      { id: 4, options: ['ένας', 'μία', 'ένα'], noun: 'στρατιώτης', answer: 'ένας' },
+      { id: 5, options: ['ένας', 'μία', 'ένα'], noun: 'ερώτηση', answer: 'μία' },
+      { id: 6, options: ['ένας', 'μία', 'ένα'], noun: 'μάτι', answer: 'ένα' },
+      { id: 7, options: ['ο', 'η', 'το'], noun: 'αγρότης', answer: 'ο' },
+      { id: 8, options: ['ο', 'η', 'το'], noun: 'μουσική', answer: 'η' },
+      { id: 9, options: ['ο', 'η', 'το'], noun: 'σώμα', answer: 'το' },
+      { id: 10, options: ['ένας', 'μία', 'ένα'], noun: 'νικητής', answer: 'ένας' },
+      { id: 11, options: ['ένας', 'μία', 'ένα'], noun: 'παραλία', answer: 'μία' },
+      { id: 12, options: ['ένας', 'μία', 'ένα'], noun: 'δώρο', answer: 'ένα' },
+      { id: 13, options: ['ο', 'η', 'το'], noun: 'οδηγός', answer: 'ο' },
+      { id: 14, options: ['ο', 'η', 'το'], noun: 'σκηνή', answer: 'η' },
+      { id: 15, options: ['ο', 'η', 'το'], noun: 'κλειδί', answer: 'το' },
+      { id: 16, options: ['ένας', 'μία', 'ένα'], noun: 'χειμώνας', answer: 'ένας' },
+      { id: 17, options: ['ένας', 'μία', 'ένα'], noun: 'ελπίδα', answer: 'μία' },
+      { id: 18, options: ['ένας', 'μία', 'ένα'], noun: 'εξώφυλλο', answer: 'ένα' },
+      { id: 19, options: ['ο', 'η', 'το'], noun: 'φοιτητής', answer: 'ο' },
+      { id: 20, options: ['ο', 'η', 'το'], noun: 'άνοιξη', answer: 'η' }
+    ];
+
+    const EX2_DATA = [
+      { id: 1, noun: 'ξάδελφος', answer: 'ένας' },
+      { id: 2, noun: 'γέφυρα', answer: 'μία' },
+      { id: 3, noun: 'κουτί', answer: 'ένα' },
+      { id: 4, noun: 'βασιλιάς', answer: 'ένας' },
+      { id: 5, noun: 'πλατεία', answer: 'μία' },
+      { id: 6, noun: 'λάδι', answer: 'ένα' },
+      { id: 7, noun: 'συγγραφέας', answer: 'ένας' },
+      { id: 8, noun: 'απάντηση', answer: 'μία' },
+      { id: 9, noun: 'θέαμα', answer: 'ένα' },
+      { id: 10, noun: 'ζωγράφος', answer: 'ένας' },
+      { id: 11, noun: 'στολή', answer: 'μία' },
+      { id: 12, noun: 'ποδήλατο', answer: 'ένα' },
+      { id: 13, noun: 'θεατής', answer: 'ένας' },
+      { id: 14, noun: 'αρχή', answer: 'μία' },
+      { id: 15, noun: 'τηλεφώνημα', answer: 'ένα' },
+      { id: 16, noun: 'μηχανικός', answer: 'ένας' },
+      { id: 17, noun: 'γλώσσα', answer: 'μία' },
+      { id: 18, noun: 'καλοκαίρι', answer: 'ένα' },
+      { id: 19, noun: 'σερβιτόρος', answer: 'ένας' },
+      { id: 20, noun: 'διαδρομή', answer: 'μία' }
+    ];
+
+    const EX3_DATA = [
+      { id: 1, noun: 'λύκος', answer: 'Α' },
+      { id: 2, noun: 'αποθήκη', answer: 'Β' },
+      { id: 3, noun: 'γήπεδο', answer: 'Γ' },
+      { id: 4, noun: 'ναύαρχος', answer: 'Α' },
+      { id: 5, noun: 'δεκαετία', answer: 'Β' },
+      { id: 6, noun: 'παγωτό', answer: 'Γ' },
+      { id: 7, noun: 'κόκορας', answer: 'Α' },
+      { id: 8, noun: 'λεμονιά', answer: 'Β' },
+      { id: 9, noun: 'δωμάτιο', answer: 'Γ' },
+      { id: 10, noun: 'αρχηγός', answer: 'Α' },
+      { id: 11, noun: 'θεία', answer: 'Β' },
+      { id: 12, noun: 'εισιτήριο', answer: 'Γ' },
+      { id: 13, noun: 'φύλακας', answer: 'Α' },
+      { id: 14, noun: 'συνταγή', answer: 'Β' },
+      { id: 15, noun: 'μπαλκόνι', answer: 'Γ' },
+      { id: 16, noun: 'καθηγητής', answer: 'Α' },
+      { id: 17, noun: 'γειτονιά', answer: 'Β' },
+      { id: 18, noun: 'επάγγελμα', answer: 'Γ' },
+      { id: 19, noun: 'κηπουρός', answer: 'Α' },
+      { id: 20, noun: 'διαφορά', answer: 'Β' }
+    ];
+
+    const EX4_DATA = [
+      { id: 1, noun: 'θείος', gender: 'm' },
+      { id: 2, noun: 'αλήθεια', gender: 'f' },
+      { id: 3, noun: 'μολύβι', gender: 'n' },
+      { id: 4, noun: 'υπάλληλος', gender: 'm' },
+      { id: 5, noun: 'συνάντηση', gender: 'f' },
+      { id: 6, noun: 'κατάστημα', gender: 'n' },
+      { id: 7, noun: 'ποδοσφαιριστής', gender: 'm' },
+      { id: 8, noun: 'καρέκλα', gender: 'f' },
+      { id: 9, noun: 'παλάτι', gender: 'n' },
+      { id: 10, noun: 'λοχίας', gender: 'm' },
+      { id: 11, noun: 'ανάσα', gender: 'f' },
+      { id: 12, noun: 'κύμα', gender: 'n' },
+      { id: 13, noun: 'μάγειρας', gender: 'm' },
+      { id: 14, noun: 'παραγγελία', gender: 'f' },
+      { id: 15, noun: 'εισόδημα', gender: 'n' },
+      { id: 16, noun: 'κυνηγός', gender: 'm' },
+      { id: 17, noun: 'στάση', gender: 'f' },
+      { id: 18, noun: 'γλυκό', gender: 'n' },
+      { id: 19, noun: 'γείτονας', gender: 'm' },
+      { id: 20, noun: 'σιωπή', gender: 'f' }
+    ];
+
+    const EX5_DATA = [
+      { id: 1, wrong: 'η λύκος', answer: 'ο λύκος' },
+      { id: 2, wrong: 'το ξαδέλφη', answer: 'η ξαδέλφη' },
+      { id: 3, wrong: 'ο μουσείο', answer: 'το μουσείο' },
+      { id: 4, wrong: 'το υπηρέτης', answer: 'ο υπηρέτης' },
+      { id: 5, wrong: 'ο μαθήτρια', answer: 'η μαθήτρια' },
+      { id: 6, wrong: 'η φαρμακείο', answer: 'το φαρμακείο' },
+      { id: 7, wrong: 'το αγελάδα', answer: 'η αγελάδα' },
+      { id: 8, wrong: 'η σκύλος', answer: 'ο σκύλος' },
+      { id: 9, wrong: 'ο δάκρυ', answer: 'το δάκρυ' },
+      { id: 10, wrong: 'η βιολί', answer: 'το βιολί' },
+      { id: 11, wrong: 'το συγγενής', answer: 'ο συγγενής' },
+      { id: 12, wrong: 'ο πετσέτα', answer: 'η πετσέτα' },
+      { id: 13, wrong: 'η ρολόι', answer: 'το ρολόι' },
+      { id: 14, wrong: 'το γαμπρός', answer: 'ο γαμπρός' },
+      { id: 15, wrong: 'ο σοκολάτα', answer: 'η σοκολάτα' },
+      { id: 16, wrong: 'η σύννεφο', answer: 'το σύννεφο' },
+      { id: 17, wrong: 'ο κοπέλα', answer: 'η κοπέλα' },
+      { id: 18, wrong: 'η λάθος', answer: 'το λάθος' },
+      { id: 19, wrong: 'το θησαυρός', answer: 'ο θησαυρός' },
+      { id: 20, wrong: 'η αεροπλάνο', answer: 'το αεροπλάνο' }
+    ];
+
+    const EX6_DATA = [
+      { id: 1, noun: 'δικαστής', answer: 'ο' },
+      { id: 2, noun: 'μελωδία', answer: 'η' },
+      { id: 3, noun: 'ασανσέρ', answer: 'το' },
+      { id: 4, noun: 'επαγγελματίας', answer: 'ο' },
+      { id: 5, noun: 'συμμαχία', answer: 'η' },
+      { id: 6, noun: 'κοχύλι', answer: 'το' },
+      { id: 7, noun: 'παίκτης', answer: 'ο' },
+      { id: 8, noun: 'λεωφόρος', answer: 'η' },
+      { id: 9, noun: 'σαπούνι', answer: 'το' },
+      { id: 10, noun: 'γραμματέας', answer: 'ο' },
+      { id: 11, noun: 'απόφαση', answer: 'η' },
+      { id: 12, noun: 'ημερολόγιο', answer: 'το' },
+      { id: 13, noun: 'ναυτικός', answer: 'ο' },
+      { id: 14, noun: 'υπηρεσία', answer: 'η' },
+      { id: 15, noun: 'σκάφος', answer: 'το' },
+      { id: 16, noun: 'ταμίας', answer: 'ο' },
+      { id: 17, noun: 'ορχήστρα', answer: 'η' },
+      { id: 18, noun: 'λιμάνι', answer: 'το' },
+      { id: 19, noun: 'μανάβης', answer: 'ο' },
+      { id: 20, noun: 'ανάμνηση', answer: 'η' }
+    ];
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    let activeTab = 1;
+    let scores = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
+    let checked = { 1: false, 2: false, 3: false, 4: false, 5: false, 6: false };
+
+    // User answers state
+    const state = {
+      ex1: {}, // { id: selectedOption }
+      ex2: {}, // { id: inputString }
+      ex3: {}, // { id: 'Α'|'Β'|'Γ' }
+      ex4: {}, // { id: 'm'|'f'|'n' } (absent means in word bank)
+      ex5: {}, // { id: inputString }
+      ex6: {}, // { id: inputString }
+    };
+
+    let selectedEx4WordId = null; // For click-to-place interaction in Ex 4
+    let toastTimer = null;
+
+    // =========================================================================
+    // UTILITIES
+    // =========================================================================
+    function normalizeSpaces(str) {
+      return (str || '').trim().replace(/\s+/g, ' ').toLowerCase();
+    }
+
+    function genderToArticle(g) {
+      if (g === 'm') return 'ο';
+      if (g === 'f') return 'η';
+      if (g === 'n') return 'το';
+      return '';
+    }
+
+    function showToast(message, type = 'info') {
+      const toast = document.getElementById('toast');
+      const inner = document.getElementById('toast-inner');
+      const icon = document.getElementById('toast-icon');
+      const msg = document.getElementById('toast-message');
+
+      msg.textContent = message;
+      inner.className = 'flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg text-sm font-medium text-white ';
+      if (type === 'success') {
+        inner.className += 'bg-emerald-600';
+        icon.textContent = '✓';
+      } else if (type === 'warning') {
+        inner.className += 'bg-amber-600';
+        icon.textContent = '⚠️';
+      } else {
+        inner.className += 'bg-indigo-600';
+        icon.textContent = 'ℹ️';
+      }
+
+      toast.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.classList.add('hidden'), 300);
+      }, 2800);
+    }
+
+    function toggleTheory() {
+      const body = document.getElementById('theory-body');
+      const chevron = document.getElementById('theory-chevron');
+      const btn = document.getElementById('theory-toggle-btn');
+      const isHidden = body.classList.contains('hidden');
+      if (isHidden) {
+        body.classList.remove('hidden');
+        chevron.classList.add('rotate-180');
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        body.classList.add('hidden');
+        chevron.classList.remove('rotate-180');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function updateGlobalScore() {
+      const total = Object.values(scores).reduce((a, b) => a + b, 0);
+      const percent = Math.round((total / 120) * 100);
+      document.getElementById('global-score-text').textContent = `${total} / 120`;
+      document.getElementById('global-progress-bar').style.width = `${percent}%`;
+      document.getElementById('global-percent-text').textContent = `${percent}% σωστές απαντήσεις`;
+      renderTabs();
+    }
+
+    // =========================================================================
+    // NAVIGATION TABS
+    // =========================================================================
+    function renderTabs() {
+      const container = document.getElementById('tabs-container');
+      container.innerHTML = EXERCISES_META.map((ex) => {
+        const isActive = activeTab === ex.id;
+        const sc = scores[ex.id];
+        const isChecked = checked[ex.id];
+
+        let badgeClass = 'bg-slate-100 text-slate-600';
+        if (isChecked) {
+          badgeClass = sc === 20
+            ? 'bg-emerald-100 text-emerald-700'
+            : sc >= 10
+              ? 'bg-amber-100 text-amber-700'
+              : 'bg-rose-100 text-rose-700';
+        }
+
+        return `
+          <button
+            type="button"
+            onclick="switchTab(${ex.id})"
+            class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition cursor-pointer border ${
+              isActive
+                ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+                : 'bg-white text-slate-600 border-slate-200 hover:bg-indigo-50/60 hover:text-indigo-700'
+            }"
+          >
+            <span>${ex.shortTitle}</span>
+            <span class="text-xs px-2 py-0.5 rounded-full font-bold ${
+              isActive ? 'bg-white/20 text-white' : badgeClass
+            }">
+              ${sc}/20
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function switchTab(id) {
+      activeTab = id;
+      document.querySelectorAll('.exercise-panel').forEach((panel) => {
+        panel.classList.toggle('hidden', Number(panel.dataset.exId) !== id);
+      });
+      renderTabs();
+    }
+
+    // =========================================================================
+    // RENDER ALL EXERCISE PANELS
+    // =========================================================================
+    function buildExerciseShell(meta, bodyHtml) {
+      const prevBtn = meta.id > 1
+        ? `<button type="button" onclick="switchTab(${meta.id - 1})" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition cursor-pointer">← Προηγούμενη</button>`
+        : `<div></div>`;
+      const nextBtn = meta.id < 6
+        ? `<button type="button" onclick="switchTab(${meta.id + 1})" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-sm font-semibold transition cursor-pointer">Επόμενη →</button>`
+        : `<div></div>`;
+
+      return `
+        <section
+          id="panel-${meta.id}"
+          data-ex-id="${meta.id}"
+          class="exercise-panel bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-7 ${meta.id === activeTab ? '' : 'hidden'}"
+        >
+          <!-- Exercise Header -->
+          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
+            <div>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">${meta.title}</h2>
+              <p class="text-sm text-slate-500 mt-1">${meta.instruction}</p>
+            </div>
+            <div id="ex-score-badge-${meta.id}" class="self-start inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-bold shrink-0">
+              <span>Βαθμολογία:</span>
+              <span id="ex-score-val-${meta.id}">0 / 20</span>
+            </div>
+          </div>
+
+          <!-- Exercise Content -->
+          <div id="ex-body-${meta.id}">
+            ${bodyHtml}
+          </div>
+
+          <!-- Exercise Action Buttons -->
+          <div class="flex flex-wrap items-center justify-between gap-3 mt-7 pt-5 border-t border-slate-100 no-print">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                onclick="checkExercise(${meta.id})"
+                class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white text-sm font-semibold shadow-sm transition cursor-pointer"
+              >
+                <span>✓</span>
+                <span>Έλεγχος απαντήσεων</span>
+              </button>
+              <button
+                type="button"
+                onclick="showSolutions(${meta.id})"
+                class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-sm font-semibold transition cursor-pointer"
+              >
+                <span>👁️</span>
+                <span>Εμφάνιση λύσεων</span>
+              </button>
+              <button
+                type="button"
+                onclick="resetExercise(${meta.id})"
+                class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white hover:bg-rose-50 text-slate-600 hover:text-rose-700 border border-slate-200 hover:border-rose-200 text-sm font-semibold transition cursor-pointer"
+              >
+                <span>↺</span>
+                <span>Επαναφορά άσκησης</span>
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2">
+              ${prevBtn}
+              ${nextBtn}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderAllPanels() {
+      const root = document.getElementById('exercises-root');
+      root.innerHTML = [
+        buildExerciseShell(EXERCISES_META[0], buildEx1Html()),
+        buildExerciseShell(EXERCISES_META[1], buildEx2Html()),
+        buildExerciseShell(EXERCISES_META[2], buildEx3Html()),
+        buildExerciseShell(EXERCISES_META[3], buildEx4Html()),
+        buildExerciseShell(EXERCISES_META[4], buildEx5Html()),
+        buildExerciseShell(EXERCISES_META[5], buildEx6Html()),
+      ].join('');
+    }
+
+    // =========================================================================
+    // EXERCISE 1: Multiple Choice
+    // =========================================================================
+    function buildEx1Html() {
+      return `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          ${EX1_DATA.map((item) => `
+            <div id="ex1-row-${item.id}" class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl border border-slate-200/80 bg-slate-50/40 transition">
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center shrink-0">${item.id}</span>
+                <div class="inline-flex items-center gap-1 bg-white p-1 rounded-lg border border-slate-200">
+                  ${item.options.map((opt) => `
+                    <button
+                      type="button"
+                      id="ex1-btn-${item.id}-${opt}"
+                      onclick="selectEx1(${item.id}, '${opt}')"
+                      class="ex1-opt-${item.id} px-2.5 py-1 rounded-md text-sm font-semibold text-slate-600 hover:bg-indigo-50 hover:text-indigo-700 transition cursor-pointer"
+                    >
+                      ${opt}
+                    </button>
+                  `).join('')}
+                </div>
+                <span class="font-semibold text-slate-800 text-base">${item.noun}</span>
+              </div>
+              <div id="ex1-fb-${item.id}" class="text-xs font-bold"></div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function selectEx1(id, opt) {
+      state.ex1[id] = opt;
+      document.querySelectorAll(`.ex1-opt-${id}`).forEach((btn) => {
+        const isSelected = btn.textContent.trim() === opt;
+        btn.className = `ex1-opt-${id} px-2.5 py-1 rounded-md text-sm font-semibold transition cursor-pointer ${
+          isSelected
+            ? 'bg-indigo-600 text-white shadow-sm'
+            : 'text-slate-600 hover:bg-indigo-50 hover:text-indigo-700'
+        }`;
+      });
+      // Clear previous feedback on change
+      const row = document.getElementById(`ex1-row-${id}`);
+      row.classList.remove('border-emerald-400', 'bg-emerald-50/70', 'border-rose-400', 'bg-rose-50/70');
+      document.getElementById(`ex1-fb-${id}`).innerHTML = '';
+    }
+
+    function checkEx1() {
+      let score = 0;
+      EX1_DATA.forEach((item) => {
+        const userVal = state.ex1[item.id];
+        const row = document.getElementById(`ex1-row-${item.id}`);
+        const fb = document.getElementById(`ex1-fb-${item.id}`);
+        row.classList.remove('border-emerald-400', 'bg-emerald-50/70', 'border-rose-400', 'bg-rose-50/70');
+
+        if (userVal === item.answer) {
+          score++;
+          row.classList.add('border-emerald-400', 'bg-emerald-50/70');
+          fb.innerHTML = `<span class="text-emerald-700">✓ Σωστό</span>`;
+        } else {
+          row.classList.add('border-rose-400', 'bg-rose-50/70');
+          fb.innerHTML = `<span class="text-rose-700">✗ Σωστό: <u>${item.answer}</u></span>`;
+        }
+      });
+      return score;
+    }
+
+    // =========================================================================
+    // EXERCISE 2: Indefinite Article (ένας, μία, ένα)
+    // =========================================================================
+    function buildEx2Html() {
+      return `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          ${EX2_DATA.map((item) => `
+            <div id="ex2-row-${item.id}" class="flex items-center justify-between gap-2 p-3 rounded-xl border border-slate-200/80 bg-slate-50/40 transition">
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center shrink-0">${item.id}</span>
+                <input
+                  type="text"
+                  id="ex2-inp-${item.id}"
+                  oninput="handleEx2Input(${item.id}, this.value)"
+                  placeholder="ένας / μία / ένα"
+                  autocomplete="off"
+                  class="w-32 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition"
+                />
+                <span class="font-semibold text-slate-800 text-base">${item.noun}</span>
+              </div>
+              <div id="ex2-fb-${item.id}" class="text-xs font-bold shrink-0"></div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function handleEx2Input(id, val) {
+      state.ex2[id] = val;
+      const row = document.getElementById(`ex2-row-${id}`);
+      row.classList.remove('border-emerald-400', 'bg-emerald-50/70', 'border-rose-400', 'bg-rose-50/70');
+      document.getElementById(`ex2-fb-${id}`).innerHTML = '';
+    }
+
+    function checkEx2() {
+      let score = 0;
+      EX2_DATA.forEach((item) => {
+        const raw = normalizeSpaces(state.ex2[item.id]);
+        const row = document.getElementById(`ex2-row-${item.id}`);
+        const fb = document.getElementById(`ex2-fb-${item.id}`);
+        row.classList.remove('border-emerald-400', 'bg-emerald-50/70', 'border-rose-400', 'bg-rose-50/70');
+
+        const isCorrect =
+          raw === item.answer ||
+          (item.answer === 'μία' && raw === 'μια');
+
+        if (isCorrect) {
+          score++;
+          row.classList.add('border-emerald-400', 'bg-emerald-50/70');
+          fb.innerHTML = `<span class="text-emerald-700">✓</span>`;
+        } else {
+          row.classList.add('border-rose-400', 'bg-rose-50/70');
+          fb.innerHTML = `<span class="text-rose-700">✗ ${item.answer}</span>`;
+        }
+      });
+      return score;
+    }
+
+    // =========================================================================
+    // EXERCISE 3: Match Up (Α. ο | Β. η | Γ. το)
+    // =========================================================================
+    function buildEx3Html() {
+      return `
+        <!-- Legend -->
+        <div class="flex flex-wrap items-center justify-center gap-3 p-3.5 mb-5 rounded-xl bg-indigo-50/80 border border-indigo-200/70 text-sm font-bold">
+          <span class="px-3.5 py-1.5 rounded-lg bg-blue-100 text-blue-800 border border-blue-200">Α. ο</span>
+          <span class="px-3.5 py-1.5 rounded-lg bg-rose-100 text-rose-800 border border-rose-200">Β. η</span>
+          <span class="px-3.5 py-1.5 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-200">Γ. το</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          ${EX3_DATA.map((item) => `
+            <div id="ex3-row-${item.id}" class="flex items-center justify-between gap-2 p-3 rounded-xl border border-slate-200/80 bg-slate-50/40 transition">
+              <div class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center shrink-0">${item.id}</span>
+                <span class="font-semibold text-slate-800 text-base">${item.noun}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <div class="inline-flex items-center gap-1 bg-white p-1 rounded-lg border border-slate-200">
+                  ${['Α', 'Β', 'Γ'].map((letter) => `
+                    <button
+                      type="button"
+                      onclick="selectEx3(${item.id}, '${letter}')"
+                      class="ex3-opt-${item.id} w-8 h-8 rounded-md text-sm font-bold text-slate-600 hover:bg-indigo-50 hover:text-indigo-700 transition cursor-pointer"
+                    >
+                      ${letter}
+                    </button>
+                  `).join('')}
+                </div>
+                <div id="ex3-fb-${item.id}" class="text-xs font-bold min-w-[3.5rem] text-right"></div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function selectEx3(id, letter) {
+      state.ex3[id] = letter;
+      document.querySelectorAll(`.ex3-opt-${id}`).forEach((btn) => {
+        const isSelected = btn.textContent.trim() === letter;
+        btn.className = `ex3-opt-${id} w-8 h-8 rounded-md text-sm font-bold transition cursor-pointer ${
+          isSelected
+            ? 'bg-indigo-600 text-white shadow-sm'
+            : 'text-slate-600 hover:bg-indigo-50 hover:text-indigo-700'
+        }`;
+      });
+      const row = document.getElementById(`ex3-row-${id}`);
+      row.classList.remove('border-emerald-400', 'bg-emerald-50/70', 'border-rose-400', 'bg-rose-50/70');
+      document.getElementById(`ex3-fb-${id}`).innerHTML = '';
+    }
+
+    function checkEx3() {
+      let score = 0;
+      EX3_DATA.forEach((item) => {
+        const userVal = state.ex3[item.id];
+        const row = document.getElementById(`ex3-row-${item.id}`);
+        const fb = document.getElementById(`ex3-fb-${item.id}`);
+        row.classList.remove('border-emerald-400', 'bg-emerald-50/70', 'border-rose-400', 'bg-rose-50/70');
+
+        if (userVal === item.answer) {
+          score++;
+          row.classList.add('border-emerald-400', 'bg-emerald-50/70');
+          fb.innerHTML = `<span class="text-emerald-700">✓</span>`;
+        } else {
+          row.classList.add('border-rose-400', 'bg-rose-50/70');
+          fb.innerHTML = `<span class="text-rose-700">✗ ${item.answer}</span>`;
+        }
+      });
+      return score;
+    }
+
+    // =========================================================================
+    // EXERCISE 4: Categorize Nouns (Drag & Drop + Click + Quick Buttons)
+    // =========================================================================
+    function buildEx4Html() {
+      return `
+        <!-- Word Bank -->
+        <div class="mb-5">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Τράπεζα Λέξεων (<span id="ex4-remaining-count">20</span> απομένουν)</h3>
+            <span class="text-xs text-slate-400">Σύρε, κάνε κλικ ή χρησιμοποίησε τα κουμπιά ο / η / το</span>
+          </div>
+          <div
+            id="ex4-bank"
+            ondragover="event.preventDefault()"
+            ondrop="handleEx4Drop(event, null)"
+            class="min-h-[84px] p-3.5 rounded-2xl bg-slate-50 border-2 border-dashed border-slate-200 flex flex-wrap gap-2.5 items-start"
+          >
+            <!-- Chips rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- 3 Columns -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Masculine -->
+          <div
+            id="ex4-col-m"
+            onclick="handleEx4ColumnClick('m')"
+            ondragover="handleEx4DragOver(event, 'm')"
+            ondragleave="handleEx4DragLeave('m')"
+            ondrop="handleEx4Drop(event, 'm')"
+            class="rounded-2xl border-2 border-blue-200 bg-blue-50/40 p-4 min-h-[220px] transition cursor-pointer"
+          >
+            <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-blue-200/70">
+              <span class="font-extrabold text-blue-800">Αρσενικά (ο)</span>
+              <span id="ex4-count-m" class="text-xs font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">0</span>
+            </div>
+            <div id="ex4-list-m" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- Feminine -->
+          <div
+            id="ex4-col-f"
+            onclick="handleEx4ColumnClick('f')"
+            ondragover="handleEx4DragOver(event, 'f')"
+            ondragleave="handleEx4DragLeave('f')"
+            ondrop="handleEx4Drop(event, 'f')"
+            class="rounded-2xl border-2 border-rose-200 bg-rose-50/40 p-4 min-h-[220px] transition cursor-pointer"
+          >
+            <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-rose-200/70">
+              <span class="font-extrabold text-rose-800">Θηλυκά (η)</span>
+              <span id="ex4-count-f" class="text-xs font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">0</span>
+            </div>
+            <div id="ex4-list-f" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- Neuter -->
+          <div
+            id="ex4-col-n"
+            onclick="handleEx4ColumnClick('n')"
+            ondragover="handleEx4DragOver(event, 'n')"
+            ondragleave="handleEx4DragLeave('n')"
+            ondrop="handleEx4Drop(event, 'n')"
+            class="rounded-2xl border-2 border-emerald-200 bg-emerald-50/40 p-4 min-h-[220px] transition cursor-pointer"
+          >
+            <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-emerald-200/70">
+              <span class="font-extrabold text-emerald-800">Ουδέτερα (το)</span>
+              <span id="ex4-count-n" class="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">0</span>
+            </div>
+            <div id="ex4-list-n" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderEx4(showValidation = false) {
+      const bank = document.getElementById('ex4-bank');
+      const listM = document.getElementById('ex4-list-m');
+      const listF = document.getElementById('ex4-list-f');
+      const listN = document.getElementById('ex4-list-n');
+
+      if (!bank) return;
+
+      let bankHtml = '';
+      let mHtml = '';
+      let fHtml = '';
+      let nHtml = '';
+      let counts = { bank: 0, m: 0, f: 0, n: 0 };
+
+      EX4_DATA.forEach((item) => {
+        const placed = state.ex4[item.id];
+        if (!placed) {
+          counts.bank++;
+          const isSelected = selectedEx4WordId === item.id;
+          bankHtml += `
+            <div
+              draggable="true"
+              ondragstart="handleEx4DragStart(event, ${item.id})"
+              onclick="selectEx4Word(event, ${item.id})"
+              class="inline-flex items-center gap-1.5 pl-3 pr-1.5 py-1.5 rounded-xl bg-white border text-sm font-semibold shadow-sm transition cursor-grab active:cursor-grabbing ${
+                isSelected
+                  ? 'border-indigo-500 ring-2 ring-indigo-300 bg-indigo-50/60 text-indigo-900'
+                  : 'border-slate-200 text-slate-800 hover:border-indigo-300'
+              }"
+            >
+              <span>${item.noun}</span>
+              <span class="inline-flex items-center gap-0.5 ml-1">
+                <button type="button" onclick="placeEx4Word(event, ${item.id}, 'm')" title="Αρσενικό (ο)" class="px-1.5 py-0.5 rounded bg-blue-50 hover:bg-blue-200 text-blue-700 text-xs font-bold cursor-pointer">ο</button>
+                <button type="button" onclick="placeEx4Word(event, ${item.id}, 'f')" title="Θηλυκό (η)" class="px-1.5 py-0.5 rounded bg-rose-50 hover:bg-rose-200 text-rose-700 text-xs font-bold cursor-pointer">η</button>
+                <button type="button" onclick="placeEx4Word(event, ${item.id}, 'n')" title="Ουδέτερο (το)" class="px-1.5 py-0.5 rounded bg-emerald-50 hover:bg-emerald-200 text-emerald-700 text-xs font-bold cursor-pointer">το</button>
+              </span>
+            </div>
+          `;
+        } else {
+          counts[placed]++;
+          const art = genderToArticle(placed);
+          const correctArt = genderToArticle(item.gender);
+          const isCorrect = placed === item.gender;
+
+          let chipStyle = 'bg-white border-slate-200 text-slate-800 hover:bg-slate-50';
+          let statusHtml = '<span class="text-slate-400 text-xs ml-1">×</span>';
+
+          if (showValidation) {
+            if (isCorrect) {
+              chipStyle = 'bg-emerald-100 border-emerald-400 text-emerald-900';
+              statusHtml = '<span class="text-emerald-700 font-bold ml-1">✓</span>';
+            } else {
+              chipStyle = 'bg-rose-100 border-rose-400 text-rose-900';
+              statusHtml = `<span class="text-rose-700 font-bold ml-1 text-xs">✗ (${correctArt})</span>`;
+            }
+          }
+
+          const chipHtml = `
+            <button
+              type="button"
+              draggable="true"
+              ondragstart="handleEx4DragStart(event, ${item.id})"
+              onclick="returnEx4Word(event, ${item.id})"
+              title="Κλικ για επιστροφή στην τράπεζα λέξεων"
+              class="inline-flex items-center px-3 py-1.5 rounded-xl border text-sm font-semibold shadow-sm transition cursor-pointer ${chipStyle}"
+            >
+              <span class="font-bold mr-1">${art}</span>
+              <span>${item.noun}</span>
+              ${statusHtml}
+            </button>
+          `;
+
+          if (placed === 'm') mHtml += chipHtml;
+          if (placed === 'f') fHtml += chipHtml;
+          if (placed === 'n') nHtml += chipHtml;
+        }
+      });
+
+      bank.innerHTML = counts.bank > 0
+        ? bankHtml
+        : `<p class="text-sm text-emerald-700 font-semibold py-2 px-1">✓ Όλες οι λέξεις τοποθετήθηκαν στις στήλες!</p>`;
+
+      listM.innerHTML = mHtml || `<span class="text-xs text-blue-400/80 italic">Σύρε ή επίλεξε αρσενικά ουσιαστικά...</span>`;
+      listF.innerHTML = fHtml || `<span class="text-xs text-rose-400/80 italic">Σύρε ή επίλεξε θηλυκά ουσιαστικά...</span>`;
+      listN.innerHTML = nHtml || `<span class="text-xs text-emerald-400/80 italic">Σύρε ή επίλεξε ουδέτερα ουσιαστικά...</span>`;
+
+      document.getElementById('ex4-remaining-count').textContent = counts.bank;
+      document.getElementById('ex4-count-m').textContent = counts.m;
+      document.getElementById('ex4-count-f').textContent = counts.f;
+      document.getElementById('ex4-count-n').textContent = counts.n;
+    }
+
+    function selectEx4Word(event, id) {
+      event.stopPropagation();
+      selectedEx4WordId = selectedEx4WordId === id ? null : id;
+      renderEx4(false);
+    }
+
+    function placeEx4Word(event, id, gender) {
+      event.stopPropagation();
+      state.ex4[id] = gender;
+      if (selectedEx4WordId === id) selectedEx4WordId = null;
+      renderEx4(false);
+    }
+
+    function returnEx4Word(event, id) {
+      event.stopPropagation();
+      delete state.ex4[id];
+      renderEx4(false);
+    }
+
+    function handleEx4ColumnClick(gender) {
+      if (selectedEx4WordId !== null) {
+        state.ex4[selectedEx4WordId] = gender;
+        selectedEx4WordId = null;
+        renderEx4(false);
+      }
+    }
+
+    function handleEx4DragStart(event, id) {
+      event.dataTransfer.setData('text/plain', String(id));
+    }
+
+    function handleEx4DragOver(event, gender) {
+      event.preventDefault();
+      document.getElementById(`ex4-col-${gender}`).classList.add('drop-zone-active');
+    }
+
+    function handleEx4DragLeave(gender) {
+      document.getElementById(`ex4-col-${gender}`).classList.remove('drop-zone-active');
+    }
+
+    function handleEx4Drop(event, gender) {
+      event.preventDefault();
+      ['m', 'f', 'n'].forEach((g) => {
+        const el = document.getElementById(`ex4-col-${g}`);
+        if (el) el.classList.remove('drop-zone-active');
+      });
+      const id = Number(event.dataTransfer.getData('text/plain'));
+      if (!id) return;
+      if (gender === null) {
+        delete state.ex4[id];
+      } else {
+        state.ex4[id] = gender;
+      }
+      selectedEx4WordId = null;
+      renderEx4(false);
+    }
+
+    function checkEx4() {
+      let score = 0;
+      EX4_DATA.forEach((item) => {
+        if (state.ex4[item.id] === item.gender) {
+          score++;
+        }
+      });
+      renderEx4(true);
+      return score;
+    }
+
+    // =========================================================================
+    // EXERCISE 5: Find and Fix the Mistake
+    // =========================================================================
+    function buildEx5Html() {
+      return `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          ${EX5_DATA.map((item) => `
+            <div id="ex5-row-${item.id}" class="flex flex-col gap-1.5 p-3 rounded-xl border border-slate-200/80 bg-slate-50/40 transition">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center shrink-0">${item.id}</span>
+                  <span class="text-sm font-semibold text-rose-700 line-through decoration-rose-400/80">${item.wrong}</span>
+                  <span class="text-slate-400 font-bold">→</span>
+                </div>
+                <input
+                  type="text"
+                  id="ex5-inp-${item.id}"
+                  oninput="handleEx5Input(${item.id}, this.value)"
+                  placeholder="Γράψε τη σωστή φράση..."
+                  autocomplete="off"
+                  class="flex-1 min-w-[150px] px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition"
+                />
+              </div>
+              <div id="ex5-fb-${item.id}" class="text-xs font-bold pl-8"></div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function handleEx5Input(id, val) {
+      state.ex5[id] = val;
+      const row = document.getElementById(`ex5-row-${id}`);
+      row.classList.remove('border-emerald-400', 'bg-emerald-50/70', 'border-rose-400', 'bg-rose-50/70');
+      document.getElementById(`ex5-fb-${id}`).innerHTML = '';
+    }
+
+    function checkEx5() {
+      let score = 0;
+      EX5_DATA.forEach((item) => {
+        const raw = normalizeSpaces(state.ex5[item.id]);
+        const row = document.getElementById(`ex5-row-${item.id}`);
+        const fb = document.getElementById(`ex5-fb-${item.id}`);
+        row.classList.remove('border-emerald-400', 'bg-emerald-50/70', 'border-rose-400', 'bg-rose-50/70');
+
+        if (raw === item.answer) {
+          score++;
+          row.classList.add('border-emerald-400', 'bg-emerald-50/70');
+          fb.innerHTML = `<span class="text-emerald-700">✓ Σωστό</span>`;
+        } else {
+          row.classList.add('border-rose-400', 'bg-rose-50/70');
+          fb.innerHTML = `<span class="text-rose-700">✗ Σωστό: <u>${item.answer}</u></span>`;
+        }
+      });
+      return score;
+    }
+
+    // =========================================================================
+    // EXERCISE 6: Definite Article (ο, η, το)
+    // =========================================================================
+    function buildEx6Html() {
+      return `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          ${EX6_DATA.map((item) => `
+            <div id="ex6-row-${item.id}" class="flex items-center justify-between gap-2 p-3 rounded-xl border border-slate-200/80 bg-slate-50/40 transition">
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center shrink-0">${item.id}</span>
+                <input
+                  type="text"
+                  id="ex6-inp-${item.id}"
+                  oninput="handleEx6Input(${item.id}, this.value)"
+                  placeholder="ο / η / το"
+                  autocomplete="off"
+                  class="w-24 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition"
+                />
+                <span class="font-semibold text-slate-800 text-base">${item.noun}</span>
+              </div>
+              <div id="ex6-fb-${item.id}" class="text-xs font-bold shrink-0"></div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function handleEx6Input(id, val) {
+      state.ex6[id] = val;
+      const row = document.getElementById(`ex6-row-${id}`);
+      row.classList.remove('border-emerald-400', 'bg-emerald-50/70', 'border-rose-400', 'bg-rose-50/70');
+      document.getElementById(`ex6-fb-${id}`).innerHTML = '';
+    }
+
+    function checkEx6() {
+      let score = 0;
+      EX6_DATA.forEach((item) => {
+        const raw = normalizeSpaces(state.ex6[item.id]);
+        const row = document.getElementById(`ex6-row-${item.id}`);
+        const fb = document.getElementById(`ex6-fb-${item.id}`);
+        row.classList.remove('border-emerald-400', 'bg-emerald-50/70', 'border-rose-400', 'bg-rose-50/70');
+
+        if (raw === item.answer) {
+          score++;
+          row.classList.add('border-emerald-400', 'bg-emerald-50/70');
+          fb.innerHTML = `<span class="text-emerald-700">✓</span>`;
+        } else {
+          row.classList.add('border-rose-400', 'bg-rose-50/70');
+          fb.innerHTML = `<span class="text-rose-700">✗ ${item.answer}</span>`;
+        }
+      });
+      return score;
+    }
+
+    // =========================================================================
+    // CHECK, SHOW SOLUTIONS, RESET CONTROLLERS
+    // =========================================================================
+    function updateExerciseScoreBadge(exId, score) {
+      const badge = document.getElementById(`ex-score-badge-${exId}`);
+      const val = document.getElementById(`ex-score-val-${exId}`);
+      val.textContent = `${score} / 20`;
+      badge.className = 'self-start inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm font-bold shrink-0 ';
+      if (!checked[exId]) {
+        badge.className += 'bg-slate-100 text-slate-700';
+      } else if (score === 20) {
+        badge.className += 'bg-emerald-100 text-emerald-800';
+      } else if (score >= 10) {
+        badge.className += 'bg-amber-100 text-amber-800';
+      } else {
+        badge.className += 'bg-rose-100 text-rose-800';
+      }
+    }
+
+    function checkExercise(exId, silent = false) {
+      let score = 0;
+      if (exId === 1) score = checkEx1();
+      if (exId === 2) score = checkEx2();
+      if (exId === 3) score = checkEx3();
+      if (exId === 4) score = checkEx4();
+      if (exId === 5) score = checkEx5();
+      if (exId === 6) score = checkEx6();
+
+      scores[exId] = score;
+      checked[exId] = true;
+      updateExerciseScoreBadge(exId, score);
+      updateGlobalScore();
+
+      if (!silent) {
+        if (score === 20) {
+          showToast(`Άριστα! Άσκηση ${exId}: 20 / 20 σωστά!`, 'success');
+        } else {
+          showToast(`Άσκηση ${exId}: ${score} / 20 σωστές απαντήσεις.`, 'info');
+        }
+      }
+    }
+
+    function checkAllExercises() {
+      for (let i = 1; i <= 6; i++) {
+        checkExercise(i, true);
+      }
+      const total = Object.values(scores).reduce((a, b) => a + b, 0);
+      showToast(`Συνολικός έλεγχος ολοκληρώθηκε: ${total} / 120`, total === 120 ? 'success' : 'info');
+    }
+
+    function showSolutions(exId) {
+      if (exId === 1) {
+        EX1_DATA.forEach((item) => selectEx1(item.id, item.answer));
+      } else if (exId === 2) {
+        EX2_DATA.forEach((item) => {
+          state.ex2[item.id] = item.answer;
+          document.getElementById(`ex2-inp-${item.id}`).value = item.answer;
+        });
+      } else if (exId === 3) {
+        EX3_DATA.forEach((item) => selectEx3(item.id, item.answer));
+      } else if (exId === 4) {
+        EX4_DATA.forEach((item) => {
+          state.ex4[item.id] = item.gender;
+        });
+        selectedEx4WordId = null;
+        renderEx4(true);
+      } else if (exId === 5) {
+        EX5_DATA.forEach((item) => {
+          state.ex5[item.id] = item.answer;
+          document.getElementById(`ex5-inp-${item.id}`).value = item.answer;
+        });
+      } else if (exId === 6) {
+        EX6_DATA.forEach((item) => {
+          state.ex6[item.id] = item.answer;
+          document.getElementById(`ex6-inp-${item.id}`).value = item.answer;
+        });
+      }
+
+      checkExercise(exId, true);
+      showToast(`Εμφανίστηκαν οι λύσεις για την Άσκηση ${exId}.`, 'info');
+    }
+
+    function resetExercise(exId) {
+      scores[exId] = 0;
+      checked[exId] = false;
+
+      if (exId === 1) {
+        state.ex1 = {};
+        document.getElementById('ex-body-1').innerHTML = buildEx1Html();
+      } else if (exId === 2) {
+        state.ex2 = {};
+        document.getElementById('ex-body-2').innerHTML = buildEx2Html();
+      } else if (exId === 3) {
+        state.ex3 = {};
+        document.getElementById('ex-body-3').innerHTML = buildEx3Html();
+      } else if (exId === 4) {
+        state.ex4 = {};
+        selectedEx4WordId = null;
+        renderEx4(false);
+      } else if (exId === 5) {
+        state.ex5 = {};
+        document.getElementById('ex-body-5').innerHTML = buildEx5Html();
+      } else if (exId === 6) {
+        state.ex6 = {};
+        document.getElementById('ex-body-6').innerHTML = buildEx6Html();
+      }
+
+      updateExerciseScoreBadge(exId, 0);
+      updateGlobalScore();
+      showToast(`Η Άσκηση ${exId} επαναφέρθηκε.`, 'warning');
+    }
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      // Set default date to today
+      const dateInput = document.getElementById('student-date');
+      if (dateInput) {
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.value = today;
+      }
+
+      renderAllPanels();
+      renderEx4(false);
+      renderTabs();
+      updateGlobalScore();
+    });
+  </script>
+</body>
+</html>
