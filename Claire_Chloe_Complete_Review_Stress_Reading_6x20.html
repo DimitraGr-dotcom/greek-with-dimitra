@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Greek A1 All-in-One — Claire &amp; Chloe | Review, Stress Twins, Reading &amp; 6×20 Exercises</title>
+<style>
+  :root {
+    --navy: #1b365d;
+    --aegean: #0077b6;
+    --sky: #e0f2fe;
+    --sand: #fff8eb;
+    --green: #16a34a;
+    --green-bg: #dcfce7;
+    --red: #dc2626;
+    --red-bg: #fee2e2;
+    --gold: #f59e0b;
+    --text: #1e293b;
+    --muted: #64748b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    color: var(--text);
+    margin: 0;
+    padding: 0 0 60px 0;
+  }
+  header {
+    background: linear-gradient(120deg, var(--navy), var(--aegean));
+    color: white;
+    padding: 20px 18px;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(27,54,93,0.18);
+  }
+  header h1 { margin: 0 0 6px; font-size: 1.72rem; }
+  header p { margin: 0; opacity: 0.93; font-size: 0.95rem; }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 60; background: white;
+    border-bottom: 2px solid #cbd5e1; padding: 10px 14px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tab-btn {
+    border: 2px solid var(--aegean); background: white; color: var(--navy);
+    padding: 6px 11px; border-radius: 999px; font-weight: 700; cursor: pointer; font-size: 0.82rem; transition: all 0.2s;
+  }
+  .tab-btn.active, .tab-btn:hover { background: var(--aegean); color: white; }
+  .score-panel { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--navy); font-size: 0.9rem; }
+  .progress-wrap { width: 120px; height: 12px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #16a34a, #22c55e); transition: width 0.35s ease; }
+
+  .container { max-width: 1060px; margin: 22px auto; padding: 0 16px; }
+  .section { display: none; }
+  .section.active { display: block; animation: fadeIn 0.22s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: white; border-radius: 16px; padding: 20px 22px; margin-bottom: 18px;
+    box-shadow: 0 4px 12px rgba(15,23,42,0.07); border: 1px solid #e2e8f0;
+  }
+  .card h2 { margin-top: 0; color: var(--navy); border-bottom: 2px solid var(--sky); padding-bottom: 8px; font-size: 1.24rem; }
+  .badge {
+    display: inline-block; background: var(--navy); color: white;
+    font-weight: 800; padding: 3px 9px; border-radius: 8px; margin-right: 7px; font-size: 0.84rem;
+  }
+
+  .bilingual-box { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+  @media (max-width: 720px) { .bilingual-box { grid-template-columns: 1fr; } }
+  .lang-panel { border-radius: 12px; padding: 12px 14px; font-size: 0.93rem; line-height: 1.5; }
+  .lang-el { background: #eff6ff; border-left: 4px solid var(--aegean); }
+  .lang-en { background: #f8fafc; border-left: 4px solid var(--navy); }
+  .lang-tag {
+    display: inline-block; font-size: 0.74rem; font-weight: 800; text-transform: uppercase;
+    padding: 2px 8px; border-radius: 6px; margin-bottom: 6px;
+  }
+  .lang-el .lang-tag { background: var(--aegean); color: white; }
+  .lang-en .lang-tag { background: var(--navy); color: white; }
+  .lang-panel ul { margin: 4px 0 0; padding-left: 18px; }
+  .lang-panel li { margin-bottom: 4px; }
+
+  .grid-boxes { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 11px; }
+  .box-card {
+    background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 14px;
+    padding: 13px 11px; text-align: center; cursor: pointer;
+    transition: transform 0.15s, border-color 0.15s, background 0.15s; position: relative;
+  }
+  .box-card:hover { transform: translateY(-2px); border-color: var(--aegean); background: var(--sky); }
+  .box-num {
+    position: absolute; top: 8px; left: 9px; background: var(--navy); color: white;
+    font-size: 0.75rem; font-weight: 800; width: 23px; height: 23px; line-height: 23px; border-radius: 50%;
+  }
+  .big-gr { font-size: 1.38rem; font-weight: 800; color: var(--aegean); margin: 12px 0 4px; }
+  .sound-lbl { font-weight: 700; color: var(--navy); font-size: 0.88rem; }
+  .ex-lbl { font-size: 0.82rem; color: var(--muted); margin-top: 3px; }
+  .speak-btn {
+    background: var(--aegean); color: white; border: none; border-radius: 8px;
+    padding: 4px 9px; font-size: 0.78rem; font-weight: 700; cursor: pointer; margin-top: 7px;
+  }
+  .speak-btn:hover { background: var(--navy); }
+
+  /* Reading Text & Glossary */
+  .reading-controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .ctrl-btn {
+    background: var(--navy); color: white; border: none; padding: 8px 14px;
+    border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 0.88rem;
+  }
+  .ctrl-btn.secondary { background: var(--aegean); }
+  .ctrl-btn:hover { opacity: 0.92; }
+  .read-line {
+    display: flex; align-items: flex-start; gap: 12px; padding: 9px 11px;
+    border-bottom: 1px solid #e2e8f0; border-radius: 8px; transition: background 0.15s;
+  }
+  .read-line:hover { background: #f0f9ff; }
+  .line-num {
+    background: var(--navy); color: white; font-weight: 800; font-size: 0.8rem;
+    min-width: 26px; height: 26px; line-height: 26px; text-align: center; border-radius: 50%; margin-top: 2px;
+  }
+  .line-gr { font-size: 1.06rem; font-weight: 600; color: var(--text); }
+  .line-en { font-size: 0.91rem; color: var(--muted); margin-top: 3px; display: none; }
+  .show-en .line-en { display: block; }
+
+  .vocab-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.93rem; }
+  .vocab-table th, .vocab-table td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+  .vocab-table th { background: var(--navy); color: white; }
+  .vocab-table tr:nth-child(even) { background: #f8fafc; }
+
+  .comp-row {
+    background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px;
+    padding: 11px 14px; margin-bottom: 10px;
+  }
+  .comp-ans { display: none; margin-top: 6px; color: var(--green); font-weight: 700; }
+
+  /* Quizzes */
+  .tip-box {
+    background: var(--sand); border-left: 5px solid var(--gold);
+    padding: 10px 14px; border-radius: 8px; margin-bottom: 14px; font-size: 0.93rem;
+  }
+  .q-card {
+    background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 14px;
+    padding: 14px 16px; margin-bottom: 12px;
+  }
+  .q-title { font-size: 1.01rem; font-weight: 700; margin-bottom: 10px; color: var(--navy); }
+  .opts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; }
+  .opt-btn {
+    display: flex; align-items: center; gap: 9px; padding: 9px 12px;
+    background: white; border: 2px solid #cbd5e1; border-radius: 10px;
+    font-size: 0.94rem; font-weight: 600; color: var(--text); cursor: pointer; text-align: left;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--aegean); background: var(--sky); }
+  .opt-letter {
+    background: var(--navy); color: white; font-weight: 800;
+    min-width: 26px; height: 26px; line-height: 26px; text-align: center; border-radius: 6px; font-size: 0.85rem;
+  }
+  .opt-btn.correct { background: var(--green-bg); border-color: var(--green); color: #14532d; }
+  .opt-btn.correct .opt-letter { background: var(--green); }
+  .opt-btn.wrong { background: var(--red-bg); border-color: var(--red); color: #7f1d1d; }
+  .opt-btn.wrong .opt-letter { background: var(--red); }
+  .feedback { margin-top: 7px; font-weight: 700; font-size: 0.9rem; min-height: 18px; }
+  .feedback.ok { color: var(--green); }
+  .feedback.no { color: var(--red); }
+
+  /* Match Up */
+  .match-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 650px) { .match-wrap { grid-template-columns: 1fr; } }
+  .match-item {
+    display: flex; align-items: center; gap: 9px; width: 100%;
+    padding: 10px 12px; margin-bottom: 8px; background: white;
+    border: 2px solid #cbd5e1; border-radius: 10px; font-size: 0.94rem; font-weight: 600; cursor: pointer; text-align: left;
+  }
+  .match-item.selected { border-color: var(--gold); background: #fef3c7; }
+  .match-item.matched { border-color: var(--green); background: var(--green-bg); color: #14532d; cursor: default; }
+  .match-item.wrong-flash { border-color: var(--red); background: var(--red-bg); }
+
+  /* Fill-in */
+  .fill-row {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    padding: 10px 12px; background: #f8fafc; border: 1px solid #cbd5e1;
+    border-radius: 10px; margin-bottom: 10px; font-size: 0.98rem;
+  }
+  .fill-select {
+    padding: 6px 10px; border: 2px solid var(--aegean); border-radius: 8px;
+    font-size: 0.94rem; font-weight: 700; color: var(--navy); background: white;
+  }
+  .check-btn { background: var(--navy); color: white; border: none; padding: 6px 13px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+  .check-btn:hover { background: var(--aegean); }
+  .reset-btn { background: #e2e8f0; color: var(--navy); border: none; padding: 6px 11px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.84rem; }
+
+  /* Random Wheel / Oral Drills */
+  .wheel-stage {
+    background: linear-gradient(135deg, #eff6ff, #fef3c7);
+    border: 2px solid var(--aegean);
+    border-radius: 16px;
+    padding: 18px 20px;
+    text-align: center;
+    margin-bottom: 18px;
+  }
+  .wheel-prompt { font-size: 1.2rem; font-weight: 800; color: var(--navy); margin: 10px 0; }
+  .wheel-key { font-size: 1rem; font-weight: 700; color: var(--green); margin: 6px 0; display: none; }
+  .drill-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 11px; }
+  .drill-card {
+    background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 12px;
+    padding: 12px 14px; transition: all 0.15s;
+  }
+  .drill-card.done { background: var(--green-bg); border-color: var(--green); }
+  .drill-key { display: none; margin-top: 6px; font-weight: 700; color: var(--aegean); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🇬🇷 Greek A1 All-in-One — Claire &amp; Chloe</h1>
+  <p>Επανάληψη Αλφαβήτου &amp; Διφθόγγων • Τονισμός (Stress Twins) • Ανάγνωση 15 Γραμμών • 6 × 20 Ασκήσεις (120 Items)</p>
+</header>
+
+<div class="topbar">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('tab-review', this)">1. Επανάληψη</button>
+    <button class="tab-btn" onclick="showTab('tab-stress', this)">2. Τονισμός</button>
+    <button class="tab-btn" onclick="showTab('tab-reading', this)">3. Ανάγνωση (15)</button>
+    <button class="tab-btn" onclick="showTab('tab-ex1', this)">4. Άσκ.1 Review (20)</button>
+    <button class="tab-btn" onclick="showTab('tab-ex2', this)">5. Άσκ.2 Stress (20)</button>
+    <button class="tab-btn" onclick="showTab('tab-ex3', this)">6. Άσκ.3 Match (20)</button>
+    <button class="tab-btn" onclick="showTab('tab-ex4', this)">7. Άσκ.4 Fill-in (20)</button>
+    <button class="tab-btn" onclick="showTab('tab-ex5', this)">8. Άσκ.5 Wheel (20)</button>
+    <button class="tab-btn" onclick="showTab('tab-ex6', this)">9. Άσκ.6 Gameshow (20)</button>
+  </div>
+  <div class="score-panel">
+    <span>🏆 <span id="scoreVal">0</span> / 120</span>
+    <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    <button class="reset-btn" onclick="location.reload()">↻ Reset</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- TAB 1: REVIEW -->
+  <div id="tab-review" class="section active">
+    <div class="card">
+      <h2><span class="badge">1</span> Επανάληψη: «Ύπουλα» Γράμματα &amp; Σύμφωνα / Tricky Letters Review (1–8)</h2>
+      <div class="bilingual-box">
+        <div class="lang-panel lang-el">
+          <span class="lang-tag">🇬🇷 Ελληνικά</span>
+          Θυμόμαστε τα γράμματα που μπερδεύουν συχνά στην προφορά: <strong>Β=v, Ρ=r, Η/Υ=ι, Χ=χ, Δ=th (this), Θ=th (think), Γ=gh/y, ς=τελικό σίγμα</strong>.
+        </div>
+        <div class="lang-panel lang-en">
+          <span class="lang-tag">🇬🇧 English</span>
+          Quick refresher on letters that trick English speakers: <strong>Β=v (not b), Ρ=r (not p), Η/Υ=ee, Χ=h (Bach), Δ=th (this), Θ=th (think), Γ=gh/y, ς=final s</strong>.
+        </div>
+      </div>
+      <div class="grid-boxes" id="trickyGrid"></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="badge">2</span> Επανάληψη: Δίφθογγοι &amp; Συμπλέγματα / Diphthongs &amp; Clusters (1–11)</h2>
+      <div class="bilingual-box">
+        <div class="lang-panel lang-el">
+          <span class="lang-tag">🇬🇷 Ελληνικά</span>
+          <strong>αι=ε, ει/οι=ι, ου=ου</strong> • <strong>αυ/ευ = αφ/εφ</strong> (πριν από κ,π,τ,φ,θ,χ,σ,ξ,ψ) ή <strong>αβ/εβ</strong> (παντού αλλού) • <strong>μπ=b/mb, ντ=d/nd, γκ=g, τσ=ts, τζ=dz</strong>.
+        </div>
+        <div class="lang-panel lang-en">
+          <span class="lang-tag">🇬🇧 English</span>
+          <strong>αι=e, ει/οι=ee, ου=oo</strong> • <strong>αυ/ευ = af/ef</strong> (before voiceless letters) or <strong>av/ev</strong> (everywhere else) • <strong>μπ=b/mb, ντ=d/nd, γκ=hard g, τσ=ts, τζ=dz</strong>.
+        </div>
+      </div>
+      <div class="grid-boxes" id="diphReviewGrid"></div>
+    </div>
+  </div>
+
+  <!-- TAB 2: STRESS -->
+  <div id="tab-stress" class="section">
+    <div class="card">
+      <h2><span class="badge">Νέα Ύλη</span> Ο Τονισμός στα Ελληνικά / Greek Stress Rules (GR + EN)</h2>
+      <div class="bilingual-box">
+        <div class="lang-panel lang-el">
+          <span class="lang-tag">🇬🇷 Ελληνικά</span>
+          <ul>
+            <li><strong>Κανόνας της τρισυλλαβίας:</strong> Κάθε λέξη με 2+ συλλαβές έχει <strong>1 τόνο</strong> σε μία από τις <strong>3 τελευταίες συλλαβές</strong>.</li>
+            <li><strong>Δίφθογγοι:</strong> Ο τόνος μπαίνει ΠΑΝΤΑ στο <strong>δεύτερο φωνήεν</strong> (<em>αί, εί, οί, ού, αύ, εύ</em>).</li>
+            <li><strong>Μονοσύλλαβες:</strong> Δεν παίρνουν τόνο — εξαίρεση: <strong>πού;</strong> (where?) &amp; <strong>πώς;</strong> (how?).</li>
+            <li><strong>Γιατί έχει τεράστια σημασία;</strong> Αν αλλάξεις τη θέση του τόνου, <strong>αλλάζει ολόκληρο το νόημα της λέξης!</strong></li>
+          </ul>
+        </div>
+        <div class="lang-panel lang-en">
+          <span class="lang-tag">🇬🇧 English</span>
+          <ul>
+            <li><strong>The 3-Syllable Rule:</strong> Every word with 2+ syllables has <strong>1 stress mark (τόνος)</strong> on one of the <strong>last 3 syllables</strong>.</li>
+            <li><strong>Diphthongs:</strong> The stress mark ALWAYS goes on the <strong>2nd vowel</strong> (<em>αί, εί, οί, ού, αύ, εύ</em>).</li>
+            <li><strong>One-syllable words:</strong> No stress mark — except <strong>πού;</strong> (where?) &amp; <strong>πώς;</strong> (how?).</li>
+            <li><strong>Why is it so important?</strong> Moving the stress mark by just one syllable can <strong>completely change the word's meaning!</strong></li>
+          </ul>
+        </div>
+      </div>
+      <h3 style="color:var(--navy);margin:14px 0 10px;">🎧 10 Stress Twins — Click any box (1–10) to hear the difference!</h3>
+      <div class="grid-boxes" id="stressTwinsGrid"></div>
+    </div>
+  </div>
+
+  <!-- TAB 3: READING TEXT + GLOSSARY + COMPREHENSION -->
+  <div id="tab-reading" class="section">
+    <div class="card">
+      <h2><span class="badge">Ανάγνωση</span> «Μια συνηθισμένη μέρα στην Ελλάδα» (A Typical Day in Greece — 15 Lines)</h2>
+      <div class="tip-box">📖 Take turns reading numbered lines (<strong>1–15</strong>) aloud! Watch the stress marks (τόνος) and spot the hidden Stress Twins (<em>πίνω/πεινώ, φίλη/φιλί, πόλη/πολύ, ποτέ, αλλά</em>).</div>
+      <div class="reading-controls">
+        <button class="ctrl-btn" onclick="readFullText()">🔊 Listen to Full Text</button>
+        <button class="ctrl-btn secondary" onclick="toggleTranslation()">🇬🇧 Show / Hide English Translation</button>
+        <button class="reset-btn" onclick="window.speechSynthesis.cancel()">⏹ Stop Audio</button>
+      </div>
+      <div id="readingContainer"></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="badge">Λεξιλόγιο</span> Καθημερινό Λεξιλόγιο Κειμένου / Everyday Vocabulary (1–20)</h2>
+      <table class="vocab-table">
+        <thead>
+          <tr><th>#</th><th>Ελληνικά</th><th>English &amp; Pronunciation</th><th>Audio</th></tr>
+        </thead>
+        <tbody id="glossaryBody"></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2><span class="badge">Κατανόηση</span> Ερωτήσεις Κατανόησης &amp; Stress Detective (1–6)</h2>
+      <div id="compContainer"></div>
+    </div>
+  </div>
+
+  <!-- TAB 4: EXERCISE 1 — REVIEW QUIZ (20) -->
+  <div id="tab-ex1" class="section">
+    <div class="card">
+      <h2><span class="badge">Άσκηση 1</span> Alphabet, Diphthongs &amp; Clusters Review Quiz (20 Questions)</h2>
+      <div class="tip-box">📢 Call out the question number (<strong>1–20</strong>) and option letter (<strong>Α, Β, Γ, Δ</strong>)!</div>
+      <div id="ex1Container"></div>
+    </div>
+  </div>
+
+  <!-- TAB 5: EXERCISE 2 — STRESS TWINS QUIZ (20) -->
+  <div id="tab-ex2" class="section">
+    <div class="card">
+      <h2><span class="badge">Άσκηση 2</span> Stress Twins Quiz — How Stress Changes Meaning (20 Questions)</h2>
+      <div class="tip-box">📢 Call out the question number (<strong>1–20</strong>) and option letter (<strong>Α, Β, Γ, Δ</strong>)!</div>
+      <div id="ex2Container"></div>
+    </div>
+  </div>
+
+  <!-- TAB 6: EXERCISE 3 — MATCH UP (20 PAIRS = SET A 1-10 + SET B 11-20) -->
+  <div id="tab-ex3" class="section">
+    <div class="card">
+      <h2><span class="badge">Άσκηση 3Α</span> Match Up: Everyday Routine Vocabulary — Set A (1–10)</h2>
+      <div class="tip-box">📢 Say a number on the left (<strong>1–10</strong>) and its matching letter on the right (<strong>Α–Κ</strong>)!</div>
+      <div class="match-wrap">
+        <div><h3 style="color:var(--aegean);margin-top:0;">Greek (1 – 10)</h3><div id="matchLeftA"></div></div>
+        <div><h3 style="color:var(--aegean);margin-top:0;">English (Α – Κ)</h3><div id="matchRightA"></div></div>
+      </div>
+      <div id="matchMsgA" class="feedback"></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="badge">Άσκηση 3Β</span> Match Up: Everyday Routine &amp; Home Vocabulary — Set B (11–20)</h2>
+      <div class="tip-box">📢 Say a number on the left (<strong>11–20</strong>) and its matching letter on the right (<strong>Α–Κ</strong>)!</div>
+      <div class="match-wrap">
+        <div><h3 style="color:var(--aegean);margin-top:0;">Greek (11 – 20)</h3><div id="matchLeftB"></div></div>
+        <div><h3 style="color:var(--aegean);margin-top:0;">English (Α – Κ)</h3><div id="matchRightB"></div></div>
+      </div>
+      <div id="matchMsgB" class="feedback"></div>
+    </div>
+  </div>
+
+  <!-- TAB 7: EXERCISE 4 — COMPLETE THE SENTENCE (20) -->
+  <div id="tab-ex4" class="section">
+    <div class="card">
+      <h2><span class="badge">Άσκηση 4</span> Complete the Sentence — Stress Twins &amp; Daily Routine (20 Sentences)</h2>
+      <div class="tip-box">📢 Pick the right word (<strong>Α, Β, or Γ</strong>) for each numbered sentence (<strong>1–20</strong>)!</div>
+      <div id="ex4Container"></div>
+    </div>
+  </div>
+
+  <!-- TAB 8: EXERCISE 5 — RANDOM WHEEL / ORAL STRESS DRILLS (20) -->
+  <div id="tab-ex5" class="section">
+    <div class="card">
+      <h2><span class="badge">Άσκηση 5</span> Stress Wheel &amp; Oral Pronunciation Drills (20 Prompts)</h2>
+      <div class="wheel-stage">
+        <button class="ctrl-btn" onclick="spinWheel()">🎡 Spin the Wheel (Pick Random #1–20)</button>
+        <div id="wheelNum" style="margin-top:8px;font-weight:800;color:var(--aegean);"></div>
+        <div id="wheelPrompt" class="wheel-prompt">Click "Spin the Wheel" or choose any numbered card (1–20) below!</div>
+        <div id="wheelKey" class="wheel-key"></div>
+        <div id="wheelBtns" style="display:none;margin-top:8px;gap:8px;justify-content:center;">
+          <button class="ctrl-btn secondary" onclick="toggleWheelKey()">👁 Show / Hide Key</button>
+          <button class="ctrl-btn" onclick="speakWheelCurrent()">🔊 Hear Greek</button>
+        </div>
+      </div>
+      <div class="drill-grid" id="ex5Grid"></div>
+    </div>
+  </div>
+
+  <!-- TAB 9: EXERCISE 6 — GAMESHOW MIX (20) -->
+  <div id="tab-ex6" class="section">
+    <div class="card">
+      <h2><span class="badge">Άσκηση 6</span> Gameshow Mix — Stress Rules, Phonetics &amp; Routine (20 Questions)</h2>
+      <div class="tip-box">📢 Final Challenge! Call out the question number (<strong>1–20</strong>) and option letter (<strong>Α, Β, Γ, Δ</strong>)!</div>
+      <div id="ex6Container"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const DATA = {"ex1": [{"q": "Which Greek letter looks like 'B' but sounds like 'V' (as in vase)?", "opts": ["Β β (Vita)", "Π π (Pi)", "Ρ ρ (Rho)", "Μ μ (Mi)"], "ans": 0}, {"q": "Which Greek letter looks like 'P' but sounds like a rolled 'R'?", "opts": ["Φ φ (Fi)", "Π π (Pi)", "Β β (Vita)", "Ρ ρ (Rho)"], "ans": 3}, {"q": "Which Greek letter looks like 'H' but is a vowel sounding like 'ee'?", "opts": ["Ν ν (Ni)", "Ε ε (Epsilon)", "Χ χ (Chi)", "Η η (Ita)"], "ans": 3}, {"q": "Which Greek letter looks like 'X' but sounds like a breathy 'h' (Bach)?", "opts": ["Χ χ (Chi)", "Ξ ξ (Xi)", "Ψ ψ (Psi)", "Κ κ (Kappa)"], "ans": 0}, {"q": "Which Greek letter sounds like voiced 'th' in 'this'?", "opts": ["Ζ ζ (Zita)", "Δ δ (Delta)", "Τ τ (Taf)", "Θ θ (Theta)"], "ans": 1}, {"q": "Which Greek letter sounds like unvoiced 'th' in 'think'?", "opts": ["Δ δ (Delta)", "Σ σ (Sigma)", "Φ φ (Fi)", "Θ θ (Theta)"], "ans": 3}, {"q": "Which letter is used ONLY at the end of a Greek word for 's'?", "opts": ["σ (medial sigma)", "ξ (xi)", "ς (final sigma)", "ζ (zita)"], "ans": 2}, {"q": "How is 'Γ γ' pronounced before 'ε, αι, ι, η, υ' (e.g., γεια)?", "opts": ["Silent", "Like 'k' in 'kite'", "Hard 'g' in 'go'", "Like 'y' in 'yes'"], "ans": 3}, {"q": "How is the diphthong 'αι' pronounced in 'παίζω' (I play)?", "opts": ["e (as in pet)", "ai (as in eye)", "ee (as in see)", "a (as in car)"], "ans": 0}, {"q": "How are 'ει' and 'οι' pronounced in Modern Greek?", "opts": ["Both sound like 'ee' (see)", "Like 'oy' (boy)", "Like 'oo' (moon)", "Like 'ay' (day)"], "ans": 0}, {"q": "How is 'ου' pronounced in 'κουζίνα' (kitchen)?", "opts": ["oo (as in moon)", "u (as in cup)", "o (as in go)", "ow (as in cow)"], "ans": 0}, {"q": "How is 'αυ' pronounced in 'αυτό' (this, before τ)?", "opts": ["av", "ef", "ow", "af"], "ans": 3}, {"q": "How is 'αυ' pronounced in 'αύριο' (tomorrow, before ρ)?", "opts": ["ow", "ev", "av", "af"], "ans": 2}, {"q": "How is 'ευ' pronounced in 'ευχαριστώ' (before χ)?", "opts": ["af", "ef", "ev", "av"], "ans": 1}, {"q": "How is 'ευ' pronounced in 'μαγειρεύω' (I cook, before ω)?", "opts": ["ef", "oo", "ev", "av"], "ans": 2}, {"q": "How is 'μπ' pronounced at the start of 'μπάνιο' (bath/bathroom)?", "opts": ["v (as in vase)", "m (as in mom)", "p (as in pen)", "b (as in boy)"], "ans": 3}, {"q": "How is 'ντ' pronounced at the start of 'ντύνομαι' (I get dressed)?", "opts": ["t (as in top)", "nt (as in ant)", "d (as in dog)", "n (as in no)"], "ans": 2}, {"q": "How is 'γκ' pronounced at the start of 'γκαράζ' (garage)?", "opts": ["ng (as in sing)", "k (as in kite)", "hard g (as in go)", "y (as in yes)"], "ans": 2}, {"q": "How is 'τσ' pronounced in 'τσάι' (tea)?", "opts": ["ts (as in cats)", "dz (as in kids)", "ch (as in chair)", "sh (as in shoe)"], "ans": 0}, {"q": "How is 'τζ' pronounced in 'τζάμι' (windowpane)?", "opts": ["ts (as in cats)", "dz (as in kids)", "z (as in zoo)", "j (as in jam)"], "ans": 1}], "ex2": [{"q": "What does 'πότε' (stress on 1st syllable: PO-te) mean?", "opts": ["When?", "Always", "Where?", "Never"], "ans": 0}, {"q": "What does 'ποτέ' (stress on 2nd syllable: po-TE) mean?", "opts": ["Never", "When?", "Sometimes", "Today"], "ans": 0}, {"q": "What does 'νόμος' (NO-mos) mean?", "opts": ["Region / Prefecture", "Shoulder", "Law", "Name"], "ans": 2}, {"q": "What does 'νομός' (no-MOS) mean?", "opts": ["Law", "Number", "Region / Prefecture", "Home"], "ans": 2}, {"q": "What does 'φίλη' (FEE-lee) mean?", "opts": ["Kiss", "Leaf", "Tribe", "Female friend"], "ans": 3}, {"q": "What does 'φιλί' (fee-LEE) mean?", "opts": ["Female friend", "Kiss", "Love", "Smile"], "ans": 1}, {"q": "What does 'πίνω' (PEE-no) mean?", "opts": ["I drink", "I sleep", "I am hungry", "I eat"], "ans": 0}, {"q": "What does 'πεινώ' (pee-NO) mean?", "opts": ["I drink", "I am hungry", "I run", "I am thirsty"], "ans": 1}, {"q": "What does 'γέρος' (YE-ros) mean?", "opts": ["Wind", "Strong / Healthy", "Sky", "Old man"], "ans": 3}, {"q": "What does 'γερός' (ye-ROS) mean?", "opts": ["Fast", "Old man", "Strong / Healthy", "Tall"], "ans": 2}, {"q": "What does 'μόνος' (MO-nos) mean?", "opts": ["Only", "Single / Odd (number)", "Alone", "Small"], "ans": 2}, {"q": "What does 'μονός' (mo-NOS) mean?", "opts": ["Full", "Alone", "Double", "Single / Odd (number)"], "ans": 3}, {"q": "What does 'άλλα' (A-la) mean?", "opts": ["All", "Other things", "Salt", "But"], "ans": 1}, {"q": "What does 'αλλά' (a-LA) mean?", "opts": ["Other things", "But", "Or", "And"], "ans": 1}, {"q": "What does 'μάτια' (MA-tya) mean?", "opts": ["Hands", "Eyes", "Ears", "Glance / Quick look"], "ans": 1}, {"q": "What does 'ματιά' (ma-TYA) mean?", "opts": ["Voice", "Eyes", "Smile", "Glance / Quick look"], "ans": 3}, {"q": "What does 'πόλη' (PO-lee) mean?", "opts": ["Very / Much", "Door", "City", "Street"], "ans": 2}, {"q": "What does 'πολύ' (po-LEE) mean?", "opts": ["Many", "Very / Much", "City", "Little"], "ans": 1}, {"q": "What does 'χώρα' (HO-ra) mean?", "opts": ["It fits (verb)", "Dance", "Hour", "Country"], "ans": 3}, {"q": "What does 'χωρά' (ho-RA) mean?", "opts": ["Square", "Country", "Village", "It fits (verb)"], "ans": 3}], "ex3LeftA": [{"id": 1, "el": "το πρωί", "en": "in the morning (to pro-EE)"}, {"id": 2, "el": "το μεσημέρι", "en": "at noon / midday (to me-see-ME-ree)"}, {"id": 3, "el": "το απόγευμα", "en": "in the afternoon (to a-PO-yev-ma)"}, {"id": 4, "el": "το βράδυ", "en": "in the evening / night (to VRA-thee)"}, {"id": 5, "el": "ξυπνάω", "en": "I wake up (ksee-PNA-o)"}, {"id": 6, "el": "τρώω πρωινό", "en": "I eat breakfast (TRO-o pro-ee-NO)"}, {"id": 7, "el": "πίνω καφέ / γάλα", "en": "I drink coffee / milk (PEE-no)"}, {"id": 8, "el": "ντύνομαι", "en": "I get dressed (DEE-no-me)"}, {"id": 9, "el": "πηγαίνω βόλτα", "en": "I go for a walk (pee-YE-no VOL-ta)"}, {"id": 10, "el": "ψωνίζω", "en": "I shop / buy groceries (pso-NEE-zo)"}], "ex3RightA": [{"id": 3, "el": "το απόγευμα", "en": "in the afternoon (to a-PO-yev-ma)", "label": "Α"}, {"id": 10, "el": "ψωνίζω", "en": "I shop / buy groceries (pso-NEE-zo)", "label": "Β"}, {"id": 1, "el": "το πρωί", "en": "in the morning (to pro-EE)", "label": "Γ"}, {"id": 8, "el": "ντύνομαι", "en": "I get dressed (DEE-no-me)", "label": "Δ"}, {"id": 5, "el": "ξυπνάω", "en": "I wake up (ksee-PNA-o)", "label": "Ε"}, {"id": 7, "el": "πίνω καφέ / γάλα", "en": "I drink coffee / milk (PEE-no)", "label": "Ζ"}, {"id": 9, "el": "πηγαίνω βόλτα", "en": "I go for a walk (pee-YE-no VOL-ta)", "label": "Η"}, {"id": 4, "el": "το βράδυ", "en": "in the evening / night (to VRA-thee)", "label": "Θ"}, {"id": 2, "el": "το μεσημέρι", "en": "at noon / midday (to me-see-ME-ree)", "label": "Ι"}, {"id": 6, "el": "τρώω πρωινό", "en": "I eat breakfast (TRO-o pro-ee-NO)", "label": "Κ"}], "ex3LeftB": [{"id": 11, "el": "μαγειρεύω", "en": "I cook (ma-yee-RE-vo)"}, {"id": 12, "el": "διαβάζω", "en": "I read / study (thee-a-VA-zo)"}, {"id": 13, "el": "ακούω μουσική", "en": "I listen to music (a-KOO-o)"}, {"id": 14, "el": "κοιμάμαι", "en": "I sleep (kee-MA-me)"}, {"id": 15, "el": "το πρωινό", "en": "breakfast (neuter)"}, {"id": 16, "el": "το ψωμί", "en": "bread (neuter)"}, {"id": 17, "el": "το τυρί", "en": "cheese (neuter)"}, {"id": 18, "el": "το φρούτο", "en": "fruit (neuter)"}, {"id": 19, "el": "η κουζίνα", "en": "the kitchen (feminine)"}, {"id": 20, "el": "το σαλόνι", "en": "the living room (neuter)"}], "ex3RightB": [{"id": 17, "el": "το τυρί", "en": "cheese (neuter)", "label": "Α"}, {"id": 20, "el": "το σαλόνι", "en": "the living room (neuter)", "label": "Β"}, {"id": 19, "el": "η κουζίνα", "en": "the kitchen (feminine)", "label": "Γ"}, {"id": 16, "el": "το ψωμί", "en": "bread (neuter)", "label": "Δ"}, {"id": 14, "el": "κοιμάμαι", "en": "I sleep (kee-MA-me)", "label": "Ε"}, {"id": 11, "el": "μαγειρεύω", "en": "I cook (ma-yee-RE-vo)", "label": "Ζ"}, {"id": 12, "el": "διαβάζω", "en": "I read / study (thee-a-VA-zo)", "label": "Η"}, {"id": 18, "el": "το φρούτο", "en": "fruit (neuter)", "label": "Θ"}, {"id": 15, "el": "το πρωινό", "en": "breakfast (neuter)", "label": "Ι"}, {"id": 13, "el": "ακούω μουσική", "en": "I listen to music (a-KOO-o)", "label": "Κ"}], "ex4": [{"pre": "", "post": "πας στην Ελλάδα; (WHEN are you going to Greece?)", "opts": ["Ποτέ", "Πότε", "Πολύ"], "ans": "Πότε"}, {"pre": "Δεν πίνω", "post": "καφέ το βράδυ! (I NEVER drink coffee at night!)", "opts": ["πόλη", "ποτέ", "πότε"], "ans": "ποτέ"}, {"pre": "Είμαι πολύ καλά,", "post": "πεινώ λίγο! (I am very well, BUT I'm a little hungry!)", "opts": ["αλλά", "νόμος", "άλλα"], "ans": "αλλά"}, {"pre": "Θέλω και", "post": "φρούτα, παρακαλώ. (I want OTHER fruits too, please.)", "opts": ["αλλά", "πολύ", "άλλα"], "ans": "άλλα"}, {"pre": "Το πρωί", "post": "φρέσκο γάλα. (In the morning I DRINK fresh milk.)", "opts": ["πεινώ", "πίνω", "πάω"], "ans": "πίνω"}, {"pre": "Μαμά,", "post": "! Τι φαγητό έχουμε; (Mom, I'M HUNGRY!)", "opts": ["πίνω", "πεινώ", "κοιμάμαι"], "ans": "πεινώ"}, {"pre": "Η Αθήνα είναι μια μεγάλη", "post": ". (Athens is a big CITY.)", "opts": ["πολύ", "φίλη", "πόλη"], "ans": "πόλη"}, {"pre": "Μου αρέσει", "post": "το ελληνικό φαγητό! (I like Greek food VERY MUCH!)", "opts": ["πολύ", "πότε", "πόλη"], "ans": "πολύ"}, {"pre": "Αυτή είναι η καλή μου", "post": ", η Ελένη. (This is my good FRIEND, Eleni.)", "opts": ["φιλί", "χώρα", "φίλη"], "ans": "φίλη"}, {"pre": "Η μαμά δίνει ένα", "post": "στην Chloe. (Mom gives a KISS to Chloe.)", "opts": ["φιλί", "φίλη", "τυρί"], "ans": "φιλί"}, {"pre": "Κάθε πρωί", "post": "στις επτά. (Every morning I wake up at seven.)", "opts": ["ξυπνάω", "κοιμάμαι", "ψωνίζω"], "ans": "ξυπνάω"}, {"pre": "Στην", "post": "τρώμε ζεστό ψωμί και τυρί. (In the kitchen we eat...)", "opts": ["αυλή", "σαλόνι", "κουζίνα"], "ans": "κουζίνα"}, {"pre": "Το μεσημέρι η μαμά", "post": "σαλάτα και ζυμαρικά. (At noon mom cooks...)", "opts": ["μαγειρεύει", "ξυπνάει", "ντύνεται"], "ans": "μαγειρεύει"}, {"pre": "Το απόγευμα", "post": "βόλτα στο πάρκο. (In the afternoon we go for a walk...)", "opts": ["κοιμάμαστε", "πίνουμε", "πηγαίνουμε"], "ans": "πηγαίνουμε"}, {"pre": "Στο", "post": "διαβάζουμε ελληνικά! (In the living room we read Greek!)", "opts": ["σαλόνι", "κουζίνα", "σχολείο"], "ans": "σαλόνι"}, {"pre": "Πριν το σχολείο", "post": "γρήγορα. (Before school I get dressed quickly.)", "opts": ["ντύνομαι", "μαγειρεύω", "κοιμάμαι"], "ans": "ντύνομαι"}, {"pre": "Το βράδυ", "post": "ελληνική μουσική. (In the evening I listen to Greek music.)", "opts": ["τρώω", "πίνω", "ακούω"], "ans": "ακούω"}, {"pre": "Πάμε στη λαϊκή και", "post": "φρούτα. (We go to the market and buy fruit.)", "opts": ["ξυπνάμε", "ψωνίζουμε", "διαβάζουμε"], "ans": "ψωνίζουμε"}, {"pre": "Στις δέκα το βράδυ", "post": ". (At ten at night I go to sleep.)", "opts": ["ντύνομαι", "ξυπνάω", "κοιμάμαι"], "ans": "κοιμάμαι"}, {"pre": "Η Ελλάδα είναι μια όμορφη", "post": "! (Greece is a beautiful COUNTRY!)", "opts": ["πόλη", "χωρά", "χώρα"], "ans": "χώρα"}], "ex5": [{"prompt": "Say BOTH cleanly (Watch the stress!): πότε (when?) vs ποτέ (never)", "key": "PO-te vs po-TE", "speak": "πότε, ποτέ"}, {"prompt": "Say BOTH cleanly: πίνω (I drink) vs πεινώ (I'm hungry)", "key": "PEE-no vs pee-NO", "speak": "πίνω, πεινώ"}, {"prompt": "Say BOTH cleanly: φίλη (friend) vs φιλί (kiss)", "key": "FEE-lee vs fee-LEE", "speak": "φίλη, φιλί"}, {"prompt": "Say BOTH cleanly: πόλη (city) vs πολύ (very)", "key": "PO-lee vs po-LEE", "speak": "πόλη, πολύ"}, {"prompt": "Say BOTH cleanly: νόμος (law) vs νομός (region)", "key": "NO-mos vs no-MOS", "speak": "νόμος, νομός"}, {"prompt": "Say BOTH cleanly: μάτια (eyes) vs ματιά (glance)", "key": "MA-tya vs ma-TYA", "speak": "μάτια, ματιά"}, {"prompt": "Say BOTH cleanly: άλλα (other) vs αλλά (but)", "key": "A-la vs a-LA", "speak": "άλλα, αλλά"}, {"prompt": "Say BOTH cleanly: γέρος (old man) vs γερός (strong)", "key": "YE-ros vs ye-ROS", "speak": "γέρος, γερός"}, {"prompt": "Say BOTH cleanly: χώρα (country) vs χωρά (fits)", "key": "HO-ra vs ho-RA", "speak": "χώρα, χωρά"}, {"prompt": "Say BOTH cleanly: μόνος (alone) vs μονός (single)", "key": "MO-nos vs mo-NOS", "speak": "μόνος, μονός"}, {"prompt": "Spot the stressed syllable & read: κα-λη-μέ-ρα", "key": "3rd syllable (μέ) — ka-lee-ME-ra", "speak": "καλημέρα"}, {"prompt": "Spot the stressed syllable & read: α-πό-γευ-μα (also EV!)", "key": "2nd syllable (πό) — a-PO-yev-ma", "speak": "απόγευμα"}, {"prompt": "Spot the stressed syllable & read: μα-γει-ρεύ-ω (EI + EV!)", "key": "3rd syllable (ρεύ) — ma-yee-RE-vo", "speak": "μαγειρεύω"}, {"prompt": "Spot the stressed syllable & read: κου-ζί-να (OU!)", "key": "2nd syllable (ζί) — koo-ZEE-na", "speak": "κουζίνα"}, {"prompt": "Spot the stressed syllable & read: ντύ-νο-μαι (NT + AI!)", "key": "1st syllable (ντύ) — DEE-no-me", "speak": "ντύνομαι"}, {"prompt": "Spot the stressed syllable & read: πη-γαί-νω (AI!)", "key": "2nd syllable (γαί) — pee-YE-no", "speak": "πηγαίνω"}, {"prompt": "Say what you eat for breakfast in Greek!", "key": "Τρώω ψωμί, τυρί και φρούτα!", "speak": "Τρώω ψωμί, τυρί και φρούτα"}, {"prompt": "Say what time you wake up in Greek!", "key": "Ξυπνάω στις επτά / οκτώ το πρωί.", "speak": "Ξυπνάω στις επτά το πρωί"}, {"prompt": "Say one thing you do in the afternoon in Greek!", "key": "Το απόγευμα πηγαίνω βόλτα / διαβάζω!", "speak": "Το απόγευμα πηγαίνω βόλτα"}, {"prompt": "Explain the 3-Syllable Stress Rule in English!", "key": "Stress can ONLY fall on one of the last 3 syllables!", "speak": "τονισμός"}], "ex6": [{"q": "On which syllables can the stress mark (τόνος) fall in Greek?", "opts": ["Any syllable at all", "Only the last syllable", "Only the 1st syllable", "Only on the last 3 syllables!"], "ans": 3}, {"q": "In a diphthong like 'αί', 'εί', 'ού', 'εύ', which vowel takes the stress mark?", "opts": ["Always the SECOND vowel", "Neither vowel", "Both vowels", "Always the FIRST vowel"], "ans": 0}, {"q": "Do one-syllable words (e.g., ναι, φως, τσάι) normally take a stress mark?", "opts": ["No (except πού; = where? & πώς; = how?)", "Only in capital letters", "Only at the start of a sentence", "Yes, always"], "ans": 0}, {"q": "Why do 'πού;' (where?) and 'πώς;' (how?) take a stress mark?", "opts": ["No reason at all", "To separate them from 'που' (that) and 'πως' (that)", "Because they are verbs", "Because they are very long"], "ans": 1}, {"q": "Which word has 'ευ = ev' (NOT 'ef')?", "opts": ["απόγευμα (afternoon)", "εύκολος (easy)", "Δευτέρα (Monday)", "ευχαριστώ (thank you)"], "ans": 0}, {"q": "Which word has 'ντ = d' at the beginning?", "opts": ["ντύνομαι (I get dressed)", "κουζίνα (kitchen)", "ψωμί (bread)", "σαλόνι (living room)"], "ans": 0}, {"q": "What does 'ξυπνάω' mean?", "opts": ["I sleep", "I cook", "I read", "I wake up"], "ans": 3}, {"q": "What does 'κοιμάμαι' mean?", "opts": ["I eat", "I walk", "I wake up", "I sleep"], "ans": 3}, {"q": "What does 'πηγαίνω βόλτα' mean?", "opts": ["I buy bread", "I go for a walk", "I cook lunch", "I go to bed"], "ans": 1}, {"q": "What does 'ψωνίζω' mean?", "opts": ["I cook", "I study", "I drink", "I shop / buy groceries"], "ans": 3}, {"q": "What does 'διαβάζω' mean?", "opts": ["I dress", "I sleep", "I read / study", "I listen"], "ans": 2}, {"q": "What does 'ακούω μουσική' mean?", "opts": ["I play music", "I watch TV", "I listen to music", "I sing a song"], "ans": 2}, {"q": "Which room of the house is 'η κουζίνα'?", "opts": ["The kitchen", "The living room", "The bathroom", "The bedroom"], "ans": 0}, {"q": "Which room of the house is 'το σαλόνι'?", "opts": ["The balcony", "The living room", "The garden", "The kitchen"], "ans": 1}, {"q": "Which meal is 'το πρωινό'?", "opts": ["Dinner", "Lunch", "Breakfast", "Snack"], "ans": 2}, {"q": "If you accidentally say 'πεινώ' instead of 'πίνω', what did you just say?", "opts": ["I am tired!", "I am happy!", "I am hungry! (instead of I drink)", "I am leaving!"], "ans": 2}, {"q": "If you accidentally say 'φιλί' instead of 'φίλη', what did you just say?", "opts": ["Country!", "Brother!", "City!", "Kiss! (instead of female friend)"], "ans": 3}, {"q": "If you say 'Δεν τρώω ποτέ τυρί', what does 'ποτέ' mean here?", "opts": ["Never", "Sometimes", "When?", "Always"], "ans": 0}, {"q": "Which Greek word means 'bread' and starts with 'Ψ = ps'?", "opts": ["το τυρί", "το ψωμί", "το φρούτο", "το γάλα"], "ans": 1}, {"q": "Which time of day is 'το απόγευμα'?", "opts": ["Midnight", "Morning", "Noon", "Afternoon"], "ans": 3}], "reading": [{"n": 1, "gr": "Καλημέρα! Με λένε Άννα και μένω σε ένα όμορφο σπίτι στην Ελλάδα.", "en": "Good morning! My name is Anna and I live in a beautiful house in Greece."}, {"n": 2, "gr": "Κάθε πρωί ξυπνάω στις επτά, ντύνομαι γρήγορα και πάω στην κουζίνα.", "en": "Every morning I wake up at seven, get dressed quickly, and go to the kitchen."}, {"n": 3, "gr": "Εκεί τρώω πρωινό με την οικογένειά μου: φρέσκο ψωμί, τυρί και φρούτα.", "en": "There I eat breakfast with my family: fresh bread, cheese, and fruit."}, {"n": 4, "gr": "Η μαμά πίνει ζεστό καφέ, αλλά εγώ πίνω πάντα κρύο γάλα ή τσάι.", "en": "Mom drinks hot coffee, but I always drink cold milk or tea."}, {"n": 5, "gr": "Δεν πίνω ποτέ καφέ, γιατί είμαι δώδεκα χρονών!", "en": "I never drink coffee, because I am twelve years old!"}, {"n": 6, "gr": "Στις οκτώ πηγαίνω στο σχολείο με την καλή μου φίλη, τη Μαρία.", "en": "At eight I go to school with my good friend, Maria."}, {"n": 7, "gr": "Στο σχολείο μαθαίνουμε πολλά πράγματα και στο διάλειμμα παίζουμε στην αυλή.", "en": "At school we learn many things and during the break we play in the schoolyard."}, {"n": 8, "gr": "Το μεσημέρι γυρίζω στο σπίτι και πεινώ πολύ!", "en": "At noon I return home and I am very hungry!"}, {"n": 9, "gr": "Η μαμά μαγειρεύει νόστιμο φαγητό: σαλάτα με ντομάτα, ζυμαρικά και τζατζίκι.", "en": "Mom cooks delicious food: salad with tomato, pasta, and tzatziki."}, {"n": 10, "gr": "Το απόγευμα διαβάζω τα μαθήματά μου και ακούω λίγη μουσική.", "en": "In the afternoon I study my lessons and listen to a little music."}, {"n": 11, "gr": "Μετά πηγαίνουμε βόλτα στο πάρκο με τον σκύλο μας, τον Μάξ.", "en": "Afterwards we go for a walk in the park with our dog, Max."}, {"n": 12, "gr": "Μερικές φορές πάμε στη λαϊκή αγορά και ψωνίζουμε μήλα και πορτοκάλια.", "en": "Sometimes we go to the street market and buy apples and oranges."}, {"n": 13, "gr": "Το βράδυ καθόμαστε όλοι μαζί στο σαλόνι και μιλάμε για τη μέρα μας.", "en": "In the evening we all sit together in the living room and talk about our day."}, {"n": 14, "gr": "Η Ελλάδα είναι μια υπέροχη χώρα και η πόλη μας είναι πολύ ήσυχη.", "en": "Greece is a wonderful country and our city is very quiet."}, {"n": 15, "gr": "Στις δέκα λέμε «καληνύχτα», δίνουμε ένα φιλί και κοιμάμαστε!", "en": "At ten we say 'good night', give a kiss, and go to sleep!"}], "glossary": [{"id": 1, "el": "το πρωί", "en": "in the morning (to pro-EE)"}, {"id": 2, "el": "το μεσημέρι", "en": "at noon / midday (to me-see-ME-ree)"}, {"id": 3, "el": "το απόγευμα", "en": "in the afternoon (to a-PO-yev-ma)"}, {"id": 4, "el": "το βράδυ", "en": "in the evening / night (to VRA-thee)"}, {"id": 5, "el": "ξυπνάω", "en": "I wake up (ksee-PNA-o)"}, {"id": 6, "el": "τρώω πρωινό", "en": "I eat breakfast (TRO-o pro-ee-NO)"}, {"id": 7, "el": "πίνω καφέ / γάλα", "en": "I drink coffee / milk (PEE-no)"}, {"id": 8, "el": "ντύνομαι", "en": "I get dressed (DEE-no-me)"}, {"id": 9, "el": "πηγαίνω βόλτα", "en": "I go for a walk (pee-YE-no VOL-ta)"}, {"id": 10, "el": "ψωνίζω", "en": "I shop / buy groceries (pso-NEE-zo)"}, {"id": 11, "el": "μαγειρεύω", "en": "I cook (ma-yee-RE-vo)"}, {"id": 12, "el": "διαβάζω", "en": "I read / study (thee-a-VA-zo)"}, {"id": 13, "el": "ακούω μουσική", "en": "I listen to music (a-KOO-o)"}, {"id": 14, "el": "κοιμάμαι", "en": "I sleep (kee-MA-me)"}, {"id": 15, "el": "το πρωινό", "en": "breakfast (neuter)"}, {"id": 16, "el": "το ψωμί", "en": "bread (neuter)"}, {"id": 17, "el": "το τυρί", "en": "cheese (neuter)"}, {"id": 18, "el": "το φρούτο", "en": "fruit (neuter)"}, {"id": 19, "el": "η κουζίνα", "en": "the kitchen (feminine)"}, {"id": 20, "el": "το σαλόνι", "en": "the living room (neuter)"}], "comp": [{"n": 1, "q": "Τι ώρα ξυπνάει η Άννα κάθε πρωί; (What time does Anna wake up?)", "a": "Στις επτά το πρωί. (At 7:00 AM.)"}, {"n": 2, "q": "Τι τρώει η Άννα για πρωινό; (What does Anna eat for breakfast?)", "a": "Φρέσκο ψωμί, τυρί και φρούτα. (Fresh bread, cheese, and fruit.)"}, {"n": 3, "q": "Γιατί η Άννα δεν πίνει ποτέ καφέ; (Why does Anna never drink coffee?)", "a": "Γιατί είναι δώδεκα χρονών! (Because she is twelve years old!)"}, {"n": 4, "q": "Τι μαγειρεύει η μαμά το μεσημέρι; (What does Mom cook at noon?)", "a": "Σαλάτα με ντομάτα, ζυμαρικά και τζατζίκι. (Tomato salad, pasta, and tzatziki.)"}, {"n": 5, "q": "Πού πηγαίνουν βόλτα το απόγευμα; (Where do they go for a walk?)", "a": "Στο πάρκο με τον σκύλο τους, τον Μάξ. (To the park with their dog, Max.)"}, {"n": 6, "q": "Stress Detective! Βρες στο κείμενο τα ζεύγη τονισμού (Find the Stress Twins in the text!)", "a": "πίνω (4,5) / πεινώ (8) • φίλη (6) / φιλί (15) • πόλη (14) / πολύ (8,14) • ποτέ (5) • αλλά (4) • χώρα (14)!"}]};
+
+  function speakGreek(text) {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'el-GR';
+    u.rate = 0.85;
+    window.speechSynthesis.speak(u);
+  }
+
+  let score = 0;
+  const totalPoints = 120; // 6 x 20
+  function addPoint() {
+    score++;
+    document.getElementById('scoreVal').textContent = score;
+    document.getElementById('progressBar').style.width = Math.min(100, Math.round((score / totalPoints) * 100)) + '%';
+  }
+
+  function showTab(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderBoxes(id, arr) {
+    const el = document.getElementById(id);
+    arr.forEach(item => {
+      const d = document.createElement('div');
+      d.className = 'box-card';
+      d.onclick = () => speakGreek(item.speak);
+      d.innerHTML = `<span class="box-num">${item.num}</span><div class="big-gr">${item.gr}</div><div class="sound-lbl">${item.sound}</div><div class="ex-lbl">${item.ex}</div><button class="speak-btn" type="button">🔊 Listen</button>`;
+      el.appendChild(d);
+    });
+  }
+
+  // TAB 1: REVIEW CARDS
+  renderBoxes('trickyGrid', [
+    { num: 1, gr: 'Β β', sound: 'V (vase)', ex: 'βράδυ (evening)', speak: 'βράδυ' },
+    { num: 2, gr: 'Ρ ρ', sound: 'Rolled R', ex: 'πρωί (morning)', speak: 'πρωί' },
+    { num: 3, gr: 'Η η / Υ υ', sound: 'EE (see)', ex: 'τυρί (cheese)', speak: 'τυρί' },
+    { num: 4, gr: 'Χ χ', sound: 'Breathy H', ex: 'χώρα (country)', speak: 'χώρα' },
+    { num: 5, gr: 'Δ δ', sound: 'TH (this)', ex: 'διαβάζω (read)', speak: 'διαβάζω' },
+    { num: 6, gr: 'Θ θ', sound: 'TH (think)', ex: 'θάλασσα (sea)', speak: 'θάλασσα' },
+    { num: 7, gr: 'Γ γ', sound: 'gh / y', ex: 'γάλα (milk)', speak: 'γάλα' },
+    { num: 8, gr: 'Ξ ξ / Ψ ψ', sound: 'ks / ps', ex: 'ξυπνάω / ψωμί', speak: 'ξυπνάω, ψωμί' }
+  ]);
+  renderBoxes('diphReviewGrid', [
+    { num: 1, gr: 'ΑΙ / αι', sound: 'e (pet)', ex: 'παίζω (play)', speak: 'παίζω' },
+    { num: 2, gr: 'ΕΙ / ει', sound: 'ee (see)', ex: 'πεινώ (hungry)', speak: 'πεινώ' },
+    { num: 3, gr: 'ΟΙ / οι', sound: 'ee (see)', ex: 'οικογένεια', speak: 'οικογένεια' },
+    { num: 4, gr: 'ΟΥ / ου', sound: 'oo (moon)', ex: 'κουζίνα (kitchen)', speak: 'κουζίνα' },
+    { num: 5, gr: 'ΑΥ / αυ', sound: 'af / av', ex: 'αυτό / αυλή', speak: 'αυτό, αυλή' },
+    { num: 6, gr: 'ΕΥ / ευ', sound: 'ef / ev', ex: 'ευχαριστώ / μαγειρεύω', speak: 'ευχαριστώ, μαγειρεύω' },
+    { num: 7, gr: 'ΜΠ / μπ', sound: 'b / mb', ex: 'μπάνιο (bath)', speak: 'μπάνιο' },
+    { num: 8, gr: 'ΝΤ / ντ', sound: 'd / nd', ex: 'ντύνομαι (dress)', speak: 'ντύνομαι' },
+    { num: 9, gr: 'ΓΚ / γκ', sound: 'hard g', ex: 'γκαράζ (garage)', speak: 'γκαράζ' },
+    { num: 10, gr: 'ΤΣ / τσ', sound: 'ts (cats)', ex: 'τσάι (tea)', speak: 'τσάι' },
+    { num: 11, gr: 'ΤΖ / τζ', sound: 'dz (kids)', ex: 'τζατζίκι', speak: 'τζατζίκι' }
+  ]);
+
+  // TAB 2: STRESS TWINS
+  renderBoxes('stressTwinsGrid', [
+    { num: 1, gr: 'πότε / ποτέ', sound: 'PO-te / po-TE', ex: 'when? / never', speak: 'πότε, ποτέ' },
+    { num: 2, gr: 'πίνω / πεινώ', sound: 'PEE-no / pee-NO', ex: 'I drink / I am hungry', speak: 'πίνω, πεινώ' },
+    { num: 3, gr: 'φίλη / φιλί', sound: 'FEE-lee / fee-LEE', ex: 'female friend / kiss', speak: 'φίλη, φιλί' },
+    { num: 4, gr: 'πόλη / πολύ', sound: 'PO-lee / po-LEE', ex: 'city / very much', speak: 'πόλη, πολύ' },
+    { num: 5, gr: 'άλλα / αλλά', sound: 'A-la / a-LA', ex: 'other things / but', speak: 'άλλα, αλλά' },
+    { num: 6, gr: 'νόμος / νομός', sound: 'NO-mos / no-MOS', ex: 'law / region', speak: 'νόμος, νομός' },
+    { num: 7, gr: 'μάτια / ματιά', sound: 'MA-tya / ma-TYA', ex: 'eyes / quick glance', speak: 'μάτια, ματιά' },
+    { num: 8, gr: 'γέρος / γερός', sound: 'YE-ros / ye-ROS', ex: 'old man / strong', speak: 'γέρος, γερός' },
+    { num: 9, gr: 'μόνος / μονός', sound: 'MO-nos / mo-NOS', ex: 'alone / single', speak: 'μόνος, μονός' },
+    { num: 10, gr: 'χώρα / χωρά', sound: 'HO-ra / ho-RA', ex: 'country / it fits', speak: 'χώρα, χωρά' }
+  ]);
+
+  // TAB 3: READING TEXT + GLOSSARY + COMPREHENSION
+  const rCont = document.getElementById('readingContainer');
+  DATA.reading.forEach(line => {
+    const div = document.createElement('div');
+    div.className = 'read-line';
+    const btn = document.createElement('button');
+    btn.className = 'speak-btn';
+    btn.style.marginTop = '0';
+    btn.textContent = '🔊';
+    btn.onclick = () => speakGreek(line.gr);
+    div.innerHTML = `<span class="line-num">${line.n}</span><div style="flex:1;"><div class="line-gr">${line.gr}</div><div class="line-en">${line.en}</div></div>`;
+    div.appendChild(btn);
+    rCont.appendChild(div);
+  });
+  function toggleTranslation() { rCont.classList.toggle('show-en'); }
+  function readFullText() { speakGreek(DATA.reading.map(l => l.gr).join(' ')); }
+
+  const gBody = document.getElementById('glossaryBody');
+  DATA.glossary.forEach(v => {
+    const tr = document.createElement('tr');
+    const sp = v.el.split('/')[0].trim();
+    tr.innerHTML = `<td><strong>${v.id}</strong></td><td><strong>${v.el}</strong></td><td>${v.en}</td><td><button class="speak-btn" style="margin-top:0;" onclick="speakGreek('${sp}')">🔊</button></td>`;
+    gBody.appendChild(tr);
+  });
+
+  const cCont = document.getElementById('compContainer');
+  DATA.comp.forEach(c => {
+    const row = document.createElement('div');
+    row.className = 'comp-row';
+    const ansDiv = document.createElement('div');
+    ansDiv.className = 'comp-ans';
+    ansDiv.textContent = '✅ ' + c.a;
+    const btn = document.createElement('button');
+    btn.className = 'speak-btn';
+    btn.textContent = '👁 Show Answer';
+    btn.onclick = () => {
+      const open = ansDiv.style.display === 'block';
+      ansDiv.style.display = open ? 'none' : 'block';
+      btn.textContent = open ? '👁 Show Answer' : '🙈 Hide Answer';
+    };
+    row.innerHTML = `<div><span class="badge">${c.n}</span> <strong>${c.q}</strong></div>`;
+    row.appendChild(btn);
+    row.appendChild(ansDiv);
+    cCont.appendChild(row);
+  });
+
+  // GENERIC MULTIPLE-CHOICE RENDERER (Ex 1, Ex 2, Ex 6)
+  const optLetters = ['Α', 'Β', 'Γ', 'Δ'];
+  function renderMC(containerId, items) {
+    const el = document.getElementById(containerId);
+    items.forEach((item, qIdx) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      card.innerHTML = `<div class="q-title"><span class="badge">${qIdx + 1}</span> ${item.q}</div>`;
+      const grid = document.createElement('div');
+      grid.className = 'opts-grid';
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      item.opts.forEach((opt, oIdx) => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        btn.innerHTML = `<span class="opt-letter">${optLetters[oIdx]}</span> <span>${opt}</span>`;
+        btn.onclick = () => {
+          if (card.dataset.done) return;
+          card.dataset.done = '1';
+          const all = grid.querySelectorAll('button');
+          all.forEach(b => b.disabled = true);
+          if (oIdx === item.ans) {
+            btn.classList.add('correct');
+            fb.className = 'feedback ok';
+            fb.textContent = '✅ Μπράβο! Σωστή απάντηση!';
+            addPoint();
+          } else {
+            btn.classList.add('wrong');
+            all[item.ans].classList.add('correct');
+            fb.className = 'feedback no';
+            fb.textContent = `❌ Σωστή απάντηση: ${optLetters[item.ans]} (${item.opts[item.ans]})`;
+          }
+        };
+        grid.appendChild(btn);
+      });
+      card.appendChild(grid);
+      card.appendChild(fb);
+      el.appendChild(card);
+    });
+  }
+  renderMC('ex1Container', DATA.ex1);
+  renderMC('ex2Container', DATA.ex2);
+  renderMC('ex6Container', DATA.ex6);
+
+  // TAB 6: MATCH UP (SET A 1-10 & SET B 11-20)
+  function renderMatch(leftId, rightId, msgId, leftItems, rightItems) {
+    let selLeft = null;
+    const ml = document.getElementById(leftId);
+    const mr = document.getElementById(rightId);
+    const msg = document.getElementById(msgId);
+    leftItems.forEach(p => {
+      const b = document.createElement('button');
+      b.className = 'match-item';
+      b.dataset.id = p.id;
+      b.innerHTML = `<span class="opt-letter">${p.id}</span> <span>${p.el}</span>`;
+      b.onclick = () => {
+        if (b.classList.contains('matched')) return;
+        speakGreek(p.el.split('/')[0].trim());
+        ml.querySelectorAll('.match-item').forEach(x => x.classList.remove('selected'));
+        b.classList.add('selected');
+        selLeft = b;
+        msg.textContent = `Selected #${p.id} (${p.el}) — now pick its English match (Α–Κ)!`;
+        msg.className = 'feedback';
+      };
+      ml.appendChild(b);
+    });
+    rightItems.forEach(r => {
+      const b = document.createElement('button');
+      b.className = 'match-item';
+      b.dataset.id = r.id;
+      b.innerHTML = `<span class="opt-letter">${r.label}</span> <span>${r.en}</span>`;
+      b.onclick = () => {
+        if (b.classList.contains('matched') || !selLeft) return;
+        if (selLeft.dataset.id === b.dataset.id) {
+          selLeft.classList.remove('selected');
+          selLeft.classList.add('matched');
+          b.classList.add('matched');
+          selLeft = null;
+          msg.textContent = '✅ Τέλεια! Perfect match!';
+          msg.className = 'feedback ok';
+          addPoint();
+        } else {
+          b.classList.add('wrong-flash');
+          msg.textContent = '❌ Try again!';
+          msg.className = 'feedback no';
+          setTimeout(() => b.classList.remove('wrong-flash'), 600);
+        }
+      };
+      mr.appendChild(b);
+    });
+  }
+  renderMatch('matchLeftA', 'matchRightA', 'matchMsgA', DATA.ex3LeftA, DATA.ex3RightA);
+  renderMatch('matchLeftB', 'matchRightB', 'matchMsgB', DATA.ex3LeftB, DATA.ex3RightB);
+
+  // TAB 7: FILL IN THE BLANKS (20 ITEMS)
+  const fillLetters = ['Α', 'Β', 'Γ'];
+  const ex4El = document.getElementById('ex4Container');
+  DATA.ex4.forEach((f, idx) => {
+    const row = document.createElement('div');
+    row.className = 'fill-row';
+    const sel = document.createElement('select');
+    sel.className = 'fill-select';
+    sel.innerHTML = `<option value="">-- Choose (Α/Β/Γ) --</option>` +
+      f.opts.map((o, i) => `<option value="${o}">${fillLetters[i]}. ${o}</option>`).join('');
+    const btn = document.createElement('button');
+    btn.className = 'check-btn';
+    btn.textContent = 'Check';
+    const res = document.createElement('span');
+    res.style.fontWeight = '700';
+    btn.onclick = () => {
+      if (!sel.value) return;
+      if (sel.value === f.ans) {
+        if (!row.dataset.done) { row.dataset.done = '1'; addPoint(); }
+        sel.disabled = true; btn.disabled = true;
+        res.textContent = '✅ Σωστό!'; res.style.color = '#16a34a';
+      } else {
+        res.textContent = '❌ Try again!'; res.style.color = '#dc2626';
+      }
+    };
+    row.innerHTML = `<span class="badge">${idx + 1}</span> <span>${f.pre}</span>`;
+    row.appendChild(sel);
+    const sp = document.createElement('span'); sp.textContent = f.post;
+    row.appendChild(sp); row.appendChild(btn); row.appendChild(res);
+    ex4El.appendChild(row);
+  });
+
+  // TAB 8: RANDOM WHEEL + 20 ORAL DRILLS
+  let currentWheelIdx = null;
+  function spinWheel() {
+    currentWheelIdx = Math.floor(Math.random() * DATA.ex5.length);
+    const item = DATA.ex5[currentWheelIdx];
+    document.getElementById('wheelNum').textContent = `🎯 Prompt #${currentWheelIdx + 1} of 20`;
+    document.getElementById('wheelPrompt').textContent = item.prompt;
+    const keyEl = document.getElementById('wheelKey');
+    keyEl.textContent = '🔑 ' + item.key;
+    keyEl.style.display = 'none';
+    document.getElementById('wheelBtns').style.display = 'flex';
+  }
+  function toggleWheelKey() {
+    const k = document.getElementById('wheelKey');
+    k.style.display = k.style.display === 'block' ? 'none' : 'block';
+  }
+  function speakWheelCurrent() {
+    if (currentWheelIdx !== null) speakGreek(DATA.ex5[currentWheelIdx].speak);
+  }
+
+  const ex5Grid = document.getElementById('ex5Grid');
+  DATA.ex5.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'drill-card';
+    const keyDiv = document.createElement('div');
+    keyDiv.className = 'drill-key';
+    keyDiv.textContent = '🔑 ' + item.key;
+    const btnWrap = document.createElement('div');
+    btnWrap.style.marginTop = '8px';
+    btnWrap.style.display = 'flex';
+    btnWrap.style.flexWrap = 'wrap';
+    btnWrap.style.gap = '6px';
+
+    const spBtn = document.createElement('button');
+    spBtn.className = 'speak-btn'; spBtn.style.marginTop = '0';
+    spBtn.textContent = '🔊 Hear';
+    spBtn.onclick = () => speakGreek(item.speak);
+
+    const revBtn = document.createElement('button');
+    revBtn.className = 'reset-btn';
+    revBtn.textContent = '👁 Key';
+    revBtn.onclick = () => {
+      keyDiv.style.display = keyDiv.style.display === 'block' ? 'none' : 'block';
+    };
+
+    const doneBtn = document.createElement('button');
+    doneBtn.className = 'check-btn';
+    doneBtn.style.fontSize = '0.8rem';
+    doneBtn.textContent = '✅ Done';
+    doneBtn.onclick = () => {
+      if (card.dataset.done) return;
+      card.dataset.done = '1';
+      card.classList.add('done');
+      doneBtn.disabled = true;
+      doneBtn.textContent = '✔ Done';
+      addPoint();
+    };
+
+    card.innerHTML = `<div><span class="badge">${idx + 1}</span> <strong>${item.prompt}</strong></div>`;
+    btnWrap.appendChild(spBtn);
+    btnWrap.appendChild(revBtn);
+    btnWrap.appendChild(doneBtn);
+    card.appendChild(btnWrap);
+    card.appendChild(keyDiv);
+    ex5Grid.appendChild(card);
+  });
+</script>
+</body>
+</html>
