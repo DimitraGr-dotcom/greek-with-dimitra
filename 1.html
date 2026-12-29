@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Κατανόηση κειμένου Α1 — Η μέρα της Άννας</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans (Greek-friendly typography) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans"', 'Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Noto Sans', 'Inter', system-ui, sans-serif;
+      background: linear-gradient(135deg, #fdfbf7 0%, #f0f9ff 50%, #f0fdfa 100%);
+      min-height: 100vh;
+    }
+
+    /* Hide English elements when EN toggle is OFF */
+    body.hide-en .en-text {
+      display: none !important;
+    }
+
+    /* Hide scrollbar on horizontal tab strip */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Active sentence highlight during Read Aloud */
+    .reading-highlight {
+      background-color: #e0f2fe !important;
+      border-color: #38bdf8 !important;
+    }
+
+    /* Print Stylesheet */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      header.sticky-bar {
+        position: static !important;
+        box-shadow: none !important;
+        border-bottom: 2px solid #cbd5e1 !important;
+      }
+      .section-card {
+        display: block !important;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        margin-bottom: 1.25rem !important;
+        page-break-inside: avoid;
+      }
+      input, textarea {
+        border: 1px solid #94a3b8 !important;
+        background: #ffffff !important;
+      }
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-sky-100 selection:text-sky-900">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-2 opacity-0 no-print">
+    <div id="toast-inner" class="flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg text-sm font-semibold text-white bg-sky-700">
+      <span id="toast-icon">ℹ️</span>
+      <span id="toast-message">Μήνυμα</span>
+    </div>
+  </div>
+
+  <!-- Peek at Text Modal / Drawer -->
+  <div id="peek-modal" class="fixed inset-0 z-50 hidden no-print" role="dialog" aria-modal="true" aria-labelledby="peek-modal-title">
+    <div class="absolute inset-0 bg-slate-900/45 backdrop-blur-xs" onclick="closePeekModal()"></div>
+    <div class="relative z-10 max-w-2xl w-[94%] mx-auto my-6 sm:my-10 bg-white rounded-2xl shadow-2xl border border-sky-100 max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 bg-sky-50/80 border-b border-sky-100">
+        <div>
+          <h2 id="peek-modal-title" class="text-base sm:text-lg font-extrabold text-slate-900">
+            📖 Η μέρα της Άννας <span class="en-text text-teal-700 font-bold">| Anna's Day</span>
+          </h2>
+          <p class="text-xs text-slate-500">Γρήγορη προβολή κειμένου &amp; λεξιλογίου <span class="en-text">· Quick text &amp; vocabulary reference</span></p>
+        </div>
+        <button
+          type="button"
+          onclick="closePeekModal()"
+          class="w-9 h-9 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 font-bold flex items-center justify-center cursor-pointer transition"
+          aria-label="Κλείσιμο"
+        >✕</button>
+      </div>
+      <div id="peek-modal-body" class="p-5 overflow-y-auto space-y-5">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Academic Header -->
+  <div class="bg-white border-b border-sky-100/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4">
+      <p class="text-[11px] sm:text-xs font-medium text-slate-500 tracking-wide">
+        Dimitra A. Gkitakou · National &amp; Kapodistrian University of Athens · Department of Philosophy, Pedagogy &amp; Psychology
+      </p>
+      <div class="mt-1.5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+            Κατανόηση κειμένου Α1 — Η μέρα της Άννας
+          </h1>
+          <p class="en-text text-sm font-semibold text-teal-700 mt-0.5">
+            Reading Comprehension A1 — Anna's Day
+          </p>
+        </div>
+        <span class="self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 border border-sky-200/80 text-sky-800 text-xs font-bold">
+          <span>Επίπεδο Α1</span>
+          <span class="en-text font-semibold text-teal-700">· Level A1</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Control Bar -->
+  <header class="sticky-bar sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-sky-100 shadow-sm">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 space-y-2.5">
+      <!-- Row 1: Action Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-2 no-print">
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- EN Toggle -->
+          <button
+            type="button"
+            id="en-toggle-btn"
+            onclick="toggleEnglish()"
+            aria-pressed="true"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow-sm transition cursor-pointer"
+          >
+            <span>🌐 EN:</span>
+            <span id="en-toggle-label">ON</span>
+          </button>
+
+          <!-- Peek at Text -->
+          <button
+            type="button"
+            onclick="openPeekModal()"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-bold transition cursor-pointer"
+          >
+            <span>📖</span>
+            <span>Δες το κείμενο <span class="en-text font-normal">/ Peek at Text</span></span>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onclick="checkAllExercises()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 active:scale-[0.98] text-white text-xs font-semibold shadow-sm transition cursor-pointer"
+          >
+            <span>✓</span>
+            <span>Έλεγχος όλων <span class="en-text font-normal opacity-90">/ Check All</span></span>
+          </button>
+
+          <button
+            type="button"
+            onclick="resetAllExercises()"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-rose-50 text-slate-700 hover:text-rose-700 border border-slate-200 hover:border-rose-200 text-xs font-semibold transition cursor-pointer"
+          >
+            <span>↺</span>
+            <span>Επαναφορά όλων <span class="en-text font-normal">/ Reset All</span></span>
+          </button>
+
+          <button
+            type="button"
+            onclick="window.print()"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-semibold transition cursor-pointer"
+          >
+            <span>🖨️</span>
+            <span>Εκτύπωση <span class="en-text font-normal">/ Print</span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Row 2: Student Info + Live Progress & Score (out of 24) -->
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 pt-2 border-t border-slate-100 items-center">
+        <div class="sm:col-span-4 flex items-center gap-2">
+          <label for="student-name" class="text-xs font-bold text-slate-500 whitespace-nowrap">
+            Όνομα<span class="en-text font-normal"> / Name</span>:
+          </label>
+          <input
+            id="student-name"
+            type="text"
+            placeholder="Το όνομά σου..."
+            class="w-full px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-400 text-xs sm:text-sm transition"
+          />
+        </div>
+
+        <div class="sm:col-span-3 flex items-center gap-2">
+          <label for="student-date" class="text-xs font-bold text-slate-500 whitespace-nowrap">
+            Ημερομηνία<span class="en-text font-normal"> / Date</span>:
+          </label>
+          <input
+            id="student-date"
+            type="date"
+            class="w-full px-2 py-1 rounded-lg border border-slate-200 bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-400 text-xs sm:text-sm transition"
+          />
+        </div>
+
+        <div class="sm:col-span-5 flex items-center gap-3">
+          <div class="flex-1">
+            <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 mb-1">
+              <span>Πρόοδος (Ασκ. 1–5): <strong id="answered-text" class="text-slate-700">0 / 24</strong></span>
+              <span id="answered-pct">0%</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200/80">
+              <div
+                id="progress-bar"
+                class="h-full bg-gradient-to-r from-sky-500 via-teal-500 to-emerald-500 rounded-full transition-all duration-300"
+                style="width: 0%"
+              ></div>
+            </div>
+          </div>
+          <div class="flex flex-col items-end shrink-0" title="Αυτόματη βαθμολόγηση για τις Ασκήσεις 1–5 (η Άσκηση 6 είναι ελεύθερη)">
+            <span class="text-[10px] font-bold text-slate-400">Βαθμός <span class="en-text">/ Score</span></span>
+            <span id="global-score-badge" class="px-2.5 py-0.5 rounded-lg bg-sky-50 border border-sky-200 text-sky-800 text-xs sm:text-sm font-extrabold">
+              0 / 24
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <div class="max-w-5xl mx-auto px-3 sm:px-6 py-5 sm:py-7">
+    <!-- Navigation Tabs -->
+    <nav class="mb-5 no-print" aria-label="Πλοήγηση ενοτήτων">
+      <div id="nav-tabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+        <!-- Rendered by JS -->
+      </div>
+    </nav>
+
+    <!-- Sections Root -->
+    <main id="app-root" class="space-y-6">
+      <!-- Rendered by JS -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center text-xs text-slate-400 mt-10 pb-6 no-print">
+      Κατανόηση κειμένου Α1 — Η μέρα της Άννας · Dimitra A. Gkitakou (NKUA) · Αυτόματη βαθμολόγηση: 24 βαθμοί (Ασκ. 1–5) + Άσκηση 6 ελεύθερη
+    </footer>
+  </div>
+
+  <!-- Application Script -->
+  <script>
+    // =========================================================================
+    // DATA
+    // =========================================================================
+    const TEXT_SENTENCES = [
+      'Η Άννα είναι από την Ιταλία και μένει στην Αθήνα.',
+      'Είναι είκοσι χρονών και μαθαίνει ελληνικά.',
+      'Κάθε πρωί ξυπνάει στις επτά.',
+      'Πίνει ένα ποτήρι νερό και τρώει ψωμί με τυρί.',
+      'Μετά παίρνει το λεωφορείο για το σχολείο.',
+      'Στην τάξη μιλάει με την Ελένη και τον Νίκο.',
+      'Το μεσημέρι τρώνε μαζί σε ένα μικρό εστιατόριο.',
+      'Η Άννα διαβάζει ένα βιβλίο και γράφει νέες λέξεις στο τετράδιό της.',
+      'Το απόγευμα κάνει μια βόλτα στο πάρκο.',
+      'Το βράδυ τηλεφωνεί στην οικογένειά της και κοιμάται νωρίς.'
+    ];
+
+    const VOCABULARY = [
+      { gr: 'μένω', en: 'to live, to stay' },
+      { gr: 'ξυπνάω / ξυπνάει', en: 'to wake up / wakes up' },
+      { gr: 'παίρνω / παίρνει', en: 'to take / takes' },
+      { gr: 'μαζί', en: 'together' },
+      { gr: 'τετράδιο', en: 'notebook' },
+      { gr: 'βόλτα', en: 'walk, stroll' },
+      { gr: 'τηλεφωνώ / τηλεφωνεί', en: 'to call / calls' },
+      { gr: 'νωρίς', en: 'early' }
+    ];
+
+    const EX1_DATA = [
+      {
+        id: 1,
+        q: 'Από ποια χώρα είναι η Άννα;',
+        model: 'Είναι από την Ιταλία.',
+        check: (clean) => clean.includes('ιταλια'),
+        accentKeywords: ['ιταλία']
+      },
+      {
+        id: 2,
+        q: 'Πού μένει;',
+        model: 'Μένει στην Αθήνα.',
+        check: (clean) => clean.includes('αθηνα'),
+        accentKeywords: ['αθήνα']
+      },
+      {
+        id: 3,
+        q: 'Τι ώρα ξυπνάει;',
+        model: 'Ξυπνάει στις επτά.',
+        check: (clean) => clean.includes('επτα') || clean.includes('εφτα') || /\b7\b/.test(clean) || clean.includes('7:00'),
+        accentKeywords: ['επτά', 'εφτά', '7']
+      },
+      {
+        id: 4,
+        q: 'Τι τρώει το πρωί;',
+        model: 'Τρώει ψωμί με τυρί.',
+        check: (clean) => clean.includes('ψωμι') && clean.includes('τυρι'),
+        accentKeywords: ['ψωμί', 'τυρί']
+      },
+      {
+        id: 5,
+        q: 'Με ποια δύο παιδιά μιλάει στην τάξη;',
+        model: 'Μιλάει με την Ελένη και τον Νίκο.',
+        check: (clean) => clean.includes('ελενη') && clean.includes('νικο'),
+        accentKeywords: ['ελένη', 'νίκο']
+      },
+      {
+        id: 6,
+        q: 'Τι κάνει το απόγευμα;',
+        model: 'Κάνει μια βόλτα στο πάρκο.',
+        check: (clean) => clean.includes('βολτα') || clean.includes('παρκο'),
+        accentKeywords: ['βόλτα', 'πάρκο']
+      }
+    ];
+
+    const EX2_DATA = [
+      {
+        id: 1,
+        q: 'Η Άννα μαθαίνει:',
+        options: [
+          { k: 'Α', t: 'ιταλικά' },
+          { k: 'Β', t: 'ελληνικά' },
+          { k: 'Γ', t: 'αγγλικά' }
+        ],
+        answer: 'Β'
+      },
+      {
+        id: 2,
+        q: 'Για το σχολείο πηγαίνει:',
+        options: [
+          { k: 'Α', t: 'με το λεωφορείο' },
+          { k: 'Β', t: 'με το τρένο' },
+          { k: 'Γ', t: 'με τα πόδια' }
+        ],
+        answer: 'Α'
+      },
+      {
+        id: 3,
+        q: 'Το μεσημέρι τρώνε:',
+        options: [
+          { k: 'Α', t: 'στο σπίτι' },
+          { k: 'Β', t: 'στο σχολείο' },
+          { k: 'Γ', t: 'σε ένα μικρό εστιατόριο' }
+        ],
+        answer: 'Γ'
+      },
+      {
+        id: 4,
+        q: 'Το βράδυ η Άννα:',
+        options: [
+          { k: 'Α', t: 'πηγαίνει στο πάρκο' },
+          { k: 'Β', t: 'τηλεφωνεί στην οικογένειά της' },
+          { k: 'Γ', t: 'διαβάζει στην τάξη' }
+        ],
+        answer: 'Β'
+      }
+    ];
+
+    const EX3_WORD_BANK = ['επτά', 'τυρί', 'λεωφορείο', 'τετράδιό', 'νωρίς'];
+
+    const EX3_DATA = [
+      { id: 1, before: 'Η Άννα ξυπνάει στις', after: '.', answer: 'επτά' },
+      { id: 2, before: 'Το πρωί τρώει ψωμί με', after: '.', answer: 'τυρί' },
+      { id: 3, before: 'Για το σχολείο παίρνει το', after: '.', answer: 'λεωφορείο' },
+      { id: 4, before: 'Γράφει νέες λέξεις στο', after: 'της.', answer: 'τετράδιό', doubleAccentNote: true },
+      { id: 5, before: 'Κοιμάται', after: '.', answer: 'νωρίς' }
+    ];
+
+    const EX4_DATA = [
+      { id: 1, text: 'Η Άννα μένει στην Αθήνα.', answer: 'Σ' },
+      { id: 2, text: 'Η Άννα ξυπνάει στις οκτώ.', answer: 'Λ' },
+      { id: 3, text: 'Στην τάξη μιλάει με την Ελένη και τον Νίκο.', answer: 'Σ' },
+      { id: 4, text: 'Το μεσημέρι τρώνε σε ένα μεγάλο εστιατόριο.', answer: 'Λ' },
+      { id: 5, text: 'Το βράδυ τηλεφωνεί στην οικογένειά της.', answer: 'Σ' }
+    ];
+
+    const EX5_DATA = [
+      { id: 1, label: 'Α', text: 'Η Άννα κάνει μια βόλτα στο πάρκο.', answer: 3 },
+      { id: 2, label: 'Β', text: 'Η Άννα ξυπνάει.', answer: 1 },
+      { id: 3, label: 'Γ', text: 'Η Άννα πηγαίνει στο σχολείο με το λεωφορείο.', answer: 2 },
+      { id: 4, label: 'Δ', text: 'Η Άννα τηλεφωνεί στην οικογένειά της.', answer: 4 }
+    ];
+
+    const EX6_QUESTIONS = [
+      { id: 1, q: 'Τι ώρα ξυπνάς συνήθως;' },
+      { id: 2, q: 'Τι τρως ή πίνεις το πρωί;' },
+      { id: 3, q: 'Τι κάνεις το απόγευμα;' }
+    ];
+
+    const EX6_STARTERS = ['Το πρωί...', 'Μετά...', 'Το απόγευμα...', 'Το βράδυ...'];
+
+    const MAX_SCORES = { 1: 6, 2: 4, 3: 5, 4: 5, 5: 4 };
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    let activeTab = 'all'; // 'all', 'text', '1'..'6'
+    let showEnglish = true;
+    let scores = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+    let checked = { 1: false, 2: false, 3: false, 4: false, 5: false };
+
+    const state = {
+      ex1: {}, // { id: string }
+      ex2: {}, // { id: 'Α'|'Β'|'Γ' }
+      ex3: {}, // { id: string }
+      ex4: {}, // { id: 'Σ'|'Λ' }
+      ex5: {}, // { id: 1|2|3|4 }
+      ex6: { q1: '', q2: '', q3: '', story: '' }
+    };
+
+    let focusedEx3Id = null;
+    let speechRate = 1.0; // 1.0 = Κανονικά, 0.72 = Αργά
+    let isReadingAll = false;
+    let readAllIndex = 0;
+    let toastTimer = null;
+
+    const speechSupported = typeof window !== 'undefined' && 'speechSynthesis' in window;
+
+    // =========================================================================
+    // GREEK TEXT HELPERS
+    // =========================================================================
+    function normalizeGreek(str) {
+      return (str || '').trim().replace(/\s+/g, ' ').toLowerCase();
+    }
+
+    function stripGreekAccents(str) {
+      return normalizeGreek(str).normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    // =========================================================================
+    // SPEECH SYNTHESIS (el-GR)
+    // =========================================================================
+    function getGreekVoice() {
+      if (!speechSupported) return null;
+      const voices = window.speechSynthesis.getVoices();
+      return voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('el')) || null;
+    }
+
+    function stopSpeech() {
+      if (!speechSupported) return;
+      window.speechSynthesis.cancel();
+      isReadingAll = false;
+      clearSentenceHighlights();
+      updateReadAllButton();
+    }
+
+    function clearSentenceHighlights() {
+      document.querySelectorAll('.text-sentence-row').forEach((el) => {
+        el.classList.remove('reading-highlight');
+      });
+    }
+
+    function speakText(text, highlightSentenceIdx = null) {
+      if (!speechSupported) {
+        showToast('Η ανάγνωση φωνής δεν υποστηρίζεται σε αυτόν τον περιηγητή.', 'warning');
+        return;
+      }
+      stopSpeech();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'el-GR';
+      utter.rate = speechRate;
+      const grVoice = getGreekVoice();
+      if (grVoice) utter.voice = grVoice;
+
+      if (highlightSentenceIdx !== null) {
+        utter.onstart = () => {
+          const el = document.getElementById(`sentence-row-${highlightSentenceIdx}`);
+          if (el) el.classList.add('reading-highlight');
+        };
+        utter.onend = () => clearSentenceHighlights();
+        utter.onerror = () => clearSentenceHighlights();
+      }
+      window.speechSynthesis.speak(utter);
+    }
+
+    function toggleReadAll() {
+      if (!speechSupported) return;
+      if (isReadingAll) {
+        stopSpeech();
+        return;
+      }
+      stopSpeech();
+      isReadingAll = true;
+      readAllIndex = 0;
+      updateReadAllButton();
+      speakNextSentence();
+    }
+
+    function speakNextSentence() {
+      if (!isReadingAll || readAllIndex >= TEXT_SENTENCES.length) {
+        stopSpeech();
+        return;
+      }
+      clearSentenceHighlights();
+      const idx = readAllIndex;
+      const el = document.getElementById(`sentence-row-${idx}`);
+      if (el) el.classList.add('reading-highlight');
+
+      const utter = new SpeechSynthesisUtterance(TEXT_SENTENCES[idx]);
+      utter.lang = 'el-GR';
+      utter.rate = speechRate;
+      const grVoice = getGreekVoice();
+      if (grVoice) utter.voice = grVoice;
+
+      utter.onend = () => {
+        if (!isReadingAll) return;
+        readAllIndex++;
+        speakNextSentence();
+      };
+      utter.onerror = () => stopSpeech();
+      window.speechSynthesis.speak(utter);
+    }
+
+    function setSpeechSpeed(rate) {
+      speechRate = rate;
+      const normalBtn = document.getElementById('speed-normal-btn');
+      const slowBtn = document.getElementById('speed-slow-btn');
+      if (normalBtn && slowBtn) {
+        const isNormal = rate === 1.0;
+        normalBtn.className = `px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
+          isNormal ? 'bg-sky-600 text-white' : 'text-slate-600 hover:bg-slate-100'
+        }`;
+        slowBtn.className = `px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
+          !isNormal ? 'bg-sky-600 text-white' : 'text-slate-600 hover:bg-slate-100'
+        }`;
+      }
+    }
+
+    function updateReadAllButton() {
+      const btn = document.getElementById('read-all-btn');
+      if (!btn) return;
+      if (isReadingAll) {
+        btn.innerHTML = `<span>⏹</span> <span>Διακοπή <span class="en-text font-normal">/ Stop</span></span>`;
+        btn.className = 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm transition cursor-pointer';
+      } else {
+        btn.innerHTML = `<span>🔊</span> <span>Ανάγνωση κειμένου <span class="en-text font-normal">/ Read Aloud</span></span>`;
+        btn.className = 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm transition cursor-pointer';
+      }
+    }
+
+    // =========================================================================
+    // UI HELPERS: Toast, EN Toggle, Peek Modal, Progress
+    // =========================================================================
+    function showToast(message, type = 'info') {
+      const toast = document.getElementById('toast');
+      const inner = document.getElementById('toast-inner');
+      const icon = document.getElementById('toast-icon');
+      const msg = document.getElementById('toast-message');
+
+      msg.textContent = message;
+      inner.className = 'flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg text-sm font-semibold text-white ';
+      if (type === 'success') {
+        inner.className += 'bg-emerald-600';
+        icon.textContent = '✓';
+      } else if (type === 'warning') {
+        inner.className += 'bg-amber-600';
+        icon.textContent = '⚠️';
+      } else {
+        inner.className += 'bg-sky-700';
+        icon.textContent = 'ℹ️';
+      }
+
+      toast.classList.remove('hidden');
+      requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.classList.add('hidden'), 300);
+      }, 2800);
+    }
+
+    function toggleEnglish() {
+      showEnglish = !showEnglish;
+      document.body.classList.toggle('hide-en', !showEnglish);
+      const btn = document.getElementById('en-toggle-btn');
+      const label = document.getElementById('en-toggle-label');
+      label.textContent = showEnglish ? 'ON' : 'OFF';
+      btn.setAttribute('aria-pressed', String(showEnglish));
+      if (showEnglish) {
+        btn.classList.remove('bg-slate-400', 'hover:bg-slate-500');
+        btn.classList.add('bg-teal-600', 'hover:bg-teal-700');
+      } else {
+        btn.classList.remove('bg-teal-600', 'hover:bg-teal-700');
+        btn.classList.add('bg-slate-400', 'hover:bg-slate-500');
+      }
+    }
+
+    function openPeekModal() {
+      const body = document.getElementById('peek-modal-body');
+      body.innerHTML = `
+        <div class="space-y-2">
+          ${TEXT_SENTENCES.map((s, i) => `
+            <div class="flex items-start gap-2.5 text-sm leading-relaxed text-slate-800">
+              <span class="font-extrabold text-sky-700 min-w-[1.5rem]">${i + 1}.</span>
+              <span>${s}</span>
+            </div>
+          `).join('')}
+        </div>
+        <div class="pt-4 border-t border-slate-100">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-teal-800 mb-2.5">
+            Λεξιλόγιο <span class="en-text">| Vocabulary</span>
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${VOCABULARY.map((v) => `
+              <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-teal-50/60 border border-teal-100 text-xs sm:text-sm">
+                <span class="font-bold text-slate-900">${v.gr}</span>
+                <span class="en-text text-teal-800 font-medium">${v.en}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      document.getElementById('peek-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePeekModal() {
+      document.getElementById('peek-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function countAnswered() {
+      let c = 0;
+      c += Object.values(state.ex1).filter((v) => (v || '').trim().length > 0).length;
+      c += Object.values(state.ex2).filter(Boolean).length;
+      c += Object.values(state.ex3).filter((v) => (v || '').trim().length > 0).length;
+      c += Object.values(state.ex4).filter(Boolean).length;
+      c += Object.values(state.ex5).filter(Boolean).length;
+      return c;
+    }
+
+    function updateProgressAndScore() {
+      const answered = countAnswered();
+      const pct = Math.round((answered / 24) * 100);
+      document.getElementById('answered-text').textContent = `${answered} / 24`;
+      document.getElementById('answered-pct').textContent = `${pct}%`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+
+      const total = Object.values(scores).reduce((a, b) => a + b, 0);
+      document.getElementById('global-score-badge').textContent = `${total} / 24`;
+      renderNavTabs();
+    }
+
+    // =========================================================================
+    // NAVIGATION TABS
+    // =========================================================================
+    function renderNavTabs() {
+      const container = document.getElementById('nav-tabs');
+      const tabs = [
+        { id: 'all', label: 'Όλα', en: 'All' },
+        { id: 'text', label: '📖 Κείμενο & Λεξιλόγιο' },
+        { id: '1', label: 'Άσκηση 1', exId: 1 },
+        { id: '2', label: 'Άσκηση 2', exId: 2 },
+        { id: '3', label: 'Άσκηση 3', exId: 3 },
+        { id: '4', label: 'Άσκηση 4', exId: 4 },
+        { id: '5', label: 'Άσκηση 5', exId: 5 },
+        { id: '6', label: 'Άσκηση 6' }
+      ];
+
+      container.innerHTML = tabs.map((t) => {
+        const isActive = activeTab === t.id;
+        let badge = '';
+        if (t.exId) {
+          const sc = scores[t.exId];
+          const max = MAX_SCORES[t.exId];
+          const isChk = checked[t.exId];
+          let cls = isActive ? 'bg-white/25 text-white' : 'bg-slate-100 text-slate-600';
+          if (!isActive && isChk) {
+            cls = sc === max
+              ? 'bg-emerald-100 text-emerald-700'
+              : sc >= Math.ceil(max / 2)
+                ? 'bg-amber-100 text-amber-800'
+                : 'bg-rose-100 text-rose-700';
+          }
+          badge = `<span class="text-[11px] px-2 py-0.5 rounded-full font-bold ${cls}">${sc}/${max}</span>`;
+        }
+
+        return `
+          <button
+            type="button"
+            onclick="switchTab('${t.id}')"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer border ${
+              isActive
+                ? 'bg-sky-600 text-white border-sky-600 shadow-sm'
+                : 'bg-white text-slate-600 border-slate-200 hover:bg-sky-50 hover:text-sky-700'
+            }"
+          >
+            <span>${t.label}${t.en ? ` <span class="en-text font-normal opacity-80">/ ${t.en}</span>` : ''}</span>
+            ${badge}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function switchTab(tabId) {
+      activeTab = tabId;
+      document.querySelectorAll('.section-card').forEach((card) => {
+        const cid = card.dataset.sectionId;
+        if (tabId === 'all') {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.toggle('hidden', cid !== tabId);
+        }
+      });
+      renderNavTabs();
+    }
+
+    // =========================================================================
+    // SECTION 0: READING TEXT & VOCABULARY
+    // =========================================================================
+    function buildSection0Html() {
+      const audioControls = speechSupported
+        ? `
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <button
+              type="button"
+              id="read-all-btn"
+              onclick="toggleReadAll()"
+              class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm transition cursor-pointer"
+            >
+              <span>🔊</span>
+              <span>Ανάγνωση κειμένου <span class="en-text font-normal">/ Read Aloud</span></span>
+            </button>
+            <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-slate-100 border border-slate-200">
+              <button type="button" id="speed-normal-btn" onclick="setSpeechSpeed(1.0)" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-600 text-white transition cursor-pointer">Κανονικά</button>
+              <button type="button" id="speed-slow-btn" onclick="setSpeechSpeed(0.72)" class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-200 transition cursor-pointer">Αργά</button>
+            </div>
+          </div>
+        `
+        : `<span class="text-xs text-slate-400 italic no-print">Η ανάγνωση φωνής δεν διατίθεται.</span>`;
+
+      return `
+        <section
+          data-section-id="text"
+          class="section-card bg-white rounded-2xl shadow-sm border border-sky-100 p-5 sm:p-7"
+        >
+          <!-- Reading Text Header -->
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
+            <div>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">
+                Διάβασε το κείμενο — Η μέρα της Άννας
+              </h2>
+              <p class="en-text text-sm font-semibold text-teal-700 mt-0.5">
+                Read the text — Anna's Day
+              </p>
+            </div>
+            ${audioControls}
+          </div>
+
+          <!-- Numbered Sentences (1-10) -->
+          <div class="space-y-2 mb-7">
+            ${TEXT_SENTENCES.map((sentence, idx) => `
+              <div
+                id="sentence-row-${idx}"
+                class="text-sentence-row flex items-start justify-between gap-3 p-3 rounded-xl border border-slate-100 bg-slate-50/50 hover:bg-sky-50/40 transition"
+              >
+                <div class="flex items-start gap-2.5 text-sm sm:text-base leading-relaxed text-slate-800">
+                  <span class="font-extrabold text-sky-700 min-w-[1.6rem]">${idx + 1}.</span>
+                  <span>${sentence}</span>
+                </div>
+                ${speechSupported ? `
+                  <button
+                    type="button"
+                    onclick="speakText('${sentence.replace(/'/g, "\\'")}', ${idx})"
+                    title="Ανάγνωση πρότασης ${idx + 1}"
+                    aria-label="Ανάγνωση πρότασης ${idx + 1}"
+                    class="w-8 h-8 rounded-lg bg-white hover:bg-sky-100 border border-slate-200 text-sky-700 flex items-center justify-center shrink-0 transition cursor-pointer no-print"
+                  >🔊</button>
+                ` : ''}
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Vocabulary Card -->
+          <div class="rounded-2xl bg-teal-50/50 border border-teal-200/70 p-4 sm:p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-3.5">
+              <div>
+                <h3 class="text-base sm:text-lg font-extrabold text-teal-950">
+                  Λεξιλόγιο <span class="en-text text-teal-700 font-bold">| Vocabulary</span>
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-600">Μόνο οι πιο δύσκολες λέξεις του κειμένου:</p>
+              </div>
+              ${speechSupported ? `<span class="text-xs text-teal-700 font-medium no-print">🔊 Κάνε κλικ σε μια λέξη για προφορά</span>` : ''}
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${VOCABULARY.map((v, i) => `
+                <button
+                  type="button"
+                  onclick="speakText('${v.gr.replace(/'/g, "\\'")}')"
+                  class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-white hover:bg-teal-50 border border-teal-200/70 text-left shadow-xs transition cursor-pointer"
+                >
+                  <div class="flex items-center gap-2">
+                    <span class="font-extrabold text-teal-700 text-xs">${i + 1}.</span>
+                    <span class="font-bold text-slate-900 text-sm">${v.gr}</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="en-text text-xs sm:text-sm font-medium text-teal-800">${v.en}</span>
+                    ${speechSupported ? `<span class="text-xs text-teal-600 no-print">🔊</span>` : ''}
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // EXERCISE SHELL HELPER
+    // =========================================================================
+    function buildExerciseWrapper(exId, titleEl, titleEn, instrEl, instrEn, bodyHtml, isOpenEnded = false) {
+      const maxPts = MAX_SCORES[exId];
+      const badgeHtml = isOpenEnded
+        ? `<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-teal-50 border border-teal-200 text-teal-800 text-xs font-extrabold shrink-0">Ελεύθερες απαντήσεις <span class="en-text font-semibold">/ Open-ended</span></div>`
+        : `<div id="ex-badge-${exId}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-extrabold shrink-0"><span>Βαθμός:</span> <span id="ex-score-${exId}">0 / ${maxPts}</span></div>`;
+
+      const footerButtons = isOpenEnded
+        ? `
+          <div class="flex flex-wrap items-center justify-between gap-3 mt-6 pt-4 border-t border-slate-100 no-print">
+            <button
+              type="button"
+              onclick="clearExercise6()"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-rose-50 text-slate-600 hover:text-rose-700 border border-slate-200 hover:border-rose-200 text-xs sm:text-sm font-semibold transition cursor-pointer"
+            >
+              <span>↺</span>
+              <span>Καθαρισμός <span class="en-text font-normal">/ Clear</span></span>
+            </button>
+            <p class="text-xs sm:text-sm font-semibold text-teal-800 bg-teal-50 border border-teal-200/80 px-3.5 py-2 rounded-xl">
+              👩‍🏫 Ελεύθερες απαντήσεις — ελέγξτε μαζί με τη δασκάλα/τον δάσκαλο.
+            </p>
+          </div>
+        `
+        : `
+          <div class="flex flex-wrap items-center gap-2 mt-6 pt-4 border-t border-slate-100 no-print">
+            <button
+              type="button"
+              onclick="checkExercise(${exId})"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer"
+            >
+              <span>✓</span>
+              <span>Έλεγχος <span class="en-text font-normal opacity-90">/ Check</span></span>
+            </button>
+            <button
+              type="button"
+              onclick="showSolutions(${exId})"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs sm:text-sm font-semibold transition cursor-pointer"
+            >
+              <span>👁️</span>
+              <span>Εμφάνιση λύσεων <span class="en-text font-normal">/ Show Answers</span></span>
+            </button>
+            <button
+              type="button"
+              onclick="resetExercise(${exId})"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-rose-50 text-slate-600 hover:text-rose-700 border border-slate-200 hover:border-rose-200 text-xs sm:text-sm font-semibold transition cursor-pointer"
+            >
+              <span>↺</span>
+              <span>Επαναφορά <span class="en-text font-normal">/ Reset</span></span>
+            </button>
+          </div>
+        `;
+
+      return `
+        <section
+          data-section-id="${exId}"
+          class="section-card bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-7"
+        >
+          <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
+            <div>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">
+                ${titleEl}
+                <span class="en-text text-teal-700 font-bold text-base sm:text-lg"> | ${titleEn}</span>
+              </h2>
+              <p class="text-sm text-slate-600 mt-1">${instrEl}</p>
+              <p class="en-text text-xs sm:text-sm text-slate-500 italic mt-0.5">${instrEn}</p>
+            </div>
+            ${badgeHtml}
+          </div>
+
+          <div id="ex-body-${exId}">
+            ${bodyHtml}
+          </div>
+
+          ${footerButtons}
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // EXERCISE 1: Comprehension Questions (6 points)
+    // =========================================================================
+    function buildEx1Html() {
+      return `
+        <div class="space-y-3">
+          ${EX1_DATA.map((item) => `
+            <div id="ex1-row-${item.id}" class="p-3.5 rounded-xl border border-slate-200/90 bg-slate-50/40 transition">
+              <label for="ex1-inp-${item.id}" class="flex items-start gap-2 text-sm sm:text-base font-bold text-slate-900 mb-2">
+                <span class="text-sky-700 font-extrabold min-w-[1.5rem]">${item.id}.</span>
+                <span>${item.q}</span>
+              </label>
+              <div class="pl-0 sm:pl-8">
+                <input
+                  type="text"
+                  id="ex1-inp-${item.id}"
+                  oninput="handleEx1Input(${item.id}, this.value)"
+                  placeholder="Γράψε την απάντησή σου στα ελληνικά..."
+                  autocomplete="off"
+                  class="w-full px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500 transition"
+                />
+                <div id="ex1-fb-${item.id}" class="text-xs font-semibold mt-1.5"></div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function handleEx1Input(id, val) {
+      state.ex1[id] = val;
+      const row = document.getElementById(`ex1-row-${id}`);
+      row.classList.remove('border-emerald-400', 'bg-emerald-50/70', 'border-amber-400', 'bg-amber-50/70', 'border-rose-400', 'bg-rose-50/70');
+      document.getElementById(`ex1-fb-${id}`).innerHTML = '';
+      updateProgressAndScore();
+    }
+
+    function checkEx1() {
+      let score = 0;
+      EX1_DATA.forEach((item) => {
+        const raw = state.ex1[item.id] || '';
+        const norm = normalizeGreek(raw);
+        const stripped = stripGreekAccents(raw);
+        const row = document.getElementById(`ex1-row-${item.id}`);
+        const fb = document.getElementById(`ex1-fb-${item.id}`);
+        row.classList.remove('border-emerald-400', 'bg-emerald-50/70', 'border-amber-400', 'bg-amber-50/70', 'border-rose-400', 'bg-rose-50/70');
+
+        if (raw.trim() && item.check(stripped)) {
+          score++;
+          const hasAllAccents = item.accentKeywords.some((kw) => norm.includes(kw));
+          if (hasAllAccents) {
+            row.classList.add('border-emerald-400', 'bg-emerald-50/70');
+            fb.innerHTML = `<span class="text-emerald-700">✓ Σωστό!</span> <span class="text-slate-600 font-normal">Ενδεικτική απάντηση: <strong>${item.model}</strong></span>`;
+          } else {
+            row.classList.add('border-amber-400', 'bg-amber-50/70');
+            fb.innerHTML = `<span class="text-emerald-700">✓ Σωστό νόημα!</span> <span class="text-amber-800">⚠️ Πρόσεξε τους τόνους.</span> <span class="text-slate-600 font-normal">Ενδεικτική απάντηση: <strong>${item.model}</strong></span>`;
+          }
+        } else {
+          row.classList.add('border-rose-400', 'bg-rose-50/70');
+          fb.innerHTML = `<span class="text-rose-700">✗ Δοκίμασε ξανά.</span> <span class="text-slate-700 font-normal">Ενδεικτική απάντηση: <strong>${item.model}</strong></span>`;
+        }
+      });
+      return score;
+    }
+
+    // =========================================================================
+    // EXERCISE 2: Multiple Choice (4 points)
+    // =========================================================================
+    function buildEx2Html() {
+      return `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          ${EX2_DATA.map((item) => `
+            <div id="ex2-row-${item.id}" class="p-4 rounded-xl border border-slate-200/90 bg-slate-50/40 transition">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-start gap-2 font-bold text-slate-900 text-sm sm:text-base">
+                  <span class="text-sky-700 font-extrabold">${item.id}.</span>
+                  <span>${item.q}</span>
+                </div>
+                <div id="ex2-fb-${item.id}" class="text-xs font-bold shrink-0"></div>
+              </div>
+              <div class="space-y-2">
+                ${item.options.map((opt) => `
+                  <button
+                    type="button"
+                    data-opt="${opt.k}"
+                    onclick="selectEx2(${item.id}, '${opt.k}')"
+                    class="ex2-opt-${item.id} w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-left text-sm font-semibold text-slate-700 hover:border-sky-300 hover:bg-sky-50/60 transition cursor-pointer"
+                  >
+                    <span class="w-6 h-6 rounded-full bg-sky-50 text-sky-700 text-xs font-extrabold flex items-center justify-center shrink-0">${opt.k}.</span>
+                    <span>${opt.t}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function selectEx2(id, key) {
+      state.ex2[id] = key;
+      document.querySelectorAll(`.ex2-opt-${id}`).forEach((btn) => {
+        const isSel = btn.dataset.opt === key;
+        btn.className = `ex2-opt-${id} w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border text-left text-sm font-semibold transition cursor-pointer ${
+          isSel
+            ? 'border-sky-600 bg-sky-600 text-white shadow-sm'
+            : 'border-slate-200 bg-white text-slate-700 hover:border-sky-300 hover:bg-sky-50/60'
+        }`;
+        const badge = btn.querySelector('span');
+        badge.className = `w-6 h-6 rounded-full text-xs font-extrabold flex items-center justify-center shrink-0 ${
+          isSel ? 'bg-white/25 text-white' : 'bg-sky-50 text-sky-700'
+        }`;
+      });
+      const row = document.getElementById(`ex2-row-${id}`);
+      row.classList.remove('border-emerald-400', 'bg-emerald-50/70', 'border-rose-400', 'bg-rose-50/70');
+      document.getElementById(`ex2-fb-${id}`).innerHTML = '';
+      updateProgressAndScore();
+    }
+
+    function checkEx2() {
+      let score = 0;
+      EX2_DATA.forEach((item) => {
+        const row = document.getElementById(`ex2-row-${item.id}`);
+        const fb = document.getElementById(`ex2-fb-${item.id}`);
+        row.classList.remove('border-emerald-400', 'bg-emerald-50/70', 'border-rose-400', 'bg-rose-50/70');
+        const correctOpt = item.options.find((o) => o.k === item.answer);
+
+        if (state.ex2[item.id] === item.answer) {
+          score++;
+          row.classList.add('border-emerald-400', 'bg-emerald-50/70');
+          fb.innerHTML = `<span class="text-emerald-700">✓ Σωστό</span>`;
+        } else {
+          row.classList.add('border-rose-400', 'bg-rose-50/70');
+          fb.innerHTML = `<span class="text-rose-700">✗ ${item.answer}. ${correctOpt.t}</span>`;
+        }
+      });
+      return score;
+    }
+
+    // =========================================================================
+    // EXERCISE 3: Fill in the Blanks with Interactive Word Bank (5 points)
+    // =========================================================================
+    function buildEx3Html() {
+      return `
+        <!-- Word Bank -->
+        <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-200/80 mb-5">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-sky-800 mb-2.5">
+            Πλαίσιο λέξεων <span class="en-text font-semibold text-teal-700">| Word Bank</span>
+            <span class="font-normal normal-case text-slate-500 ml-1">(κάνε κλικ σε μια λέξη ή πληκτρολόγησε)</span>
+          </div>
+          <div id="ex3-word-bank" class="flex flex-wrap gap-2">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Sentences -->
+        <div class="space-y-3">
+          ${EX3_DATA.map((item) => `
+            <div id="ex3-row-${item.id}" class="p-3.5 rounded-xl border border-slate-200/90 bg-slate-50/40 transition">
+              <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base text-slate-800">
+                <span class="font-extrabold text-sky-700 min-w-[1.5rem]">${item.id}.</span>
+                <span>${item.before}</span>
+                <input
+                  type="text"
+                  id="ex3-inp-${item.id}"
+                  onfocus="focusedEx3Id = ${item.id}"
+                  oninput="handleEx3Input(${item.id}, this.value)"
+                  placeholder="..."
+                  autocomplete="off"
+                  class="w-36 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-sm font-bold text-sky-900 text-center focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500 transition"
+                />
+                <span>${item.after}</span>
+              </div>
+              <div id="ex3-fb-${item.id}" class="text-xs font-bold pl-8 mt-1.5"></div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderEx3WordBank() {
+      const bank = document.getElementById('ex3-word-bank');
+      if (!bank) return;
+      const usedNormalized = new Set(
+        Object.values(state.ex3)
+          .map((v) => stripGreekAccents(v))
+          .filter(Boolean)
+      );
+
+      bank.innerHTML = EX3_WORD_BANK.map((word) => {
+        const isUsed = usedNormalized.has(stripGreekAccents(word));
+        return `
+          <button
+            type="button"
+            onclick="clickEx3Word('${word}')"
+            class="px-3.5 py-1.5 rounded-full text-sm font-bold border transition cursor-pointer ${
+              isUsed
+                ? 'bg-slate-100 text-slate-400 border-slate-200 line-through'
+                : 'bg-white text-sky-800 border-sky-300 hover:bg-sky-600 hover:text-white shadow-xs'
+            }"
+          >
+            ${word}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function clickEx3Word(word) {
+      let targetId = focusedEx3Id;
+      if (!targetId || (state.ex3[targetId] || '').trim() !== '') {
+        const firstEmpty = EX3_DATA.find((item) => !(state.ex3[item.id] || '').trim());
+        targetId = firstEmpty ? firstEmpty.id : (focusedEx3Id || 1);
+      }
+      state.ex3[targetId] = word;
+      const inp = document.getElementById(`ex3-inp-${targetId}`);
+      if (inp) inp.value = word;
+
+      const row = document.getElementById(`ex3-row-${targetId}`);
+      row.classList.remove('border-emerald-400', 'bg-emerald-50/70', 'border-amber-400', 'bg-amber-50/70', 'border-rose-400', 'bg-rose-50/70');
+      document.getElementById(`ex3-fb-${targetId}`).innerHTML = '';
+
+      // Advance focus to next empty blank
+      const nextEmpty = EX3_DATA.find((item) => !(state.ex3[item.id] || '').trim());
+      focusedEx3Id = nextEmpty ? nextEmpty.id : null;
+
+      renderEx3WordBank();
+      updateProgressAndScore();
+    }
+
+    function handleEx3Input(id, val) {
+      state.ex3[id] = val;
+      const row = document.getElementById(`ex3-row-${id}`);
+      row.classList.remove('border-emerald-400', 'bg-emerald-50/70', 'border-amber-400', 'bg-amber-50/70', 'border-rose-400', 'bg-rose-50/70');
+      document.getElementById(`ex3-fb-${id}`).innerHTML = '';
+      renderEx3WordBank();
+      updateProgressAndScore();
+    }
+
+    function checkEx3() {
+      let score = 0;
+      EX3_DATA.forEach((item) => {
+        const raw = state.ex3[item.id] || '';
+        const norm = normalizeGreek(raw);
+        const stripped = stripGreekAccents(raw);
+        const row = document.getElementById(`ex3-row-${item.id}`);
+        const fb = document.getElementById(`ex3-fb-${item.id}`);
+        row.classList.remove('border-emerald-400', 'bg-emerald-50/70', 'border-amber-400', 'bg-amber-50/70', 'border-rose-400', 'bg-rose-50/70');
+
+        if (norm === item.answer) {
+          score++;
+          row.classList.add('border-emerald-400', 'bg-emerald-50/70');
+          fb.innerHTML = `<span class="text-emerald-700">✓ Σωστό!</span>`;
+        } else if (stripped && stripped === stripGreekAccents(item.answer)) {
+          score++;
+          row.classList.add('border-amber-400', 'bg-amber-50/70');
+          const extraNote = item.doubleAccentNote
+            ? ' (προσοχή στον δεύτερο τόνο: «τετράδιό της»)'
+            : '';
+          fb.innerHTML = `<span class="text-amber-800">⚠️ Σωστή λέξη, αλλά πρόσεξε τον τόνο${extraNote} → <u>${item.answer}</u></span>`;
+        } else {
+          row.classList.add('border-rose-400', 'bg-rose-50/70');
+          fb.innerHTML = `<span class="text-rose-700">✗ Σωστό: <u>${item.answer}</u></span>`;
+        }
+      });
+      return score;
+    }
+
+    // =========================================================================
+    // EXERCISE 4: True or False (5 points)
+    // =========================================================================
+    function buildEx4Html() {
+      return `
+        <div class="space-y-3">
+          ${EX4_DATA.map((item) => `
+            <div id="ex4-row-${item.id}" class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-3.5 rounded-xl border border-slate-200/90 bg-slate-50/40 transition">
+              <div class="flex items-start gap-2.5 text-sm sm:text-base font-medium text-slate-800">
+                <span class="font-extrabold text-sky-700 min-w-[1.5rem]">${item.id}.</span>
+                <span>${item.text}</span>
+              </div>
+              <div class="flex items-center gap-2 shrink-0 pl-7 sm:pl-0">
+                <button
+                  type="button"
+                  data-tf="Σ"
+                  onclick="selectEx4(${item.id}, 'Σ')"
+                  class="ex4-opt-${item.id} px-3.5 py-1.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-bold text-slate-700 hover:border-emerald-300 hover:bg-emerald-50 transition cursor-pointer"
+                >Σ (Σωστό)</button>
+                <button
+                  type="button"
+                  data-tf="Λ"
+                  onclick="selectEx4(${item.id}, 'Λ')"
+                  class="ex4-opt-${item.id} px-3.5 py-1.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-bold text-slate-700 hover:border-rose-300 hover:bg-rose-50 transition cursor-pointer"
+                >Λ (Λάθος)</button>
+                <div id="ex4-fb-${item.id}" class="text-xs font-bold min-w-[3.5rem] text-right"></div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function selectEx4(id, val) {
+      state.ex4[id] = val;
+      document.querySelectorAll(`.ex4-opt-${id}`).forEach((btn) => {
+        const isSel = btn.dataset.tf === val;
+        const activeColor = val === 'Σ' ? 'border-emerald-600 bg-emerald-600 text-white' : 'border-rose-600 bg-rose-600 text-white';
+        btn.className = `ex4-opt-${id} px-3.5 py-1.5 rounded-xl border text-xs sm:text-sm font-bold transition cursor-pointer ${
+          isSel
+            ? `${activeColor} shadow-sm`
+            : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+        }`;
+      });
+      const row = document.getElementById(`ex4-row-${id}`);
+      row.classList.remove('border-emerald-400', 'bg-emerald-50/70', 'border-rose-400', 'bg-rose-50/70');
+      document.getElementById(`ex4-fb-${id}`).innerHTML = '';
+      updateProgressAndScore();
+    }
+
+    function checkEx4() {
+      let score = 0;
+      EX4_DATA.forEach((item) => {
+        const row = document.getElementById(`ex4-row-${item.id}`);
+        const fb = document.getElementById(`ex4-fb-${item.id}`);
+        row.classList.remove('border-emerald-400', 'bg-emerald-50/70', 'border-rose-400', 'bg-rose-50/70');
+
+        if (state.ex4[item.id] === item.answer) {
+          score++;
+          row.classList.add('border-emerald-400', 'bg-emerald-50/70');
+          fb.innerHTML = `<span class="text-emerald-700">✓ Σωστό</span>`;
+        } else {
+          row.classList.add('border-rose-400', 'bg-rose-50/70');
+          fb.innerHTML = `<span class="text-rose-700">✗ ${item.answer}</span>`;
+        }
+      });
+      return score;
+    }
+
+    // =========================================================================
+    // EXERCISE 5: Put Activities in Order (4 points)
+    // =========================================================================
+    function buildEx5Html() {
+      return `
+        <div class="space-y-3">
+          ${EX5_DATA.map((item) => `
+            <div id="ex5-row-${item.id}" class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-3.5 rounded-xl border border-slate-200/90 bg-slate-50/40 transition">
+              <div class="flex items-start gap-2.5 text-sm sm:text-base font-medium text-slate-800">
+                <span class="font-extrabold text-sky-700 min-w-[1.5rem]">${item.label}.</span>
+                <span>${item.text}</span>
+              </div>
+              <div class="flex items-center gap-2 shrink-0 pl-7 sm:pl-0">
+                <div class="inline-flex items-center gap-1.5 bg-white p-1 rounded-xl border border-slate-200">
+                  ${[1, 2, 3, 4].map((num) => `
+                    <button
+                      type="button"
+                      data-num="${num}"
+                      onclick="selectEx5(${item.id}, ${num})"
+                      class="ex5-opt-${item.id} w-8 h-8 rounded-lg text-sm font-extrabold text-slate-600 hover:bg-sky-50 hover:text-sky-700 transition cursor-pointer"
+                    >${num}</button>
+                  `).join('')}
+                </div>
+                <div id="ex5-fb-${item.id}" class="text-xs font-bold min-w-[3.5rem] text-right"></div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function selectEx5(id, num) {
+      // Prevent duplicate selection by clearing the same number from any other item
+      EX5_DATA.forEach((other) => {
+        if (other.id !== id && state.ex5[other.id] === num) {
+          delete state.ex5[other.id];
+          refreshEx5Buttons(other.id);
+        }
+      });
+
+      state.ex5[id] = num;
+      refreshEx5Buttons(id);
+
+      const row = document.getElementById(`ex5-row-${id}`);
+      row.classList.remove('border-emerald-400', 'bg-emerald-50/70', 'border-rose-400', 'bg-rose-50/70');
+      document.getElementById(`ex5-fb-${id}`).innerHTML = '';
+      updateProgressAndScore();
+    }
+
+    function refreshEx5Buttons(id) {
+      const current = state.ex5[id];
+      document.querySelectorAll(`.ex5-opt-${id}`).forEach((btn) => {
+        const isSel = Number(btn.dataset.num) === current;
+        btn.className = `ex5-opt-${id} w-8 h-8 rounded-lg text-sm font-extrabold transition cursor-pointer ${
+          isSel
+            ? 'bg-sky-600 text-white shadow-sm'
+            : 'text-slate-600 hover:bg-sky-50 hover:text-sky-700'
+        }`;
+      });
+    }
+
+    function checkEx5() {
+      let score = 0;
+      EX5_DATA.forEach((item) => {
+        const row = document.getElementById(`ex5-row-${item.id}`);
+        const fb = document.getElementById(`ex5-fb-${item.id}`);
+        row.classList.remove('border-emerald-400', 'bg-emerald-50/70', 'border-rose-400', 'bg-rose-50/70');
+
+        if (state.ex5[item.id] === item.answer) {
+          score++;
+          row.classList.add('border-emerald-400', 'bg-emerald-50/70');
+          fb.innerHTML = `<span class="text-emerald-700">✓ Σωστό</span>`;
+        } else {
+          row.classList.add('border-rose-400', 'bg-rose-50/70');
+          fb.innerHTML = `<span class="text-rose-700">✗ ${item.answer}</span>`;
+        }
+      });
+      return score;
+    }
+
+    // =========================================================================
+    // EXERCISE 6: Speaking & Writing (Open-ended)
+    // =========================================================================
+    function buildEx6Html() {
+      return `
+        <div class="space-y-4">
+          ${EX6_QUESTIONS.map((item) => `
+            <div>
+              <label for="ex6-q-${item.id}" class="flex items-start gap-2 text-sm sm:text-base font-bold text-slate-900 mb-1.5">
+                <span class="text-sky-700 font-extrabold min-w-[1.5rem]">${item.id}.</span>
+                <span>${item.q}</span>
+              </label>
+              <textarea
+                id="ex6-q-${item.id}"
+                rows="2"
+                oninput="state.ex6.q${item.id} = this.value"
+                placeholder="Γράψε την απάντησή σου εδώ..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/40 focus:bg-white text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500 transition"
+              ></textarea>
+            </div>
+          `).join('')}
+
+          <!-- Highlighted Speaking / Writing Prompt Box -->
+          <div class="mt-5 p-4 sm:p-5 rounded-2xl bg-sky-50/70 border border-sky-200/80">
+            <p class="text-sm sm:text-base font-bold text-sky-950 leading-relaxed">
+              🗣️ Μίλησε για τη μέρα σου: Πες 3–4 απλές προτάσεις. Μπορείς να αρχίσεις: «Το πρωί... Μετά... Το απόγευμα... Το βράδυ...»
+            </p>
+            <p class="en-text text-xs sm:text-sm text-teal-800 italic mt-1">
+              Talk about your day: Say 3–4 simple sentences. Click a starter phrase below to add it to your text.
+            </p>
+
+            <!-- Starter Chips -->
+            <div class="flex flex-wrap gap-2 my-3 no-print">
+              ${EX6_STARTERS.map((phrase) => `
+                <button
+                  type="button"
+                  onclick="insertEx6Starter('${phrase}')"
+                  class="px-3 py-1.5 rounded-full bg-white hover:bg-sky-600 text-sky-800 hover:text-white border border-sky-300 text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer"
+                >+ ${phrase}</button>
+              `).join('')}
+            </div>
+
+            <label for="ex6-story" class="block text-xs font-extrabold uppercase tracking-wider text-sky-800 mb-1.5">
+              Η μέρα μου <span class="en-text font-semibold text-teal-700">| My Day</span>
+            </label>
+            <textarea
+              id="ex6-story"
+              rows="4"
+              oninput="state.ex6.story = this.value"
+              placeholder="Το πρωί ξυπνάω στις... Μετά..."
+              class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 bg-white text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500 transition"
+            ></textarea>
+          </div>
+        </div>
+      `;
+    }
+
+    function insertEx6Starter(phrase) {
+      const textarea = document.getElementById('ex6-story');
+      if (!textarea) return;
+      const cleanPhrase = phrase.replace('...', ' ');
+      const current = textarea.value;
+      const separator = current.length > 0 && !current.endsWith(' ') && !current.endsWith('\n') ? ' ' : '';
+      textarea.value = current + separator + cleanPhrase;
+      state.ex6.story = textarea.value;
+      textarea.focus();
+    }
+
+    function clearExercise6() {
+      state.ex6 = { q1: '', q2: '', q3: '', story: '' };
+      [1, 2, 3].forEach((id) => {
+        const el = document.getElementById(`ex6-q-${id}`);
+        if (el) el.value = '';
+      });
+      const story = document.getElementById('ex6-story');
+      if (story) story.value = '';
+      showToast('Η Άσκηση 6 καθαρίστηκε.', 'warning');
+    }
+
+    // =========================================================================
+    // CONTROLLERS: Check, Show Solutions, Reset
+    // =========================================================================
+    function updateExerciseBadge(exId, score) {
+      const badge = document.getElementById(`ex-badge-${exId}`);
+      const val = document.getElementById(`ex-score-${exId}`);
+      const max = MAX_SCORES[exId];
+      if (!badge || !val) return;
+
+      val.textContent = `${score} / ${max}`;
+      badge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm font-extrabold shrink-0 ';
+      if (!checked[exId]) {
+        badge.className += 'bg-slate-100 text-slate-700';
+      } else if (score === max) {
+        badge.className += 'bg-emerald-100 text-emerald-800';
+      } else if (score >= Math.ceil(max / 2)) {
+        badge.className += 'bg-amber-100 text-amber-800';
+      } else {
+        badge.className += 'bg-rose-100 text-rose-800';
+      }
+    }
+
+    function checkExercise(exId, silent = false) {
+      let score = 0;
+      if (exId === 1) score = checkEx1();
+      if (exId === 2) score = checkEx2();
+      if (exId === 3) score = checkEx3();
+      if (exId === 4) score = checkEx4();
+      if (exId === 5) score = checkEx5();
+
+      scores[exId] = score;
+      checked[exId] = true;
+      updateExerciseBadge(exId, score);
+      updateProgressAndScore();
+
+      if (!silent) {
+        const max = MAX_SCORES[exId];
+        if (score === max) {
+          showToast(`Άριστα! Άσκηση ${exId}: ${score} / ${max}!`, 'success');
+        } else {
+          showToast(`Άσκηση ${exId}: ${score} / ${max} σωστές απαντήσεις.`, 'info');
+        }
+      }
+    }
+
+    function checkAllExercises() {
+      for (let i = 1; i <= 5; i++) {
+        checkExercise(i, true);
+      }
+      const total = Object.values(scores).reduce((a, b) => a + b, 0);
+      showToast(`Συνολικός έλεγχος (Ασκ. 1–5): ${total} / 24`, total === 24 ? 'success' : 'info');
+    }
+
+    function showSolutions(exId) {
+      if (exId === 1) {
+        EX1_DATA.forEach((item) => {
+          state.ex1[item.id] = item.model;
+          document.getElementById(`ex1-inp-${item.id}`).value = item.model;
+        });
+      } else if (exId === 2) {
+        EX2_DATA.forEach((item) => selectEx2(item.id, item.answer));
+      } else if (exId === 3) {
+        EX3_DATA.forEach((item) => {
+          state.ex3[item.id] = item.answer;
+          document.getElementById(`ex3-inp-${item.id}`).value = item.answer;
+        });
+        renderEx3WordBank();
+      } else if (exId === 4) {
+        EX4_DATA.forEach((item) => selectEx4(item.id, item.answer));
+      } else if (exId === 5) {
+        EX5_DATA.forEach((item) => {
+          state.ex5[item.id] = item.answer;
+          refreshEx5Buttons(item.id);
+        });
+      }
+
+      checkExercise(exId, true);
+      showToast(`Εμφανίστηκαν οι λύσεις για την Άσκηση ${exId}.`, 'info');
+    }
+
+    function resetExercise(exId, silent = false) {
+      scores[exId] = 0;
+      checked[exId] = false;
+
+      if (exId === 1) {
+        state.ex1 = {};
+        document.getElementById('ex-body-1').innerHTML = buildEx1Html();
+      } else if (exId === 2) {
+        state.ex2 = {};
+        document.getElementById('ex-body-2').innerHTML = buildEx2Html();
+      } else if (exId === 3) {
+        state.ex3 = {};
+        focusedEx3Id = null;
+        document.getElementById('ex-body-3').innerHTML = buildEx3Html();
+        renderEx3WordBank();
+      } else if (exId === 4) {
+        state.ex4 = {};
+        document.getElementById('ex-body-4').innerHTML = buildEx4Html();
+      } else if (exId === 5) {
+        state.ex5 = {};
+        document.getElementById('ex-body-5').innerHTML = buildEx5Html();
+      }
+
+      updateExerciseBadge(exId, 0);
+      updateProgressAndScore();
+      if (!silent) showToast(`Η Άσκηση ${exId} επαναφέρθηκε.`, 'warning');
+    }
+
+    function resetAllExercises() {
+      for (let i = 1; i <= 5; i++) {
+        resetExercise(i, true);
+      }
+      clearExercise6();
+      showToast('Όλες οι ασκήσεις επαναφέρθηκαν.', 'warning');
+    }
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      const dateInput = document.getElementById('student-date');
+      if (dateInput) dateInput.value = new Date().toISOString().split('T')[0];
+
+      const root = document.getElementById('app-root');
+      root.innerHTML = [
+        buildSection0Html(),
+        buildExerciseWrapper(
+          1,
+          '1. Ερωτήσεις κατανόησης',
+          'Comprehension questions',
+          'Απάντησε στα ελληνικά με σύντομες προτάσεις.',
+          'Answer in Greek with short sentences.',
+          buildEx1Html()
+        ),
+        buildExerciseWrapper(
+          2,
+          '2. Πολλαπλής επιλογής',
+          'Multiple choice',
+          'Επίλεξε τη σωστή απάντηση.',
+          'Choose the correct answer.',
+          buildEx2Html()
+        ),
+        buildExerciseWrapper(
+          3,
+          '3. Συμπλήρωση κενών',
+          'Fill in the blanks',
+          'Συμπλήρωσε με τις λέξεις από το πλαίσιο. Κάθε λέξη χρησιμοποιείται μία φορά.',
+          'Fill in the blanks using the words from the box. Each word is used once.',
+          buildEx3Html()
+        ),
+        buildExerciseWrapper(
+          4,
+          '4. Σωστό ή λάθος;',
+          'True or false?',
+          'Επίλεξε Σ για σωστό ή Λ για λάθος.',
+          'Choose Σ for true or Λ for false.',
+          buildEx4Html()
+        ),
+        buildExerciseWrapper(
+          5,
+          '5. Βάλε τις δραστηριότητες στη σειρά',
+          'Put the activities in order',
+          'Επίλεξε τους αριθμούς 1–4 για να δείξεις τη σωστή σειρά, όπως στο κείμενο.',
+          'Choose numbers 1–4 to show the correct order as in the text.',
+          buildEx5Html()
+        ),
+        buildExerciseWrapper(
+          6,
+          '6. Παραγωγή λόγου',
+          'Speaking and writing',
+          'Απάντησε με δικές σου πληροφορίες. Μπορείς να γράψεις λέξεις ή απλές προτάσεις.',
+          'Answer with your own information. You can write words or simple sentences.',
+          buildEx6Html(),
+          true
+        )
+      ].join('');
+
+      renderEx3WordBank();
+      updateProgressAndScore();
+
+      // Close modal on Escape key
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closePeekModal();
+      });
+    });
+  </script>
+</body>
+</html>
